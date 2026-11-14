@@ -1,0 +1,67 @@
+//! kotobu-content check <content dir>
+//! kotobu-content build <content dir> <out.db>
+//! kotobu-content warnings <content dir>      (lists every error and warning)
+
+use std::collections::BTreeMap;
+use std::path::Path;
+use std::process::ExitCode;
+
+use kotobu_content::check::{check, Finding};
+use kotobu_content::{build, load};
+
+fn summary(kind: &str, list: &[Finding], show: usize) {
+    let mut by: BTreeMap<&str, Vec<&Finding>> = BTreeMap::new();
+    for f in list {
+        by.entry(f.check).or_default().push(f);
+    }
+    for (check, fs) in by {
+        println!("  {kind} · {check}: {}", fs.len());
+        for f in fs.iter().take(show) {
+            println!("      {}: {}", f.at, f.msg);
+        }
+        if fs.len() > show {
+            println!("      … and {} more", fs.len() - show);
+        }
+    }
+}
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let (cmd, dir) = match (args.first(), args.get(1)) {
+        (Some(c), Some(d)) => (c.as_str(), Path::new(d)),
+        _ => {
+            eprintln!("usage: kotobu-content check|warnings|build <content dir> [out.db]");
+            return ExitCode::from(2);
+        }
+    };
+    let content = match load::load(dir) {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("Could not read the content: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let report = check(&content);
+    println!("Checked:");
+    for (what, n) in &report.counts {
+        println!("  {n:>7}  {what}");
+    }
+    summary("ERROR", &report.errors, if cmd == "warnings" { usize::MAX } else { 12 });
+    summary("warning", &report.warnings, if cmd == "warnings" { usize::MAX } else { 3 });
+    println!("{} errors, {} warnings", report.errors.len(), report.warnings.len());
+    if !report.errors.is_empty() {
+        return ExitCode::FAILURE;
+    }
+    if cmd == "build" {
+        let Some(out) = args.get(2) else {
+            eprintln!("build needs an output file");
+            return ExitCode::from(2);
+        };
+        if let Err(e) = build::build(&content, Path::new(out)) {
+            eprintln!("Could not write the database: {e}");
+            return ExitCode::FAILURE;
+        }
+        println!("Wrote {out} ({:.1} MB)", std::fs::metadata(out).map(|m| m.len() as f64 / 1e6).unwrap_or(0.0));
+    }
+    ExitCode::SUCCESS
+}
