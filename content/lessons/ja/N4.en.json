@@ -14584,7 +14584,7 @@
         "reply": {
          "speaker": "Pharmacist",
          "text": "一日三回です。",
-         "reading": "ついたちさんかいです。",
+         "reading": "いちにちさんかいです。",
          "translation": "Three times a day."
         }
        },
@@ -26498,7 +26498,7 @@
   "眠く": "<ruby>眠<rt>ねむ</rt></ruby>く",
   "副作用は": "<ruby>副<rt>ふく</rt></ruby><ruby>作用<rt>さよう</rt></ruby>は",
   "お薬です。": "お<ruby>薬<rt>くすり</rt></ruby>です。",
-  "一日三回です。": "<ruby>一日三回<rt>ついたちさんかい</rt></ruby>です。",
+  "一日三回です。": "<ruby>一日三回<rt>いちにちさんかい</rt></ruby>です。",
   "袋に書いてあります。": "<ruby>袋<rt>ふくろ</rt></ruby>に<ruby>書<rt>か</rt></ruby>いてあります。",
   "ほかに質問は？": "ほかに<ruby>質問<rt>しつもん</rt></ruby>は？",
   "明日運転します。眠くなりますか。": "<ruby>明日運転<rt>あしたうんてん</rt></ruby>します。<ruby>眠<rt>ねむ</rt></ruby>くなりますか。",

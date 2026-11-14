@@ -784,7 +784,7 @@
    "you",
    0,
    "",
-   "あなたの<ruby>名前<rt>なまえ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "あなたの<ruby>名前<rt>なまえ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's your name?"
   ],
   [
@@ -937,7 +937,7 @@
    "name",
    0,
    "",
-   "お<ruby>名前<rt>なまえ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "お<ruby>名前<rt>なまえ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's your name?"
   ],
   [
@@ -1198,7 +1198,7 @@
    "this (one)",
    18,
    "",
-   "これは<ruby>何<rt>なに</rt></ruby>ですか。",
+   "これは<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's this?"
   ],
   [
@@ -1963,7 +1963,7 @@
    "food",
    2,
    "",
-   "<ruby>好<rt>す</rt></ruby>きな<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>好<rt>す</rt></ruby>きな<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's your favourite food?"
   ],
   [
@@ -2314,7 +2314,7 @@
    "medicine",
    1,
    "",
-   "この<ruby>薬<rt>くすり</rt></ruby>を<ruby>一日<rt>ついたち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby><ruby>飲<rt>の</rt></ruby>んでください。",
+   "この<ruby>薬<rt>くすり</rt></ruby>を<ruby>一日<rt>いちにち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby><ruby>飲<rt>の</rt></ruby>んでください。",
    "Take this medicine three times a day."
   ],
   [
@@ -2620,7 +2620,7 @@
    "word, language",
    12,
    "",
-   "この<ruby>言葉<rt>ことば</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "この<ruby>言葉<rt>ことば</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What does this word mean?"
   ],
   [
@@ -3322,7 +3322,7 @@
    "cloudy weather",
    9,
    "",
-   "<ruby>今日<rt>きょう</rt></ruby>は<ruby>一日<rt>ついたち</rt></ruby><ruby>曇<rt>くも</rt></ruby>りでした。",
+   "<ruby>今日<rt>きょう</rt></ruby>は<ruby>一日<rt>いちにち</rt></ruby><ruby>曇<rt>くも</rt></ruby>りでした。",
    "It was cloudy all day."
   ],
   [
@@ -3718,7 +3718,7 @@
    "times (counter)",
    17,
    "",
-   "<ruby>一日<rt>ついたち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>、<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。",
+   "<ruby>一日<rt>いちにち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>、<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。",
    "I take medicine three times a day."
   ],
   [
@@ -5655,7 +5655,7 @@
    "cause",
    13,
    "",
-   "<ruby>事故<rt>じこ</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>事故<rt>じこ</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What caused the accident?"
   ],
   [
@@ -8859,7 +8859,7 @@
    "(TV) programme",
    10,
    "",
-   "<ruby>好<rt>す</rt></ruby>きな<ruby>番組<rt>ばんぐみ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>好<rt>す</rt></ruby>きな<ruby>番組<rt>ばんぐみ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's your favourite programme?"
   ],
   [
@@ -9633,7 +9633,7 @@
    "purpose",
    7,
    "",
-   "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's the purpose of your trip?"
   ],
   [
@@ -10895,7 +10895,7 @@
    "from now on",
    8,
    "",
-   "<ruby>今<rt>いま</rt></ruby><ruby>後<rt>あと</rt></ruby>ともよろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
+   "<ruby>今後<rt>こんご</rt></ruby>ともよろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
    "I look forward to working with you from now on."
   ],
   [
@@ -11246,7 +11246,7 @@
    "difference",
    15,
    "",
-   "<ruby>二<rt>ふた</rt></ruby>つの<ruby>違<rt>ちが</rt></ruby>いは<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>二<rt>ふた</rt></ruby>つの<ruby>違<rt>ちが</rt></ruby>いは<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's the difference between the two?"
   ],
   [
@@ -11318,7 +11318,7 @@
    "advantage",
    7,
    "",
-   "<ruby>在宅<rt>ざいたく</rt></ruby><ruby>勤務<rt>きんむ</rt></ruby>のメリットは<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>在宅<rt>ざいたく</rt></ruby><ruby>勤務<rt>きんむ</rt></ruby>のメリットは<ruby>何<rt>なん</rt></ruby>ですか。",
    "What are the advantages of working from home?"
   ],
   [
@@ -12002,7 +12002,7 @@
    "trigger, start",
    11,
    "",
-   "<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めたきっかけは<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めたきっかけは<ruby>何<rt>なん</rt></ruby>ですか。",
    "What made you start Japanese?"
   ],
   [
@@ -12353,7 +12353,7 @@
    "basis, grounds",
    12,
    "",
-   "その<ruby>意見<rt>いけん</rt></ruby>の<ruby>根拠<rt>こんきょ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "その<ruby>意見<rt>いけん</rt></ruby>の<ruby>根拠<rt>こんきょ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's the basis for that opinion?"
   ],
   [
@@ -12623,7 +12623,7 @@
    "issue, assignment",
    7,
    "",
-   "<ruby>今<rt>いま</rt></ruby><ruby>後<rt>あと</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>今後<rt>こんご</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What are the issues going forward?"
   ],
   [
@@ -14729,7 +14729,7 @@
    "contents",
    3,
    "",
-   "<ruby>箱<rt>はこ</rt></ruby>の<ruby>中身<rt>なかみ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>箱<rt>はこ</rt></ruby>の<ruby>中身<rt>なかみ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's inside the box?"
   ],
   [
@@ -16043,7 +16043,7 @@
    "feature, characteristic",
    15,
    "",
-   "この<ruby>町<rt>まち</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "この<ruby>町<rt>まち</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's special about this town?"
   ],
   [
@@ -17213,7 +17213,7 @@
    "occupation",
    7,
    "",
-   "ご<ruby>職業<rt>しょくぎょう</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "ご<ruby>職業<rt>しょくぎょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What is your occupation?"
   ],
   [
@@ -17807,7 +17807,7 @@
    "side dish",
    2,
    "",
-   "<ruby>今日<rt>きょう</rt></ruby>のおかずは<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>今日<rt>きょう</rt></ruby>のおかずは<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's for dinner tonight?"
   ],
   [
@@ -18203,7 +18203,7 @@
    "trend, fashion",
    13,
    "",
-   "<ruby>今年<rt>ことし</rt></ruby>の<ruby>流行<rt>りゅうこう</rt></ruby>は<ruby>何<rt>なに</rt></ruby>ですか。",
+   "<ruby>今年<rt>ことし</rt></ruby>の<ruby>流行<rt>りゅうこう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
    "What's in fashion this year?"
   ],
   [

@@ -14232,7 +14232,7 @@
         "other": {
          "speaker": "Friend",
          "text": "일반이요, 우등이요?",
-         "translation": "Standard or premium?"
+         "translation": "Comum ou executivo?"
         },
         "yourLine": {
          "text": "우등버스로 할게요.",
@@ -14281,7 +14281,7 @@
      "phrases": [
       {
        "text": "버스를 잘못 탔어요",
-       "meaning": "I got on the wrong bus",
+       "meaning": "Peguei o ônibus errado",
        "note": "잘못 significa errado, por engano.",
        "situation": "O ônibus vira para longe de onde você precisa ir.",
        "gap": {
@@ -14295,7 +14295,7 @@
        },
        "card": {
         "front": "버스를 잘못 탔어요",
-        "meaning": "I got on the wrong bus"
+        "meaning": "Peguei o ônibus errado"
        },
        "examples": [
         {
@@ -14379,11 +14379,11 @@
         "other": {
          "speaker": "Friend (phone)",
          "text": "아직 안 왔어요?",
-         "translation": "Not here yet?"
+         "translation": "Ainda não chegou?"
         },
         "yourLine": {
          "text": "버스를 잘못 탔어요.",
-         "translation": "I got on the wrong bus."
+         "translation": "Peguei o ônibus errado."
         }
        },
        {
@@ -14405,7 +14405,7 @@
         "other": {
          "speaker": "Friend",
          "text": "가방 어디 있어요?",
-         "translation": "Where's your bag?"
+         "translation": "Cadê a sua bolsa?"
         },
         "yourLine": {
          "text": "지하철에 가방을 두고 내렸어요.",
@@ -14422,7 +14422,7 @@
         "reply": {
          "speaker": "Staff",
          "text": "시청역에 있어요.",
-         "translation": "Está na estação City Hall."
+         "translation": "Fica na estação da Prefeitura."
         },
         "prompt": "Pergunte onde fica o achados e perdidos."
        }
@@ -14475,7 +14475,7 @@
       },
       {
        "text": "사람이 많은 것 같아요",
-       "meaning": "It seems crowded",
+       "meaning": "Parece que está lotado",
        "note": "-는/(으)ㄴ 것 같아요 faz suposições sobre o presente. Os coreanos usam isso para suavizar quase qualquer opinião.",
        "situation": "Você olha pela janela do restaurante. Está lotado.",
        "tiles": [
@@ -14487,7 +14487,7 @@
        "tilesJoinWithSpace": true,
        "card": {
         "front": "사람이 많은 것 같아요",
-        "meaning": "It seems crowded"
+        "meaning": "Parece que está lotado"
        },
        "examples": [
         {
@@ -14560,7 +14560,7 @@
         },
         "yourLine": {
          "text": "네, 비가 올 것 같아요.",
-         "translation": "Leva, parece que vai chover."
+         "translation": "Sim, parece que vai chover."
         }
        },
        {

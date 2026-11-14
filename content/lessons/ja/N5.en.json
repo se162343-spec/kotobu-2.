@@ -5393,8 +5393,8 @@
        "examples": [
         {
          "text": "一日三回、歯を磨きます。",
-         "ruby": "<ruby>一日<rt>ついたち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>、<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きます。",
-         "reading": "ついたちさんかい、はをみがきます。",
+         "ruby": "<ruby>一日<rt>いちにち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>、<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きます。",
+         "reading": "いちにちさんかい、はをみがきます。",
          "translation": "I brush my teeth three times a day."
         }
        ]
@@ -20929,8 +20929,8 @@
        "examples": [
         {
          "text": "一日三回、食後に飲んでください。",
-         "ruby": "<ruby>一日<rt>ついたち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>、<ruby>食後<rt>しょくご</rt></ruby>に<ruby>飲<rt>の</rt></ruby>んでください。",
-         "reading": "ついたちさんかい、しょくごにのんでください。",
+         "ruby": "<ruby>一日<rt>いちにち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>、<ruby>食後<rt>しょくご</rt></ruby>に<ruby>飲<rt>の</rt></ruby>んでください。",
+         "reading": "いちにちさんかい、しょくごにのんでください。",
          "translation": "Take it three times a day after meals."
         }
        ]
@@ -20992,7 +20992,7 @@
         "reply": {
          "speaker": "Pharmacist",
          "text": "一日三回です。",
-         "reading": "ついたちさんかいです。",
+         "reading": "いちにちさんかいです。",
          "translation": "Three times a day."
         },
         "prompt": "Ask how many times a day you take it."
@@ -26311,7 +26311,7 @@
   "仕事です。": "<ruby>仕事<rt>しごと</rt></ruby>です。",
   "留学です。": "<ruby>留学<rt>りゅうがく</rt></ruby>です。",
   "一時間います。": "<ruby>一時間<rt>いちじかん</rt></ruby>います。",
-  "一日います。": "<ruby>一日<rt>ついたち</rt></ruby>います。",
+  "一日います。": "<ruby>一日<rt>いちにち</rt></ruby>います。",
   "申告する": "<ruby>申告<rt>しんこく</rt></ruby>する",
   "目的は？": "<ruby>目的<rt>もくてき</rt></ruby>は？",
   "何日いますか。": "<ruby>何日<rt>なんにち</rt></ruby>いますか。",
@@ -26565,7 +26565,7 @@
   "何回": "<ruby>何回<rt>なんかい</rt></ruby>",
   "飲みますか": "<ruby>飲<rt>の</rt></ruby>みますか",
   "あの角です。": "あの<ruby>角<rt>かど</rt></ruby>です。",
-  "一日三回です。": "<ruby>一日三回<rt>ついたちさんかい</rt></ruby>です。",
+  "一日三回です。": "<ruby>一日三回<rt>いちにちさんかい</rt></ruby>です。",
   "少し眠くなります。": "<ruby>少<rt>すこ</rt></ruby>し<ruby>眠<rt>ねむ</rt></ruby>くなります。",
   "保険証は": "<ruby>保険証<rt>ほけんしょう</rt></ruby>は",
   "昨日から喉が痛いです。": "<ruby>昨日<rt>きのう</rt></ruby>から<ruby>喉<rt>のど</rt></ruby>が<ruby>痛い<rt>いたい</rt></ruby>です。",

@@ -3785,8 +3785,8 @@
       },
       {
        "text": "今後ともよろしくお願いいたします",
-       "ruby": "<ruby>今<rt>いま</rt></ruby><ruby>後<rt>あと</rt></ruby>ともよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします",
-       "reading": "いまあとともよろしくおねがいいたします",
+       "ruby": "<ruby>今後<rt>こんご</rt></ruby>ともよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします",
+       "reading": "こんごともよろしくおねがいいたします",
        "meaning": "I look forward to working with you from now on",
        "note": "今後 (こんご) is from now on.",
        "situation": "You end a meeting with a new business partner.",
@@ -3798,14 +3798,14 @@
        ],
        "card": {
         "front": "今後ともよろしくお願いいたします",
-        "reading": "いまあとともよろしくおねがいいたします",
+        "reading": "こんごともよろしくおねがいいたします",
         "meaning": "I look forward to working with you from now on"
        },
        "examples": [
         {
          "text": "今後の予定を教えてください。",
-         "ruby": "<ruby>今<rt>いま</rt></ruby><ruby>後<rt>あと</rt></ruby>の<ruby>予定<rt>よてい</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。",
-         "reading": "いまあとのよていをおしえてください。",
+         "ruby": "<ruby>今後<rt>こんご</rt></ruby>の<ruby>予定<rt>よてい</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。",
+         "reading": "こんごのよていをおしえてください。",
          "translation": "Please tell me the future schedule."
         }
        ]
@@ -5716,8 +5716,8 @@
       },
       {
        "text": "今後はこのようなことがないよう",
-       "ruby": "<ruby>今<rt>いま</rt></ruby><ruby>後<rt>あと</rt></ruby>はこのようなことがないよう",
-       "reading": "いまあとはこのようなことがないよう",
+       "ruby": "<ruby>今後<rt>こんご</rt></ruby>はこのようなことがないよう",
+       "reading": "こんごはこのようなことがないよう",
        "meaning": "We'll make sure this doesn't happen again",
        "note": "ないよう: so that it won't.",
        "situation": "The final line of an apology email.",
@@ -5729,7 +5729,7 @@
        ],
        "card": {
         "front": "今後はこのようなことがないよう",
-        "reading": "いまあとはこのようなことがないよう",
+        "reading": "こんごはこのようなことがないよう",
         "meaning": "We'll make sure this doesn't happen again"
        },
        "examples": [
@@ -7859,8 +7859,8 @@
      "phrases": [
       {
        "text": "今後の課題は〇〇です",
-       "ruby": "<ruby>今<rt>いま</rt></ruby><ruby>後<rt>あと</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>は〇〇です",
-       "reading": "いまあとのかだいは〇〇です",
+       "ruby": "<ruby>今後<rt>こんご</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>は〇〇です",
+       "reading": "こんごのかだいは〇〇です",
        "meaning": "The challenge ahead is 〇〇",
        "note": "課題 (かだい) is a task, a challenge.",
        "situation": "Say the next challenge is reducing costs.",
@@ -7870,7 +7870,7 @@
        ],
        "card": {
         "front": "今後の課題は費用を減らすことです",
-        "reading": "いまあとのかだいはひようをへらすことです",
+        "reading": "こんごのかだいはひようをへらすことです",
         "meaning": "The challenge ahead is cutting costs."
        },
        "say": {
@@ -22011,7 +22011,7 @@
         "other": {
          "speaker": "Boss",
          "text": "今後はどうする？",
-         "reading": "いまあとはどうする？",
+         "reading": "こんごはどうする？",
          "translation": "What will you do from now on?"
         },
         "yourLine": {
@@ -22601,8 +22601,8 @@
       },
       {
        "text": "今後ともよろしくお願いいたします",
-       "ruby": "<ruby>今<rt>いま</rt></ruby><ruby>後<rt>あと</rt></ruby>ともよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします",
-       "reading": "いまあとともよろしくおねがいいたします",
+       "ruby": "<ruby>今後<rt>こんご</rt></ruby>ともよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします",
+       "reading": "こんごともよろしくおねがいいたします",
        "meaning": "We look forward to working with you from now on",
        "note": "今後とも: from now on too. A formal closing.",
        "situation": "The client is leaving after the meeting.",
@@ -22614,14 +22614,14 @@
        ],
        "card": {
         "front": "今後ともよろしくお願いいたします",
-        "reading": "いまあとともよろしくおねがいいたします",
+        "reading": "こんごともよろしくおねがいいたします",
         "meaning": "We look forward to working with you from now on"
        },
        "examples": [
         {
          "text": "今後ともよろしくお願いします。",
-         "ruby": "<ruby>今<rt>いま</rt></ruby><ruby>後<rt>あと</rt></ruby>ともよろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
-         "reading": "いまあとともよろしくおねがいします。",
+         "ruby": "<ruby>今後<rt>こんご</rt></ruby>ともよろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
+         "reading": "こんごともよろしくおねがいします。",
          "translation": "I look forward to continuing to work with you."
         }
        ]
@@ -25230,8 +25230,8 @@
        "examples": [
         {
          "text": "一日三回、食後に飲んでください。",
-         "ruby": "<ruby>一日<rt>ついたち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>、<ruby>食後<rt>しょくご</rt></ruby>に<ruby>飲<rt>の</rt></ruby>んでください。",
-         "reading": "ついたちさんかい、しょくごにのんでください。",
+         "ruby": "<ruby>一日<rt>いちにち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>、<ruby>食後<rt>しょくご</rt></ruby>に<ruby>飲<rt>の</rt></ruby>んでください。",
+         "reading": "いちにちさんかい、しょくごにのんでください。",
          "translation": "Take it three times a day after meals."
         }
        ]
@@ -28597,7 +28597,7 @@
        "examples": [
         {
          "text": "一日で覚えられっこない。",
-         "ruby": "<ruby>一日<rt>ついたち</rt></ruby>で<ruby>覚<rt>おぼ</rt></ruby>えられっこない。",
+         "ruby": "<ruby>一日<rt>いちにち</rt></ruby>で<ruby>覚<rt>おぼ</rt></ruby>えられっこない。",
          "reading": "ついたちでおぼえられっこない。",
          "translation": "There's no way you can learn it in a day."
         }
@@ -29029,7 +29029,7 @@
        "examples": [
         {
          "text": "一日も早いご回復をお祈りしています。",
-         "ruby": "<ruby>一日<rt>ついたち</rt></ruby>も<ruby>早<rt>はや</rt></ruby>いご<ruby>回復<rt>かいふく</rt></ruby>をお<ruby>祈<rt>いの</rt></ruby>りしています。",
+         "ruby": "<ruby>一日<rt>いちにち</rt></ruby>も<ruby>早<rt>はや</rt></ruby>いご<ruby>回復<rt>かいふく</rt></ruby>をお<ruby>祈<rt>いの</rt></ruby>りしています。",
          "reading": "ついたちもはやいごかいふくをおいのりしています。",
          "translation": "I hope you make a speedy recovery. (formal)"
         }
@@ -33067,7 +33067,7 @@
   "プロジェクト、一週間遅れだって。": "プロジェクト、<ruby>一週間遅<rt>いちしゅうかんおく</rt></ruby>れだって。",
   "私のミスで、ご迷惑をおかけしました。": "<ruby>私<rt>わたし</rt></ruby>のミスで、ご<ruby>迷惑<rt>めいわく</rt></ruby>をおかけしました。",
   "謝罪の言葉はどうする？": "<ruby>謝罪<rt>しゃざい</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>はどうする？",
-  "今後はどうする？": "<ruby>今後<rt>いまあと</rt></ruby>はどうする？",
+  "今後はどうする？": "<ruby>今後<rt>こんご</rt></ruby>はどうする？",
   "二度とこのようなことがないように、気をつけます。": "<ruby>二度<rt>にど</rt></ruby>とこのようなことがないように、<ruby>気<rt>き</rt></ruby>をつけます。",
   "会議は木曜日だと勘違いしていました。": "<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>木曜日<rt>もくようび</rt></ruby>だと<ruby>勘違い<rt>かんちがい</rt></ruby>していました。",
   "会議は木曜日だと勘違いされていました。": "<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>木曜日<rt>もくようび</rt></ruby>だと<ruby>勘違い<rt>かんちがい</rt></ruby>されていました。",
