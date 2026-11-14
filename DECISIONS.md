@@ -1,0 +1,93 @@
+# Decisions
+
+Every choice David made for Kotobu, with its date. Newer decisions replace older ones where they conflict, and where that happened it says so. Ask David before changing any of these.
+
+Part 1 is everything up to Kotobu 1.0.3 (Nov 1 to Nov 11, 2026), copied from the 2.0 starter kit. Part 2 is Kotobu 2.0, newest last.
+
+## Part 1 · Kotobu 1.0 (Nov 1 to Nov 11, 2026)
+
+### The product
+
+- Kotobu teaches Japanese and Korean from zero. Meaning and interface languages: English, Spanish and Brazilian Portuguese (PT-BR added Nov 6; must stay equal to EN and ES in every part of the app).
+- It is the merge of two earlier apps of David's: Tobu (the foundation: features, flashcards, PC layout) and Kobu (the look: night-metro style, ticket cards, lesson format). The rule for style: about 80% Kobu + the best 20% of Tobu, blended into Kotobu's own refined look.
+- A completely new app: its own id (`com.kotobu.app`), own key, own storage.
+- Platforms: Android (mid-range to top phones) and Windows PC. iPhone later.
+- Offline, no accounts, no ads. Kobu's paid "Kobu Full" unlock was dropped.
+
+### The daily path (Nov 6, final)
+
+- Zero setup. Today = three stops: Warm-up (due cards, cap about 20, mistake-aware) → Lesson → Use it (a story at 95%+ known words using today's words, otherwise a game round from the last three lessons).
+- Streak = Warm-up + Lesson. A story or game gives a once-a-day +30 XP bonus but does not keep the streak (decided Nov 4).
+- Each core word, kanji and story has ONE home lesson. New cards come only from finished lessons; whole level decks are no longer installed.
+- Also in: unit review every 6 lessons, adaptive catch-up lesson, monthly checkpoints, can-do progress, wrong-answer reasons, branching scenes, a "Say it" step.
+- Start screen: pick the language + "can you read kana / hangul?" check. Reminder asked after day 1.
+
+### Lessons, practice and content
+
+- Lesson format: Kobu's v8 (Meet, Hear it, Scene, Your turn).
+- Drawing practice inside lessons for hiragana, katakana, hangul and N5–N3 kanji. Easy and memorable, never strict: a "meet it" card (big character, sound, tip, play), then trace a thick grey glyph stroke by stroke with a coloured guide line and start/end arrows, plus Skip.
+- Keep all of Tobu's features: Play with its games, XP, levels, seals, streak rewards. Keep Tobu's flashcard design.
+- Content size: about 4,000 words each for Japanese (Kana, N5, N4, N3) and Korean (Hangul, Korean 1, 2 and 3), same lesson and story depth. Korean 3 was moved into 1.0 on Nov 6.
+- Portuguese and Spanish were corrected by hand in 1.0.2. No machine translation.
+
+### Screens and menus
+
+- Five tabs: Today, Learn, Review, Read, Play. Keep five.
+- Airier, more premium (references: Babbel and LingoDeer). Fewer things per screen.
+- Seal journal + streak shop merged into one Rewards page. A proper Streak screen with "take a break". Statistics replaced by a simple "Your progress".
+- Profile button on every tab, hidden during lessons and reviews. Settings live inside Profile.
+- Settings is one short list: reminder, voice, app language, theme + colours, sky, text size, backup, privacy, help, start over, red "Reset progress" at the bottom. Removed on purpose: new words per day, max reviews, kanji per day, scheduler, memory goal, shuffle / second round, starter decks, card text size.
+- Library holds level decks, kanji map and quiz, bulk import and deck health.
+- Japanese / Korean switch: easy, Kobu style, at the top of every tab (top of the sidebar on PC). Must be instant. (David found the old あ|가 button glitchy.)
+- Plain line icons in settings and lists, not Japanese/Korean characters.
+- PC: sidebar with the JP/KR switch at the top, the tabs, then streak / Profile / Settings at the bottom.
+
+### Look
+
+- Chosen look (Nov 2): "Night Line": deep ink + gold, ticket and train-line layouts, combined with the existing landscapes and lesson map.
+- Colours: ink #0D1222, surface #161C30, gold #F5B94A, Japanese red #F0533A, Korean teal #2FBF9B. Dark and light.
+- Palettes: a Tobu-style icon picker; Night is the default. Core set Night, Sakura, Matcha, Ember (Ember replaced Harbor, flame icon). Storm and Wisteria were added in 0.9.2 and are still in 1.0.3. No other colour picker anywhere.
+- Fonts: Kobu-style sans. Night Line uses Outfit for titles and Inter for body text.
+- Landscapes: Tokyo and Seoul skylines with trains (bullet-train noses), Tobu's sun added, moons at night; a bit small on Today; sharp on phone and PC. No clouds (David dislikes Kobu's clouds).
+- Keep the zig-zag lesson journey map and the kanji/hangul stamp tiles.
+- App icon (final): "Paper pair": two fanned cream paper tickets on ink, teal 고 behind, red こ in front.
+- Sounds: Kobu's recorded effects; not Tobu's synth sounds. Game sounds quiet and musical.
+- No mascot, nothing cheap, no blue tap highlight.
+
+### Voices (replaced on Nov 14, see Part 2)
+
+- Supertonic 3 for BOTH Japanese and Korean (Nov 8). David listened to VOICEVOX, AivisSpeech (several voices; "too childish") and Supertonic and chose Supertonic.
+- Voices picked: F3 (female) and M1 (male).
+- The app says the voices are AI-generated, and Kotobu's terms include the OpenRAIL-M banned-use list.
+- A missing clip falls back to the device voice.
+
+### Signing and installs
+
+- One signing key from 0.9 onward: `kotobu-release-2.jks`. Never replace it. (Anyone still on 0.5 had to back up and reinstall.)
+- Builds are delivered to David through a download page; files are too big for chat.
+
+### Ideas David said NO to (Nov 6)
+
+Audio-only ride, quick ride for busy days, generating voices on the PC as a user feature, learning log, calm mode, bridge weeks, fading reading helps, gentle first week, test-out of a unit, grammar cards.
+
+### Open for later (ask first)
+
+Native-speaker review of content, real beta testers, accounts and sync, app stores and iPhone, pronunciation scoring, an AI conversation partner, per-level voice downloads.
+
+### How David wants to work
+
+- He isn't a programmer: plain words, simple numbered steps for anything on his PC.
+- Show options with a recommendation when taste is involved; wait for his pick.
+- "Go With no Mistakes!" (Nov 7). After 1.0.1 he asked for a full rebuild with exhaustive testing and a content audit before anything ships.
+
+## Part 2 · Kotobu 2.0 (from Nov 14, 2026)
+
+- Nov 14 2026: Rebuild from scratch in Rust. Stack: Tauri 2 with a Leptos front end and a pure-Rust core (`kotobu-core`, `kotobu-content`, `kotobu-app`). David accepted the Phase 0 plan.
+- Nov 14 2026: Code lives in this private GitHub repo, `kotobu-2`.
+- Nov 14 2026: 2.0 closes the Korean content gap (Korean stories 149 vs 602 Japanese, dictionary 430 vs 5,320 entries), written directly in English, Spanish and Brazilian Portuguese. No machine translation.
+- Nov 14 2026: Keep all six palettes: Night, Sakura, Matcha, Ember, Storm, Wisteria.
+- Nov 14 2026: Design direction: option C "Window Seat" (sky fills the top, rounded shapes, stamp tiles, floating tab bar, the train rides the progress bar).
+- Nov 14 2026: David approved "Window Seat · version 2" with the illustrated rail-track lesson map ("You nailed it!"). Preview: https://claude.ai/artifact/9pCchzSxYovPrQkDLasFHi
+- Nov 14 2026: Voices: replace Supertonic. Online voices are fine for the beta so no new clips are needed. David chose Azure neural voices (VOICEVOX has no Korean). The exact voices get picked by ear on a listening page. **This replaces the Nov 8 decision "Supertonic 3, voices F3 and M1".**
+- Nov 14 2026: First beta plan: about 4 weeks (around Dec 12), installs next to 1.0.3 so nothing is lost. Plan: https://claude.ai/artifact/31psFWLekz1r2cogZDxtjg
+- Nov 14 2026: Move fast, but at top quality.
