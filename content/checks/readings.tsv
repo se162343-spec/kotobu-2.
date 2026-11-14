@@ -1,0 +1,14 @@
+# Reading traps: if the text has the first column, its reading must never have the second.
+# Checked in every spoken line, every furigana and every story word. Add a line when a new trap is found.
+# text	never read as	why
+何ですか	なにですか	何 before です is read なん
+何でしょう	なにでしょう	何 before でしょう is read なん
+何時	なにじ	"what time" is なんじ
+一日三回	ついたち	"three times a day" is いちにち, not "the 1st of the month"
+一日中	ついたちじゅう	"all day" is いちにちじゅう
+今後	いまあと	今後 ("from now on") is こんご
+一日で	ついたちで	"in one day" is いちにち
+一日も	ついたちも	"even one day" is いちにち
+一日目	ついたちめ	"day one" is いちにちめ
+一日曇	ついたちくも	"cloudy all day" is いちにち
+一日います	ついたちいます	"stay one day" is いちにち

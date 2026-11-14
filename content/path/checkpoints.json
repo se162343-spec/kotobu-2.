@@ -1,0 +1,1543 @@
+{
+ "ja": [
+  {
+   "id": "ja1a",
+   "st": 1,
+   "kind": "read",
+   "title": "Read the station signs",
+   "intro": "You are on a train in Tokyo. Read the signs on the platform.",
+   "lines": [
+    [
+     "しぶや",
+     "Shibuya"
+    ],
+    [
+     "うえの",
+     "Ueno"
+    ],
+    [
+     "あきはばら",
+     "Akihabara"
+    ],
+    [
+     "でぐち",
+     "exit"
+    ]
+   ],
+   "qs": [
+    [
+     "Which sign says Ueno?",
+     [
+      "うえの",
+      "しぶや",
+      "でぐち"
+     ],
+     0
+    ],
+    [
+     "Which sign shows the way out?",
+     [
+      "あきはばら",
+      "でぐち",
+      "うえの"
+     ],
+     1
+    ],
+    [
+     "How do you read あきはばら?",
+     [
+      "Akihabara",
+      "Asakusa",
+      "Akasaka"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ja1b",
+   "st": 1,
+   "kind": "read",
+   "title": "Read a snack shelf",
+   "intro": "At a convenience store, find what you want by reading the labels.",
+   "lines": [
+    [
+     "おにぎり",
+     "rice ball"
+    ],
+    [
+     "おちゃ",
+     "green tea"
+    ],
+    [
+     "コーヒー",
+     "coffee"
+    ],
+    [
+     "パン",
+     "bread"
+    ]
+   ],
+   "qs": [
+    [
+     "Which label is coffee?",
+     [
+      "パン",
+      "コーヒー",
+      "おちゃ"
+     ],
+     1
+    ],
+    [
+     "You want green tea. Which label?",
+     [
+      "おちゃ",
+      "おにぎり",
+      "パン"
+     ],
+     0
+    ],
+    [
+     "How do you read パン?",
+     [
+      "pan",
+      "ban",
+      "hon"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ja1c",
+   "st": 1,
+   "kind": "read",
+   "title": "Read a name card",
+   "intro": "Someone hands you their name card at a meetup.",
+   "lines": [
+    [
+     "たなか ゆき",
+     "Tanaka Yuki"
+    ],
+    [
+     "デザイナー",
+     "designer"
+    ],
+    [
+     "とうきょう",
+     "Tokyo"
+    ]
+   ],
+   "qs": [
+    [
+     "What is the family name?",
+     [
+      "Yuki",
+      "Tanaka",
+      "Tokyo"
+     ],
+     1
+    ],
+    [
+     "What is her job?",
+     [
+      "designer",
+      "teacher",
+      "driver"
+     ],
+     0
+    ],
+    [
+     "Where does she live?",
+     [
+      "Osaka",
+      "Kyoto",
+      "Tokyo"
+     ],
+     2
+    ]
+   ]
+  },
+  {
+   "id": "ja2a",
+   "st": 2,
+   "kind": "read",
+   "title": "Order from a café menu",
+   "intro": "You sit down in a small café. Read the menu.",
+   "lines": [
+    [
+     "コーヒー　400円",
+     "Coffee 400 yen"
+    ],
+    [
+     "紅茶　350円",
+     "Black tea 350 yen"
+    ],
+    [
+     "ケーキ　500円",
+     "Cake 500 yen"
+    ],
+    [
+     "サンドイッチ　650円",
+     "Sandwich 650 yen"
+    ]
+   ],
+   "qs": [
+    [
+     "How much is the cake?",
+     [
+      "350 yen",
+      "500 yen",
+      "650 yen"
+     ],
+     1
+    ],
+    [
+     "What is the cheapest drink?",
+     [
+      "Coffee",
+      "Black tea",
+      "Cake"
+     ],
+     1
+    ],
+    [
+     "You have 1,000 yen. Which pair can you buy?",
+     [
+      "Coffee and cake",
+      "Sandwich and cake",
+      "Sandwich and coffee and tea"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ja2b",
+   "st": 2,
+   "kind": "listen",
+   "title": "Catch a self-introduction",
+   "intro": "A new classmate introduces herself. Listen.",
+   "lines": [
+    [
+     "はじめまして。キムです。",
+     "Nice to meet you. I am Kim."
+    ],
+    [
+     "かんこくから きました。",
+     "I came from Korea."
+    ],
+    [
+     "だいがくせいです。よろしく おねがいします。",
+     "I am a university student. Nice to meet you."
+    ]
+   ],
+   "qs": [
+    [
+     "What is her name?",
+     [
+      "Kim",
+      "Kimura",
+      "Kana"
+     ],
+     0
+    ],
+    [
+     "Where is she from?",
+     [
+      "China",
+      "Korea",
+      "America"
+     ],
+     1
+    ],
+    [
+     "What does she do?",
+     [
+      "She is a teacher",
+      "She works at a bank",
+      "She is a university student"
+     ],
+     2
+    ]
+   ]
+  },
+  {
+   "id": "ja2c",
+   "st": 2,
+   "kind": "read",
+   "title": "Read a message from a friend",
+   "intro": "Your friend sends you a message.",
+   "lines": [
+    [
+     "あした、ひまですか。",
+     "Are you free tomorrow?"
+    ],
+    [
+     "えいがを みませんか。",
+     "Would you like to watch a movie?"
+    ],
+    [
+     "三時に えきで あいましょう。",
+     "Let's meet at the station at three."
+    ]
+   ],
+   "qs": [
+    [
+     "When does your friend want to meet?",
+     [
+      "Today",
+      "Tomorrow",
+      "On Sunday"
+     ],
+     1
+    ],
+    [
+     "What do they want to do?",
+     [
+      "Eat lunch",
+      "Watch a movie",
+      "Go shopping"
+     ],
+     1
+    ],
+    [
+     "Where will you meet?",
+     [
+      "At the station",
+      "At the cinema",
+      "At school"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ja3a",
+   "st": 3,
+   "kind": "listen",
+   "title": "Follow a train announcement",
+   "intro": "You are on the train. Listen to the announcement.",
+   "lines": [
+    [
+     "次は、新宿です。",
+     "The next stop is Shinjuku."
+    ],
+    [
+     "お出口は、左側です。",
+     "The doors on the left side will open."
+    ],
+    [
+     "山手線は、お乗り換えです。",
+     "Change here for the Yamanote Line."
+    ]
+   ],
+   "qs": [
+    [
+     "What is the next stop?",
+     [
+      "Shibuya",
+      "Shinjuku",
+      "Shinagawa"
+     ],
+     1
+    ],
+    [
+     "Which side do the doors open?",
+     [
+      "Left",
+      "Right",
+      "Both"
+     ],
+     0
+    ],
+    [
+     "What can you change to there?",
+     [
+      "A bus",
+      "The Yamanote Line",
+      "The airport train"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ja3b",
+   "st": 3,
+   "kind": "read",
+   "title": "Read a clinic sign",
+   "intro": "You feel sick and find a small clinic. Read the sign at the door.",
+   "lines": [
+    [
+     "受付時間",
+     "Reception hours"
+    ],
+    [
+     "午前　9時〜12時",
+     "Morning 9 to 12"
+    ],
+    [
+     "午後　3時〜6時",
+     "Afternoon 3 to 6"
+    ],
+    [
+     "休み：日曜日",
+     "Closed: Sundays"
+    ]
+   ],
+   "qs": [
+    [
+     "Can you go at 1 pm?",
+     [
+      "Yes",
+      "No"
+     ],
+     1
+    ],
+    [
+     "Which day is it closed?",
+     [
+      "Saturday",
+      "Sunday",
+      "Monday"
+     ],
+     1
+    ],
+    [
+     "When does it open in the afternoon?",
+     [
+      "At 1",
+      "At 3",
+      "At 6"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ja3c",
+   "st": 3,
+   "kind": "read",
+   "title": "Read a weather report",
+   "intro": "Check the weather before you go out.",
+   "lines": [
+    [
+     "今日は くもり、夜から 雨です。",
+     "Cloudy today, rain from tonight."
+    ],
+    [
+     "明日は 晴れです。",
+     "Sunny tomorrow."
+    ],
+    [
+     "かさを 持って 行きましょう。",
+     "Take an umbrella with you."
+    ]
+   ],
+   "qs": [
+    [
+     "What is the weather today?",
+     [
+      "Sunny",
+      "Cloudy, then rain at night",
+      "Snow"
+     ],
+     1
+    ],
+    [
+     "What about tomorrow?",
+     [
+      "Sunny",
+      "Rain",
+      "Wind"
+     ],
+     0
+    ],
+    [
+     "What should you take?",
+     [
+      "A coat",
+      "An umbrella",
+      "Sunglasses"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ja4a",
+   "st": 4,
+   "kind": "read",
+   "title": "Read a notice in your building",
+   "intro": "There is a new notice by the mailboxes.",
+   "lines": [
+    [
+     "ごみは 朝8時までに 出してください。",
+     "Please put out the trash by 8 in the morning."
+    ],
+    [
+     "燃えるごみは 月曜日と 木曜日です。",
+     "Burnable trash is on Mondays and Thursdays."
+    ],
+    [
+     "びんと 缶は 水曜日です。",
+     "Bottles and cans are on Wednesdays."
+    ]
+   ],
+   "qs": [
+    [
+     "By when must you put out the trash?",
+     [
+      "7 am",
+      "8 am",
+      "8 pm"
+     ],
+     1
+    ],
+    [
+     "When can you put out burnable trash?",
+     [
+      "Monday and Thursday",
+      "Wednesday only",
+      "Every day"
+     ],
+     0
+    ],
+    [
+     "When do cans go out?",
+     [
+      "Monday",
+      "Wednesday",
+      "Friday"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ja4b",
+   "st": 4,
+   "kind": "listen",
+   "title": "Understand a voicemail",
+   "intro": "A colleague left you a voicemail. Listen.",
+   "lines": [
+    [
+     "もしもし、山田です。",
+     "Hello, it's Yamada."
+    ],
+    [
+     "明日の 会議は 十時から 十一時に 変わりました。",
+     "Tomorrow's meeting has moved from ten to eleven."
+    ],
+    [
+     "資料を 持って 来てください。",
+     "Please bring the documents."
+    ]
+   ],
+   "qs": [
+    [
+     "Who called?",
+     [
+      "Yamada",
+      "Yamamoto",
+      "Tanaka"
+     ],
+     0
+    ],
+    [
+     "When is the meeting now?",
+     [
+      "At ten",
+      "At eleven",
+      "At twelve"
+     ],
+     1
+    ],
+    [
+     "What should you bring?",
+     [
+      "A laptop",
+      "The documents",
+      "Lunch"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ja4c",
+   "st": 4,
+   "kind": "read",
+   "title": "Read a hotel check-in card",
+   "intro": "The hotel gives you a card with information.",
+   "lines": [
+    [
+     "チェックアウトは 午前11時です。",
+     "Check-out is at 11 am."
+    ],
+    [
+     "朝ごはんは 2階の レストランで 7時から 10時まで です。",
+     "Breakfast is in the 2nd-floor restaurant from 7 to 10."
+    ],
+    [
+     "Wi-Fiの パスワードは 部屋の 机の 上に あります。",
+     "The Wi-Fi password is on the desk in your room."
+    ]
+   ],
+   "qs": [
+    [
+     "When is check-out?",
+     [
+      "10 am",
+      "11 am",
+      "12 pm"
+     ],
+     1
+    ],
+    [
+     "Where is breakfast?",
+     [
+      "In the lobby",
+      "On the 2nd floor",
+      "In your room"
+     ],
+     1
+    ],
+    [
+     "Where is the Wi-Fi password?",
+     [
+      "At reception",
+      "On the desk in your room",
+      "On the key card"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ja5a",
+   "st": 5,
+   "kind": "read",
+   "title": "Read a short news item",
+   "intro": "You read a short news item on your phone.",
+   "lines": [
+    [
+     "来月から、市内の バスの 料金が 230円から 250円に 上がります。",
+     "From next month, city bus fares go up from 230 to 250 yen."
+    ],
+    [
+     "ただし、子どもと 70歳以上の 人は 無料に なります。",
+     "However, children and people over 70 will ride free."
+    ],
+    [
+     "市は 「運転手が 足りないため」と 説明しています。",
+     "The city explains it is \"because there are not enough drivers\"."
+    ]
+   ],
+   "qs": [
+    [
+     "What will the new fare be?",
+     [
+      "230 yen",
+      "250 yen",
+      "270 yen"
+     ],
+     1
+    ],
+    [
+     "Who will ride free?",
+     [
+      "Students",
+      "Children and people over 70",
+      "Everyone on Sundays"
+     ],
+     1
+    ],
+    [
+     "Why is the fare going up?",
+     [
+      "Fuel is expensive",
+      "There are not enough drivers",
+      "New buses were bought"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ja5b",
+   "st": 5,
+   "kind": "listen",
+   "title": "Follow a station delay announcement",
+   "intro": "Your train stops. Listen to the announcement.",
+   "lines": [
+    [
+     "ただいま、人身事故の 影響で、運転を 見合わせて おります。",
+     "Due to an accident, service is currently suspended."
+    ],
+    [
+     "運転再開は、十五時ごろの 予定です。",
+     "Service is expected to resume around 3 pm."
+    ],
+    [
+     "お急ぎの ところ、ご迷惑を おかけして おります。",
+     "We apologize for the inconvenience."
+    ]
+   ],
+   "qs": [
+    [
+     "What is happening?",
+     [
+      "The train is early",
+      "Service is suspended",
+      "The station is closed for cleaning"
+     ],
+     1
+    ],
+    [
+     "When should trains run again?",
+     [
+      "Around 1 pm",
+      "Around 3 pm",
+      "Tomorrow"
+     ],
+     1
+    ],
+    [
+     "What does the last line do?",
+     [
+      "It apologizes",
+      "It asks you to hurry",
+      "It gives a new platform"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ja5c",
+   "st": 5,
+   "kind": "read",
+   "title": "Read a job ad",
+   "intro": "You see a part-time job ad on a café window.",
+   "lines": [
+    [
+     "アルバイト 募集",
+     "Part-time staff wanted"
+    ],
+    [
+     "週3日以上、1日4時間から OK。",
+     "At least 3 days a week, from 4 hours a day."
+    ],
+    [
+     "時給 1,200円。経験は 不要です。",
+     "1,200 yen an hour. No experience needed."
+    ],
+    [
+     "日本語で 簡単な 会話が できる方。",
+     "You must be able to hold a simple conversation in Japanese."
+    ]
+   ],
+   "qs": [
+    [
+     "How many days a week at least?",
+     [
+      "2",
+      "3",
+      "5"
+     ],
+     1
+    ],
+    [
+     "Do you need experience?",
+     [
+      "Yes, one year",
+      "No",
+      "Only for weekends"
+     ],
+     1
+    ],
+    [
+     "What do you need to be able to do?",
+     [
+      "Read kanji well",
+      "Speak simple Japanese",
+      "Drive"
+     ],
+     1
+    ]
+   ]
+  }
+ ],
+ "ko": [
+  {
+   "id": "ko1a",
+   "st": 1,
+   "kind": "read",
+   "title": "Read the subway signs",
+   "intro": "You are in a Seoul subway station. Read the signs.",
+   "lines": [
+    [
+     "출구",
+     "exit"
+    ],
+    [
+     "서울역",
+     "Seoul Station"
+    ],
+    [
+     "화장실",
+     "restroom"
+    ],
+    [
+     "강남",
+     "Gangnam"
+    ]
+   ],
+   "qs": [
+    [
+     "Which sign shows the way out?",
+     [
+      "출구",
+      "강남",
+      "화장실"
+     ],
+     0
+    ],
+    [
+     "You need the restroom. Which sign?",
+     [
+      "서울역",
+      "화장실",
+      "출구"
+     ],
+     1
+    ],
+    [
+     "How do you read 강남?",
+     [
+      "Gangnam",
+      "Gangbuk",
+      "Hannam"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ko1b",
+   "st": 1,
+   "kind": "read",
+   "title": "Read a café board",
+   "intro": "A café has its drinks on a board.",
+   "lines": [
+    [
+     "커피",
+     "coffee"
+    ],
+    [
+     "우유",
+     "milk"
+    ],
+    [
+     "녹차",
+     "green tea"
+    ],
+    [
+     "주스",
+     "juice"
+    ]
+   ],
+   "qs": [
+    [
+     "Which one is coffee?",
+     [
+      "우유",
+      "커피",
+      "주스"
+     ],
+     1
+    ],
+    [
+     "You want green tea. Which word?",
+     [
+      "녹차",
+      "주스",
+      "우유"
+     ],
+     0
+    ],
+    [
+     "How do you read 우유?",
+     [
+      "uyu",
+      "oyo",
+      "yuyu"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ko1c",
+   "st": 1,
+   "kind": "read",
+   "title": "Read a name tag",
+   "intro": "A shop assistant wears a name tag.",
+   "lines": [
+    [
+     "김민지",
+     "Kim Minji"
+    ],
+    [
+     "매니저",
+     "manager"
+    ],
+    [
+     "서울",
+     "Seoul"
+    ]
+   ],
+   "qs": [
+    [
+     "What is her family name?",
+     [
+      "Minji",
+      "Kim",
+      "Seoul"
+     ],
+     1
+    ],
+    [
+     "What is her job?",
+     [
+      "manager",
+      "student",
+      "doctor"
+     ],
+     0
+    ],
+    [
+     "Which city is written?",
+     [
+      "Busan",
+      "Seoul",
+      "Incheon"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ko2a",
+   "st": 2,
+   "kind": "read",
+   "title": "Order at a snack bar",
+   "intro": "Read the menu at a small snack bar.",
+   "lines": [
+    [
+     "김밥 3,000원",
+     "Gimbap 3,000 won"
+    ],
+    [
+     "라면 4,000원",
+     "Ramyeon 4,000 won"
+    ],
+    [
+     "떡볶이 5,000원",
+     "Tteokbokki 5,000 won"
+    ],
+    [
+     "콜라 2,000원",
+     "Cola 2,000 won"
+    ]
+   ],
+   "qs": [
+    [
+     "How much is the ramyeon?",
+     [
+      "3,000 won",
+      "4,000 won",
+      "5,000 won"
+     ],
+     1
+    ],
+    [
+     "What is the cheapest food?",
+     [
+      "Gimbap",
+      "Tteokbokki",
+      "Ramyeon"
+     ],
+     0
+    ],
+    [
+     "You have 7,000 won. Which pair can you buy?",
+     [
+      "Tteokbokki and cola",
+      "Ramyeon and tteokbokki",
+      "Gimbap and tteokbokki"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ko2b",
+   "st": 2,
+   "kind": "listen",
+   "title": "Catch a self-introduction",
+   "intro": "A new classmate introduces himself. Listen.",
+   "lines": [
+    [
+     "안녕하세요. 저는 다니엘이에요.",
+     "Hello. I'm Daniel."
+    ],
+    [
+     "미국 사람이에요.",
+     "I'm American."
+    ],
+    [
+     "회사원이에요. 반가워요.",
+     "I'm an office worker. Nice to meet you."
+    ]
+   ],
+   "qs": [
+    [
+     "What is his name?",
+     [
+      "David",
+      "Daniel",
+      "Dennis"
+     ],
+     1
+    ],
+    [
+     "Where is he from?",
+     [
+      "America",
+      "England",
+      "Canada"
+     ],
+     0
+    ],
+    [
+     "What does he do?",
+     [
+      "He is a student",
+      "He is an office worker",
+      "He is a cook"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ko2c",
+   "st": 2,
+   "kind": "read",
+   "title": "Read a message from a friend",
+   "intro": "Your friend sends you a message.",
+   "lines": [
+    [
+     "내일 시간 있어요?",
+     "Do you have time tomorrow?"
+    ],
+    [
+     "같이 영화 봐요.",
+     "Let's watch a movie together."
+    ],
+    [
+     "세 시에 명동역에서 만나요.",
+     "Let's meet at Myeongdong Station at three."
+    ]
+   ],
+   "qs": [
+    [
+     "When does your friend want to meet?",
+     [
+      "Today",
+      "Tomorrow",
+      "Next week"
+     ],
+     1
+    ],
+    [
+     "What do they want to do?",
+     [
+      "Eat dinner",
+      "Watch a movie",
+      "Go hiking"
+     ],
+     1
+    ],
+    [
+     "Where will you meet?",
+     [
+      "At Myeongdong Station",
+      "At a café",
+      "At home"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ko3a",
+   "st": 3,
+   "kind": "listen",
+   "title": "Follow a subway announcement",
+   "intro": "You are on the subway. Listen to the announcement.",
+   "lines": [
+    [
+     "이번 역은 시청역입니다.",
+     "This stop is City Hall Station."
+    ],
+    [
+     "내리실 문은 오른쪽입니다.",
+     "The doors will open on the right."
+    ],
+    [
+     "1호선으로 갈아타실 수 있습니다.",
+     "You can transfer to Line 1."
+    ]
+   ],
+   "qs": [
+    [
+     "What is this stop?",
+     [
+      "City Hall",
+      "Seoul Station",
+      "Jongno"
+     ],
+     0
+    ],
+    [
+     "Which side do the doors open?",
+     [
+      "Left",
+      "Right"
+     ],
+     1
+    ],
+    [
+     "Which line can you transfer to?",
+     [
+      "Line 1",
+      "Line 2",
+      "Line 4"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ko3b",
+   "st": 3,
+   "kind": "read",
+   "title": "Read a pharmacy sign",
+   "intro": "You need medicine. Read the sign on the pharmacy door.",
+   "lines": [
+    [
+     "영업시간",
+     "Opening hours"
+    ],
+    [
+     "평일 오전 9시 ~ 오후 7시",
+     "Weekdays 9 am to 7 pm"
+    ],
+    [
+     "토요일 오전 9시 ~ 오후 1시",
+     "Saturdays 9 am to 1 pm"
+    ],
+    [
+     "일요일 휴무",
+     "Closed on Sundays"
+    ]
+   ],
+   "qs": [
+    [
+     "Can you go on Saturday at 3 pm?",
+     [
+      "Yes",
+      "No"
+     ],
+     1
+    ],
+    [
+     "Which day is it closed?",
+     [
+      "Saturday",
+      "Sunday",
+      "Monday"
+     ],
+     1
+    ],
+    [
+     "When does it close on weekdays?",
+     [
+      "At 1 pm",
+      "At 7 pm",
+      "At 9 pm"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ko3c",
+   "st": 3,
+   "kind": "read",
+   "title": "Read a weather report",
+   "intro": "Check the weather before you go out.",
+   "lines": [
+    [
+     "오늘은 흐리고 저녁부터 비가 와요.",
+     "Cloudy today, with rain from the evening."
+    ],
+    [
+     "내일은 맑아요.",
+     "Clear tomorrow."
+    ],
+    [
+     "우산을 꼭 챙기세요.",
+     "Be sure to take an umbrella."
+    ]
+   ],
+   "qs": [
+    [
+     "What is the weather today?",
+     [
+      "Clear",
+      "Cloudy, then rain in the evening",
+      "Snow"
+     ],
+     1
+    ],
+    [
+     "What about tomorrow?",
+     [
+      "Clear",
+      "Rain",
+      "Wind"
+     ],
+     0
+    ],
+    [
+     "What should you take?",
+     [
+      "A scarf",
+      "An umbrella",
+      "Sunscreen"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ko4a",
+   "st": 4,
+   "kind": "read",
+   "title": "Read a notice in your building",
+   "intro": "There is a new notice in the elevator.",
+   "lines": [
+    [
+     "다음 주 화요일에 엘리베이터 점검이 있습니다.",
+     "There will be an elevator inspection next Tuesday."
+    ],
+    [
+     "오전 10시부터 오후 2시까지 사용할 수 없습니다.",
+     "It cannot be used from 10 am to 2 pm."
+    ],
+    [
+     "불편을 드려 죄송합니다.",
+     "We apologize for the inconvenience."
+    ]
+   ],
+   "qs": [
+    [
+     "When is the inspection?",
+     [
+      "Next Monday",
+      "Next Tuesday",
+      "This Friday"
+     ],
+     1
+    ],
+    [
+     "From when can you not use the elevator?",
+     [
+      "9 am",
+      "10 am",
+      "2 pm"
+     ],
+     1
+    ],
+    [
+     "What does the last line do?",
+     [
+      "It apologizes",
+      "It asks for money",
+      "It gives a phone number"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ko4b",
+   "st": 4,
+   "kind": "listen",
+   "title": "Understand a voicemail",
+   "intro": "A colleague left you a voicemail. Listen.",
+   "lines": [
+    [
+     "여보세요, 박지훈이에요.",
+     "Hello, it's Park Jihun."
+    ],
+    [
+     "내일 회의가 열 시에서 열한 시로 바뀌었어요.",
+     "Tomorrow's meeting has moved from ten to eleven."
+    ],
+    [
+     "자료를 가지고 오세요.",
+     "Please bring the documents."
+    ]
+   ],
+   "qs": [
+    [
+     "Who called?",
+     [
+      "Park Jihun",
+      "Kim Minji",
+      "Lee Junho"
+     ],
+     0
+    ],
+    [
+     "When is the meeting now?",
+     [
+      "At ten",
+      "At eleven",
+      "At twelve"
+     ],
+     1
+    ],
+    [
+     "What should you bring?",
+     [
+      "A laptop",
+      "The documents",
+      "Coffee"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ko4c",
+   "st": 4,
+   "kind": "read",
+   "title": "Read a hotel info card",
+   "intro": "The hotel gives you a card with information.",
+   "lines": [
+    [
+     "체크아웃은 오전 11시입니다.",
+     "Check-out is at 11 am."
+    ],
+    [
+     "아침 식사는 2층 식당에서 7시부터 10시까지입니다.",
+     "Breakfast is in the 2nd-floor restaurant from 7 to 10."
+    ],
+    [
+     "와이파이 비밀번호는 방 책상 위에 있습니다.",
+     "The Wi-Fi password is on the desk in your room."
+    ]
+   ],
+   "qs": [
+    [
+     "When is check-out?",
+     [
+      "10 am",
+      "11 am",
+      "12 pm"
+     ],
+     1
+    ],
+    [
+     "Where is breakfast?",
+     [
+      "In the lobby",
+      "On the 2nd floor",
+      "In your room"
+     ],
+     1
+    ],
+    [
+     "Where is the Wi-Fi password?",
+     [
+      "At the front desk",
+      "On the desk in your room",
+      "On the key card"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ko5a",
+   "st": 5,
+   "kind": "read",
+   "title": "Read a short news item",
+   "intro": "You read a short news item on your phone.",
+   "lines": [
+    [
+     "다음 달부터 시내버스 요금이 1,500원에서 1,700원으로 오릅니다.",
+     "From next month, city bus fares go up from 1,500 to 1,700 won."
+    ],
+    [
+     "다만 어린이와 65세 이상은 무료입니다.",
+     "However, children and people 65 and over ride free."
+    ],
+    [
+     "시는 연료비가 올랐기 때문이라고 설명했습니다.",
+     "The city explained that it is because fuel costs have risen."
+    ]
+   ],
+   "qs": [
+    [
+     "What will the new fare be?",
+     [
+      "1,500 won",
+      "1,700 won",
+      "2,000 won"
+     ],
+     1
+    ],
+    [
+     "Who will ride free?",
+     [
+      "Students",
+      "Children and people 65 and over",
+      "Everyone on Sundays"
+     ],
+     1
+    ],
+    [
+     "Why is the fare going up?",
+     [
+      "Fuel costs have risen",
+      "There are not enough drivers",
+      "New buses were bought"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ko5b",
+   "st": 5,
+   "kind": "listen",
+   "title": "Follow a delay announcement",
+   "intro": "Your train stops. Listen to the announcement.",
+   "lines": [
+    [
+     "승객 여러분께 안내 말씀 드립니다.",
+     "Attention, passengers."
+    ],
+    [
+     "앞 열차 고장으로 운행이 약 십오 분 지연되고 있습니다.",
+     "Because of a fault on the train ahead, service is delayed by about fifteen minutes."
+    ],
+    [
+     "이용에 불편을 드려 죄송합니다.",
+     "We apologize for the inconvenience."
+    ]
+   ],
+   "qs": [
+    [
+     "What is the problem?",
+     [
+      "A fault on the train ahead",
+      "Heavy snow",
+      "A closed station"
+     ],
+     0
+    ],
+    [
+     "How long is the delay?",
+     [
+      "About 5 minutes",
+      "About 15 minutes",
+      "About an hour"
+     ],
+     1
+    ],
+    [
+     "What does the last line do?",
+     [
+      "It apologizes",
+      "It asks you to get off",
+      "It names the next stop"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ko5c",
+   "st": 5,
+   "kind": "read",
+   "title": "Read a job ad",
+   "intro": "You see a part-time job ad on a café window.",
+   "lines": [
+    [
+     "아르바이트 구함",
+     "Part-time staff wanted"
+    ],
+    [
+     "주 3일 이상, 하루 4시간부터 가능",
+     "At least 3 days a week, from 4 hours a day"
+    ],
+    [
+     "시급 10,500원, 경험 없어도 됩니다.",
+     "10,500 won an hour, no experience needed."
+    ],
+    [
+     "간단한 한국어 대화가 가능한 분",
+     "You must be able to hold a simple conversation in Korean."
+    ]
+   ],
+   "qs": [
+    [
+     "How many days a week at least?",
+     [
+      "2",
+      "3",
+      "5"
+     ],
+     1
+    ],
+    [
+     "Do you need experience?",
+     [
+      "Yes, one year",
+      "No",
+      "Only for weekends"
+     ],
+     1
+    ],
+    [
+     "What do you need to be able to do?",
+     [
+      "Write Korean well",
+      "Speak simple Korean",
+      "Drive"
+     ],
+     1
+    ]
+   ]
+  }
+ ]
+}
