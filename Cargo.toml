@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/kotobu-core"]
+
+[workspace.package]
+version = "2.0.0-beta.1"
+edition = "2021"
+license = "UNLICENSED"
+publish = false
+
+[workspace.dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std", "serde"] }
+regex = "1.13.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.154"
+rusqlite = { version = "0.42.0", features = ["bundled"] }

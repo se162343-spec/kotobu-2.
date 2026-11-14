@@ -1,0 +1,15 @@
+[package]
+name = "kotobu-core"
+description = "Kotobu's learning engine: spaced repetition (FSRS), the daily path, streak and XP. No UI, no I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono.workspace = true
+regex.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
