@@ -61,7 +61,7 @@ def parse(path):
             cur["q"].append({"q": [x.strip() for x in rest.split("|")], "a": []})
         elif line.startswith("- "):
             cur["q"][-1]["a"].append([x.strip() for x in rest.split("|")])
-        elif tag == "g" and re.fullmatch(r"g \d+ \d+ \w+", line):
+        elif tag == "g" and re.fullmatch(r"g \d+ \d+ [\w-]+", line):
             a, b, gid = rest.split()
             cur["g"].append([int(a), int(b), gid])
         elif tag == "p" and re.fullmatch(r"p [\w-]+", line):
