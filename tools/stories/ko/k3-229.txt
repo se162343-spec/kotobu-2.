@@ -106,7 +106,7 @@ p note-pencil
 지난주|에 @수진|은 지구 환경|에 대한=대하다:desc 글|을 썼어요=쓰다:pp. | Last week, Sujin wrote a post about the earth's environment. | La semana pasada, Sujin escribió un texto sobre el medio ambiente del planeta. | Na semana passada, a Sujin escreveu um texto sobre o meio ambiente do planeta.
 글|에|는 자료|의 출처|도 꼼꼼히 적었어요=적다:pp. | She carefully wrote down the sources of her facts too. | En el texto también anotó con cuidado las fuentes de los datos. | No texto, ela também anotou com cuidado as fontes dos dados.
 p device-mobile
-다음 날 아침, 댓글|이 백 개|나 달렸어요=달리다:pp. | The next morning, there were a whole hundred comments. | A la mañana siguiente tenía nada menos que cien comentarios. | Na manhã seguinte, já tinha cem comentários.
+다음 날 아침, 댓글|이 백 개|나 올라왔어요=올라오다:pp. | The next morning, there were a whole hundred comments. | A la mañana siguiente tenía nada menos que cien comentarios. | Na manhã seguinte, já tinha cem comentários.
 "와, 인터넷|이 난리|가 났네요=나다:neyo!" | "Wow, the internet has gone wild!" | "¡Vaya, internet está revolucionado!" | "Nossa, a internet ficou em polvorosa!"
 그런데 한 사람|이 "이 글|은 가짜|예요=이다:pol" 하고 댓글|을 달았어요=달다:pp. | But one person commented, "This post is fake." | Pero alguien comentó: "Este texto es falso." | Mas uma pessoa comentou: "Esse texto é falso."
 p m-head-question
@@ -329,3 +329,6 @@ p m-hand-heart
 + 주차 | parking | noun | aparcamiento | estacionamento
 + 초! | candle | noun | vela | vela
 + 반! | class (group of students) | noun | clase | turma
++ 치다! | to clap, to hit | verb | aplaudir, golpear | bater (palmas)
++ 달다! | to post (a comment) | verb | poner (un comentario) | postar (um comentário)
++ 들다! | to give (an example) | verb | poner (un ejemplo) | dar (um exemplo)
