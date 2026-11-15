@@ -106,7 +106,10 @@ def tokens(ko, index, at):
             if lemma not in index:
                 MISSING.setdefault(lemma, at)
                 continue
-            out.append([surface, "", 0, index[lemma], form, 3 if name else 1 if pi else 0])
+            # a chunk-initial 이 is "this", never the subject marker that follows a word
+            # shortcut: 이 meaning "two" must be written as a digit (2|년); upgrade if that gets awkward
+            at_index = index["이 (this)"] if lemma == "이" and not pi and index[lemma] == index["이 (subject)"] else index[lemma]
+            out.append([surface, "", 0, at_index, form, 3 if name else 1 if pi else 0])
         if trail:
             out.append([trail, "", 0, -1, 0, 2])
     return out
@@ -119,6 +122,12 @@ def main():
     index = {}
     for i, w in enumerate(L):
         index.setdefault(w[0], i)
+    if not any(w[0] == "이" and w[2] == "this" for w in L):
+        L.append(["이", "", "this", "determiner"])
+    index["이 (subject)"] = index["이"]
+    index["이 (this)"] = next(i for i, w in enumerate(L) if w[0] == "이" and w[2] == "this")
+    es["M"].setdefault("this", "este, esta")
+    pt["M"].setdefault("this", "este, esta")
     all_stories = []
     for f in sys.argv[1:]:
         s, words, notes = parse(f)
