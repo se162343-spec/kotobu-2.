@@ -24,6 +24,17 @@ def plausible(seconds, text):
     return 0.3 <= seconds <= 2.0 + len(text) * 0.45
 
 
+def cap(chars):
+    # the codec makes 12.5 tokens per second: stop 1 s past the longest plausible clip, so a rambling
+    # clip (single characters often ramble) is cut short and still flagged, instead of running to 600
+    return min(600, int(12.5 * (3.0 + chars * 0.45)))
+
+
+def say(r):
+    # a single kanji is not a word, so the model guesses or rambles (about 30% came out wrong): read its kana
+    return r["speak"] if len(r["text"]) == 1 else r["text"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("lines")
@@ -32,7 +43,7 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice")
     a = ap.parse_args()
 
-    rows = list(csv.DictReader(open(a.lines, encoding="utf-8"), delimiter="\t"))
+    rows = list(csv.DictReader(open(a.lines, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE))  # a line that starts with a quote mark is not CSV quoting
     jobs = []
     for v, by_lang in VOICES.items():
         for lang in ("ja", "ko"):
@@ -66,10 +77,10 @@ def main():
         v, lang, spk, r0 = jobs[i]
         n = batch_size(len(r0["text"]))
         batch = [j for j in jobs[i : i + n] if j[0] == v and j[1] == lang]
-        texts = [j[3]["text"] for j in batch]
+        texts = [say(j[3]) for j in batch]
         for attempt in (1, 2):
             try:
-                wavs, sr = m.generate_custom_voice(text=texts, language=[LANG[lang]] * len(texts), speaker=spk, max_new_tokens=600)
+                wavs, sr = m.generate_custom_voice(text=texts, language=[LANG[lang]] * len(texts), speaker=spk, max_new_tokens=cap(max(map(len, texts))))
                 break
             except torch.cuda.OutOfMemoryError:
                 torch.cuda.empty_cache()
@@ -78,12 +89,17 @@ def main():
                 batch, texts = batch[: len(batch) // 2], texts[: len(texts) // 2]
         for (v, lang, spk, r), w in zip(batch, wavs):
             secs = len(w) / sr
-            if not plausible(secs, r["text"]):
-                # one retry on its own; if it's still off, log it for a human ear
-                w2, _ = m.generate_custom_voice(text=r["text"], language=LANG[lang], speaker=spk, max_new_tokens=600)
-                w = w2[0]
-                secs = len(w) / sr
-                if not plausible(secs, r["text"]):
+            if not plausible(secs, say(r)):
+                # up to 4 retries on its own (very short lines ramble about 1 time in 6), every other one
+                # with a full stop added; if it's still off, log it for a human ear
+                for k in range(4):
+                    t = say(r) + ("" if k % 2 or say(r)[-1] in "。.?!？！" else "。" if lang == "ja" else ".")
+                    w2, _ = m.generate_custom_voice(text=t, language=LANG[lang], speaker=spk, max_new_tokens=cap(len(say(r))))
+                    w = w2[0]
+                    secs = len(w) / sr
+                    if plausible(secs, say(r)):
+                        break
+                else:
                     failed.write(f"{v}\t{lang}\t{r['hash']}\t{secs:.1f}\t{r['text']}\n")
                     failed.flush()
             wav = f"{tmp}/{v}-{lang}-{r['hash']}.wav"
