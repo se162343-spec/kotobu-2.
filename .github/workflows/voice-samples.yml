@@ -1,0 +1,31 @@
+name: Voice samples
+# Makes Qwen3-TTS sample clips for the listening page. Download them from the run's "Artifacts".
+on:
+  push:
+    branches: [voice-samples]
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts
+      - name: Make the clips
+        run: |
+          mkdir -p out
+          python tools/voice-samples/make.py Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-voice-samples
+          path: |
+            out/*.mp3
+            out/samples.json
+          if-no-files-found: error
