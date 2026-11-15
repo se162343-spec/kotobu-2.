@@ -1,0 +1,519 @@
+// K2 stories 77–91 (Nov 15 2026)
+
+@ k2-77 K2.12.0 Daily life scroll
+# 평소의 하루 | An Ordinary Day | Un día normal | Um dia comum
+? What does Minho usually do on Sunday? | ¿Qué suele hacer Minho los domingos? | O que o Minho costuma fazer aos domingos?
+- He goes to church | Va a la iglesia | Ele vai à igreja
+- He works | Trabaja | Ele trabalha
+- He goes hiking | Va de excursión a la montaña | Ele faz trilha
+? What was different this week? | ¿Qué fue diferente esta semana? | O que foi diferente esta semana?
+- An old friend called | Le llamó un viejo amigo | Um velho amigo ligou
+- He was ill | Estaba enfermo | Ele estava doente
+- It snowed | Nevó | Nevou
+g 0 0 go
+g 3 0 neunde
+g 5 0 nikka
+p m-calendar-today
+@민호|는 평소|에 일주일|에 닷새 일하고=일하다:go 주말|에|는 쉬어요=쉬다:pol. | Minho usually works five days a week and rests at the weekend. | Minho normalmente trabaja cinco días a la semana y descansa el fin de semana. | O Minho normalmente trabalha cinco dias por semana e descansa no fim de semana.
+p church
+주일|에|는 매년 같은=같다:desc 교회|에 가요=가다:pol. | On Sundays he goes to the same church, year after year. | Los domingos va siempre a la misma iglesia, año tras año. | Aos domingos ele vai à mesma igreja, ano após ano.
+p m-clock
+하루|가 늘 똑같아요=똑같다:pol. 조금 심심해요=심심하다:pol. | Every day is the same. It's a little boring. | Todos los días son iguales. Es un poco aburrido. | Todo dia é igual. É meio sem graça.
+p phone-incoming
+그런데 이번 주|에 오랫동안 못 본=보다:descp 친구|한테서 전화|가 왔어요=오다:pp. | But this week a friend he hadn't seen in ages called him. | Pero esta semana le llamó un amigo al que hacía mucho que no veía. | Mas esta semana ligou um amigo que ele não via há muito tempo.
+p m-human-male-male
+"마침 서울|에 왔는데=오다:neunde 시간 있어=있다:cas?" | "I happen to be in Seoul. Have you got time?" | "Justo he venido a Seúl. ¿Tienes tiempo?" | "Por acaso estou em Seul. Você tem tempo?"
+p m-coffee
+"물론|이지=이다:of_course! 오늘|은 한가하니까=한가하다:nikka 만나자=만나다:lets." | "Of course! I'm free today, so let's meet." | "¡Claro! Hoy estoy libre, quedemos." | "Claro! Hoje estou livre, vamos nos ver."
+p m-emoticon-happy
+그날|은 평소|와 다른=다르다:desc 특별한=특별하다:desc 하루|였어요=이다:pp. | That day was a special one, different from usual. | Aquel día fue especial, distinto de lo normal. | Aquele dia foi especial, diferente do normal.
+
+@ k2-78 K2.12.1 Health habits scroll
+# 다이어트 | On a Diet | A dieta | De dieta
+? Why did Sua start walking to work? | ¿Por qué empezó Sua a ir andando al trabajo? | Por que a Sua começou a ir a pé para o trabalho?
+- She is on a diet | Está a dieta | Ela está de dieta
+- The bus stopped running | Ya no pasa el autobús | O ônibus parou de passar
+- Her doctor told her to | Se lo dijo el médico | O médico mandou
+? What happened on the first day? | ¿Qué pasó el primer día? | O que aconteceu no primeiro dia?
+- She was late for work | Llegó tarde al trabajo | Ela chegou atrasada no trabalho
+- She got lost | Se perdió | Ela se perdeu
+- It rained | Llovió | Choveu
+g 0 0 giro
+g 2 0 neunde
+g 5 0 aya
+p m-scale-bathroom
+@수아|는 다이어트|를 하기로=하다:giro 했어요=하다:pp. | Sua decided to go on a diet. | Sua decidió ponerse a dieta. | A Sua decidiu fazer dieta.
+p m-hiking
+그래서 버스|를 타지=타다:ji 않고=않다:go 회사|까지 걸어가기로=걸어가다:giro 했어요=하다:pp. | So she decided to walk to work instead of taking the bus. | Así que decidió ir andando al trabajo en vez de coger el autobús. | Então ela decidiu ir a pé para o trabalho em vez de pegar o ônibus.
+p sun
+첫날|에|는 햇빛|이 좋았는데=좋다:neunde 생각|보다 너무 멀었어요=멀다:pp. | On the first day the sun was shining, but it was much further than she'd thought. | El primer día hacía sol, pero estaba mucho más lejos de lo que pensaba. | No primeiro dia fazia sol, mas era muito mais longe do que ela pensava.
+p m-clock-alert
+결국 회사|에 지각했어요=지각하다:pp. | In the end she was late for work. | Al final llegó tarde al trabajo. | No fim ela chegou atrasada no trabalho.
+p m-account-tie
+팀장님|이 웃었어요=웃다:pp. "회의 시간|을 늦출까요=늦추다:shall?" | Her team leader laughed. "Shall we move the meeting later?" | Su jefa se rio. "¿Retrasamos la reunión?" | A chefe riu. "Vamos adiar a reunião?"
+p m-alarm
+"아니에요=아니다:pol. 내일|부터 일찍 나와야=나오다:must 해요=하다:pol." | "No, it's fine. From tomorrow I need to leave earlier." | "No, no. A partir de mañana tengo que salir antes." | "Não precisa. A partir de amanhã tenho que sair mais cedo."
+p m-run
+다음 날|부터 @수아|는 출발 시간|을 삼십 분 앞당겼어요=앞당기다:pp. | From the next day, Sua set off thirty minutes earlier. | Desde el día siguiente, Sua salió media hora antes. | Desde o dia seguinte, a Sua passou a sair meia hora mais cedo.
+
+@ k2-79 K2.12.2 Nature scroll
+# 안개 낀 아침 | A Foggy Morning | Una mañana de niebla | Uma manhã de neblina
+? Why couldn't they see the sun rise? | ¿Por qué no pudieron ver el amanecer? | Por que eles não conseguiram ver o nascer do sol?
+- There was thick fog | Había mucha niebla | Tinha muita neblina
+- They woke up late | Se despertaron tarde | Eles acordaram tarde
+- It was raining | Llovía | Estava chovendo
+? What did they see at night? | ¿Qué vieron por la noche? | O que eles viram à noite?
+- The moon and many stars | La luna y muchas estrellas | A lua e muitas estrelas
+- Fireworks | Fuegos artificiales | Fogos de artifício
+- Lightning | Rayos | Relâmpagos
+g 0 0 ryeogo
+g 2 0 neunde
+g 6 0 neyo
+p mountains
+@지우|하고 @마크|는 해|가 뜨는=뜨다:desc 것|을 보려고=보다:ryeogo 산|에 올라갔어요=올라가다:pp. | Jiwoo and Mark climbed the mountain to watch the sun rise. | Jiwoo y Mark subieron a la montaña para ver salir el sol. | A Jiwoo e o Mark subiram a montanha para ver o sol nascer.
+p m-weather-night
+새벽 다섯 시|였어요=이다:pp. 하늘|에|는 아직 달|이 있었어요=있다:pp. | It was five in the morning. The moon was still in the sky. | Eran las cinco de la madrugada. Todavía se veía la luna. | Eram cinco da manhã. A lua ainda estava no céu.
+p cloud
+그런데 정상|에 도착했는데=도착하다:neunde 안개|가 너무 많이 꼈어요=끼다:pp. | But when they reached the top, it was thick with fog. | Pero cuando llegaron a la cima, había muchísima niebla. | Mas quando chegaram ao topo, estava cheio de neblina.
+p m-weather-cloudy
+구름|하고 안개 때문|에 아무것|도 안 보였어요=보이다:pp. | Because of the cloud and fog, they couldn't see a thing. | Por las nubes y la niebla, no se veía nada. | Por causa das nuvens e da neblina, não dava para ver nada.
+p cloud-lightning
+멀리|서 천둥 소리|도 들렸어요=들리다:pp. "역시 일기예보|가 맞았네=맞다:neyo." | They could hear thunder in the distance too. "So the forecast was right after all." | A lo lejos también se oían truenos. "Pues el pronóstico tenía razón." | Ao longe dava para ouvir trovões também. "A previsão estava certa mesmo."
+p tent
+두 사람|은 산 아래|에서 캠핑|하고=하다:go 밤|을 기다렸어요=기다리다:pp. | The two of them camped at the foot of the mountain and waited for night. | Acamparon al pie de la montaña y esperaron a que se hiciera de noche. | Os dois acamparam ao pé da montanha e esperaram a noite.
+p moon-stars
+밤|에|는 하늘|이 맑았어요=맑다:pp. "와, 별|이 정말 많네요=많다:neyo!" | At night the sky was clear. "Wow, there are so many stars!" | Por la noche el cielo estaba despejado. "¡Uau, cuántas estrellas!" | À noite o céu estava limpo. "Nossa, quantas estrelas!"
+
+@ k2-80 K2.12.3 Nature scroll
+# 소나기와 무지개 | Shower and Rainbow | Chaparrón y arcoíris | Pancada de chuva e arco-íris
+? What was Minsu doing when the rain started? | ¿Qué hacía Minsu cuando empezó a llover? | O que o Minsu estava fazendo quando começou a chover?
+- Running by the river | Correr junto al río | Correndo perto do rio
+- Shopping | Ir de compras | Fazendo compras
+- Sleeping | Dormir | Dormindo
+? What did he see after the rain? | ¿Qué vio después de la lluvia? | O que ele viu depois da chuva?
+- A rainbow | Un arcoíris | Um arco-íris
+- Lightning | Un rayo | Um relâmpago
+- Snow | Nieve | Neve
+g 0 0 go-itda
+g 2 0 neunde
+g 5 0 eseo
+p m-thermometer
+장마|가 끝났지만=끝나다:pjiman 기온|이 삼십오 도|까지 올라갔어요=올라가다:pp. | The rainy season was over, but the temperature rose to thirty-five degrees. | La temporada de lluvias había terminado, pero la temperatura subió hasta treinta y cinco grados. | A temporada de chuvas tinha acabado, mas a temperatura chegou a trinta e cinco graus.
+p m-run
+@민수|는 저녁|에 강|에서 달리고=달리다:go 있었어요=있다:pp. | In the evening Minsu was running by the river. | Por la tarde Minsu estaba corriendo junto al río. | À tardinha o Minsu estava correndo perto do rio.
+p cloud-lightning
+갑자기 번개|가 치고=치다:go 소나기|가 내렸어요=내리다:pp. | Suddenly lightning flashed and a shower came down. | De repente cayó un rayo y empezó a diluviar. | De repente caiu um raio e veio uma pancada de chuva.
+p umbrella
+우산|이 없어서=없다:aseo 다리 밑|으로 뛰어갔어요=뛰어가다:pp. | He didn't have an umbrella, so he ran under a bridge. | No tenía paraguas, así que corrió a meterse bajo un puente. | Ele não tinha guarda-chuva, então correu para debaixo de uma ponte.
+p m-clock
+소나기|는 십 분|만|에 그쳤어요=그치다:pp. | The shower stopped in just ten minutes. | El chaparrón paró en solo diez minutos. | A chuva parou em só dez minutos.
+p m-weather-sunny
+다리 밑|에서 나와서=나오다:aseo 하늘|을 봤어요=보다:pp. | He came out from under the bridge and looked up at the sky. | Salió de debajo del puente y miró al cielo. | Ele saiu de debaixo da ponte e olhou para o céu.
+p palette
+"와, 무지개|다=이다:plain!" 온도|도 조금 내려가서=내려가다:aseo 시원했어요=시원하다:pp. | "Wow, a rainbow!" The temperature had dropped a little, so it was cool. | "¡Uau, un arcoíris!" La temperatura había bajado un poco y hacía fresco. | "Nossa, um arco-íris!" A temperatura tinha baixado um pouco e estava fresquinho.
+
+@ k2-81 K2.12.4 Nature scroll
+# 숲에서 이긴 날 | The Day We Won in the Forest | El día que ganamos en el bosque | O dia em que vencemos na floresta
+? What game did the children play? | ¿A qué jugaron los niños? | Que jogo as crianças fizeram?
+- Collecting different leaves | Recoger hojas distintas | Juntar folhas diferentes
+- Football | Fútbol | Futebol
+- Hide and seek | Al escondite | Esconde-esconde
+? Why did Juni's team win? | ¿Por qué ganó el equipo de Juni? | Por que o time do Juni venceu?
+- They found a rare leaf | Encontraron una hoja rara | Eles acharam uma folha rara
+- They ran fastest | Corrieron más rápido | Eles correram mais rápido
+- The other team gave up | El otro equipo se rindió | O outro time desistiu
+g 0 0 eseo
+g 2 0 l-su
+g 6 0 neyo
+p m-forest
+학교|에서 숲|으로 자연 학습|을 갔어요=가다:pp. | The school went on a nature trip to the forest. | El colegio fue de excursión de naturaleza al bosque. | A escola fez um passeio de natureza na floresta.
+p leaf
+선생님|이 말했어요=말하다:pp. "다른=다르다:desc 나뭇잎|을 많이 모으는=모으다:desc 팀|이 이겨요=이기다:pol." | The teacher said, "The team that collects the most different leaves wins." | La profesora dijo: "Gana el equipo que recoja más hojas distintas." | A professora disse: "Ganha o time que juntar mais folhas diferentes."
+p m-human-child
+"나뭇잎|만 사용할=사용하다:fut 수 있어요=있다:pol. 풀|은 안 돼요=되다:pol." | "You can only use leaves. Grass doesn't count." | "Solo se pueden usar hojas. La hierba no vale." | "Só vale folha. Grama não conta."
+p tree
+@준이|의 팀|은 큰=크다:desc 나무 밑|에서 열심히 찾았어요=찾다:pp. | Juni's team searched hard under a big tree. | El equipo de Juni buscó con ganas debajo de un árbol grande. | O time do Juni procurou bastante debaixo de uma árvore grande.
+p m-sprout
+@준이|가 빨간=빨갛다:desc 나뭇잎|을 하나 찾았어요=찾다:pp. 아주 드문=드물다:desc 잎|이었어요=이다:pp. | Juni found a red leaf. It was a very rare one. | Juni encontró una hoja roja. Era muy rara. | O Juni achou uma folha vermelha. Era bem rara.
+p m-trophy
+"@준이 팀|이 이겼어요=이기다:pp!" 친구|들|이 박수|를 쳤어요=치다:pp. | "Juni's team wins!" Their friends clapped. | "¡Gana el equipo de Juni!" Sus compañeros aplaudieron. | "O time do Juni venceu!" Os colegas bateram palmas.
+p m-emoticon-excited
+"숲|이 정말 재미있네요=재미있다:neyo! 또 오고=오다:go 싶어요=싶다:pol." | "The forest is so much fun! I want to come again." | "¡El bosque es divertidísimo! Quiero volver." | "A floresta é muito legal! Quero voltar."
+
+@ k2-82 K2.12.5 Nature scroll
+# 폭포 앞에서 | At the Waterfall | Delante de la cascada | Na frente da cachoeira
+? Who gave Sujin advice? | ¿Quién le dio un consejo a Sujin? | Quem deu um conselho para a Sujin?
+- Her grandfather | Su abuelo | O avô dela
+- Her teacher | Su profesora | A professora dela
+- A tourist | Un turista | Um turista
+? What was the advice? | ¿Cuál era el consejo? | Qual era o conselho?
+- Rest when you are tired | Descansa cuando estés cansada | Descanse quando estiver cansada
+- Work harder | Trabaja más | Trabalhe mais
+- Move to the city | Múdate a la ciudad | Mude para a cidade
+g 0 0 neunde
+g 3 0 myeon
+g 5 0 ayo
+p m-human-cane
+@수진|은 요즘 많이 힘들었는데=힘들다:neunde 할아버지|가 산책|을 가자고=가다:lets_(quote) 했어요=하다:pp. | Sujin had been having a hard time lately, and her grandfather suggested a walk. | Sujin lo estaba pasando mal últimamente y su abuelo le propuso ir a pasear. | A Sujin andava passando por um momento difícil, e o avô chamou para passear.
+p m-terrain
+두 사람|은 강|을 따라 걸었어요=걷다:pp. 호수|도 지나고=지나다:go 큰=크다:desc 돌|도 넘었어요=넘다:pp. | They walked along the river. They passed a lake and climbed over big rocks. | Caminaron siguiendo el río. Pasaron por un lago y treparon por rocas grandes. | Os dois andaram ao longo do rio. Passaram por um lago e subiram em pedras grandes.
+p m-waves
+드디어 폭포|가 보였어요=보이다:pp. 물 소리|가 정말 컸어요=크다:pp. | At last the waterfall came into view. The sound of the water was really loud. | Por fin apareció la cascada. El ruido del agua era fortísimo. | Finalmente apareceu a cachoeira. O barulho da água era muito alto.
+p m-human-cane
+"힘들면=힘들다:if 쉬어도=쉬다:ado 돼=되다:cas. 물|도 가끔 멈춰서=멈추다:aseo 호수|가 돼=되다:cas." | "If it's hard, it's OK to rest. Water stops sometimes too, and becomes a lake." | "Si cuesta, puedes descansar. El agua también se para a veces y se convierte en lago." | "Se estiver difícil, pode descansar. A água também para às vezes e vira lago."
+p m-heart
+할아버지|의 조언|이 마음|에 들어왔어요=들어오다:pp. | Her grandfather's advice really sank in. | El consejo de su abuelo le llegó al corazón. | O conselho do avô tocou o coração dela.
+p m-hand-heart
+"그러면 저|도 잠깐 쉴게요=쉬다:will." | "Then I'll take a little rest too." | "Entonces yo también descansaré un poco." | "Então eu também vou descansar um pouco."
+p m-weather-sunny
+아직|도 힘든=힘들다:desc 일|은 많지만=많다:jiman 마음|은 조금 가벼워졌어요=가벼워지다:pp. | There were still lots of hard things, but her heart felt a little lighter. | Todavía había muchas cosas difíciles, pero se sentía un poco más ligera. | Ainda tinha muita coisa difícil, mas o coração ficou um pouco mais leve.
+
+@ k2-83 K2.13.0 Nature scroll
+# 시골 바다 | The Country Sea | El mar del pueblo | O mar do interior
+? Why did Mark like the countryside? | ¿Por qué le gustó el campo a Mark? | Por que o Mark gostou do interior?
+- The air was clean and the view was lovely | El aire era puro y el paisaje bonito | O ar era puro e a paisagem linda
+- It had lots of shops | Había muchas tiendas | Tinha muitas lojas
+- It was close to Seoul | Estaba cerca de Seúl | Era perto de Seul
+? What did Mark ask the old man? | ¿Qué le preguntó Mark al señor mayor? | O que o Mark perguntou para o senhor?
+- Which way the sea was | Por dónde se iba al mar | Para que lado ficava o mar
+- What time it was | Qué hora era | Que horas eram
+- Where the bus stop was | Dónde estaba la parada | Onde ficava o ponto de ônibus
+g 0 0 eseo
+g 3 0 boda
+g 6 0 go-sipda
+p m-train
+@마크|는 서울|에서 기차|를 타고=타다:go 시골 마을|에 갔어요=가다:pp. | Mark took the train from Seoul to a village in the countryside. | Mark cogió el tren en Seúl y fue a un pueblo del campo. | O Mark pegou o trem em Seul e foi para uma vila no interior.
+p m-human-cane
+"바다|가 어느 쪽|에 있어요=있다:pol?" 할아버지|가 길|을 알려=알리다:aux 주셨어요=주시다:pp. | "Which way is the sea?" An old man showed him the way. | "¿Por dónde se va al mar?" Un señor mayor le indicó el camino. | "Para que lado fica o mar?" Um senhor mostrou o caminho.
+p m-terrain
+땅|이 넓고=넓다:go 경치|가 정말 아름다웠어요=아름답다:pp. | The land was wide open and the view was gorgeous. | Los campos eran amplios y el paisaje, precioso. | A terra era ampla e a paisagem, linda.
+p wind
+서울|보다 공기|가 훨씬 깨끗했어요=깨끗하다:pp. | The air was much cleaner than in Seoul. | El aire era mucho más puro que en Seúl. | O ar era muito mais puro do que em Seul.
+p m-waves
+바다|에 도착하자=도착하다:as_soon_as 파도 소리|가 들렸어요=들리다:pp. | As soon as he reached the sea, he could hear the waves. | Nada más llegar al mar, se oyeron las olas. | Assim que ele chegou ao mar, ouviu o barulho das ondas.
+p footprints
+@마크|는 신발|을 벗고=벗다:go 모래 위|를 걸었어요=걷다:pp. | Mark took off his shoes and walked on the sand. | Mark se quitó los zapatos y caminó por la arena. | O Mark tirou os sapatos e andou na areia.
+p m-home-heart
+"나중|에 이런 곳|에서 살고=살다:go 싶어요=싶다:pol." | "Someday I want to live in a place like this." | "Algún día quiero vivir en un sitio así." | "Um dia eu quero morar num lugar assim."
+
+@ k2-84 K2.13.2 Nature scroll
+# 할머니의 농장 | Grandma's Farm | La granja de la abuela | O sítio da vovó
+? What animals were on the farm? | ¿Qué animales había en la granja? | Que animais tinha no sítio?
+- Horses, cows, pigs and chickens | Caballos, vacas, cerdos y gallinas | Cavalos, vacas, porcos e galinhas
+- Only dogs | Solo perros | Só cachorros
+- Sheep and goats | Ovejas y cabras | Ovelhas e cabras
+? What bothered Jiwoo at night? | ¿Qué le molestó a Jiwoo por la noche? | O que incomodou a Jiwoo à noite?
+- Mosquitoes | Los mosquitos | Os mosquitos
+- The cold | El frío | O frio
+- The noise of cars | El ruido de los coches | O barulho dos carros
+g 1 0 neunde
+g 3 0 go
+g 5 0 nikka
+p tractor
+미세먼지|가 심한=심하다:desc 서울|을 떠나서=떠나다:aseo @지우|는 할머니 농장|에 갔어요=가다:pp. | Leaving smoggy Seoul behind, Jiwoo went to her grandmother's farm. | Dejando atrás Seúl y su contaminación, Jiwoo fue a la granja de su abuela. | Deixando para trás a poeira fina de Seul, a Jiwoo foi para o sítio da avó.
+p m-fruit-grapes
+농장|에|는 말|하고 소|가 있는데=있다:neunde 돼지|하고 닭|도 있어요=있다:pol. | The farm has horses and cows, and pigs and chickens too. | En la granja hay caballos y vacas, y también cerdos y gallinas. | No sítio tem cavalos e vacas, e também porcos e galinhas.
+p egg
+아침|에 닭|이 낳은=낳다:descp 달걀|을 주웠어요=줍다:pp. | In the morning she collected the eggs the chickens had laid. | Por la mañana recogió los huevos que habían puesto las gallinas. | De manhã ela pegou os ovos que as galinhas tinham botado.
+p paw-print
+소|에게 풀|을 주고=주다:go 돼지|하고|도 놀았어요=놀다:pp. | She gave the cows grass and played with the pigs too. | Les dio hierba a las vacas y también jugó con los cerdos. | Ela deu capim para as vacas e brincou com os porcos também.
+p m-bee
+그런데 밤|에|는 벌레|가 많았어요=많다:pp. 특히 모기|가 정말 많았어요=많다:pp! | But at night there were lots of bugs. Especially mosquitoes! | Pero por la noche había muchos bichos. ¡Sobre todo mosquitos! | Mas à noite tinha muito inseto. Principalmente mosquito!
+p m-human-cane
+"모기|가 많으니까=많다:nikka 창문|을 닫고=닫다:go 자=자다:cas." | "There are lots of mosquitoes, so close the window before you sleep." | "Hay muchos mosquitos, así que cierra la ventana antes de dormir." | "Tem muito mosquito, então feche a janela antes de dormir."
+p m-heart
+그래도 @지우|는 농장|이 정말 좋았어요=좋다:pp. | Even so, Jiwoo really loved the farm. | Aun así, a Jiwoo le encantó la granja. | Mesmo assim, a Jiwoo adorou o sítio.
+
+@ k2-85 K2.13.3 Nature scroll
+# 꽃이 피고 졌어요 | The Flowers Bloomed and Fell | Las flores se abrieron y cayeron | As flores abriram e caíram
+? What did Sua want to see? | ¿Qué quería ver Sua? | O que a Sua queria ver?
+- Cherry blossoms | Los cerezos en flor | As cerejeiras em flor
+- The sea | El mar | O mar
+- Snow | La nieve | A neve
+? Why was the road dangerous? | ¿Por qué era peligroso el camino? | Por que a estrada estava perigosa?
+- The road had frozen | La carretera se había helado | A estrada tinha congelado
+- There were many cars | Había muchos coches | Tinha muitos carros
+- There was a typhoon | Había un tifón | Tinha um tufão
+g 0 0 go-sipda
+g 2 0 neunde
+g 5 0 ji-anta
+p ip-blossom
+@수아|는 봄|에 벚꽃|을 보고=보다:go 싶었어요=싶다:pp. | Sua wanted to see the cherry blossoms in spring. | Sua quería ver los cerezos en flor en primavera. | A Sua queria ver as cerejeiras em flor na primavera.
+p snowflake
+그런데 사월|에 갑자기 눈|이 오고=오다:go 길|이 얼었어요=얼다:pp. | But in April it suddenly snowed and the roads froze. | Pero en abril nevó de repente y se helaron las carreteras. | Mas em abril nevou de repente e as estradas congelaram.
+p warning
+뉴스|에서 말했는데=말하다:neunde 운전|이 아주 위험했어요=위험하다:pp. | The news said driving was very dangerous. | Lo dijeron en las noticias: conducir era muy peligroso. | Disseram no jornal que dirigir estava muito perigoso.
+p m-weather-sunny
+며칠 후|에 눈|이 그치고=그치다:go 해|가 떴어요=뜨다:pp. | A few days later the snow stopped and the sun came out. | Unos días después dejó de nevar y salió el sol. | Alguns dias depois a neve parou e o sol apareceu.
+p m-flower
+꽃|이 다시 피기=피다:noun 시작했어요=시작하다:pp. | The flowers started blooming again. | Las flores volvieron a abrirse. | As flores começaram a abrir de novo.
+p leaf
+하지만 @수아|가 공원|에 갔을=가다:past_modifier 때|는 꽃|이 벌써 다 졌어요=지다:pp. 많지=많다:ji 않았어요=않다:pp. | But by the time Sua got to the park, the blossoms had already fallen. There weren't many left. | Pero cuando Sua llegó al parque, las flores ya se habían caído. No quedaban muchas. | Mas quando a Sua chegou ao parque, as flores já tinham caído. Não tinha sobrado muita.
+p m-leaf
+"환경|이 많이 변했네요=변하다:neyo. 내년|에|는 일찍 올게요=오다:will." | "The climate has really changed. Next year I'll come earlier." | "El clima ha cambiado mucho. El año que viene vendré antes." | "O clima mudou muito. Ano que vem eu venho mais cedo."
+
+@ k2-86 K2.13.4 Nature scroll
+# 쌀쌀한 가을 | A Chilly Autumn | Un otoño fresco | Um outono friozinho
+? What did Minho forget to bring? | ¿Qué se le olvidó llevar a Minho? | O que o Minho esqueceu de levar?
+- A jacket | Una chaqueta | Uma jaqueta
+- His wallet | La cartera | A carteira
+- His phone | El móvil | O celular
+? Why was his skin dry? | ¿Por qué tenía la piel seca? | Por que a pele dele estava seca?
+- The weather was very dry | El tiempo era muy seco | O tempo estava muito seco
+- He swam in the sea | Nadó en el mar | Ele nadou no mar
+- He was ill | Estaba enfermo | Ele estava doente
+g 0 0 jiman
+g 2 0 neunde
+g 5 0 nikka
+p m-leaf
+여름|에|는 정말 습했지만=습하다:pjiman 이제|는 선선해요=선선하다:pol. | The summer was really humid, but now it's cool. | El verano fue muy húmedo, pero ahora hace fresco. | O verão foi muito úmido, mas agora está fresquinho.
+p m-weather-night
+아침|하고 저녁|에|는 꽤 쌀쌀해요=쌀쌀하다:pol. | In the mornings and evenings it's quite chilly. | Por la mañana y por la noche hace bastante fresco. | De manhã e à noite faz bastante friozinho.
+p m-hanger
+@민호|는 등산|을 갔는데=가다:neunde 재킷|을 챙기지=챙기다:ji 않았어요=않다:pp. | Minho went hiking, but he didn't bring a jacket. | Minho se fue de excursión, pero no se llevó chaqueta. | O Minho foi fazer trilha, mas não levou jaqueta.
+p wind
+산|에서 바람|이 많이 불어서=불다:aseo 너무 추웠어요=춥다:pp. | It was very windy on the mountain, so he was freezing. | En la montaña hacía mucho viento y pasó muchísimo frío. | Ventava muito na montanha, então ele passou muito frio.
+p drop
+날씨|가 건조해서=건조하다:aseo 입술|도 피부|도 다 말랐어요=마르다:pp. | The air was dry, so his lips and skin dried out. | El aire era muy seco, así que se le resecaron los labios y la piel. | O tempo estava seco, então os lábios e a pele ressecaram.
+p m-face-woman
+엄마|가 말했어요=말하다:pp. "추우니까=춥다:nikka 따뜻한=따뜻하다:desc 옷|을 꼭 챙겨=챙기다:cas." | His mum said, "It's cold, so make sure you take warm clothes." | Su madre le dijo: "Hace frío, así que llévate ropa de abrigo." | A mãe disse: "Está frio, então leve roupa quente."
+p m-tea
+@민호|는 따뜻한=따뜻하다:desc 차|를 마시면서=마시다:while 웃었어요=웃다:pp. "네, 다음|에|는 챙길게요=챙기다:will." | Minho smiled as he drank a warm tea. "OK, next time I'll take some." | Minho sonrió mientras se tomaba un té caliente. "Vale, la próxima vez me la llevo." | O Minho sorriu tomando um chá quente. "Tá, da próxima vez eu levo."
+
+@ k2-87 K2.14.0 Hobbies scroll
+# 여가 시간에 뭐 해요? | What Do You Do in Your Free Time? | ¿Qué haces en tu tiempo libre? | O que você faz no tempo livre?
+? What is Mark's hobby? | ¿Cuál es la afición de Mark? | Qual é o hobby do Mark?
+- Fishing | Pescar | Pescar
+- Reading comics | Leer cómics | Ler quadrinhos
+- Going to the gym | Ir al gimnasio | Ir à academia
+? What did they decide to do together? | ¿Qué decidieron hacer juntos? | O que eles decidiram fazer juntos?
+- Go camping | Ir de acampada | Acampar
+- Read a novel | Leer una novela | Ler um romance
+- Go to the gym | Ir al gimnasio | Ir à academia
+g 0 0 eun
+g 3 0 jiman
+g 6 0 giro
+p m-forum
+"여가 시간|에 보통 뭐 해요=하다:pol?" @수진|이 물었어요=묻다:pp. | "What do you usually do in your free time?" Sujin asked. | "¿Qué sueles hacer en tu tiempo libre?", preguntó Sujin. | "O que você costuma fazer no tempo livre?", perguntou a Sujin.
+p book-open
+"저|는 독서|를 좋아해요=좋아하다:pol. 만화|하고 잡지|도 자주 읽어요=읽다:pol." | "I like reading. I often read comics and magazines too." | "A mí me gusta leer. También leo cómics y revistas a menudo." | "Eu gosto de ler. Leio muito quadrinho e revista também."
+p fish
+"저|는 낚시|를 좋아해요=좋아하다:pol. 주말|마다 강|에 가요=가다:pol." | "I like fishing. I go to the river every weekend." | "A mí me gusta pescar. Voy al río todos los fines de semana." | "Eu gosto de pescar. Vou ao rio todo fim de semana."
+p m-weight-lifter
+"헬스|도 하지만=하다:jiman 요즘|은 너무 바빠서=바쁘다:aseo 못 가요=가다:pol." | "I go to the gym too, but I'm too busy to go these days." | "También voy al gimnasio, pero últimamente estoy demasiado ocupado." | "Eu faço academia também, mas ando ocupado demais para ir."
+p tent
+"그럼 캠핑|은 어때요=어떻다:pol? 강 옆|에서 캠핑|하면=하다:if 낚시|도 할=하다:fut 수 있어요=있다:pol." | "Then how about camping? If we camp by the river, you can fish too." | "¿Y qué tal ir de acampada? Si acampamos junto al río, también puedes pescar." | "E que tal acampar? Se acamparmos perto do rio, dá para pescar também."
+p m-thumb-up
+"좋은=좋다:desc 생각|이에요=이다:pol! 저|는 책|을 가져갈게요=가져가다:will." | "Great idea! I'll bring a book." | "¡Buena idea! Yo me llevo un libro." | "Boa ideia! Eu levo um livro."
+p calendar-check
+두 사람|은 다음 주말|에 캠핑|을 가기로=가다:giro 했어요=하다:pp. | They decided to go camping next weekend. | Decidieron irse de acampada el fin de semana siguiente. | Os dois decidiram acampar no fim de semana seguinte.
+
+@ k2-88 K2.14.1 Hobbies scroll
+# 운동 동아리 | The Sports Club | El club de deportes | O clube de esportes
+? Which sport did Juni choose? | ¿Qué deporte eligió Juni? | Que esporte o Juni escolheu?
+- Table tennis | Ping-pong | Tênis de mesa
+- Basketball | Baloncesto | Basquete
+- Baseball | Béisbol | Beisebol
+? What does Juni's sister do? | ¿Qué hace la hermana de Juni? | O que a irmã do Juni faz?
+- She dances and plays an instrument | Baila y toca un instrumento | Ela dança e toca um instrumento
+- She plays tennis | Juega al tenis | Ela joga tênis
+- She plays baseball | Juega al béisbol | Ela joga beisebol
+g 0 0 neunde
+g 2 0 jiman
+g 4 0 l-su
+p m-school
+학교|에 동아리|가 많은데=많다:neunde @준이|는 운동 동아리|에 들어가고=들어가다:go 싶었어요=싶다:pp. | The school has lots of clubs, and Juni wanted to join a sports club. | En el colegio hay muchos clubes, y Juni quería apuntarse a uno de deportes. | A escola tem muitos clubes, e o Juni queria entrar em um de esportes.
+p basketball
+농구|는 키|가 커야=크다:must 하고=하다:go 야구|는 사람|이 많이 필요해요=필요하다:pol. | For basketball you have to be tall, and baseball needs lots of people. | Para el baloncesto hay que ser alto, y para el béisbol hace falta mucha gente. | Para o basquete tem que ser alto, e o beisebol precisa de muita gente.
+p racquet
+테니스|도 재미있지만=재미있다:jiman 코트|가 멀어요=멀다:pol. | Tennis is fun too, but the court is far away. | El tenis también es divertido, pero la pista está lejos. | Tênis também é legal, mas a quadra é longe.
+p m-tennis
+그래서 @준이|는 탁구|를 골랐어요=고르다:pp. 잠시 쉬는=쉬다:desc 시간|에|도 할=하다:fut 수 있어요=있다:pol. | So Juni chose table tennis. He can play it even during short breaks. | Así que Juni eligió ping-pong. Se puede jugar incluso en los ratos libres. | Então o Juni escolheu tênis de mesa. Dá para jogar até nos intervalos.
+p m-human-female-dance
+누나|는 춤 동아리|에 있고=있다:go 악기|도 연주해요=연주하다:pol. | His sister is in the dance club and plays an instrument too. | Su hermana está en el club de baile y además toca un instrumento. | A irmã dele está no clube de dança e também toca um instrumento.
+p m-trophy
+한 달 후|에 @준이|는 탁구 대회|에 나갔어요=나가다:pp. | A month later, Juni entered a table tennis tournament. | Un mes después, Juni participó en un torneo de ping-pong. | Um mês depois, o Juni participou de um torneio de tênis de mesa.
+p m-medal
+"삼 등|이에요=이다:pol!" 누나|가 박수|를 쳤어요=치다:pp. | "Third place!" His sister clapped. | "¡Tercer puesto!" Su hermana aplaudió. | "Terceiro lugar!" A irmã bateu palmas.
+
+@ k2-89 K2.14.2 Hobbies scroll
+# 공연 보러 가는 길 | On the Way to the Concert | De camino al concierto | A caminho do show
+? Why did they stop at the petrol station? | ¿Por qué pararon en la gasolinera? | Por que eles pararam no posto?
+- The car needed petrol | El coche necesitaba gasolina | O carro precisava de gasolina
+- They were hungry | Tenían hambre | Eles estavam com fome
+- They were lost | Se habían perdido | Eles estavam perdidos
+? What did Jiwoo like most about the concert? | ¿Qué le gustó más a Jiwoo del concierto? | Do que a Jiwoo mais gostou no show?
+- The violin and the lyrics | El violín y la letra | O violino e a letra
+- The lights | Las luces | As luzes
+- The food | La comida | A comida
+g 0 0 ryeogo
+g 2 0 neunde
+g 6 0 l-geoyeyo
+p m-music
+@지우|하고 @민수|는 공연|을 보려고=보다:ryeogo 차|로 출발했어요=출발하다:pp. | Jiwoo and Minsu set off by car to see a concert. | Jiwoo y Minsu salieron en coche para ir a un concierto. | A Jiwoo e o Minsu saíram de carro para ver um show.
+p m-water-pump
+기름|이 거의 없어서=없다:aseo 먼저 주유소|에 들렀어요=들르다:pp. | They were almost out of petrol, so they stopped at a petrol station first. | Casi no les quedaba gasolina, así que primero pararon en una gasolinera. | Estavam quase sem gasolina, então pararam primeiro em um posto.
+p m-car
+공연장 주차장|에 도착했는데=도착하다:neunde 자리|가 거의 없었어요=없다:pp. | They got to the concert hall car park, but there were hardly any spaces. | Llegaron al aparcamiento de la sala, pero casi no había sitio. | Chegaram ao estacionamento do teatro, mas quase não tinha vaga.
+p m-image
+공연 전|에 일 층 전시회|도 잠깐 구경했어요=구경하다:pp. | Before the concert they had a quick look at the exhibition on the ground floor too. | Antes del concierto echaron un vistazo a la exposición de la planta baja. | Antes do show eles deram uma olhada na exposição do térreo.
+p music-notes
+공연|이 시작됐어요=시작되다:pp. 바이올린 소리|가 정말 아름다웠어요=아름답다:pp. | The concert started. The sound of the violin was beautiful. | Empezó el concierto. El violín sonaba precioso. | O show começou. O som do violino era lindo.
+p m-microphone
+@지우|는 노래 가사|를 듣고=듣다:go 눈물|이 났어요=나다:pp. | Jiwoo heard the lyrics of the song and her eyes filled with tears. | Al oír la letra de la canción, a Jiwoo se le saltaron las lágrimas. | A Jiwoo ouviu a letra da música e chorou.
+p m-calendar-star
+"다음 공연|도 꼭 같이 올=오다:fut 거|예요=이다:pol!" | "We're definitely coming to the next concert together too!" | "¡Al próximo concierto también venimos juntos!" | "No próximo show a gente vem junto de novo!"
+
+@ k2-90 K2.14.3 Travel scroll
+# 창가 자리 | The Window Seat | El asiento de ventanilla | O lugar da janela
+? What kind of ticket did Mark buy? | ¿Qué billete compró Mark? | Que passagem o Mark comprou?
+- A return ticket | Un billete de ida y vuelta | Uma passagem de ida e volta
+- A one-way ticket | Un billete de ida | Uma passagem só de ida
+- A free ticket | Un billete gratis | Uma passagem grátis
+? Who sat next to Mark? | ¿Quién se sentó al lado de Mark? | Quem sentou do lado do Mark?
+- A fan of his favourite team | Un aficionado de su equipo favorito | Um torcedor do time favorito dele
+- His teacher | Su profesora | A professora dele
+- His brother | Su hermano | O irmão dele
+g 0 0 ryeogo
+g 2 0 neunde
+g 5 0 neyo
+p ticket
+@마크|는 부산|에 축구 경기|를 보러=보다:inorder 가려고=가다:ryeogo 기차표|를 샀어요=사다:pp. | Mark bought a train ticket to go and watch a football match in Busan. | Mark compró un billete de tren para ir a ver un partido de fútbol en Busan. | O Mark comprou uma passagem de trem para ir ver um jogo de futebol em Busan.
+p m-transfer
+"편도|로 드릴까요=드리다:shall, 왕복|으로 드릴까요=드리다:shall?" "왕복|으로 주세요=주다:req." | "One way or return?" "Return, please." | "¿De ida o de ida y vuelta?" "De ida y vuelta, por favor." | "Só ida ou ida e volta?" "Ida e volta, por favor."
+p m-seat
+"창가 자리|하고 통로 자리|가 있는데=있다:neunde 어디|가 좋으세요=좋다:hon?" "창가|요." | "We have window and aisle seats. Which would you like?" "Window, please." | "Hay asientos de ventanilla y de pasillo. ¿Cuál prefiere?" "Ventanilla." | "Tem lugar na janela e no corredor. Qual o senhor prefere?" "Janela."
+p m-train
+아침 여덟 시|에 기차|가 출발했어요=출발하다:pp. | The train left at eight in the morning. | El tren salió a las ocho de la mañana. | O trem saiu às oito da manhã.
+p camera
+옆자리 남자|가 사진기|로 사진|을 찍고=찍다:go 있었는데=있다:neunde 같은=같다:desc 팀 티셔츠|를 입고=입다:go 있었어요=있다:pp. | The man in the next seat was taking photos with a camera, and he was wearing the same team's shirt. | El hombre de al lado estaba sacando fotos con una cámara y llevaba la camiseta del mismo equipo. | O homem do lado estava tirando fotos com uma câmera e usava a camisa do mesmo time.
+p m-human-male-male
+"어, 그 팀 팬|이세요=이다:hon?" "네! 오늘 경기 보러=보다:inorder 가요=가다:pol." "저|도|요!" | "Oh, are you a fan of that team?" "Yes! I'm going to today's match." "Me too!" | "Anda, ¿es usted aficionado de ese equipo?" "¡Sí! Voy al partido de hoy." "¡Yo también!" | "Ué, você é torcedor desse time?" "Sou! Vou ao jogo de hoje." "Eu também!"
+p soccer-ball
+"같은=같다:desc 팀 팬|을 만나서=만나다:aseo 반갑네요=반갑다:neyo!" 두 사람|은 같이 경기장|에 갔어요=가다:pp. | "Great to meet a fellow fan!" The two of them went to the stadium together. | "¡Qué alegría conocer a otro aficionado!" Los dos fueron juntos al estadio. | "Que bom conhecer outro torcedor!" Os dois foram juntos para o estádio.
+
+@ k2-91 K2.14.4 Hobbies scroll
+# 새로운 취미 | A New Hobby | Una afición nueva | Um hobby novo
+? What class did Sujin's mother want to take? | ¿A qué clase quería apuntarse la madre de Sujin? | Que aula a mãe da Sujin queria fazer?
+- Flower arranging | Arreglos florales | Arranjo de flores
+- Knitting | Punto | Tricô
+- Cooking | Cocina | Culinária
+? Why did her father disagree at first? | ¿Por qué no estaba de acuerdo su padre al principio? | Por que o pai dela não concordou no começo?
+- The class was expensive | La clase era cara | A aula era cara
+- It was far away | Estaba lejos | Era longe
+- He wanted her to cook | Quería que ella cocinara | Ele queria que ela cozinhasse
+g 0 0 neunde
+g 3 0 go-sipda
+g 6 0 giro
+p m-human-female
+@수진|의 엄마|는 요즘 집|에|만 있어서=있다:aseo 심심해요=심심하다:pol. | Sujin's mum has been stuck at home lately, so she's bored. | La madre de Sujin está últimamente todo el día en casa y se aburre. | A mãe da Sujin anda só em casa ultimamente e está entediada.
+p m-puzzle
+보드게임|이나 퍼즐|도 했지만=하다:pjiman 금방 질렸어요=질리다:pp. | She tried board games and puzzles, but soon got tired of them. | Probó juegos de mesa y puzles, pero se cansó enseguida. | Ela tentou jogos de tabuleiro e quebra-cabeça, mas logo enjoou.
+p m-chef-hat
+"요리 교실|은 어때요=어떻다:pol?" "요리|는 매일 하잖아=하다:you_know." | "How about a cooking class?" "I cook every day already." | "¿Y una clase de cocina?" "Si ya cocino todos los días." | "Que tal uma aula de culinária?" "Eu já cozinho todo dia."
+p flower
+"그럼 뜨개질|이나 꽃꽂이|를 배우고=배우다:go 싶어=싶다:cas." | "Then I'd like to learn knitting or flower arranging." | "Entonces me gustaría aprender a hacer punto o arreglos florales." | "Então eu queria aprender tricô ou arranjo de flores."
+p m-account
+아빠|는 처음|에 반대했어요=반대하다:pp. "꽃꽂이|는 비싸잖아=비싸다:you_know." | At first her dad was against it. "Flower arranging is expensive, isn't it?" | Al principio su padre se opuso. "Los arreglos florales son caros, ¿no?" | No começo o pai foi contra. "Arranjo de flores é caro, né?"
+p m-hand-heart
+그런데 엄마|가 만든=만들다:descp 꽃|을 보고=보다:go 아빠|도 마음|이 바뀌었어요=바뀌다:pp. | But when he saw the flowers her mum had arranged, he changed his mind. | Pero al ver las flores que había hecho la madre, el padre cambió de idea. | Mas quando viu as flores que a mãe tinha arrumado, o pai mudou de ideia.
+p flower-tulip
+엄마|는 매주 꽃꽂이 수업|에 가기로=가다:giro 했어요=하다:pp. | Her mum decided to go to a flower arranging class every week. | La madre decidió ir a clase de arreglos florales todas las semanas. | A mãe decidiu ir à aula de arranjo de flores toda semana.
+
++ 가벼워지다 | to become lighter | verb | aligerarse | ficar mais leve
++ 가사 | lyrics | noun | letra | letra
++ 건조하다 | dry | adjective | seco | seco
++ 경기장 | stadium | noun | estadio | estádio
++ 구름 | cloud | noun | nube | nuvem
++ 기름 | oil, petrol | noun | aceite, gasolina | óleo, gasolina
++ 꽃꽂이 | flower arranging | noun | arreglo floral | arranjo de flores
++ 꽤 | quite | adverb | bastante | bastante
++ 나뭇잎 | leaf | noun | hoja | folha
++ 나중 | later | noun | más tarde | depois
++ 낚시 | fishing | noun | pesca | pesca
++ 낳다 | to lay, give birth | verb | poner (huevos), dar a luz | botar (ovos), dar à luz
++ 농구 | basketball | noun | baloncesto | basquete
++ 농장 | farm | noun | granja | sítio, fazenda
++ 늦추다 | to put off, delay | verb | retrasar | adiar
++ 다이어트 | diet | noun | dieta | dieta
++ 달걀 | egg | noun | huevo | ovo
++ 닭 | chicken | noun | gallina | galinha
++ 닷새 | five days | noun | cinco días | cinco dias
++ 대회 | competition, tournament | noun | torneo | torneio
++ 독서 | reading | noun | lectura | leitura
++ 돌 | stone, rock | noun | piedra | pedra
++ 돼지 | pig | noun | cerdo | porco
++ 드물다 | rare | adjective | raro | raro
++ 등 | place (in a ranking) | counter | puesto | lugar
++ 뜨개질 | knitting | noun | punto | tricô
++ 마을 | village | noun | pueblo | vila
++ 만화 | comics | noun | cómic | quadrinhos
++ 멀리 | far away | adverb | lejos | longe
++ 멈추다 | to stop | verb | pararse | parar
++ 모기 | mosquito | noun | mosquito | mosquito
++ 모래 | sand | noun | arena | areia
++ 무지개 | rainbow | noun | arcoíris | arco-íris
++ 미세먼지 | fine dust, smog | noun | polvo fino, contaminación | poeira fina
++ 바이올린 | violin | noun | violín | violino
++ 번개 | lightning | noun | rayo | relâmpago
++ 벌레 | bug, insect | noun | bicho | inseto
++ 벚꽃 | cherry blossom | noun | flor de cerezo | flor de cerejeira
++ 보드게임 | board game | noun | juego de mesa | jogo de tabuleiro
++ 보통 | usually | adverb | normalmente | normalmente
++ 빨갛다 | red | adjective | rojo | vermelho
++ 사용하다 | to use | verb | usar | usar
++ 사월 | April | noun | abril | abril
++ 사진기 | camera | noun | cámara | câmera
++ 산책 | walk, stroll | noun | paseo | passeio
++ 삼십오 | thirty-five | number | treinta y cinco | trinta e cinco
++ 선선하다 | cool, fresh | adjective | fresco | fresquinho
++ 소 | cow | noun | vaca | vaca
++ 소나기 | rain shower | noun | chaparrón | pancada de chuva
++ 숲 | forest | noun | bosque | floresta
++ 습하다 | humid | adjective | húmedo | úmido
++ 쌀쌀하다 | chilly | adjective | fresco, frío | friozinho
++ 아무것 | anything, nothing | pronoun | nada | nada
++ 악기 | musical instrument | noun | instrumento | instrumento
++ 안개 | fog | noun | niebla | neblina
++ 앞당기다 | to bring forward | verb | adelantar | adiantar
++ 야구 | baseball | noun | béisbol | beisebol
++ 어 | oh | interjection | anda | ué
++ 얼다 | to freeze | verb | helarse | congelar
++ 여가 | free time | noun | tiempo libre | tempo livre
++ 연주하다 | to play (an instrument) | verb | tocar | tocar
++ 온도 | temperature | noun | temperatura | temperatura
++ 왕복 | return (trip) | noun | ida y vuelta | ida e volta
++ 운전 | driving | noun | conducción | direção
++ 위험하다 | dangerous | adjective | peligroso | perigoso
++ 입술 | lips | noun | labios | lábios
++ 잎 | leaf | noun | hoja | folha
++ 자연 | nature | noun | naturaleza | natureza
++ 잡지 | magazine | noun | revista | revista
++ 장마 | rainy season | noun | temporada de lluvias | temporada de chuvas
++ 정상 | summit, top | noun | cima | topo
++ 주유소 | petrol station | noun | gasolinera | posto de gasolina
++ 주일 | Sunday (the Lord's day) | noun | domingo | domingo
++ 주차장 | car park | noun | aparcamiento | estacionamento
++ 지각하다 | to be late | verb | llegar tarde | chegar atrasado
++ 질리다 | to get tired of | verb | cansarse de | enjoar
++ 천둥 | thunder | noun | trueno | trovão
++ 출발 | departure | noun | salida | partida
++ 춤 | dance | noun | baile | dança
++ 캠핑 | camping | noun | acampada | acampamento
++ 탁구 | table tennis | noun | ping-pong | tênis de mesa
++ 테니스 | tennis | noun | tenis | tênis
++ 통로 | aisle | noun | pasillo | corredor
++ 특별하다 | special | adjective | especial | especial
++ 파도 | wave | noun | ola | onda
++ 팬 | fan | noun | aficionado | torcedor, fã
++ 퍼즐 | puzzle | noun | puzle | quebra-cabeça
++ 편도 | one way | noun | solo ida | só ida
++ 평소 | usual times | noun | normalmente | normalmente
++ 폭포 | waterfall | noun | cascada | cachoeira
++ 풀 | grass | noun | hierba | grama
++ 피부 | skin | noun | piel | pele
++ 학습 | learning | noun | aprendizaje | aprendizado
++ 한가하다 | free, not busy | adjective | libre, desocupado | livre, desocupado
++ 햇빛 | sunlight | noun | luz del sol | luz do sol
++ 헬스 | working out at the gym | noun | gimnasio | academia
++ 호수 | lake | noun | lago | lago
