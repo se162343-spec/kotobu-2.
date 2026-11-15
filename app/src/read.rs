@@ -13,8 +13,22 @@ use crate::{Ctx, View};
 
 pub fn pic(name: &Option<String>, class: &'static str) -> Option<impl IntoView> {
     // one-ink pictures, tinted by the theme through a mask
-    name.as_ref()
+    // a few pictures the stories name are drawn under another name
+    let alias = |n: &str| -> String {
+        match n {
+            "film" => "m-film",
+            "basketball" => "court-basketball",
+            "m-bike" => "m-bike-fast",
+            "m-image" | "m-bathtub" | "m-alarm" | "m-ear" | "m-diamond" | "m-magnifying-glass" | "m-palette" | "m-calendar-check" => {
+                &n[2..]
+            }
+            _ => n,
+        }
+        .to_string()
+    };
+    name.as_deref()
         .filter(|n| !n.is_empty())
+        .map(alias)
         .map(|n| view! { <span class=format!("pic {class}") aria-hidden="true" style=format!("--src: url(assets/pics/{n}.svg)")></span> })
 }
 
