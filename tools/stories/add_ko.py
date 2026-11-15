@@ -72,6 +72,9 @@ def parse(path):
     return stories, words
 
 
+MISSING = {}  # words used but not in the word list, reported all at once
+
+
 def tokens(ko, index, at):
     out = []
     chunks = ko.split(" ")
@@ -95,7 +98,8 @@ def tokens(ko, index, at):
             surface, lemma, form = m.group(1), m.group(2) or m.group(1), m.group(3)
             form = FORMS.get(form, form.replace("_", " ")) if form else 0
             if lemma not in index:
-                raise SystemExit(f"{at}: {lemma!r} is not in the word list; add it with a + line")
+                MISSING.setdefault(lemma, at)
+                continue
             out.append([surface, "", 0, index[lemma], form, 3 if name else 1 if pi else 0])
         if trail:
             out.append([trail, "", 0, -1, 0, 2])
@@ -155,6 +159,8 @@ def main():
             by_id[s["id"]] = len(st["S"])
             st["S"].append(story)
         spine["ko"]["s"][s["id"]] = s["home"]
+    if MISSING:
+        raise SystemExit("Not in the word list yet; add them with + lines (nothing was written):\n" + "\n".join(f"  {w}  ({at})" for w, at in MISSING.items()))
     lv_order = {"K1": 0, "K2": 1, "K3": 2}
     st["S"].sort(key=lambda x: (lv_order[x["lv"]], int(x["id"].split("-")[1])))
     dump("stories/ko.json", st)
