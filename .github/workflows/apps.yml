@@ -21,7 +21,8 @@ jobs:
         run: |
           if git ls-remote --exit-code origin refs/heads/voices >/dev/null; then
             git fetch -q --depth 1 origin voices
-            git --work-tree=shell/voices checkout FETCH_HEAD -- .
+            # the packs sit under shell/voices on that branch
+            git checkout FETCH_HEAD -- shell/voices
             echo "$(find shell/voices -name '*.kv' | wc -l) voice packs"
           else
             echo "::warning::no voices branch yet; this build uses the online voice only"
@@ -60,7 +61,8 @@ jobs:
         run: |
           if git ls-remote --exit-code origin refs/heads/voices >/dev/null; then
             git fetch -q --depth 1 origin voices
-            git --work-tree=shell/voices checkout FETCH_HEAD -- .
+            # the packs sit under shell/voices on that branch
+            git checkout FETCH_HEAD -- shell/voices
             echo "$(find shell/voices -name '*.kv' | wc -l) voice packs"
           else
             echo "::warning::no voices branch yet; this build uses the online voice only"
