@@ -1,0 +1,392 @@
+@ k3-59 K3.7.3 Countryside text
+# 할아버지의 논 | Grandpa's Rice Field | El arrozal del abuelo | O arrozal do vovô
+? Why was Grandpa worried? | ¿Por qué estaba preocupado el abuelo? | Por que o avô estava preocupado?
+- There was a drought | Había sequía | Havia seca
+- His tractor broke | Se le rompió el tractor | O trator quebrou
+- He was ill | Estaba enfermo | Ele estava doente
+? What did Jiu do to help? | ¿Qué hizo Jiu para ayudar? | O que a Jiu fez para ajudar?
+- She looked up information on a screen | Buscó información en una pantalla | Pesquisou informações na tela
+- She sold the field | Vendió el campo | Vendeu o campo
+- She called the police | Llamó a la policía | Ligou para a polícia
+g 0 1 neunde
+g 1 2 myeon
+g 3 1 geot-gatda
+p m-weather-sunny
+월말|에 @지우|는 시골|에 계신=계시다:desc 할아버지 댁|에 갔어요=가다:pp. | At the end of the month, Jiu went to her grandfather's house in the countryside. | A finales de mes, Jiu fue a casa de su abuelo en el campo. | No fim do mês, a Jiu foi à casa do avô no interior.
+올해|는 비|가 거의 안 와서=오다:aseo 가뭄|이 심했는데=심하다:neunde 할아버지|는 논|을 걱정하셨어요=걱정하다:honp. | It had hardly rained this year and the drought was bad, so Grandpa was worried about his rice field. | Este año casi no había llovido y la sequía era grave, así que el abuelo estaba preocupado por su arrozal. | Este ano quase não tinha chovido e a seca estava forte, então o avô estava preocupado com o arrozal.
+"지금|이 벼|가 물|을 제일 많이 먹는=먹다:desc 시기|야=이다:cas." | "This is the time when the rice needs the most water." | "Ahora es cuando el arroz necesita más agua." | "Agora é a época em que o arroz mais precisa de água."
+p laptop
+@지우|는 노트북 화면|으로 날씨 정보|를 찾아봤어요=찾아보다:pp. | Jiu looked up the weather on her laptop screen. | Jiu buscó el tiempo en la pantalla del portátil. | A Jiu procurou a previsão do tempo na tela do notebook.
+"다음 주|에 비|가 온대요=오다:quote. 그리고 마을|에서 물|을 나눠=나누다:aux 준대요=주다:quote." | "They say it'll rain next week. And the village is going to share out water." | "Dicen que lloverá la semana que viene. Y que el pueblo va a repartir agua." | "Dizem que vai chover semana que vem. E que a vila vai distribuir água."
+"그 자료|를 참고하면=참고하다:if 언제 물|을 줘야=주다:must 할지=하다:whether 알=알다:fut 수 있어요=있다:pol." | "If we go by that information, we can tell when to water." | "Con esa información sabremos cuándo hay que regar." | "Com essa informação dá para saber quando regar."
+p m-calendar-check
+할아버지|하고 @지우|는 함께 물 주는=주다:desc 계획|을 세웠어요=세우다:pp. | Grandpa and Jiu made a watering plan together. | El abuelo y Jiu hicieron juntos un plan de riego. | O avô e a Jiu fizeram juntos um plano de rega.
+새벽|마다 둘|이 논|에 나가서=나가다:aseo 물길|을 열었어요=열다:pp. | Every dawn, the two of them went out to the field and opened the water channels. | Cada madrugada, los dos salían al arrozal a abrir los canales. | Toda madrugada, os dois iam ao arrozal abrir os canais de água.
+그리고 일주일 후, 드디어 비|가 내렸어요=내리다:pp. | And a week later, the rain finally came. | Y una semana después, por fin llovió. | E uma semana depois, finalmente choveu.
+p m-weather-cloudy
+"올해|도 쌀|을 먹을=먹다:fut 수 있을=있다:fut 것 같구나=같다:I_see." 할아버지|가 웃으셨어요=웃다:honp. | "Looks like we'll have rice this year too," Grandpa said with a smile. | "Parece que este año también tendremos arroz", dijo el abuelo sonriendo. | "Parece que este ano também vamos ter arroz", disse o avô sorrindo.
+"연말|에 햅쌀|을 보내=보내다:aux 줄게=주다:will. 친구|들|하고 나눠=나누다:aux 먹어라=먹다:cas." | "At the end of the year, I'll send you new rice. Share it with your friends." | "A final de año te mando arroz nuevo. Compártelo con tus amigos." | "No fim do ano eu te mando arroz novo. Divida com seus amigos."
+@지우|는 할아버지|의 손|을 꼭 잡았어요=잡다:pp. | Jiu held her grandfather's hand tight. | Jiu le apretó fuerte la mano a su abuelo. | A Jiu segurou forte a mão do avô.
+
+@ k3-60 K3.7.4 Nature text
+# 일출을 보러 | Off to See the Sunrise | A ver el amanecer | Indo ver o nascer do sol
+? Why did Sujin extend the library book? | ¿Por qué amplió Sujin el préstamo del libro? | Por que a Sujin renovou o livro da biblioteca?
+- She hadn't finished it | No lo había terminado | Ela não tinha terminado
+- She lost it | Lo perdió | Ela perdeu
+- It was broken | Estaba roto | Estava estragado
+? Where did they see the sunset? | ¿Dónde vieron la puesta de sol? | Onde elas viram o pôr do sol?
+- At a valley stream | En un arroyo de montaña | Num riacho
+- On a rooftop | En una azotea | Num terraço
+- At the airport | En el aeropuerto | No aeroporto
+g 0 0 neunde
+g 1 1 myeonseo
+g 2 2 jamaja
+p books
+@수진|은 도서관|에서 빌린=빌리다:descp 등산 책|을 읽고=읽다:go 있었는데=있다:neunde 반납 기한|이 내일|이었어요=이다:pp. | Sujin was reading a hiking book from the library, and it was due back tomorrow. | Sujin estaba leyendo un libro de senderismo de la biblioteca, y tenía que devolverlo mañana. | A Sujin estava lendo um livro de trilhas da biblioteca, e o prazo de devolução era amanhã.
+아직 반|도 못 읽어서=읽다:aseo 앱|으로 기한|을 일주일 연장했어요=연장하다:pp. | She hadn't read even half of it, so she extended the loan by a week on the app. | Aún no había leído ni la mitad, así que amplió el plazo una semana con la aplicación. | Ela ainda não tinha lido nem a metade, então renovou o prazo por uma semana no aplicativo.
+책|에|는 산 위|에서 보는=보다:desc 일출 사진|이 있었어요=있다:pp. 정말 멋있었어요=멋있다:pp. | The book had a photo of the sunrise seen from a mountaintop. It was stunning. | En el libro había una foto del amanecer desde la cima de una montaña. Era impresionante. | No livro havia uma foto do nascer do sol visto do alto de uma montanha. Era lindo.
+p m-terrain
+@수진|은 @하나|하고 같이 일출|을 보러=보다:inorder 가기로=가다:giro 했어요=하다:pp. | Sujin decided to go and see the sunrise with Hana. | Sujin decidió ir a ver el amanecer con Hana. | A Sujin decidiu ir ver o nascer do sol com a Hana.
+두 사람|은 새벽 네 시|에 손전등|을 켜고=켜다:go 산|을 오르면서=오르다:myeonseo 이야기했어요=이야기하다:pp. | At four in the morning, they switched on their torches and chatted as they climbed. | A las cuatro de la madrugada encendieron las linternas y subieron charlando. | Às quatro da madrugada, elas acenderam as lanternas e subiram conversando.
+그런데 뉴스|에서 다른=다르다:desc 지역|에|는 홍수|가 났다고=나다:quote 했어요=하다:pp. 다행히 여기|는 맑았어요=맑다:pp. | The news said there had been floods in another region. Luckily, the sky here was clear. | Las noticias decían que había inundaciones en otra región. Por suerte, allí estaba despejado. | O noticiário disse que tinha havido enchente em outra região. Por sorte, ali o céu estava limpo.
+p sun-horizon
+정상|에 도착하자마자=도착하다:jamaja 해|가 떠올랐어요=떠오르다:pp. | The moment they reached the top, the sun came up. | Nada más llegar a la cima, salió el sol. | Assim que chegaram ao topo, o sol nasceu.
+하늘|이 빨갛게=빨갛다:ge 물들었어요=물들다:pp. 두 사람|은 아무 말|도 못 했어요=하다:pp. | The sky turned red. Neither of them could say a word. | El cielo se tiñó de rojo. Ninguna de las dos pudo decir nada. | O céu ficou vermelho. Nenhuma das duas conseguiu dizer nada.
+"사진|보다 훨씬 예쁘다=예쁘다:plain." @하나|가 작게=작다:ge 말했어요=말하다:pp. | "It's so much prettier than the photo," Hana said quietly. | "Es mucho más bonito que en la foto", dijo Hana en voz baja. | "É muito mais bonito do que na foto", disse a Hana baixinho.
+p m-waves
+내려오는=내려오다:desc 길|에|는 계곡|에서 발|을 담그고=담그다:go 쉬었어요=쉬다:pp. | On the way down, they rested with their feet in a valley stream. | De bajada, descansaron con los pies metidos en un arroyo. | Na descida, elas descansaram com os pés num riacho.
+저녁|에|는 바닷가|에 가서=가다:aseo 노을|까지 봤어요=보다:pp. | In the evening, they went to the beach and even watched the sunset. | Por la tarde fueron a la playa y hasta vieron la puesta de sol. | À tarde, elas foram à praia e ainda viram o pôr do sol.
+"하루|에 일출|하고 노을|을 다 봤네=보다:neyo!" | "We saw the sunrise and the sunset in one day!" | "¡Hemos visto el amanecer y el atardecer en un solo día!" | "A gente viu o nascer e o pôr do sol no mesmo dia!"
+
+@ k3-61 K3.7.5 Volunteering text
+# 야생 동물 구조 센터 | The Wildlife Rescue Centre | El centro de rescate de fauna | O centro de resgate de animais
+? What was wrong with the owl? | ¿Qué le pasaba al búho? | O que a coruja tinha?
+- It had hurt its wing | Se había hecho daño en el ala | Tinha machucado a asa
+- It was too fat | Estaba demasiado gordo | Estava gorda demais
+- It couldn't see | No veía | Não enxergava
+? What feedback did Suah get? | ¿Qué le dijeron a Suah? | Que retorno a Suah recebeu?
+- She writes things down carefully | Que lo apunta todo con cuidado | Que ela anota tudo com cuidado
+- She talks too much | Que habla demasiado | Que ela fala demais
+- She is always late | Que siempre llega tarde | Que ela sempre se atrasa
+g 0 2 ryeogo
+g 2 1 n-ji
+g 3 0 a-boda
+p m-leaf
+방학 동안 @수아|는 야생 동물 구조 센터|에서 봉사했어요=봉사하다:pp. | During the holidays, Suah volunteered at a wildlife rescue centre. | Durante las vacaciones, Suah hizo voluntariado en un centro de rescate de fauna salvaje. | Nas férias, a Suah fez trabalho voluntário num centro de resgate de animais silvestres.
+센터|에|는 다친=다치다:descp 새|하고 너구리|가 많았어요=많다:pp. | The centre had lots of injured birds and raccoon dogs. | En el centro había muchos pájaros y mapaches heridos. | O centro tinha muitas aves e guaxinins feridos.
+첫날 수의사 선생님|이 전체 일정|을 알려=알리다:aux 주려고=주다:ryeogo 모두|를 불렀어요=부르다:pp. | On the first day, the vet called everyone together to go through the whole schedule. | El primer día, el veterinario reunió a todos para explicarles el horario completo. | No primeiro dia, a veterinária chamou todo mundo para explicar a programação inteira.
+p m-doctor
+그날 날개|를 다친=다치다:descp 부엉이|가 들어왔어요=들어오다:pp. | That day, an owl with an injured wing was brought in. | Ese día llegó un búho con un ala herida. | Naquele dia chegou uma coruja com a asa machucada.
+"먼저 어떤 증상|이 있는지=있다:whether 잘 봐야=보다:must 해요=하다:pol." | "First, we have to look carefully at what symptoms it has." | "Primero hay que observar bien qué síntomas tiene." | "Primeiro precisamos observar bem quais sintomas ela tem."
+수의사 선생님|은 약|을 처방하고=처방하다:go @수아|에게 먹이는=먹이다:desc 방법|을 가르쳐=가르치다:aux 주셨어요=주시다:pp. | The vet prescribed some medicine and showed Suah how to give it. | El veterinario le recetó un medicamento y le enseñó a Suah cómo dárselo. | A veterinária receitou um remédio e ensinou a Suah a dar para a coruja.
+p note-pencil
+@수아|는 처방|대로 매일 약|을 주고=주다:go 노트|에 기록했어요=기록하다:pp. | Suah gave the medicine every day as prescribed and wrote it in a notebook. | Suah le dio la medicina cada día según la receta y lo apuntaba en una libreta. | A Suah dava o remédio todo dia conforme a receita e anotava num caderno.
+주말|에 선생님|이 피드백|을 주셨어요=주시다:pp. "기록|을 꼼꼼하게=꼼꼼하다:ge 잘 하네요=하다:neyo." | At the weekend, the vet gave her feedback. "You keep very careful records." | El fin de semana, el veterinario le dio su opinión: "Apuntas las cosas con mucho cuidado." | No fim de semana, a veterinária deu um retorno: "Você anota tudo com muito cuidado."
+"앞으로|는 다른=다르다:desc 동물|도 맡아=맡다:aux 줄래요=주다:want_to?" | "From now on, would you look after some other animals too?" | "A partir de ahora, ¿te encargas también de otros animales?" | "De agora em diante, você cuida de outros animais também?"
+p m-hand-heart
+한 달 후, 부엉이|는 다시 날 수 있게=있다:ge 됐어요=되다:pp. | A month later, the owl could fly again. | Un mes después, el búho ya podía volar otra vez. | Um mês depois, a coruja conseguia voar de novo.
+모두 숲|에 가서=가다:aseo 부엉이|를 날려=날리다:aux 보냈어요=보내다:pp. | They all went to the forest and let the owl fly free. | Todos fueron al bosque y soltaron al búho. | Todos foram à floresta e soltaram a coruja.
+@수아|는 하늘|을 보면서=보다:myeonseo 수의사|가 되고=되다:go 싶다고=싶다:quote 생각했어요=생각하다:pp. | Looking up at the sky, Suah thought she'd like to become a vet. | Mirando al cielo, Suah pensó que quería ser veterinaria. | Olhando para o céu, a Suah pensou que queria ser veterinária.
+
+@ k3-62 K3.8.0 Phone calls text
+# 엄마의 가게 | Mum's Shop | La tienda de mamá | A loja da mamãe
+? What kind of work does Minsu's mum do? | ¿A qué se dedica la madre de Minsu? | Com que a mãe do Minsu trabalha?
+- She runs her own bakery | Tiene su propia panadería | Tem a própria padaria
+- She is a teacher | Es profesora | É professora
+- She works at a bank | Trabaja en un banco | Trabalha num banco
+? Why did Minsu call the bank? | ¿Por qué llamó Minsu al banco? | Por que o Minsu ligou para o banco?
+- To ask about a loan | Para preguntar por un préstamo | Para perguntar sobre um empréstimo
+- To close an account | Para cerrar una cuenta | Para fechar uma conta
+- To complain | Para quejarse | Para reclamar
+g 0 1 ji-anta
+g 1 2 aya
+g 3 1 geot-gatda
+p storefront
+@민수|의 엄마|는 자영업|을 하세요=하다:hon. 작은=작다:desc 빵집|을 운영하세요=운영하다:hon. | Minsu's mum is self-employed. She runs a small bakery. | La madre de Minsu trabaja por su cuenta. Tiene una pequeña panadería. | A mãe do Minsu trabalha por conta própria. Ela tem uma padaria pequena.
+요즘|은 손님|이 많아서=많다:aseo 가게|를 넓히고=넓히다:go 싶어=싶다:aux 하세요=하다:hon. | These days she has lots of customers, so she wants to expand the shop. | Últimamente tiene muchos clientes, así que quiere ampliar la tienda. | Ultimamente ela tem muitos clientes, então quer aumentar a loja.
+그런데 엄마|는 바빠서=바쁘다:aseo 은행|에 전화할=전화하다:fut 시간|이 없었어요=없다:pp. | But she was so busy that she had no time to call the bank. | Pero estaba tan ocupada que no tenía tiempo de llamar al banco. | Mas ela estava tão ocupada que não tinha tempo de ligar para o banco.
+p phone-call
+그래서 @민수|가 대신 은행|에 전화했어요=전화하다:pp. | So Minsu called the bank for her. | Así que Minsu llamó al banco en su lugar. | Então o Minsu ligou para o banco no lugar dela.
+"실례지만 대출 담당자|하고 통화할=통화하다:fut 수 있을까요=있다:I_wonder?" | "Excuse me, but could I speak to the person in charge of loans?" | "Disculpe, ¿podría hablar con la persona encargada de los préstamos?" | "Com licença, eu poderia falar com o responsável pelos empréstimos?"
+"네, 잠시만요. 담당자|에게 연결해=연결하다:aux 드릴게요=드리다:will." | "Yes, one moment. I'll put you through to the person in charge." | "Sí, un momento. Le paso con el encargado." | "Sim, um momento. Vou transferir para o responsável."
+p m-account-tie
+담당자|는 친절하게=친절하다:ge 설명했지만=설명하다:pjiman 서류|가 많이 필요했어요=필요하다:pp. | The person in charge explained kindly, but they needed a lot of paperwork. | El encargado se lo explicó con amabilidad, pero hacían falta muchos papeles. | O responsável explicou com gentileza, mas precisava de muita papelada.
+"자세한=자세하다:desc 건 저희 부장님|하고 직접 만나서=만나다:aseo 이야기하시면=이야기하다:if 좋겠어요=좋다:will_surely." | "For the details, it would be best to meet our department head in person." | "Para los detalles, lo mejor sería que hablara en persona con nuestro director." | "Para os detalhes, o ideal seria conversar pessoalmente com o nosso gerente."
+@민수|는 통화 내용|을 메모해서=메모하다:aseo 엄마|께 드렸어요=드리다:pp. | Minsu wrote down what was said on the call and gave it to his mum. | Minsu apuntó lo que le dijeron y se lo dio a su madre. | O Minsu anotou o que foi dito na ligação e entregou para a mãe.
+p m-hand-heart
+"우리 아들|이 다 컸네=크다:neyo." 엄마|가 웃으셨어요=웃다:honp. | "My son's all grown up," his mum said, smiling. | "Mi hijo ya es mayor", dijo su madre sonriendo. | "Meu filho cresceu", disse a mãe sorrindo.
+다음 주|에 엄마|는 부장님|을 만나러=만나다:inorder 은행|에 가셨어요=가다:honp. | The next week, his mum went to the bank to meet the department head. | La semana siguiente, su madre fue al banco a ver al director. | Na semana seguinte, a mãe foi ao banco encontrar o gerente.
+@민수|는 엄마|가 가게|를 넓힐=넓히다:fut 수 있을=있다:fut 것 같아서=같다:aseo 기뻤어요=기쁘다:pp. | Minsu was happy because it looked like his mum would be able to expand the shop. | Minsu estaba contento porque parecía que su madre podría ampliar la tienda. | O Minsu ficou feliz porque parecia que a mãe ia conseguir aumentar a loja.
+
+@ k3-63 K3.8.2 Old friends text
+# 소꿉친구 | A Childhood Friend | Un amigo de la infancia | Um amigo de infância
+? Why was Minho so tired? | ¿Por qué estaba Minho tan cansado? | Por que o Minho estava tão cansado?
+- His schedule was packed | Tenía la agenda muy apretada | A agenda dele estava lotada
+- He was moving house | Se estaba mudando | Ele estava se mudando
+- He had a new baby | Acababa de tener un bebé | Ele tinha um bebê novo
+? Who did Minho meet at the eye clinic? | ¿A quién se encontró Minho en el oculista? | Quem o Minho encontrou no oftalmologista?
+- His childhood friend | A su amigo de la infancia | O amigo de infância
+- His boss | A su jefe | O chefe
+- His sister | A su hermana | A irmã
+g 0 2 neunde
+g 2 0 jamaja
+g 3 2 lkkayo
+p m-calendar-clock
+요즘 @민호|는 일정|이 너무 빡빡해요=빡빡하다:pol. | These days, Minho's schedule is really packed. | Últimamente Minho tiene la agenda muy apretada. | Ultimamente a agenda do Minho está muito apertada.
+부하 직원|이 두 명|이나 그만둬서=그만두다:aseo 일|이 두 배|가 됐거든요=되다:geodeunyo. | Two of his staff quit, so his work doubled, you see. | Es que dos de sus subordinados lo dejaron y su trabajo se duplicó. | É que dois funcionários dele pediram demissão e o trabalho dobrou.
+하루 종일 컴퓨터|를 보는데=보다:neunde 요즘 눈|이 자꾸 아파요=아프다:pol. | He looks at a computer all day, and lately his eyes keep hurting. | Se pasa el día delante del ordenador, y últimamente le duelen mucho los ojos. | Ele passa o dia no computador, e ultimamente os olhos vivem doendo.
+p m-hospital
+주말|에 @민호|는 안과|에 가서=가다:aseo 시력 검사|를 받았어요=받다:pp. | At the weekend, Minho went to the eye clinic for a sight test. | El fin de semana, Minho fue al oculista a graduarse la vista. | No fim de semana, o Minho foi ao oftalmologista fazer exame de vista.
+"시력|이 많이 떨어졌네요=떨어지다:neyo. 좀 쉬어야=쉬다:must 해요=하다:pol." | "Your eyesight has got a lot worse. You need to rest a bit." | "Ha perdido bastante vista. Tiene que descansar un poco." | "Sua visão piorou bastante. Precisa descansar um pouco."
+결제|를 하려고=하다:ryeogo 기다리는데=기다리다:neunde 누군가 @민호|의 이름|을 불렀어요=부르다:pp. | While he was waiting to pay, someone called his name. | Mientras esperaba para pagar, alguien dijo su nombre. | Enquanto esperava para pagar, alguém chamou o nome dele.
+p m-human-male-male
+"@민호|야=이다:cas! 나 기억나=기억나다:cas?" 어릴=어리다:fut 때 소꿉친구 @준이|였어요=이다:pp. | "Minho! Do you remember me?" It was Juni, his childhood friend. | "¡Minho! ¿Te acuerdas de mí?" Era Juni, su amigo de la infancia. | "Minho! Lembra de mim?" Era o Juni, o amigo de infância.
+@민호|는 친구|를 보자마자=보다:jamaja 크게 웃었어요=웃다:pp. | The moment he saw his friend, Minho burst out laughing. | En cuanto vio a su amigo, Minho se echó a reír. | Assim que viu o amigo, o Minho caiu na risada.
+두 사람|은 근처 카페|에서 몇 시간|이나 이야기했어요=이야기하다:pp. | The two of them talked for hours at a nearby café. | Los dos estuvieron horas hablando en un café cercano. | Os dois ficaram horas conversando num café ali perto.
+p m-coffee
+"너무 무리하지=무리하다:ji 마=말다:cas. 몸|이 먼저|야=이다:cas." | "Don't push yourself too hard. Your health comes first." | "No te pases. Lo primero es la salud." | "Não exagera. A saúde vem primeiro."
+친구|의 말|을 듣고=듣다:go @민호|는 이번 주|에|는 일찍 퇴근하기로=퇴근하다:giro 했어요=하다:pp. | After hearing his friend, Minho decided to leave work early this week. | Tras escuchar a su amigo, Minho decidió salir pronto del trabajo esa semana. | Depois de ouvir o amigo, o Minho decidiu sair cedo do trabalho naquela semana.
+푹 쉬고=쉬다:go 나니까=나다:once_done 눈|도 몸|도 금방 회복했어요=회복하다:pp. | After a good rest, his eyes and body soon recovered. | Después de descansar bien, los ojos y el cuerpo se recuperaron pronto. | Depois de descansar bem, os olhos e o corpo logo se recuperaram.
+
+@ k3-64 K3.8.3 Family text
+# 두 가족 | Two Families | Dos familias | Duas famílias
+? Why was Hana nervous? | ¿Por qué estaba nerviosa Hana? | Por que a Hana estava nervosa?
+- She was meeting her parents-in-law | Iba a conocer a sus suegros | Ia conhecer os sogros
+- She had an exam | Tenía un examen | Tinha uma prova
+- She was moving abroad | Se iba a vivir al extranjero | Ia se mudar para o exterior
+? Who helped them plan the wedding? | ¿Quién les ayudó a planear la boda? | Quem ajudou a planejar o casamento?
+- A neighbour who is a wedding expert | Una vecina experta en bodas | Uma vizinha especialista em casamentos
+- A famous singer | Un cantante famoso | Um cantor famoso
+- Their teacher | Su profesor | O professor deles
+g 0 1 geodeunyo
+g 2 2 myeonseo
+g 3 0 ge-doeda
+p m-heart
+@하나|는 다음 달|에 @마크|하고 결혼해요=결혼하다:pol. | Hana is getting married to Mark next month. | Hana se casa con Mark el mes que viene. | A Hana vai se casar com o Mark no mês que vem.
+오늘|은 처음|으로 시부모님|을 만나는=만나다:desc 날|이라서=이다:aseo 많이 긴장했어요=긴장하다:pp. | Today was the first time she'd meet her parents-in-law, so she was really nervous. | Hoy iba a conocer a sus suegros por primera vez, así que estaba muy nerviosa. | Hoje era a primeira vez que ela ia conhecer os sogros, então estava muito nervosa.
+@마크|의 부모님|은 영국|에서 오셨어요=오다:honp. 한국|은 처음|이셨어요=이다:honp. | Mark's parents had come from the UK. It was their first time in Korea. | Los padres de Mark habían venido del Reino Unido. Era su primera vez en Corea. | Os pais do Mark tinham vindo do Reino Unido. Era a primeira vez deles na Coreia.
+p m-account-group
+식사 자리|에|는 @하나|의 아빠|도 오셨어요=오다:honp. @마크|에게|는 장인어른|이에요=이다:pol. | Hana's dad came to the meal too. To Mark, he's his father-in-law. | Al almuerzo vino también el padre de Hana. Para Mark, es su suegro. | O pai da Hana também foi ao almoço. Para o Mark, ele é o sogro.
+장인어른|은 영어|를 못 하시지만=하다:hon_jiman 계속 웃으면서=웃다:while 고개|를 끄덕이셨어요=끄덕이다:honp. | Her dad can't speak English, but he kept smiling and nodding. | El suegro no habla inglés, pero no dejaba de sonreír y asentir. | O sogro não fala inglês, mas não parava de sorrir e concordar com a cabeça.
+@하나|가 통역|을 하면서=하다:myeonseo 두 가족|은 금방 친해졌어요=친해지다:pp. | With Hana interpreting, the two families quickly got close. | Con Hana de intérprete, las dos familias enseguida se hicieron amigas. | Com a Hana traduzindo, as duas famílias logo ficaram próximas.
+p m-human-female
+결혼 준비|는 생각|보다 복잡했어요=복잡하다:pp. | Preparing for the wedding was more complicated than they'd thought. | Preparar la boda fue más complicado de lo que pensaban. | Preparar o casamento foi mais complicado do que eles imaginavam.
+다행히 옆집|에 결혼식 전문가|가 살았어요=살다:pp. 이웃사촌|이나 다름없는=다름없다:desc 분|이에요=이다:pol. | Luckily, a wedding expert lived next door. She's practically family. | Por suerte, al lado vivía una experta en bodas. Es casi como de la familia. | Por sorte, uma especialista em casamentos morava ao lado. Ela é quase da família.
+그분|은 장소|부터 음식|까지 하나하나 알려=알리다:aux 주시면서=주시다:myeonseo 도와주셨어요=도와주다:honp. | She helped them with everything from the venue to the food, explaining each thing. | Les ayudó con todo, desde el sitio hasta la comida, explicándoselo todo punto por punto. | Ela ajudou com tudo, do lugar à comida, explicando cada coisa.
+p m-party-popper
+결혼식 날, 성인|이 된=되다:descp 후 처음|으로 @하나|는 아빠|가 우는=울다:desc 것|을 봤어요=보다:pp. | On the wedding day, for the first time since she'd become an adult, Hana saw her dad cry. | El día de la boda, por primera vez desde que era adulta, Hana vio llorar a su padre. | No dia do casamento, pela primeira vez desde que virou adulta, a Hana viu o pai chorar.
+구청장님|도 축하|하러=하다:inorder 오셨어요=오다:honp. "외국인 시민|도 우리 동네 가족|이에요=이다:pol." | The head of the district office came to congratulate them too. "Foreign residents are part of our neighbourhood family too." | El alcalde del distrito también vino a felicitarlos: "Los vecinos extranjeros también son de la familia del barrio." | O administrador do bairro também veio dar os parabéns: "Os moradores estrangeiros também são da família do bairro."
+그렇게 두 가족|은 한 가족|이 됐어요=되다:pp. | And so the two families became one. | Y así las dos familias se convirtieron en una. | E assim as duas famílias viraram uma só.
+
+@ k3-65 K3.8.4 Career text
+# 승진 이야기 | The Promotion | El ascenso | A promoção
+? What did Jiu become? | ¿Qué llegó a ser Jiu? | O que a Jiu virou?
+- A section manager | Jefa de sección | Gerente de seção
+- A team member | Miembro del equipo | Membro da equipe
+- The company president | Presidenta de la empresa | Presidente da empresa
+? What did Jiu negotiate for? | ¿Qué negoció Jiu? | O que a Jiu negociou?
+- A higher salary | Un sueldo más alto | Um salário maior
+- A longer holiday | Más vacaciones | Férias mais longas
+- A new office | Un despacho nuevo | Uma sala nova
+g 0 1 ge-doeda
+g 2 0 jiman
+g 3 1 myeon
+p m-trophy
+올해 @지우|는 드디어 승진|을 했어요=하다:pp. | This year, Jiu finally got a promotion. | Este año, a Jiu por fin la ascendieron. | Este ano, a Jiu finalmente foi promovida.
+여러 프로젝트|에서 실력|을 보여서=보이다:aseo 과장|이 되게=되다:ge 됐어요=되다:pp. | She'd shown her skill on several projects, so she ended up becoming a section manager. | Había demostrado su valía en varios proyectos, así que acabó siendo jefa de sección. | Ela tinha mostrado competência em vários projetos, então acabou virando gerente de seção.
+팀원|들|이 꽃|하고 케이크|를 준비해서=준비하다:aseo 축하해=축하하다:aux 줬어요=주다:pp. | Her team prepared flowers and a cake to congratulate her. | Su equipo le preparó flores y una tarta para felicitarla. | A equipe preparou flores e um bolo para dar os parabéns.
+p m-account-tie
+그런데 회사|가 제안한=제안하다:descp 연봉|은 생각|보다 낮았어요=낮다:pp. | But the salary the company offered was lower than she'd expected. | Pero el sueldo que le ofreció la empresa era más bajo de lo que esperaba. | Mas o salário que a empresa ofereceu era mais baixo do que ela esperava.
+@지우|는 연봉 협상|을 준비했어요=준비하다:pp. 다른=다르다:desc 회사 과장|들|의 연봉|도 알아봤어요=알아보다:pp. | Jiu prepared for a salary negotiation. She looked into what managers at other companies earned too. | Jiu se preparó para negociar el sueldo. También averiguó lo que cobraban los jefes de sección de otras empresas. | A Jiu se preparou para negociar o salário. Também pesquisou quanto ganhavam gerentes de outras empresas.
+그리고 지난 일 년 동안 늘린=늘리다:descp 매출|을 숫자|로 정리했어요=정리하다:pp. | And she summarised in figures the sales she'd increased over the past year. | Y resumió en cifras las ventas que había aumentado durante el último año. | E resumiu em números as vendas que ela tinha aumentado no último ano.
+p chart-line-up
+협상 자리|에서 @지우|는 떨렸지만=떨리다:pjiman 차분하게=차분하다:ge 말했어요=말하다:pp. | At the negotiation, Jiu was nervous but spoke calmly. | En la negociación, Jiu estaba nerviosa, pero habló con calma. | Na negociação, a Jiu estava nervosa, mas falou com calma.
+"제|가 만든=만들다:descp 결과|를 보시면=보다:if 이해하실=이해하다:fut 거|예요=이다:pol." | "If you look at the results I've produced, I think you'll understand." | "Si miran los resultados que he conseguido, creo que lo entenderán." | "Se vocês olharem os resultados que eu consegui, acho que vão entender."
+부장님|은 자료|를 한참 보시고=보다:go 고개|를 끄덕이셨어요=끄덕이다:honp. | The department head studied the figures for a long while and nodded. | El director estudió los datos un buen rato y asintió. | O diretor olhou os dados por um bom tempo e concordou com a cabeça.
+p m-cash-multiple
+결국 회사|는 연봉|을 조금 더 올려=올리다:aux 주기로=주다:giro 했어요=하다:pp. | In the end, the company agreed to raise her salary a bit more. | Al final la empresa aceptó subirle un poco más el sueldo. | No fim, a empresa aceitou aumentar o salário um pouco mais.
+"준비|를 잘 하면=하다:if 협상|도 무섭지=무섭다:ji 않네=않다:neyo." | "If you prepare well, even negotiating isn't scary." | "Si te preparas bien, hasta negociar da menos miedo." | "Se você se prepara bem, até negociar deixa de dar medo."
+그날 저녁, @지우|는 가족|하고 맛있는=맛있다:desc 저녁|을 먹었어요=먹다:pp. | That evening, Jiu had a delicious dinner with her family. | Esa noche, Jiu cenó algo rico con su familia. | Naquela noite, a Jiu jantou uma comida gostosa com a família.
+
+@ k3-66 K3.9.0 University text
+# 첫 발제 | The First Seminar Presentation | La primera exposición | O primeiro seminário
+? What was Suah's presentation about? | ¿De qué trataba la exposición de Suah? | Sobre o que era a apresentação da Suah?
+- How people read news | Cómo lee la gente las noticias | Como as pessoas leem notícias
+- Korean food | La comida coreana | Comida coreana
+- Football | El fútbol | Futebol
+? What did the professor say? | ¿Qué dijo el profesor? | O que o professor disse?
+- The data was clear and easy to follow | Que los datos eran claros y fáciles de seguir | Que os dados eram claros e fáceis de entender
+- It was too short | Que era demasiado corta | Que estava curta demais
+- She should start again | Que tenía que empezar de nuevo | Que ela devia recomeçar
+g 0 2 neunde
+g 1 1 n-ji
+g 3 1 a-boda
+p m-school
+대학교|에 들어간=들어가다:descp 후 @수아|는 처음|으로 발제|를 맡았어요=맡다:pp. | After starting university, Suah was given a seminar presentation for the first time. | Tras entrar en la universidad, a Suah le tocó por primera vez hacer una exposición en un seminario. | Depois de entrar na faculdade, a Suah ficou pela primeira vez responsável por um seminário.
+주제|는 "사람|들|이 뉴스|를 읽는=읽다:desc 방식|이 어떻게 바뀌었나=바뀌다:question" 였어요=이다:pp. | The topic was "How the way people read news has changed". | El tema era "Cómo ha cambiado la forma en que la gente lee las noticias". | O tema era "Como mudou a forma de as pessoas lerem notícias".
+수업|은 다음 주|였는데=이다:neunde 아직 아무것|도 준비|를 못 했어요=하다:pp. | The class was next week, but she hadn't prepared anything yet. | La clase era la semana siguiente, pero aún no había preparado nada. | A aula era na semana seguinte, mas ela ainda não tinha preparado nada.
+p books
+@수아|는 도서관|에서 수십 권|의 책|하고 자료|를 찾았어요=찾다:pp. | Suah found dozens of books and documents at the library. | Suah encontró decenas de libros y documentos en la biblioteca. | A Suah encontrou dezenas de livros e materiais na biblioteca.
+십 년 전|하고 비교하면=비교하다:if 휴대폰|으로 뉴스|를 보는=보다:desc 사람|이 두 배|가 넘었어요=넘다:pp. | Compared with ten years ago, more than twice as many people read the news on their phones. | Comparado con hace diez años, el número de personas que leían las noticias en el móvil se había más que duplicado. | Comparado com dez anos atrás, o número de pessoas que liam notícias no celular tinha mais que dobrado.
+하루|에 수백 개|의 뉴스|를 보는=보다:desc 사람|도 있었어요=있다:pp. | Some people looked at hundreds of news stories a day. | Había gente que veía cientos de noticias al día. | Havia gente que via centenas de notícias por dia.
+p chalkboard-teacher
+발제 날, @수아|는 그래프|를 보여=보이다:aux 주면서=주다:myeonseo 설명했어요=설명하다:pp. | On the day, Suah gave her explanation while showing graphs. | El día de la exposición, Suah lo explicó mostrando gráficos. | No dia do seminário, a Suah explicou mostrando gráficos.
+처음|에|는 목소리|가 떨렸지만=떨리다:pjiman 점점 자신감|이 생겼어요=생기다:pp. | At first her voice shook, but she gradually gained confidence. | Al principio le temblaba la voz, pero poco a poco cogió confianza. | No começo a voz tremia, mas aos poucos ela ganhou confiança.
+친구|들|도 질문|을 많이 하면서=하다:myeonseo 관심|을 보였어요=보이다:pp. | Her classmates showed interest too, asking lots of questions. | Sus compañeros también mostraron interés y le hicieron muchas preguntas. | Os colegas também mostraram interesse e fizeram muitas perguntas.
+p m-thumb-up
+교수님|이 말씀하셨어요=말씀하다:honp. "자료|가 분명해서=분명하다:aseo 이해하기=이해하다:noun 쉬웠어요=쉽다:pp." | The professor said, "Your data was clear, so it was easy to follow." | El profesor dijo: "Los datos eran claros y se entendía muy bien." | O professor disse: "Os dados estavam claros, então foi fácil de entender."
+@수아|는 수업|이 끝나고=끝나다:go 혼자 조용히 웃었어요=웃다:pp. | After class, Suah smiled quietly to herself. | Al acabar la clase, Suah sonrió en silencio. | Depois da aula, a Suah sorriu sozinha em silêncio.
+"다음 발제|는 더 잘할=잘하다:fut 수 있을=있다:fut 거|야=이다:cas." | "I'll be able to do even better at the next one." | "La próxima exposición me saldrá aún mejor." | "No próximo seminário eu vou me sair ainda melhor."
+
+@ k3-67 K3.9.1 Research text
+# 연구 결과 | The Research Results | Los resultados de la investigación | Os resultados da pesquisa
+? What was Minsu's research about? | ¿Sobre qué era la investigación de Minsu? | Sobre o que era a pesquisa do Minsu?
+- Whether money makes people happy | Si el dinero da la felicidad | Se dinheiro traz felicidade
+- How cats sleep | Cómo duermen los gatos | Como os gatos dormem
+- The history of rice | La historia del arroz | A história do arroz
+? What was the conclusion? | ¿Cuál fue la conclusión? | Qual foi a conclusão?
+- Relationships matter more than money | Las relaciones importan más que el dinero | Os relacionamentos importam mais que o dinheiro
+- Money is everything | El dinero lo es todo | O dinheiro é tudo
+- Nobody is happy | Nadie es feliz | Ninguém é feliz
+g 0 1 neunde
+g 2 0 geodeunyo
+g 3 1 geot-gatda
+p m-head-cog
+@민수|는 대학원|에서 행복|에 대해서=대하다:aseo 연구하고=연구하다:go 있어요=있다:pol. | Minsu is doing research on happiness at graduate school. | Minsu investiga sobre la felicidad en el posgrado. | O Minsu pesquisa sobre felicidade na pós-graduação.
+이번 연구 주제|는 "돈|이 많으면=많다:if 더 행복할까=행복하다:I_wonder" 였는데=이다:neunde 반응|이 좋았어요=좋다:pp. | This time the topic was "Are people happier if they have more money?", and it got a good response. | Esta vez el tema era "¿Somos más felices si tenemos más dinero?", y despertó mucho interés. | Desta vez o tema era "Quem tem mais dinheiro é mais feliz?", e foi bem recebido.
+@민수|는 몇 달 동안 사람|들|을 만나서=만나다:aseo 이야기|를 들었어요=듣다:pp. | For months, Minsu met people and listened to their stories. | Durante meses, Minsu se reunió con gente y escuchó lo que contaban. | Durante meses, o Minsu encontrou pessoas e ouviu o que elas contavam.
+p m-cash-multiple
+그중|에|는 복권|으로 십 억|을 받은=받다:descp 사람|도 있었어요=있다:pp. | Among them was someone who'd won a billion won in the lottery. | Entre ellos había alguien que había ganado mil millones de wones en la lotería. | Entre eles havia alguém que tinha ganhado um bilhão de wons na loteria.
+"처음|에|는 좋았는데=좋다:neunde 친구|들|이 하나둘 멀어졌어요=멀어지다:pp." | "At first it was great, but my friends drifted away one by one." | "Al principio fue genial, pero mis amigos se fueron alejando uno a uno." | "No começo foi ótimo, mas os amigos foram se afastando um por um."
+반대로 돈|은 적지만=적다:jiman 가족|하고 늘 웃는=웃다:desc 사람|도 있었어요=있다:pp. | On the other hand, there were people who had little money but were always laughing with their families. | En cambio, también había gente con poco dinero que siempre reía con su familia. | Por outro lado, havia gente com pouco dinheiro que vivia rindo com a família.
+p m-human-male-female-child
+@민수|는 노력|해서=하다:aseo 모은=모으다:descp 자료|를 분석했어요=분석하다:pp. 정말 오래 걸렸거든요=걸리다:geodeunyo. | Minsu analysed the data he'd worked so hard to collect. It took a really long time, you see. | Minsu analizó los datos que tanto le había costado reunir. Es que le llevó muchísimo tiempo. | O Minsu analisou os dados que tinha se esforçado para juntar. É que levou muito tempo.
+돈|이 어느 정도 있으면=있다:if 행복|이 더 이상 크게 늘지=늘다:ji 않았어요=않다:pp. | Once people had a certain amount of money, happiness didn't grow much more. | A partir de cierta cantidad de dinero, la felicidad ya no aumentaba mucho. | A partir de certa quantia de dinheiro, a felicidade não aumentava muito mais.
+대신 가까운=가깝다:desc 사람|이 많을수록=많다:the_more 더 행복했어요=행복하다:pp. | Instead, the more people close to them they had, the happier they were. | En cambio, cuantas más personas cercanas tenían, más felices eran. | Em compensação, quanto mais pessoas próximas tinham, mais felizes eram.
+p m-heart
+발표 날, @민수|는 이렇게 말했어요=말하다:pp. "결론적으로, 돈|보다 관계|가 더 중요해요=중요하다:pol." | On presentation day, Minsu said, "In conclusion, relationships matter more than money." | El día de la presentación, Minsu dijo: "En conclusión, las relaciones importan más que el dinero." | No dia da apresentação, o Minsu disse: "Em conclusão, os relacionamentos importam mais que o dinheiro."
+교수님|은 그 결론|이 마음|에 드는=들다:desc 것 같았어요=같다:pp. | The professor seemed to like that conclusion. | Al profesor pareció gustarle esa conclusión. | O professor pareceu gostar daquela conclusão.
+그날 저녁 @민수|는 오랜만|에 부모님|께 전화|를 드렸어요=드리다:pp. | That evening, Minsu called his parents for the first time in ages. | Esa noche, Minsu llamó a sus padres después de mucho tiempo. | Naquela noite, o Minsu ligou para os pais depois de muito tempo.
+
+@ k3-68 K3.9.2 Thesis text
+# 논문 마감 | The Thesis Deadline | La entrega de la tesis | O prazo da tese
+? What problem did Sujin have? | ¿Qué problema tuvo Sujin? | Que problema a Sujin teve?
+- Her mobile data ran out | Se le acabaron los datos del móvil | Os dados do celular acabaram
+- Her laptop was stolen | Le robaron el portátil | Roubaram o notebook dela
+- She forgot the topic | Se le olvidó el tema | Ela esqueceu o tema
+? How long did Sujin expect it to take? | ¿Cuánto esperaba Sujin que tardaría? | Quanto tempo a Sujin achou que ia levar?
+- One or two days | Uno o dos días | Um ou dois dias
+- A whole year | Un año entero | Um ano inteiro
+- One hour | Una hora | Uma hora
+g 0 2 aya
+g 1 1 neunde
+g 3 1 geot-gatda
+p laptop
+@수진|은 석사 논문|을 쓰고=쓰다:go 있어요=있다:pol. 마감|이 일주일|밖에 안 남았어요=남다:pp. | Sujin is writing her master's thesis. There's only a week left until the deadline. | Sujin está escribiendo la tesis del máster. Solo queda una semana para la entrega. | A Sujin está escrevendo a dissertação de mestrado. Só falta uma semana para o prazo.
+논문 주제|는 한국 경제|였어요=이다:pp. 수출|이 일 년|에 수백 조 원|이나 되거든요=되다:geodeunyo. | Her topic was the Korean economy. Exports are worth hundreds of trillions of won a year, you see. | El tema era la economía coreana. Es que las exportaciones suman cientos de billones de wones al año. | O tema era a economia coreana. É que as exportações chegam a centenas de trilhões de wons por ano.
+아직 한두 장|만 더 쓰면=쓰다:if 됐지만=되다:pjiman 마지막 데이터|를 받아야=받다:must 했어요=하다:pp. | She only had one or two more chapters to write, but she still had to get the final data. | Solo le faltaban uno o dos capítulos, pero tenía que conseguir los últimos datos. | Só faltavam um ou dois capítulos, mas ela ainda precisava pegar os últimos dados.
+p m-cellphone-message
+그런데 카페|에서 자료|를 받다가=받다:daga 휴대폰 데이터|가 다 떨어졌어요=떨어지다:pp. | But while downloading the files at a café, her mobile data ran out. | Pero mientras se bajaba los archivos en un café, se le acabaron los datos del móvil. | Mas enquanto baixava os arquivos num café, os dados do celular acabaram.
+카페 와이파이|도 안 돼서=되다:aseo 서너 번|이나 다시 연결했어요=연결하다:pp. | The café Wi-Fi wasn't working either, so she had to reconnect three or four times. | El wifi del café tampoco funcionaba, así que tuvo que reconectarse tres o cuatro veces. | O wi-fi do café também não funcionava, então ela teve que reconectar umas três ou quatro vezes.
+"이러다가 마감|을 못 맞출=맞추다:fut 것 같아=같다:cas!" | "At this rate I'm not going to make the deadline!" | "¡Así no voy a llegar a tiempo!" | "Desse jeito eu não vou cumprir o prazo!"
+p books
+@수진|은 서둘러 학교 도서관|으로 갔어요=가다:pp. | Sujin hurried to the university library. | Sujin se fue a toda prisa a la biblioteca de la universidad. | A Sujin correu para a biblioteca da faculdade.
+도서관|에서|는 인터넷|이 빨라서=빠르다:aseo 금방 데이터|를 받을=받다:fut 수 있었어요=있다:pp. | The internet at the library was fast, so she got the data in no time. | En la biblioteca internet iba rápido, así que se bajó los datos enseguida. | Na biblioteca a internet era rápida, então ela baixou os dados rapidinho.
+@수진|은 이틀|이면=이다:if 끝날=끝나다:fut 거|라고=이다:quote 예상했어요=예상하다:pp. | Sujin expected she'd be done in two days. | Sujin calculó que en dos días habría terminado. | A Sujin calculou que terminaria em dois dias.
+p graduation-cap
+그리고 정말 예상|대로 이틀 만|에 논문|을 다 썼어요=쓰다:pp. | And just as she'd predicted, she finished the thesis in two days. | Y tal como había previsto, terminó la tesis en dos días. | E, como ela previu, terminou a dissertação em dois dias.
+교수님|이 "잘 썼네요=쓰다:neyo." 하고 말씀하셨어요=말씀하다:honp. | Her professor said, "This is well written." | Su profesor le dijo: "Está muy bien escrita." | O professor disse: "Ficou muito bem escrita."
+@수진|은 앞으로|는 데이터|를 넉넉하게=넉넉하다:ge 충전하기로=충전하다:giro 했어요=하다:pp. | Sujin decided that from now on she'd always keep plenty of data topped up. | Sujin decidió que a partir de entonces siempre tendría datos de sobra. | A Sujin decidiu que dali em diante sempre ia deixar bastante dados no celular.
++ 조! | trillion | number | billón | trilhão
++ 가뭄 | drought | noun | sequía | seca
++ 논 | rice paddy | noun | arrozal | arrozal
++ 시기 | time, period | noun | tiempo, periodo | época, período
++ 정보 | information | noun | información | informação
++ 일출 | sunrise | noun | amanecer | nascer do sol
++ 홍수 | flood | noun | inundación | enchente
++ 떠오르다 | to come to mind; to rise | verb | venir a la mente; levantarse | vir à mente; levantar-se
++ 노을 | sunset glow | noun | resplandor del atardecer | brilho do pôr do sol
++ 다치다 | to get hurt | verb | lastimarse | machucar-se
++ 전체 | the whole | noun | el conjunto | o todo, total
++ 증상 | symptom | noun | síntoma | sintoma
++ 처방 | prescription | noun | fórmula médica | receita médica
++ 꼼꼼하다 | to be meticulous | adjective | ser meticuloso | ser meticuloso
++ 자영업 | self-employment | noun | trabajo por cuenta propia | trabalho autônomo
++ 대출 | loan | noun | préstamo | empréstimo
++ 담당자 | person in charge | noun | encargado | responsável
++ 연결하다 | to connect | verb | conectar | conectar, transferir
++ 부하 | subordinate | noun | subordinado | subordinado
++ 시력 | eyesight | noun | vista | visão
++ 소꿉친구 | childhood friend | noun | amigo de la infancia | amigo de infância
++ 회복하다 | to recover | verb | recuperarse | recuperar-se
++ 결혼하다 | to get married | verb | casarse | casar-se
++ 시부모님 | parents-in-law (husband's) | noun | suegros (del marido) | sogros (pais do marido)
++ 영국 | the United Kingdom | noun | el Reino Unido | o Reino Unido
++ 장인어른 | father-in-law (wife's) | noun | suegro (padre de la esposa) | sogro (pai da esposa)
++ 전문가 | expert | noun | experto | especialista
++ 이웃사촌 | close neighbour | noun | vecino cercano | vizinho próximo
++ 성인 | adult | noun | adulto | adulto
++ 시민 | citizen | noun | ciudadano | cidadão
++ 연봉 | annual salary | noun | salario anual | salário anual
++ 협상 | negotiation | noun | negociación | negociação
++ 한참 | for a long while | noun | por mucho tiempo | por um bom tempo
++ 방식 | way, method | noun | manera, método | jeito, método
++ 수십 | dozens | noun | decenas | dezenas
++ 수백 | hundreds | noun | cientos | centenas
++ 자신감 | confidence | noun | confianza en sí mismo | autoconfiança
++ 행복 | happiness | noun | felicidad | felicidade
++ 연구 | research | noun | investigación | pesquisa
++ 반응 | reaction, response | noun | reacción, respuesta | reação, resposta
++ 억 | hundred million | noun | cien millones | cem milhões
++ 관계 | relationship | noun | relación | relacionamento
++ 결론 | conclusion | noun | conclusión | conclusão
++ 논문 | paper, thesis | noun | artículo, tesis | artigo, tese
++ 수출 | export | noun | exportación | exportação
++ 한두 | one or two | noun | uno o dos | um ou dois
++ 데이터 | mobile data | noun | datos móviles | dados móveis
++ 서너 | three or four | noun | tres o cuatro | três ou quatro
++ 예상하다 | to expect, to predict | verb | esperar, predecir | esperar, prever
++ 벼 | rice plant | noun | planta de arroz | pé de arroz
++ 물길 | water channel | noun | canal de agua | canal de água
++ 햅쌀 | new-crop rice | noun | arroz nuevo | arroz novo
++ 반납 | returning (a borrowed item) | noun | devolución | devolução
++ 손전등 | torch, flashlight | noun | linterna | lanterna
++ 지역 | region, area | noun | región, zona | região
++ 물들다 | to be dyed, to turn (a colour) | verb | teñirse | se tingir
++ 야생 | wild | noun | salvaje | selvagem
++ 구조 | rescue | noun | rescate | resgate
++ 봉사하다 | to volunteer | verb | hacer voluntariado | fazer trabalho voluntário
++ 너구리 | raccoon dog | noun | mapache | guaxinim
++ 수의사 | vet | noun | veterinario | veterinário
++ 날개 | wing | noun | ala | asa
++ 부엉이 | owl | noun | búho | coruja
++ 처방하다 | to prescribe | verb | recetar | receitar
++ 먹이다 | to feed | verb | dar de comer | alimentar
++ 기록하다 | to record, to write down | verb | anotar, registrar | anotar, registrar
++ 기록 | record, notes | noun | registro, notas | registro, anotações
++ 날리다 | to let fly, to release | verb | soltar (al vuelo) | soltar (para voar)
++ 운영하다 | to run (a business) | verb | llevar (un negocio) | administrar (um negócio)
++ 넓히다 | to widen, to expand | verb | ampliar | ampliar
++ 통화하다 | to talk on the phone | verb | hablar por teléfono | falar ao telefone
++ 잠시만요 | one moment, please | expression | un momento, por favor | um momento, por favor
++ 저희 | our, we (humble) | pronoun | nuestro (humilde) | nosso (humilde)
++ 안과 | eye clinic | noun | oculista | oftalmologista
++ 누군가 | someone | pronoun | alguien | alguém
++ 어리다 | to be young | adjective | ser pequeño, joven | ser novo, criança
++ 다름없다 | to be no different from | adjective | ser como, no diferenciarse | ser como, não ser diferente
++ 그분 | that person (polite) | pronoun | esa persona (cortés) | essa pessoa (formal)
++ 하나하나 | one by one, each thing | adverb | uno por uno | um por um
++ 구청장님 | head of the district office | noun | alcalde del distrito | administrador do bairro
++ 축하 | congratulations | noun | felicitación | parabéns
++ 그렇게 | like that, so | adverb | así | assim
++ 그래프 | graph | noun | gráfico | gráfico
++ 그중 | among them | noun | entre ellos | entre eles
++ 하나둘 | one by one | adverb | uno a uno | um por um
++ 멀어지다 | to drift apart, to grow distant | verb | alejarse | se afastar
++ 반대로 | on the other hand, conversely | adverb | en cambio | por outro lado
++ 정도 | degree, amount | noun | cantidad, grado | grau, quantidade
++ 이상 | more (than) | noun | más (de) | mais (de)
++ 석사 | master's degree | noun | máster | mestrado
++ 이러다가 | at this rate | adverb | a este paso | desse jeito
++ 예상 | expectation, prediction | noun | previsión | previsão
++ 넉넉하다 | to be plentiful | adjective | ser abundante, de sobra | ser de sobra
