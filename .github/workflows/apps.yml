@@ -2,7 +2,7 @@ name: Apps
 # Builds the beta for Windows (installer) and Android (APK). Download them from the run's "Artifacts".
 on:
   push:
-    branches: [main, "week-*"]
+    branches: [main, "week-*", "claude/**"]
   workflow_dispatch:
 
 jobs:

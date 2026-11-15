@@ -4,7 +4,7 @@ use leptos::prelude::*;
 
 use kotobu_core::Rng;
 
-use crate::data::{Art, Unit};
+use crate::data::{t, Art, Unit};
 use crate::icons::icon;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -557,9 +557,9 @@ pub fn RailMap(
             let p = lay.stations[i];
             let title = l.title.get(&ui);
             let sub = match st {
-                State::Done => format!("Stop {} · done", i + 1),
-                State::Now => format!("Next stop · {} min", l.minutes),
-                State::Todo => format!("Stop {} · {} min", i + 1, l.minutes),
+                State::Done => t("Stop {n} · done").replace("{n}", &(i + 1).to_string()),
+                State::Now => t("Next stop · {n} min").replace("{n}", &l.minutes.to_string()),
+                State::Todo => t("Stop {n} · {m} min").replace("{n}", &(i + 1).to_string()).replace("{m}", &l.minutes.to_string()),
             };
             let size = if st == State::Now { 62.0 } else { 46.0 };
             let (class, style) = if wide {

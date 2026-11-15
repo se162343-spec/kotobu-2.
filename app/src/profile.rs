@@ -50,6 +50,11 @@ extern "C" {
     pub fn set_reminder(time: &str, title: &str, body: &str);
 }
 
+/// Reminders exist only in the Android app (Windows has no scheduled notifications in Tauri yet).
+pub fn can_remind() -> bool {
+    web_sys::window().and_then(|w| w.navigator().user_agent().ok()).is_some_and(|ua| ua.contains("Android"))
+}
+
 pub fn apply_reminder(s: &Saved) {
     set_reminder(&s.reminder, &t("Your train is waiting"), &t("A few minutes today keeps your streak going."));
 }
@@ -680,7 +685,7 @@ pub fn Settings() -> impl IntoView {
         view! {
             <section class="page" aria-label=t("Settings")>
                 <Head title=t("Settings") back=View::Profile/>
-                <div class="group">
+                <div class="group" hidden=!can_remind()>
                     <h2>{t("Daily reminder")}</h2>
                     <div class="rowline">
                         <input type="time" aria-label=t("Daily reminder") prop:value=move || s.with(|v| v.reminder.clone())
@@ -839,7 +844,7 @@ pub fn Notices() -> impl IntoView {
                 </div>
             }.into_any();
         }
-        if !v.reminder_asked && v.progress.day_paid.is_some() {
+        if can_remind() && !v.reminder_asked && v.progress.day_paid.is_some() {
             return view! {
                 <div class="notice">
                     <h2 class="t">{t("Want a daily reminder?")}</h2>

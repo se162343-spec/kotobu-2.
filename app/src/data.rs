@@ -322,6 +322,8 @@ pub struct Saved {
     pub cards: Vec<Card>,
     pub day_stats: Option<DayStats>,
     pub warm_on: Option<NaiveDate>,
+    /// cards handed out by today's lessons: new cards wait until tomorrow, all others are due at once
+    pub fresh: (Option<NaiveDate>, Vec<String>),
     /// cards missed in the last session: they come first next time
     pub missed: Vec<String>,
     /// story id -> the day it was read
@@ -370,6 +372,7 @@ impl Default for Saved {
             cards: vec![],
             day_stats: None,
             warm_on: None,
+            fresh: (None, vec![]),
             missed: vec![],
             read: BTreeMap::new(),
             passed: BTreeMap::new(),
@@ -419,7 +422,11 @@ impl Saved {
 
     /// Cards waiting today in this language, capped like the warm-up.
     pub fn due(&self, lang: &str, now: i64) -> Vec<usize> {
-        let mut d: Vec<usize> = self.mine(lang).into_iter().filter(|&i| queue::is_active(&self.cards[i]) && queue::is_due(&self.cards[i], now)).collect();
+        let today = chrono::DateTime::from_timestamp_millis(now).map(|t| t.with_timezone(&Local).date_naive());
+        let fresh = |id: &String| self.fresh.0 == today && self.fresh.1.contains(id);
+        // a card met in a lesson (no schedule yet) is first asked the day after
+        let due = |c: &Card| queue::is_due(c, now) || (c.srs.is_none() && !fresh(&c.id));
+        let mut d: Vec<usize> = self.mine(lang).into_iter().filter(|&i| queue::is_active(&self.cards[i]) && due(&self.cards[i])).collect();
         // yesterday's misses first, then the most overdue
         d.sort_by_key(|&i| (!self.missed.contains(&self.cards[i].id), self.cards[i].srs.as_ref().and_then(|s| s.due)));
         d
@@ -439,7 +446,11 @@ impl Saved {
     /// A lesson is finished: mark it and hand out its cards (new and due today).
     pub fn finish(&mut self, id: &str, card_ids: &[String], today: NaiveDate) {
         if self.done.insert(id.to_string(), today).is_none() {
+            if self.fresh.0 != Some(today) {
+                self.fresh = (Some(today), vec![]);
+            }
             for c in card_ids {
+                self.fresh.1.push(c.clone());
                 if !self.cards.iter().any(|x| &x.id == c) {
                     self.cards.push(Card { id: c.clone(), skip_check: true, ..Card::default() });
                 }
@@ -570,7 +581,7 @@ mod tests {
 
     #[test]
     fn finishing_a_lesson_pays_the_day_once() {
-        let d = NaiveDate::from_ymd_opt(2026, 11, 14).unwrap();
+        let d = today();
         let mut s = Saved::default();
         s.finish("N5.0.0", &["N5.0.0#0".to_string()], d);
         s.finish("N5.0.1", &[], d);
@@ -602,5 +613,15 @@ mod lang_tests {
         assert_eq!(super::card_lang("KANA.0.0"), "ja");
         assert_eq!(super::card_lang("K1.0.1"), "ko");
         assert_eq!(super::card_lang("HANGUL.0.0"), "ko");
+    }
+
+    #[test]
+    fn lesson_cards_come_back_the_next_day() {
+        let mut s = super::Saved::default();
+        let day = chrono::NaiveDate::from_ymd_opt(2026, 11, 15).unwrap();
+        s.finish("N5.0.0", &["N5.0.0#0".to_string()], day);
+        let at = |d: chrono::NaiveDate| d.and_hms_opt(12, 0, 0).unwrap().and_local_timezone(chrono::Local).unwrap().timestamp_millis();
+        assert!(s.due("ja", at(day)).is_empty());
+        assert_eq!(s.due("ja", at(day.succ_opt().unwrap())).len(), 1);
     }
 }

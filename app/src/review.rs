@@ -263,7 +263,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
             <div class="step">
                 <div class="flash" class:open=move || shown.get()>
                     {is_new.then(|| view! { <span class="newtag">{t("New")}</span> })}
-                    <p class="big jp" lang=ctx.saved.with_untracked(|s| s.lang.clone())>{info.front.clone()}</p>
+                    <p class="big jp" style=format!("font-size: clamp(22px, {}px, 48px)", 260 / info.front.chars().count().max(1)) lang=ctx.saved.with_untracked(|s| s.lang.clone())>{info.front.clone()}</p>
                     {answer}
                 </div>
                 {buttons}
