@@ -7,6 +7,7 @@
 #   ? Question | Pregunta | Pergunta              quiz question; answers follow, the right one first
 #   - Answer | Respuesta | Resposta
 #   g 0 1 eun                                     grammar note on page 0, line 1
+#   = neunde | 는데 | English note | Spanish | Portuguese   a new grammar note (id | title | explanation)
 #   + 빵집 | bakery | noun | panadería | padaria    a new word for the story word list ("+ 이사! |..." adds a second sense)
 #   p bread                                       a new page with its picture
 #   빵집|에 가요=가다:polite. | English | Spanish | Portuguese
@@ -38,7 +39,7 @@ def dump(p, v):
 
 
 def parse(path):
-    stories, cur, words = [], None, []
+    stories, cur, words, notes = [], None, [], []
     for n, raw in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("//"):
@@ -50,6 +51,8 @@ def parse(path):
             stories.append(cur)
         elif line.startswith("+ "):
             words.append([x.strip() for x in rest.split("|")])
+        elif line.startswith("= "):
+            notes.append([x.strip() for x in rest.split("|")])
         elif cur is None:
             raise SystemExit(f"{path}:{n}: text before the first @ story line")
         elif line.startswith("# "):
@@ -69,7 +72,7 @@ def parse(path):
             if len(parts) < 4:
                 raise SystemExit(f"{path}:{n}: a story line needs Korean | English | Spanish | Portuguese")
             cur["pages"][-1]["lines"].append({"ko": "|".join(parts[:-3]), "tr": parts[-3:], "at": f"{path}:{n}"})
-    return stories, words
+    return stories, words, notes
 
 
 MISSING = {}  # words used but not in the word list, reported all at once
@@ -118,7 +121,10 @@ def main():
         index.setdefault(w[0], i)
     all_stories = []
     for f in sys.argv[1:]:
-        s, words = parse(f)
+        s, words, notes = parse(f)
+        for gid, title, en, g_es, g_pt in notes:
+            st["G"][gid] = {"t": title, "e": en, "x": ""}
+            es["M"][en], pt["M"][en] = g_es, g_pt
         for w in words:
             ko, en, pos, wes, wpt = w
             if ko.endswith("!"):  # "+ 이사! | moving house": a second sense of a word already in the list
@@ -161,6 +167,9 @@ def main():
                     new_voice.append(["ko", h, "0", text, text])
             story["pages"].append({"pic": p["pic"], "lines": lines})
         story["q"] = [{"q": tr(*q["q"]), "a": [tr(*a) for a in q["a"]]} for q in s["q"]]
+        bad = [g[2] for g in s["g"] if g[2] not in st["G"]]
+        if bad:
+            raise SystemExit(f"{s['id']}: no grammar note called {', '.join(bad)}")
         story["g"] = s["g"]
         if s["id"] in by_id:
             st["S"][by_id[s["id"]]] = story
