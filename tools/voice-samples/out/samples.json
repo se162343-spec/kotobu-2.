@@ -1,0 +1,326 @@
+[
+ {
+  "speaker": "aiden",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "aiden-ja-0.mp3"
+ },
+ {
+  "speaker": "aiden",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "aiden-ja-1.mp3"
+ },
+ {
+  "speaker": "aiden",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "aiden-ja-2.mp3"
+ },
+ {
+  "speaker": "aiden",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "aiden-ko-0.mp3"
+ },
+ {
+  "speaker": "aiden",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "aiden-ko-1.mp3"
+ },
+ {
+  "speaker": "aiden",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "aiden-ko-2.mp3"
+ },
+ {
+  "speaker": "dylan",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "dylan-ja-0.mp3"
+ },
+ {
+  "speaker": "dylan",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "dylan-ja-1.mp3"
+ },
+ {
+  "speaker": "dylan",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "dylan-ja-2.mp3"
+ },
+ {
+  "speaker": "dylan",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "dylan-ko-0.mp3"
+ },
+ {
+  "speaker": "dylan",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "dylan-ko-1.mp3"
+ },
+ {
+  "speaker": "dylan",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "dylan-ko-2.mp3"
+ },
+ {
+  "speaker": "eric",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "eric-ja-0.mp3"
+ },
+ {
+  "speaker": "eric",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "eric-ja-1.mp3"
+ },
+ {
+  "speaker": "eric",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "eric-ja-2.mp3"
+ },
+ {
+  "speaker": "eric",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "eric-ko-0.mp3"
+ },
+ {
+  "speaker": "eric",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "eric-ko-1.mp3"
+ },
+ {
+  "speaker": "eric",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "eric-ko-2.mp3"
+ },
+ {
+  "speaker": "ono_anna",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "ono_anna-ja-0.mp3"
+ },
+ {
+  "speaker": "ono_anna",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "ono_anna-ja-1.mp3"
+ },
+ {
+  "speaker": "ono_anna",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "ono_anna-ja-2.mp3"
+ },
+ {
+  "speaker": "ono_anna",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "ono_anna-ko-0.mp3"
+ },
+ {
+  "speaker": "ono_anna",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "ono_anna-ko-1.mp3"
+ },
+ {
+  "speaker": "ono_anna",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "ono_anna-ko-2.mp3"
+ },
+ {
+  "speaker": "ryan",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "ryan-ja-0.mp3"
+ },
+ {
+  "speaker": "ryan",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "ryan-ja-1.mp3"
+ },
+ {
+  "speaker": "ryan",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "ryan-ja-2.mp3"
+ },
+ {
+  "speaker": "ryan",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "ryan-ko-0.mp3"
+ },
+ {
+  "speaker": "ryan",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "ryan-ko-1.mp3"
+ },
+ {
+  "speaker": "ryan",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "ryan-ko-2.mp3"
+ },
+ {
+  "speaker": "serena",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "serena-ja-0.mp3"
+ },
+ {
+  "speaker": "serena",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "serena-ja-1.mp3"
+ },
+ {
+  "speaker": "serena",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "serena-ja-2.mp3"
+ },
+ {
+  "speaker": "serena",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "serena-ko-0.mp3"
+ },
+ {
+  "speaker": "serena",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "serena-ko-1.mp3"
+ },
+ {
+  "speaker": "serena",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "serena-ko-2.mp3"
+ },
+ {
+  "speaker": "sohee",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "sohee-ja-0.mp3"
+ },
+ {
+  "speaker": "sohee",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "sohee-ja-1.mp3"
+ },
+ {
+  "speaker": "sohee",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "sohee-ja-2.mp3"
+ },
+ {
+  "speaker": "sohee",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "sohee-ko-0.mp3"
+ },
+ {
+  "speaker": "sohee",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "sohee-ko-1.mp3"
+ },
+ {
+  "speaker": "sohee",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "sohee-ko-2.mp3"
+ },
+ {
+  "speaker": "uncle_fu",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "uncle_fu-ja-0.mp3"
+ },
+ {
+  "speaker": "uncle_fu",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "uncle_fu-ja-1.mp3"
+ },
+ {
+  "speaker": "uncle_fu",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "uncle_fu-ja-2.mp3"
+ },
+ {
+  "speaker": "uncle_fu",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "uncle_fu-ko-0.mp3"
+ },
+ {
+  "speaker": "uncle_fu",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "uncle_fu-ko-1.mp3"
+ },
+ {
+  "speaker": "uncle_fu",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "uncle_fu-ko-2.mp3"
+ },
+ {
+  "speaker": "vivian",
+  "lang": "Japanese",
+  "text": "おはようございます",
+  "file": "vivian-ja-0.mp3"
+ },
+ {
+  "speaker": "vivian",
+  "lang": "Japanese",
+  "text": "すみません、ちょっと待ってください。",
+  "file": "vivian-ja-1.mp3"
+ },
+ {
+  "speaker": "vivian",
+  "lang": "Japanese",
+  "text": "来週の旅行が楽しみです。",
+  "file": "vivian-ja-2.mp3"
+ },
+ {
+  "speaker": "vivian",
+  "lang": "Korean",
+  "text": "몇 살이에요?",
+  "file": "vivian-ko-0.mp3"
+ },
+ {
+  "speaker": "vivian",
+  "lang": "Korean",
+  "text": "아, 고마워요.",
+  "file": "vivian-ko-1.mp3"
+ },
+ {
+  "speaker": "vivian",
+  "lang": "Korean",
+  "text": "두 번째 방은 훨씬 넓고 밝았어요. 창문도 컸어요.",
+  "file": "vivian-ko-2.mp3"
+ }
+]
