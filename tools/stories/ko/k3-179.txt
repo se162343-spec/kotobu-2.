@@ -238,7 +238,7 @@ p m-arm-flex
 그 후|로 @민수|의 발표 실력|은 계속 발전했어요=발전하다:pp. | After that, Minsu's presentation skills kept on improving. | Desde entonces, sus presentaciones no han dejado de mejorar. | Depois disso, as apresentações do Minsu só melhoraram.
 
 @ k3-187 K3.3.1 Boiler text
-# 고장 난 보일러 | The Broken Boiler | La caldera rota | O aquecedor quebrado
+# 세입자의 권리 | Knowing Your Rights | Conocer tus derechos | Conhecendo seus direitos
 ? What did the landlord tell Sujin at first? | ¿Qué le dijo el casero a Sujin al principio? | O que o dono disse para a Sujin no começo?
 - Just use an electric heater | Que usara una estufa eléctrica | Para usar um aquecedor elétrico
 - I'll come right away | Que iría enseguida | Que viria na hora
