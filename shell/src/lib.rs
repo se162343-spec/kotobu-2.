@@ -113,4 +113,14 @@ mod tests {
         assert_eq!(clip_in(&b, &[0; 6]), None);
         assert_eq!(clip_in(b"junk", &id), None);
     }
+
+    #[test]
+    fn reads_what_pack_py_writes() {
+        // tests/sample.kv was made by tools/voices/pack.py from two clips, "one" and "second clip"
+        let b = include_bytes!("../tests/sample.kv");
+        let (_, id) = bucket_of("voices/f/ja/0a00000000ff.ogg").unwrap();
+        assert_eq!(clip_in(b, &id), Some(&b"second clip"[..]));
+        let (_, id) = bucket_of("voices/f/ja/0a0000000001.ogg").unwrap();
+        assert_eq!(clip_in(b, &id), Some(&b"one"[..]));
+    }
 }
