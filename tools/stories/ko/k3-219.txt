@@ -1,0 +1,327 @@
+@ k3-219 K3.8.3 Neighbours text
+# 이웃사촌 | Neighbours Like Family | Vecinos como familia | Vizinhos como família
+? What is Minho's father-in-law an expert in? | ¿En qué es experto el suegro de Minho? | O sogro do Minho é especialista em quê?
+- Gardening | Jardinería | Jardinagem
+- Cooking | Cocina | Culinária
+- Medicine | Medicina | Medicina
+? What did the old woman do for Minho? | ¿Qué hizo la señora por Minho? | O que a senhora fez pelo Minho?
+- She nominated him for a model citizen award | Lo propuso para un premio al ciudadano ejemplar | Indicou ele para um prêmio de cidadão exemplar
+- She gave him money | Le dio dinero | Deu dinheiro para ele
+- She cooked him dinner | Le hizo la cena | Fez o jantar para ele
+g 1 2 boda
+g 2 1 go
+p m-human-male-female
+@민호|는 작년|에 결혼했어요=결혼하다:pp. | Minho got married last year. | Minho se casó el año pasado. | O Minho se casou no ano passado.
+아내|의 아버지|인=이다:desc 장인어른|은 정원 가꾸기=가꾸다:noun 전문가|세요=이다:hon. | His wife's father, his father-in-law, is an expert gardener. | El padre de su mujer, su suegro, es un experto en jardinería. | O pai da esposa, o sogro dele, é especialista em jardinagem.
+주말|마다 @민호|는 장인어른|께 정원 일|을 배워요=배우다:pol. | Every weekend, Minho learns gardening from his father-in-law. | Cada fin de semana, Minho aprende jardinería con su suegro. | Todo fim de semana, o Minho aprende jardinagem com o sogro.
+p house
+@민호|의 옆집|에|는 할머니 한 분|이 혼자 사세요=살다:hon. | An elderly woman lives alone next door to Minho. | En la casa de al lado de Minho vive sola una señora mayor. | Na casa ao lado do Minho mora uma senhora sozinha.
+할머니|는 @민호|의 아내|를 친딸|처럼 아끼세요=아끼다:hon. | She treasures Minho's wife like her own daughter. | La señora quiere a la mujer de Minho como a una hija. | A senhora trata a esposa do Minho como filha.
+"멀리 있는=있다:desc 가족|보다 가까운=가깝다:desc 이웃사촌|이 낫다:plain." | "A good neighbour nearby is better than family far away." | "Más vale un buen vecino cerca que la familia lejos." | "Mais vale um vizinho perto do que a família longe."
+p m-hospital
+어느 날 밤 할머니|가 갑자기 쓰러지셨어요=쓰러지다:honp. | One night, the old woman suddenly collapsed. | Una noche, la señora se desmayó de repente. | Uma noite, a senhora desmaiou de repente.
+@민호|는 할머니|를 업고=업다:go 병원|으로 달려갔어요=달려가다:pp. | Minho carried her on his back and ran to the hospital. | Minho la cargó a la espalda y corrió al hospital. | O Minho carregou a senhora nas costas e correu para o hospital.
+다행히 할머니|는 금방 회복하셨어요=회복하다:honp. | Luckily, she soon recovered. | Por suerte, se recuperó enseguida. | Por sorte, ela logo se recuperou.
+p m-hand-heart
+@민호|의 부모님|도 할머니|께 과일|을 보내셨어요=보내다:honp. | Minho's parents sent her some fruit too. | Los padres de Minho también le mandaron fruta. | Os pais do Minho também mandaram frutas para ela.
+아내|는 "시부모님|께|도 감사해요=감사하다:pol" 하고 웃었어요=웃다:pp. | His wife smiled and said, "I'm grateful to my in-laws too." | Su mujer sonrió: "También les estoy agradecida a mis suegros." | A esposa sorriu: "Sou grata aos meus sogros também."
+할머니|는 @민호|를 모범 시민 상|에 추천하셨어요=추천하다:honp. | The old woman nominated Minho for a model citizen award. | La señora propuso a Minho para un premio al ciudadano ejemplar. | A senhora indicou o Minho para um prêmio de cidadão exemplar.
+
+@ k3-220 K3.8.4 Salary text
+# 연봉 협상 | The Salary Negotiation | La negociación del sueldo | A negociação salarial
+? Why did Jiu want to negotiate? | ¿Por qué quería negociar Jiu? | Por que a Jiu quis negociar?
+- Her salary had only gone up a little | Su sueldo solo había subido un poco | O salário tinha subido pouco
+- She wanted a new title | Quería otro cargo | Ela queria outro cargo
+- She wanted to work from home | Quería teletrabajar | Ela queria trabalhar de casa
+? How much did her salary go up? | ¿Cuánto le subió el sueldo? | Quanto o salário subiu?
+- Ten percent | Un diez por ciento | Dez por cento
+- Fifty percent | Un cincuenta por ciento | Cinquenta por cento
+- Not at all | Nada | Nada
+g 1 2 lgeyo
+g 3 1 myeon
+p briefcase
+@지우|는 올해 과장|으로 승진|했어요=하다:pp. | This year, Jiu was promoted to section manager. | Este año ascendieron a Jiu a jefa de sección. | Este ano, a Jiu foi promovida a gerente de seção.
+그런데 연봉|은 조금|밖에 안 올랐어요=오르다:pp. | But her salary only went up a little. | Pero el sueldo solo le subió un poco. | Mas o salário subiu só um pouco.
+@지우|는 연봉 협상|을 하기로=하다:giro 했어요=하다:pp. | Jiu decided to negotiate her salary. | Jiu decidió negociar el sueldo. | A Jiu decidiu negociar o salário.
+p file-text
+@지우|는 일 년 동안|의 성과|를 정리했어요=정리하다:pp. | Jiu put together everything she'd achieved over the year. | Jiu recopiló todos sus logros del año. | A Jiu organizou tudo o que conquistou no ano.
+여러 프로젝트|에서 매출|을 많이 올렸어요=올리다:pp. | She'd brought in a lot of sales on several projects. | Había aumentado mucho las ventas en varios proyectos. | Ela tinha aumentado muito as vendas em vários projetos.
+"제 실력|을 숫자|로 보여=보이다:aux 드릴게요=드리다:lgeyo." | "I'll show you what I can do in numbers." | "Le voy a demostrar lo que valgo con cifras." | "Vou mostrar o meu trabalho em números."
+p m-account-tie
+협상 날, 사장님|은 처음|에 고개|를 저으셨어요=젓다:honp. | On the day, the boss shook his head at first. | El día de la negociación, el director negó con la cabeza al principio. | No dia da negociação, o chefe balançou a cabeça no começo.
+"회사 사정|이 좀 어려워요=어렵다:pol." | "Things are a bit difficult for the company right now." | "La empresa no está pasando un buen momento." | "A empresa está numa situação meio difícil."
+하지만 @지우|가 자료|를 보여=보이다:aux 드리자=드리다:ja 사장님|의 표정|이 바뀌었어요=바뀌다:pp. | But as soon as Jiu showed him the figures, his face changed. | Pero en cuanto Jiu le enseñó los datos, le cambió la cara. | Mas assim que a Jiu mostrou os dados, a expressão dele mudou.
+p coins
+결국 연봉|이 십 퍼센트 올랐어요=오르다:pp. | In the end, her salary went up by ten percent. | Al final, el sueldo le subió un diez por ciento. | No fim, o salário subiu dez por cento.
+"준비|를 잘하면=잘하다:if 협상|도 무섭지=무섭다:ji 않네요=않다:neyo." | "If you prepare well, negotiating isn't scary at all." | "Si te preparas bien, negociar no da miedo." | "Com uma boa preparação, negociar não dá medo."
+@지우|는 그날 저녁 팀원|들|에게 치킨|을 샀어요=사다:pp. | That evening, Jiu bought her team fried chicken. | Esa noche, Jiu invitó a pollo frito a su equipo. | Naquela noite, a Jiu pagou frango frito para a equipe.
+
+@ k3-221 K3.8.5 Bookshop text
+# 아빠의 도전 | Dad's New Challenge | El nuevo reto de papá | O novo desafio do papai
+? Where had Sujin's dad worked? | ¿Dónde había trabajado el padre de Sujin? | Onde o pai da Sujin trabalhava?
+- At a bank | En un banco | Num banco
+- At a school | En un colegio | Numa escola
+- At a bookshop | En una librería | Numa livraria
+? What was Dad's dream? | ¿Cuál era el sueño de su padre? | Qual era o sonho do pai?
+- To open a small bookshop | Abrir una pequeña librería | Abrir uma pequena livraria
+- To travel the world | Viajar por el mundo | Viajar pelo mundo
+- To write a novel | Escribir una novela | Escrever um romance
+g 1 2 go-sipda
+g 3 1 ji-anta
+p m-briefcase-clock
+@수진|의 아빠|는 삼십 년 동안 은행|에서 일하셨어요=일하다:honp. | Sujin's dad had worked at a bank for thirty years. | El padre de Sujin había trabajado treinta años en un banco. | O pai da Sujin trabalhou trinta anos num banco.
+어느 날 아빠|가 가족|에게 말씀하셨어요=말씀하다:honp. | One day, Dad had something to tell the family. | Un día, su padre le dijo algo a la familia. | Um dia, o pai contou uma coisa para a família.
+"사실 나|는 오늘 사직서|를 냈어=내다:casp." | "Actually, I handed in my resignation today." | "La verdad es que hoy he presentado mi dimisión." | "Na verdade, hoje eu pedi demissão."
+p m-head-question
+가족|은 모두 깜짝 놀랐어요=놀라다:pp. | Everyone in the family was stunned. | Toda la familia se quedó de piedra. | A família toda levou um susto.
+"갑자기 왜 퇴사하셨어요=퇴사하다:honp?" @수진|이 물었어요=묻다:pp. | "Why did you suddenly quit?" Sujin asked. | "¿Por qué lo has dejado de repente?", preguntó Sujin. | "Por que você saiu de repente?", perguntou a Sujin.
+"그동안 하고=하다:go 싶은=싶다:desc 일|을 너무 오래 참았어=참다:casp." | "I've held off doing what I really wanted for far too long." | "He aguantado demasiado tiempo sin hacer lo que quería." | "Faz tempo demais que eu adio o que eu queria fazer."
+p books
+아빠|의 꿈|은 작은=작다:desc 동네 책방|을 여는=열다:desc 것|이었어요=이다:pp. | Dad's dream was to open a little neighbourhood bookshop. | El sueño de su padre era abrir una pequeña librería de barrio. | O sonho do pai era abrir uma pequena livraria de bairro.
+퇴사 후|에 아빠|는 매일 책|을 고르고=고르다:go 가게|를 꾸미셨어요=꾸미다:honp. | After leaving the bank, Dad spent every day choosing books and doing up the shop. | Después de dejar el banco, su padre pasaba los días eligiendo libros y decorando la tienda. | Depois de sair, o pai passava os dias escolhendo livros e decorando a loja.
+@수진|도 주말|마다 아빠|를 도왔어요=돕다:pp. | Sujin helped her dad every weekend too. | Sujin también le ayudaba los fines de semana. | A Sujin também ajudava o pai todo fim de semana.
+p book-open
+석 달 후 아빠|의 책방|이 문|을 열었어요=열다:pp. | Three months later, Dad's bookshop opened its doors. | Tres meses después, la librería de su padre abrió sus puertas. | Três meses depois, a livraria do pai abriu as portas.
+"육십 살|에 도전하는=도전하다:desc 것|이 무섭지=무섭다:ji 않으세요=않다:hon?" | "Isn't it scary taking on a new challenge at sixty?" | "¿No te da miedo lanzarte a algo nuevo con sesenta años?" | "Não dá medo encarar um desafio aos sessenta?"
+"도전|에|는 나이|가 없어=없다:cas." 아빠|가 환하게=환하다:ge 웃으셨어요=웃다:honp. | "Challenges have no age limit," Dad said with a big smile. | "Para los retos no hay edad", dijo su padre con una gran sonrisa. | "Desafio não tem idade", disse o pai com um sorrisão.
+
+@ k3-222 K3.9.0 Seminar text
+# 새로운 발제 방식 | A New Way to Present | Una nueva forma de exponer | Um novo jeito de apresentar
+? What did Juni prepare instead of slides? | ¿Qué preparó Juni en vez de diapositivas? | O que o Juni preparou em vez de slides?
+- Five questions | Cinco preguntas | Cinco perguntas
+- A video | Un vídeo | Um vídeo
+- A song | Una canción | Uma música
+? What did the professor say? | ¿Qué dijo el profesor? | O que o professor disse?
+- Let's use this format from next semester | Que usarían ese formato desde el semestre siguiente | Para usar esse formato no próximo semestre
+- Use slides next time | Que la próxima vez usara diapositivas | Para usar slides na próxima vez
+- It was too short | Que había sido demasiado corto | Que foi curto demais
+g 0 2 go-sipda
+g 3 1 jiman
+p m-human-male-board
+@준이|는 대학원 세미나|에서 발제|를 맡았어요=맡다:pp. | Juni was asked to give the presentation at his graduate seminar. | A Juni le tocó hacer la exposición en el seminario del máster. | O Juni ficou responsável pela apresentação no seminário da pós.
+보통 발제|는 수십 장|의 슬라이드|로 해요=하다:pol. | Presentations are usually done with dozens of slides. | Normalmente las exposiciones se hacen con decenas de diapositivas. | Normalmente, as apresentações são feitas com dezenas de slides.
+하지만 @준이|는 방식|을 바꾸고=바꾸다:go 싶었어요=싶다:pp. | But Juni wanted to do it differently. | Pero Juni quería cambiar el formato. | Mas o Juni queria mudar o formato.
+p lightbulb
+@준이|는 슬라이드 대신 질문 다섯 개|만 준비했어요=준비하다:pp. | Instead of slides, Juni prepared just five questions. | En vez de diapositivas, Juni preparó solo cinco preguntas. | Em vez de slides, o Juni preparou só cinco perguntas.
+"오늘|은 제|가 말하는=말하다:desc 것|보다 여러분|이 토론하는=토론하다:desc 시간|이 두 배|예요=이다:pol." | "Today, you'll spend twice as long discussing as I'll spend talking." | "Hoy vosotros vais a debatir el doble de tiempo del que voy a hablar yo." | "Hoje vocês vão debater o dobro do tempo que eu vou falar."
+처음|에|는 다들 어색해했어요=어색해하다:pp. | At first, everyone felt awkward. | Al principio, todos estaban un poco incómodos. | No começo, todo mundo ficou sem graça.
+p m-forum
+그런데 금방 분위기|가 바뀌었어요=바뀌다:pp. | But the mood soon changed. | Pero el ambiente cambió enseguida. | Mas o clima logo mudou.
+학생|들|이 서로 질문|을 하고=하다:go 의견|을 나눴어요=나누다:pp. | The students asked each other questions and shared their views. | Los estudiantes se hacían preguntas e intercambiaban opiniones. | Os alunos faziam perguntas uns aos outros e trocavam opiniões.
+교수님|도 공책|에 열심히 무언가|를 적으셨어요=적다:honp. | Even the professor was busily writing something in his notebook. | Hasta el profesor tomaba notas en su cuaderno sin parar. | Até o professor anotava alguma coisa no caderno sem parar.
+p m-thumb-up
+세미나|가 끝나고=끝나다:go 교수님|이 말씀하셨어요=말씀하다:honp. | After the seminar, the professor spoke. | Al terminar el seminario, el profesor habló. | Depois do seminário, o professor falou.
+"수백 번|의 발제|를 들었지만=듣다:pjiman 이런 방식|은 처음|이에요=이다:pol." | "I've heard hundreds of presentations, but I've never seen this format." | "He oído cientos de exposiciones, pero nunca con este formato." | "Já ouvi centenas de apresentações, mas nunca nesse formato."
+"다음 학기|부터 이 방식|으로 해=하다:aux 봅시다=보다:formal_lets." | "Let's try doing it this way from next semester." | "A partir del semestre que viene, probemos este formato." | "A partir do próximo semestre, vamos experimentar esse formato."
+
+@ k3-223 K3.9.1 Savings text
+# 할아버지의 저금통 | Grandpa's Piggy Bank | La hucha del abuelo | O cofrinho do vovô
+? How much did Grandpa save over his life? | ¿Cuánto ahorró el abuelo a lo largo de su vida? | Quanto o vovô juntou na vida?
+- A hundred million won | Cien millones de wones | Cem milhões de wons
+- A thousand won | Mil wones | Mil wons
+- Ten million won | Diez millones de wones | Dez milhões de wons
+? What was Hana's conclusion? | ¿Cuál fue la conclusión de Hana? | Qual foi a conclusão da Hana?
+- Big money starts with small habits | El dinero grande empieza con pequeños hábitos | Dinheiro grande começa com pequenos hábitos
+- Saving is impossible | Ahorrar es imposible | Economizar é impossível
+- You need luck | Hace falta suerte | É preciso sorte
+g 0 2 geodeunyo
+p notebook
+@하나|는 경제 수업|에서 저축|을 주제|로 연구|를 했어요=하다:pp. | For her economics class, Hana did a research project on saving. | Para la clase de economía, Hana hizo un trabajo sobre el ahorro. | Na aula de economia, a Hana fez uma pesquisa sobre poupança.
+@하나|는 할아버지|를 인터뷰하기로=인터뷰하다:giro 했어요=하다:pp. | Hana decided to interview her grandpa. | Hana decidió entrevistar a su abuelo. | A Hana decidiu entrevistar o avô.
+할아버지|는 평생 동안 일 억 원|을 모으셨거든요=모으다:honpgeodeunyo. | Her grandpa had saved a hundred million won in his lifetime, you see. | Es que su abuelo había ahorrado cien millones de wones en toda su vida. | É que o avô tinha juntado cem milhões de wons na vida.
+p coins
+"할아버지, 어떻게 그렇게 많이 모으셨어요=모으다:honp?" | "Grandpa, how did you save so much?" | "Abuelo, ¿cómo ahorraste tanto?" | "Vovô, como o senhor juntou tanto?"
+"매일 천 원|씩 저금통|에 넣었어=넣다:casp." | "I put a thousand won in a piggy bank every day." | "Metía mil wones en la hucha todos los días." | "Eu colocava mil wons no cofrinho todo dia."
+"그리고 꼭 필요한=필요하다:desc 것|만 샀어=사다:casp." | "And I only bought what I really needed." | "Y solo compraba lo que de verdad necesitaba." | "E só comprava o que precisava de verdade."
+p calculator
+@하나|는 계산|을 해=하다:aux 봤어요=보다:pp. | Hana did the maths. | Hana hizo las cuentas. | A Hana fez as contas.
+하루 천 원|이면=이다:if 일 년|에 삼십육만 원|이에요=이다:pol. | A thousand won a day comes to three hundred and sixty thousand won a year. | Mil wones al día son trescientos sesenta mil al año. | Mil wons por dia dão trezentos e sessenta mil por ano.
+거기|에 할아버지|의 노력|하고 시간|이 더해진=더해지다:descp 거|예요=이다:pol. | Add Grandpa's effort and all those years, and that's how it happened. | A eso hay que sumarle el esfuerzo y el tiempo del abuelo. | Some a isso o esforço e o tempo do vovô.
+p microphone-stage
+@하나|는 반 친구|들 앞|에서 발표했어요=발표하다:pp. | Hana presented to her class. | Hana lo presentó delante de la clase. | A Hana apresentou para a turma.
+"결론적으로, 큰=크다:desc 돈|은 작은=작다:desc 습관|에서 시작돼요=시작되다:pol." | "In conclusion, big money starts with small habits." | "En conclusión, el dinero grande empieza con pequeños hábitos." | "Concluindo, dinheiro grande começa com pequenos hábitos."
+선생님|은 이 연구|의 결론|이 아주 좋다고=좋다:quote 칭찬하셨어요=칭찬하다:honp. | The teacher praised her conclusion. | La profesora elogió la conclusión del trabajo. | A professora elogiou a conclusão da pesquisa.
+
+@ k3-224 K3.9.2 Thesis text
+# 사라진 데이터 | The Missing Data | Los datos perdidos | Os dados perdidos
+? What happened to Minsu's data? | ¿Qué les pasó a los datos de Minsu? | O que aconteceu com os dados do Minsu?
+- It vanished when his laptop broke | Desaparecieron cuando se le rompió el portátil | Sumiram quando o notebook quebrou
+- Someone stole it | Se los robaron | Alguém roubou
+- He gave it away | Los regaló | Ele deu para alguém
+? How did his friends help? | ¿Cómo le ayudaron sus amigos? | Como os amigos ajudaram?
+- They'd backed it up to the cloud | Habían hecho una copia en la nube | Tinham feito backup na nuvem
+- They wrote the thesis for him | Le escribieron la tesis | Escreveram a tese para ele
+- They bought him a new laptop | Le compraron otro portátil | Compraram outro notebook
+g 0 0 go-itda
+g 3 0 boda
+p laptop
+@민수|는 대학|에서 논문|을 쓰고=쓰다:go 있어요=있다:pol. | Minsu is writing a thesis at university. | Minsu está escribiendo la tesis en la universidad. | O Minsu está escrevendo a tese na faculdade.
+서너 달 동안 실험 데이터|를 모았어요=모으다:pp. | He'd spent three or four months collecting data from experiments. | Llevaba tres o cuatro meses recogiendo datos de experimentos. | Ele passou três ou quatro meses coletando dados de experimentos.
+마감|까지|는 한두 주|밖에 안 남았어요=남다:pp. | There were only a week or two left before the deadline. | Solo quedaban una o dos semanas para la entrega. | Faltavam só uma ou duas semanas para o prazo.
+p warning
+그런데 어느 날 노트북|이 고장 났어요=나다:pp. | But one day, his laptop broke down. | Pero un día se le estropeó el portátil. | Mas um dia, o notebook quebrou.
+데이터|가 다 사라졌어요=사라지다:pp! | All the data was gone! | ¡Desaparecieron todos los datos! | Todos os dados sumiram!
+@민수|는 머리|를 감싸고=감싸다:go 앉아=앉다:aux 있었어요=있다:pp. | Minsu sat with his head in his hands. | Minsu se quedó sentado con la cabeza entre las manos. | O Minsu ficou sentado com a cabeça entre as mãos.
+p m-account-group
+같은=같다:desc 조|의 친구|들|이 소식|을 듣고=듣다:go 왔어요=오다:pp. | His friends from the same study group heard the news and came over. | Sus compañeros de grupo se enteraron y fueron a verlo. | Os colegas do mesmo grupo souberam e foram até lá.
+"걱정 마=말다:cas. 우리|가 백업|해=하다:aux 뒀어=두다:casp." | "Don't worry. We backed it up." | "Tranquilo. Hicimos una copia de seguridad." | "Relaxa. A gente fez backup."
+친구|들|이 매주 데이터|를 클라우드|에 저장해=저장하다:aux 둔=두다:descp 거|였어요=이다:pp. | His friends had been saving the data to the cloud every week. | Sus amigos habían ido guardando los datos en la nube cada semana. | Os amigos salvavam os dados na nuvem toda semana.
+p m-check-decagram
+@민수|는 예상한=예상하다:descp 것|보다 빨리 논문|을 끝냈어요=끝내다:pp. | Minsu finished his thesis sooner than he'd expected. | Minsu terminó la tesis antes de lo que esperaba. | O Minsu terminou a tese antes do que esperava.
+"너희|가 없었으면=없다:pif 진짜 큰일 날=나다:fut 뻔했어=뻔하다:casp." | "Without you lot, it would have been a real disaster." | "Sin vosotros, habría sido un desastre total." | "Sem vocês, ia ser um desastre."
+@민수|는 논문 첫 페이지|에 친구|들|의 이름|을 적었어요=적다:pp. | Minsu wrote his friends' names on the first page of his thesis. | Minsu escribió los nombres de sus amigos en la primera página de la tesis. | O Minsu escreveu o nome dos amigos na primeira página da tese.
+
+@ k3-225 K3.9.3 Reference text
+# 추천서 | The Reference Letter | La carta de recomendación | A carta de recomendação
+? Why did Suah need to see the professor? | ¿Por qué necesitaba Suah ver al profesor? | Por que a Suah precisava falar com o professor?
+- She needed a reference letter | Necesitaba una carta de recomendación | Ela precisava de uma carta de recomendação
+- She'd failed an exam | Había suspendido un examen | Ela tinha reprovado numa prova
+- She wanted to change class | Quería cambiar de clase | Ela queria mudar de turma
+? Why did the professor agree? | ¿Por qué aceptó el profesor? | Por que o professor aceitou?
+- She'd never handed in work late | Nunca había entregado un trabajo tarde | Ela nunca entregou trabalho atrasado
+- She paid him | Le pagó | Ela pagou
+- She was his niece | Era su sobrina | Ela era sobrinha dele
+g 0 0 ryeogo
+g 1 2 lkkayo
+g 2 1 n-jeogi
+p m-book-education
+@수아|는 해외 대학원|에 신청하려고=신청하다:ryeogo 해요=하다:pol. | Suah is planning to apply to a graduate school abroad. | Suah va a solicitar plaza en un posgrado en el extranjero. | A Suah vai se candidatar a uma pós-graduação no exterior.
+신청|하려면=하다:ryeomyeon 교수님|의 추천서|가 필요했어요=필요하다:pp. | To apply, she needed a reference letter from a professor. | Para solicitarlo, necesitaba una carta de recomendación de un profesor. | Para se candidatar, ela precisava de uma carta de recomendação de um professor.
+@수아|는 교수님|께 면담|을 신청했어요=신청하다:pp. | Suah asked her professor for a meeting. | Suah pidió una tutoría con su profesor. | A Suah pediu uma reunião com o professor.
+p door-open
+면담 날, @수아|는 떨리는=떨리다:desc 마음|으로 연구실 문|을 두드렸어요=두드리다:pp. | On the day, Suah nervously knocked on his office door. | El día de la tutoría, Suah llamó nerviosa a la puerta del despacho. | No dia, a Suah bateu na porta da sala, nervosa.
+"교수님, 여쭤볼=여쭤보다:fut 것|이 있어서=있다:aseo 왔어요=오다:pp." | "Professor, I've come because there's something I'd like to ask you." | "Profesor, vengo porque quería preguntarle algo." | "Professor, vim porque queria perguntar uma coisa."
+"추천서|를 써=쓰다:aux 주실=주다:honfut 수 있을까요=있다:lkka?" | "Would you be able to write me a reference letter?" | "¿Podría escribirme una carta de recomendación?" | "O senhor poderia escrever uma carta de recomendação?"
+p m-human-male
+교수님|은 잠시 생각하셨어요=생각하다:honp. | The professor thought for a moment. | El profesor se quedó pensando un momento. | O professor pensou um pouco.
+"@수아 씨|는 과제|를 한 번|도 늦게=늦다:ge 낸=내다:descp 적|이 없죠=없다:jyo." | "Suah, you've never once handed in an assignment late, have you?" | "Suah, usted nunca ha entregado un trabajo tarde, ¿verdad?" | "Suah, você nunca entregou um trabalho atrasado, né?"
+"기꺼이 추천할게요=추천하다:lgeyo." | "I'd be happy to recommend you." | "La recomendaré con mucho gusto." | "Recomendo com prazer."
+p envelope-open
+석 달 후 @수아|는 합격 메일|을 받았어요=받다:pp. | Three months later, Suah got an acceptance email. | Tres meses después, Suah recibió un correo de admisión. | Três meses depois, a Suah recebeu um e-mail de aprovação.
+@수아|는 제일 먼저 교수님|께 소식|을 전했어요=전하다:pp. | The first person she told was her professor. | Lo primero que hizo fue contárselo a su profesor. | A primeira pessoa a saber foi o professor.
+"교수님 덕분|이에요=이다:pol. 정말 감사합니다=감사하다:formal." | "It's all thanks to you, Professor. Thank you so much." | "Es gracias a usted, profesor. Muchísimas gracias." | "É graças ao senhor, professor. Muito obrigada."
+
+@ k3-226 K3.9.4 Scholarship text
+# 장학금 | The Scholarship | La beca | A bolsa de estudos
+? How many people competed for the scholarship? | ¿Cuántas personas competían por la beca? | Quantas pessoas disputavam a bolsa?
+- Fifty | Cincuenta | Cinquenta
+- Five | Cinco | Cinco
+- Five hundred | Quinientas | Quinhentas
+? What did her brother write about? | ¿Sobre qué escribió su hermano? | Sobre o que o irmão escreveu?
+- Wanting to be a doctor after Grandma's illness | Que quería ser médico tras la enfermedad de la abuela | Querer ser médico depois da doença da avó
+- His favourite food | Su comida favorita | A comida favorita
+- His holiday | Sus vacaciones | As férias
+g 0 1 myeon
+g 2 1 n-ji
+g 3 1 l-su
+p money
+@지우|의 남동생|은 대학교 등록금|이 걱정|이에요=이다:pol. | Jiu's younger brother is worried about his university tuition fees. | Al hermano pequeño de Jiu le preocupa la matrícula de la universidad. | O irmão mais novo da Jiu está preocupado com a mensalidade da faculdade.
+학자금 대출|을 받으면=받다:if 나중|에 갚기=갚다:noun 힘들어요=힘들다:pol. | If he takes out a student loan, it'll be hard to pay back later. | Si pide un préstamo de estudios, luego le costará devolverlo. | Se pegar um empréstimo estudantil, vai ser difícil pagar depois.
+그래서 장학금 지원서|를 쓰기로=쓰다:giro 했어요=하다:pp. | So he decided to write a scholarship application. | Así que decidió solicitar una beca. | Então ele decidiu fazer uma inscrição para bolsa.
+p m-account-group
+이 장학금|은 오십 명|이 한 자리|를 놓고=놓다:go 경쟁해요=경쟁하다:pol. | Fifty people compete for a single place on this scholarship. | Cincuenta personas compiten por una sola plaza de esta beca. | Cinquenta pessoas disputam uma única vaga dessa bolsa.
+몇몇 친구|들|은 "어차피 안 될=되다:fut 거|야=이다:cas" 하고 포기했어요=포기하다:pp. | Some of his friends gave up, saying, "It's not going to happen anyway." | Algunos amigos se rindieron: "Total, no me la van a dar." | Alguns amigos desistiram: "Não vai dar certo mesmo."
+하지만 남동생|은 매일 밤 지원서|를 고쳤어요=고치다:pp. | But her brother worked on his application every night. | Pero su hermano repasaba la solicitud todas las noches. | Mas o irmão revisava a inscrição toda noite.
+p note-pencil
+@지우|가 지원서|를 읽어=읽다:aux 주고=주다:go 조언|을 해=하다:aux 줬어요=주다:pp. | Jiu read his application and gave him some advice. | Jiu le leyó la solicitud y le dio consejos. | A Jiu leu a inscrição e deu conselhos.
+"네|가 왜 이 공부|를 하고=하다:go 싶은지=싶다:nji 솔직하게=솔직하다:ge 써=쓰다:cas." | "Write honestly about why you want to study this." | "Escribe con sinceridad por qué quieres estudiar esto." | "Escreve com sinceridade por que você quer estudar isso."
+남동생|은 할머니|의 병|을 보고=보다:go 의사|가 되고=되다:go 싶어진=싶어지다:descp 이야기|를 썼어요=쓰다:pp. | Her brother wrote about how seeing their grandma's illness made him want to become a doctor. | Su hermano escribió cómo la enfermedad de la abuela le hizo querer ser médico. | O irmão escreveu como a doença da avó fez ele querer ser médico.
+p m-party-popper
+한 달 후 남동생|은 장학생|으로 뽑혔어요=뽑히다:pp. | A month later, her brother was chosen for the scholarship. | Un mes después, a su hermano le concedieron la beca. | Um mês depois, o irmão foi escolhido para a bolsa.
+"이제 대출 없이=없다:i_form 등록할=등록하다:fut 수 있어=있다:cas!" | "Now I can enrol without a loan!" | "¡Ya puedo matricularme sin préstamo!" | "Agora posso me matricular sem empréstimo!"
+@지우|는 동생|을 꼭 안아=안다:aux 줬어요=주다:pp. | Jiu gave her brother a big hug. | Jiu le dio un fuerte abrazo a su hermano. | A Jiu deu um abraço apertado no irmão.
+
+@ k3-227 K3.9.5 Dorm text
+# 기숙사의 냄새 | The Smell in the Dorm | El olor de la residencia | O cheiro no dormitório
+? What was under the bed? | ¿Qué había debajo de la cama? | O que tinha embaixo da cama?
+- A big tub of kimchi | Un gran bote de kimchi | Um pote enorme de kimchi
+- A cat | Un gato | Um gato
+- Old socks | Calcetines viejos | Meias velhas
+? Who sent the kimchi? | ¿Quién mandó el kimchi? | Quem mandou o kimchi?
+- Minho's mum | La madre de Minho | A mãe do Minho
+- Mark's mum | La madre de Mark | A mãe do Mark
+- A friend | Un amigo | Um amigo
+g 2 2 ahseo
+g 3 1 lkkayo
+p buildings
+@마크|는 교환 학생|으로 한국|에 와서=오다:aseo 기숙사|에 살아요=살다:pol. | Mark came to Korea as an exchange student and lives in a dorm. | Mark vino a Corea de estudiante de intercambio y vive en una residencia. | O Mark veio para a Coreia como estudante de intercâmbio e mora no dormitório.
+룸메이트|는 부산|에서 온=오다:descp @민호|예요=이다:pol. | His roommate is Minho, from Busan. | Su compañero de cuarto es Minho, de Busan. | O colega de quarto é o Minho, de Busan.
+처음|에|는 모든 것|이 익숙하지=익숙하다:ji 않았어요=않다:pp. | At first, nothing felt familiar. | Al principio, nada le resultaba familiar. | No começo, nada parecia familiar.
+p m-scent
+어느 날 방|에서 이상한=이상하다:desc 냄새|가 났어요=나다:pp. | One day, there was a strange smell in their room. | Un día, olía raro en la habitación. | Um dia, o quarto estava com um cheiro estranho.
+"도대체 이게=이것 무슨 냄새|야=이다:cas?" @마크|가 코|를 막았어요=막다:pp. | "What on earth is that smell?" Mark held his nose. | "¿Pero qué es este olor?", dijo Mark tapándose la nariz. | "Que cheiro é esse, afinal?", disse o Mark tapando o nariz.
+"어째서 냄새|가 침대 밑|에서 나지=나다:ji?" | "Why is it coming from under the bed?" | "¿Por qué sale el olor de debajo de la cama?" | "Por que o cheiro vem de debaixo da cama?"
+p jar
+침대 밑|에|는 큰=크다:desc 김치통|이 있었어요=있다:pp. | Under the bed was a huge tub of kimchi. | Debajo de la cama había un enorme bote de kimchi. | Embaixo da cama tinha um pote enorme de kimchi.
+@민호|의 엄마|가 부산|에서 보내신=보내다:hondescp 김치|였어요=이다:pp. | It was kimchi Minho's mum had sent from Busan. | Era el kimchi que la madre de Minho había mandado desde Busan. | Era o kimchi que a mãe do Minho tinha mandado de Busan.
+"냉장고|가 작아서=작다:aseo 거기 뒀어=두다:casp. 미안해=미안하다:cas!" @민호|가 웃었어요=웃다:pp. | "The fridge is small, so I put it there. Sorry!" Minho laughed. | "La nevera es pequeña y lo dejé ahí. ¡Perdona!", se rio Minho. | "A geladeira é pequena, então deixei ali. Desculpa!", riu o Minho.
+p bowl-food
+그날 저녁 두 사람|은 그 김치|로 김치찌개|를 끓였어요=끓이다:pp. | That evening, the two of them made kimchi stew with it. | Esa noche, los dos hicieron un guiso con ese kimchi. | Naquela noite, os dois fizeram ensopado com aquele kimchi.
+"과연 맛|이 어떨까=어떻다:lkka?" @마크|가 조심스럽게=조심스럽다:ge 먹어=먹다:aux 봤어요=보다:pp. | "I wonder what it'll taste like?" Mark tried it carefully. | "¿A qué sabrá?" Mark lo probó con cuidado. | "Será que é bom?" O Mark provou com cuidado.
+"와, 냄새|는 무서웠는데=무섭다:pneunde 맛|은 최고|야=이다:cas!" | "Wow, the smell was scary, but it tastes amazing!" | "¡Vaya! El olor daba miedo, pero está buenísimo." | "Nossa, o cheiro assustava, mas o gosto é ótimo!"
+
+@ k3-228 K3.10.0 Fake news text
+# 가짜 뉴스 | Fake News | Noticias falsas | Notícia falsa
+? What did the breaking news say? | ¿Qué decía la noticia de última hora? | O que dizia a notícia urgente?
+- All schools would close | Que cerrarían todos los colegios | Que todas as escolas iam fechar
+- A typhoon was coming | Que venía un tifón | Que vinha um tufão
+- A celebrity had got married | Que se había casado un famoso | Que um famoso tinha se casado
+? Where did the news actually come from? | ¿De dónde salía en realidad la noticia? | De onde a notícia veio, na verdade?
+- A strange blog | Un blog raro | Um blog estranho
+- The education office | La consejería de educación | A secretaria de educação
+- A TV channel | Una cadena de televisión | Um canal de TV
+g 2 2 myeon
+p newspaper
+@준이|의 휴대폰|에 속보|가 떴어요=뜨다:pp. | A breaking news alert popped up on Juni's phone. | En el móvil de Juni saltó una noticia de última hora. | Apareceu uma notícia urgente no celular do Juni.
+"내일|부터 모든 학교|가 문|을 닫습니다=닫다:formal." | "All schools will close from tomorrow." | "A partir de mañana cierran todos los colegios." | "A partir de amanhã, todas as escolas vão fechar."
+@준이|는 너무 충격적이어서=충격적이다:aseo 바로 친구|들|에게 보냈어요=보내다:pp. | Juni found it so shocking that he sent it to his friends straight away. | A Juni le pareció tan impactante que se la mandó enseguida a sus amigos. | O Juni achou tão chocante que mandou na hora para os amigos.
+p m-forum
+몇 분 만|에 단체 채팅방|이 난리|가 났어요=나다:pp. | Within minutes, the group chat went wild. | En pocos minutos, el chat de grupo era un caos. | Em poucos minutos, o grupo virou uma confusão.
+일부 친구|들|은 벌써 놀러=놀다:reo 갈=가다:fut 계획|을 세웠어요=세우다:pp. | Some friends were already making plans to go out. | Algunos amigos ya estaban planeando salir. | Alguns amigos já estavam fazendo planos de sair.
+그런데 @수아|가 말했어요=말하다:pp. "이 기사|는 어디|에서 나왔어=나오다:casp?" | But Suah said, "Where did this article come from?" | Pero Suah dijo: "¿De dónde ha salido esta noticia?" | Mas a Suah disse: "De onde saiu essa notícia?"
+p magnifying-glass
+@준이|는 기사|를 다시 확인했어요=확인하다:pp. | Juni checked the article again. | Juni volvió a mirar la noticia. | O Juni conferiu a notícia de novo.
+뉴스 사이트|가 아니라=아니다:aseo 이상한=이상하다:desc 블로그|였어요=이다:pp. | It wasn't a news site; it was some odd blog. | No era una web de noticias, sino un blog raro. | Não era um site de notícias, e sim um blog estranho.
+교육청|의 공식 발표|에 따르면=따르다:if 그건=그것 가짜 뉴스|였어요=이다:pp. | According to the education office's official announcement, it was fake news. | Según el comunicado oficial de la consejería de educación, era una noticia falsa. | Segundo o comunicado oficial da secretaria de educação, era notícia falsa.
+p warning
+@준이|는 친구|들|에게 사과했어요=사과하다:pp. | Juni apologised to his friends. | Juni les pidió perdón a sus amigos. | O Juni pediu desculpas aos amigos.
+"가짜 뉴스|가 이렇게 심각한=심각하다:desc 문제|인=이다:desc 줄 몰랐어=모르다:casp." | "I didn't realise fake news was such a serious problem." | "No sabía que las noticias falsas fueran un problema tan grave." | "Eu não sabia que notícia falsa era um problema tão sério."
+"이제|부터|는 어디까지|가 사실|인지=이다:nji 먼저 확인할게=확인하다:will." | "From now on, I'll check first how much of it is actually true." | "A partir de ahora, primero comprobaré hasta dónde es verdad." | "A partir de agora, vou conferir primeiro até onde é verdade."
++ 따르다! | to follow, according to | verb | seguir, según | seguir, segundo
++ 아내 | wife | noun | esposa | esposa
++ 사직서 | resignation letter | noun | carta de renuncia | carta de demissão
++ 퇴사하다 | to leave a company | verb | dejar una empresa | sair de uma empresa
++ 퇴사 | leaving a company | noun | dejar una empresa | saída da empresa
++ 도전 | challenge | noun | desafío | desafio
++ 추천서 | recommendation letter | noun | carta de recomendación | carta de recomendação
++ 면담 | one-to-one meeting | noun | reunión uno a uno | reunião individual
++ 과제 | assignment | noun | tarea | trabalho, tarefa
++ 어차피 | anyway, in any case | adverb | de todos modos, en cualquier caso | de qualquer forma, de todo modo
++ 룸메이트 | roommate | noun | compañero de cuarto | colega de quarto
++ 가꾸다 | to tend (a garden) | verb | cuidar | cuidar
++ 친딸 | one's own daughter | noun | hija biológica | filha biológica
++ 쓰러지다 | to collapse, to fall down | verb | desplomarse | desmaiar, cair
++ 업다 | to carry on one's back | verb | llevar a cuestas | carregar nas costas
++ 모범 | model, good example | noun | ejemplo, modelo | exemplo, modelo
++ 사정 | circumstances, situation | noun | circunstancias | circunstâncias
++ 책방 | bookshop | noun | librería | livraria
++ 육십 | sixty | noun | sesenta | sessenta
++ 환하다 | bright | adjective | radiante, luminoso | radiante, iluminado
++ 세미나 | seminar | noun | seminario | seminário
++ 슬라이드 | slide | noun | diapositiva | slide
++ 어색해하다 | to feel awkward | verb | sentirse incómodo | sentir-se sem jeito
++ 무언가 | something | noun | algo | algo
++ 인터뷰하다 | to interview | verb | entrevistar | entrevistar
++ 더해지다 | to be added | verb | sumarse | somar-se
++ 실험 | experiment | noun | experimento | experimento
++ 감싸다 | to wrap, to protect | verb | envolver, proteger | envolver, proteger
++ 백업 | backup | noun | copia de seguridad | backup
++ 클라우드 | cloud (storage) | noun | nube | nuvem
++ 기꺼이 | gladly, willingly | adverb | con gusto | de bom grado
++ 학자금 | tuition money | noun | dinero para estudios | dinheiro para os estudos
++ 장학생 | scholarship student | noun | becario | bolsista
++ 뽑히다 | to be chosen | verb | ser elegido | ser escolhido
++ 김치통 | kimchi container | noun | recipiente de kimchi | pote de kimchi
++ 조심스럽다 | careful, cautious | adjective | cuidadoso, prudente | cuidadoso, cauteloso
++ 블로그 | blog | noun | blog | blog
++ 교육청 | education office | noun | consejería de educación | secretaria de educação
