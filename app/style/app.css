@@ -173,10 +173,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 
 .map { position: relative; margin-top: 8px; }
 .map svg.tk { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke-linecap: round; }
-.map .art .dim { opacity: .38; }
-.map .art .dim .w { opacity: .12; }
+.map .art .dim { opacity: .55; }
+.map .art .dim .w { opacity: .25; }
 :root[data-theme="light"] .map .art .dim { opacity: .55; }
-.map .mtrain { position: absolute; width: 96px; pointer-events: none; transition: left .6s, top .6s; }
 .st { position: absolute; display: flex; align-items: center; gap: 14px; text-align: left; }
 .st.r { flex-direction: row-reverse; text-align: right; }
 .st.v { flex-direction: column; gap: 10px; text-align: center; width: 180px; }
@@ -256,8 +255,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   .unit-card .bar { font-size: 13px; }
   .unit-card .bar > div:first-child { width: 300px; }
   .unit-card .art { right: 120px; top: 12px; width: 176px; height: 128px; }
-  .map { margin-top: 16px; border-radius: 32px; background: var(--bg-2); overflow: hidden; }
-  :root[data-theme="light"] .map { background: var(--surface); }
+  .map { margin-top: 16px; border-radius: 32px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
   .next-bar { margin-top: 16px; min-height: 80px; border-radius: 28px; background: var(--surface); padding: 14px 16px 14px 18px; display: flex; align-items: center; gap: 16px; }
   .next-bar .n { width: 48px; height: 48px; border-radius: 15px; background: var(--line-c); color: #FFF6E8; font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
   .next-bar .tx { flex: 1; display: flex; flex-direction: column; gap: 2px; }
@@ -280,3 +278,42 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .later .tx b { font-size: 15px; font-weight: 500; }
 .later .tx span { font-size: 12px; color: var(--faint); }
 @media (min-width: 960px) { .pc-only { display: flex !important; } }
+
+/* ---------- the lesson map: ground, streets, track and platforms follow the palette ---------- */
+:root {
+  --m-ground: color-mix(in srgb, var(--bg) 55%, var(--surface));
+  --m-road: color-mix(in srgb, var(--surface) 70%, var(--surface-2));
+  --m-road-edge: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  --m-roadline: color-mix(in srgb, var(--text) 14%, transparent);
+  --m-lot: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  --m-ballast: color-mix(in srgb, var(--bg) 40%, var(--surface-2));
+  --m-rail: color-mix(in srgb, var(--surface-3) 55%, var(--dim));
+  --m-platform: var(--surface-3);
+  --m-platform-edge: color-mix(in srgb, var(--text) 18%, transparent);
+  --m-shore: color-mix(in srgb, var(--m-river1) 70%, var(--m-ground));
+  --m-park-edge: color-mix(in srgb, var(--m-tree2) 30%, transparent);
+  --m-park: color-mix(in srgb, var(--m-tree) 30%, var(--m-ground));
+}
+:root[data-theme="light"] {
+  --m-ground: #F1ECE2;
+  --m-road: #FFFFFF;
+  --m-road-edge: #E2DACB;
+  --m-roadline: rgba(13, 18, 34, .14);
+  --m-lot: rgba(185, 174, 152, .28);
+  --m-ballast: #E3DACA;
+  --m-rail: #A99C82;
+  --m-platform: #FFFFFF;
+  --m-shore: #D6E4EE;
+  --m-park: #DCE8CF;
+}
+.map .train { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--line-c) 40%, transparent)); }
+.st .lbl { text-shadow: 0 0 2px var(--m-ground), 0 0 6px var(--m-ground), 0 0 12px var(--m-ground); }
+.tile.now::after { content: ""; position: absolute; inset: -6px; border-radius: 24px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--line-c) 60%, transparent); animation: ping 2.4s cubic-bezier(.22, 1, .36, 1) infinite; }
+.tile { position: relative; }
+@keyframes ping { 0% { transform: scale(.92); opacity: .9; } 80%, 100% { transform: scale(1.25); opacity: 0; } }
+@media (max-width: 959px) {
+  .map { margin: 8px -20px 0; -webkit-mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 36px), transparent); }
+}
+.map .tile { box-shadow: 0 0 0 4px var(--m-ground), 0 0 0 9px var(--m-platform), 0 6px 14px 6px var(--m-shadow); }
+.map .tile.now { box-shadow: 0 0 0 4px var(--m-ground), 0 0 0 9px var(--m-platform), 0 0 32px 8px color-mix(in srgb, var(--line-c) 45%, transparent); }
+.map .tile.now::after { inset: -12px; border-radius: 28px; }

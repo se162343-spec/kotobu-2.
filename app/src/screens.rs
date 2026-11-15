@@ -278,8 +278,7 @@ pub fn Learn() -> impl IntoView {
         };
         let lm = art.with_value(|a| a.landmark(&s.lang, ui));
         let eb = eyebrow(&levels, At { level: li, unit: ui, lesson: 0 });
-        let width = (if wide { vw - 248.0 - 48.0 } else { vw.min(520.0) - 40.0 }).max(280.0);
-        let train_src = format!("assets/scenery/{}-train-{}.webp", city(&s.lang), time_of_day());
+        let width = (if wide { vw - 248.0 - 48.0 } else { vw.min(520.0) }).max(320.0);
         let next_bar = first_open.map(|k| {
             let l = unit.lessons[k].clone();
             let id = l.id.clone();
@@ -319,7 +318,7 @@ pub fn Learn() -> impl IntoView {
                         </div>
                     </div>
                 </div>
-                <RailMap unit=unit unit_index=ui states=states lang=s.lang.clone() ui=s.ui.clone() width=width wide=wide train_src=train_src on_open=open/>
+                <RailMap unit=unit states=states lang=s.lang.clone() ui=s.ui.clone() width=width wide=wide on_open=open/>
                 {next_bar}
             </section>
         }
