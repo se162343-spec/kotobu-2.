@@ -1,0 +1,382 @@
+@ k3-49 K3.5.3 Environment text
+# 에너지 지킴이 | The Energy Savers | Los guardianes de la energía | Os guardiões da energia
+? What did the club decide to do? | ¿Qué decidió hacer el club? | O que o clube decidiu fazer?
+- Save energy at school | Ahorrar energía en el colegio | Economizar energia na escola
+- Plant trees in the park | Plantar árboles en el parque | Plantar árvores no parque
+- Sell old clothes | Vender ropa vieja | Vender roupa velha
+? What was Juni's talent? | ¿Cuál era el talento de Juni? | Qual era o talento do Juni?
+- Drawing | Dibujar | Desenhar
+- Singing | Cantar | Cantar
+- Running | Correr | Correr
+g 0 1 eun
+g 1 2 ryeogo
+g 3 1 ge-doeda
+p leaf
+@지우|의 학교|에|는 환경 동아리|가 있어요=있다:pol. | Jiu's school has an environment club. | En el colegio de Jiu hay un club de medio ambiente. | Na escola da Jiu tem um clube de meio ambiente.
+요즘 동아리|는 공기 오염|에 대해서=대하다:aseo 공부하고=공부하다:go 있어요=있다:pol. | These days, the club is studying air pollution. | Estos días el club estudia la contaminación del aire. | Ultimamente o clube está estudando a poluição do ar.
+"우리|도 작은=작다:desc 것|부터 바꿔=바꾸다:aux 봐요=보다:pol." 선생님|이 말씀하셨어요=말씀하다:honp. | "Let's start by changing small things ourselves," the teacher said. | "Empecemos por cambiar cosas pequeñas", dijo la profesora. | "Vamos começar mudando coisas pequenas", disse a professora.
+p lightbulb
+학생|들|은 학교|에서 에너지|를 절약하기로=절약하다:giro 했어요=하다:pp. | The students decided to save energy at school. | Los alumnos decidieron ahorrar energía en el colegio. | Os alunos decidiram economizar energia na escola.
+쉬는=쉬다:desc 시간|에|는 불|을 끄고=끄다:go 에어컨 온도|도 조금 올렸어요=올리다:pp. | At break time they turned off the lights and raised the air-conditioner temperature a little. | En el recreo apagaban las luces y subieron un poco la temperatura del aire acondicionado. | No intervalo eles apagavam as luzes e aumentaram um pouco a temperatura do ar-condicionado.
+@준이|는 친구|들|에게 알리려고=알리다:ryeogo 포스터|를 만들었어요=만들다:pp. | Juni made posters to let the other kids know. | Juni hizo carteles para avisar a sus compañeros. | O Juni fez cartazes para avisar os colegas.
+p palette
+@준이|는 그림|에 재능|이 있었어요=있다:pp. 포스터|가 아주 예뻤어요=예쁘다:pp. | Juni had a talent for drawing. The posters were really pretty. | Juni tenía talento para dibujar. Los carteles quedaron preciosos. | O Juni tinha talento para desenhar. Os cartazes ficaram lindos.
+처음|에|는 관심|이 없던=없다:past_modifier 학생|들|도 점점 태도|가 바뀌었어요=바뀌다:pp. | Even students who weren't interested at first gradually changed their attitude. | Incluso los alumnos a los que no les interesaba al principio fueron cambiando de actitud. | Até os alunos que no começo não ligavam foram mudando de atitude.
+과학 선생님|은 전기|를 아끼는=아끼다:desc 새로운=새롭다:desc 기술|도 소개해=소개하다:aux 주셨어요=주시다:pp. | The science teacher also introduced new technology for saving electricity. | El profesor de Ciencias también les presentó nuevas tecnologías para ahorrar electricidad. | O professor de ciências também apresentou novas tecnologias para economizar eletricidade.
+p m-trophy
+한 달 후, 학교 전기 요금|이 많이 줄었어요=줄다:pp. | A month later, the school's electricity bill had gone down a lot. | Un mes después, la factura de la luz del colegio había bajado mucho. | Um mês depois, a conta de luz da escola tinha caído bastante.
+동아리|는 그 덕분|에 구청|에서 상|을 받게=받다:ge 됐어요=되다:pp. | Thanks to that, the club ended up getting an award from the district office. | Gracias a eso, el club acabó recibiendo un premio del ayuntamiento del distrito. | Graças a isso, o clube acabou ganhando um prêmio da prefeitura do bairro.
+@지우|는 "작은=작다:desc 행동|도 힘|이 있구나=있다:I_see." 하고 생각했어요=생각하다:pp. | Jiu thought, "So even small actions have power." | Jiu pensó: "Hasta los pequeños gestos tienen fuerza." | A Jiu pensou: "Até as pequenas atitudes têm força."
+
+@ k3-50 K3.5.4 Work text
+# 남은 음식 | Leftover Food | La comida que sobra | A comida que sobra
+? What problem did the cafeteria have? | ¿Qué problema tenía el comedor? | Que problema o refeitório tinha?
+- Too much food was wasted | Se tiraba demasiada comida | Desperdiçava comida demais
+- The food was too expensive | La comida era demasiado cara | A comida era cara demais
+- There weren't enough tables | No había suficientes mesas | Não havia mesas suficientes
+? What happened after the change? | ¿Qué pasó después del cambio? | O que aconteceu depois da mudança?
+- Food waste went down | Bajó la comida desperdiciada | O desperdício diminuiu
+- Fewer people came | Vino menos gente | Veio menos gente
+- Prices went up | Subieron los precios | Os preços subiram
+g 0 2 neunde
+g 2 0 myeon
+g 3 2 geot-gatda
+p fork-knife
+@민호|의 회사|는 직원|들|에게 점심|을 제공해요=제공하다:pol. | Minho's company provides lunch for its staff. | La empresa de Minho ofrece la comida a sus empleados. | A empresa do Minho oferece almoço para os funcionários.
+그런데 요즘 남은=남다:descp 음식|이 크게 증가했어요=증가하다:pp. | But recently the amount of leftover food has gone up a lot. | Pero últimamente ha aumentado mucho la comida que sobra. | Mas ultimamente a comida que sobra aumentou muito.
+매일 음식|을 많이 낭비하는데=낭비하다:neunde 아무|도 신경|을 안 썼어요=쓰다:pp. | They wasted a lot of food every day, but nobody paid attention. | Cada día se tiraba mucha comida, pero a nadie le importaba. | Todo dia se desperdiçava muita comida, mas ninguém prestava atenção.
+p m-head-cog
+@민호|는 왜 이런 문제|가 발생하는지=발생하다:whether 알아봤어요=알아보다:pp. | Minho looked into why this problem was happening. | Minho investigó por qué ocurría el problema. | O Minho foi investigar por que esse problema acontecia.
+밥|하고 반찬|을 처음|부터 너무 많이 주고=주다:go 있었어요=있다:pp. | They were serving too much rice and side dishes from the start. | Desde el principio servían demasiado arroz y guarniciones. | Já no começo eles serviam arroz e acompanhamentos demais.
+그래서 직원|들|이 먹고=먹다:go 싶은=싶다:desc 만큼|만 가져가게=가져가다:ge 했어요=하다:pp. | So he had the staff take only as much as they wanted to eat. | Así que hizo que cada uno se sirviera solo lo que quería comer. | Então ele fez cada um pegar só o quanto queria comer.
+p chart-line-up
+"조금|만 가져가면=가져가다:if 다시 와도=오다:ado 돼요=되다:pol." 안내문|도 붙였어요=붙이다:pp. | "If you take a little, you can always come back for more." He put up a notice too. | "Si te sirves poco, puedes repetir." También colgó un aviso. | "Se pegar pouco, pode voltar para pegar mais." Ele também colou um aviso.
+한 달 후, 남은=남다:descp 음식|이 절반|으로 감소했어요=감소하다:pp. | A month later, leftover food had fallen by half. | Un mes después, la comida sobrante se había reducido a la mitad. | Um mês depois, a comida que sobrava tinha caído pela metade.
+식당|은 이 방법|을 계속 유지하기로=유지하다:giro 했어요=하다:pp. | The cafeteria decided to keep doing it this way. | El comedor decidió mantener este sistema. | O refeitório decidiu manter esse método.
+p m-thumb-up
+팀장님|이 @민호|를 칭찬했어요=칭찬하다:pp. "좋은=좋다:desc 아이디어|였어요=이다:pp." | The team leader praised Minho. "That was a good idea." | El jefe felicitó a Minho: "Ha sido una buena idea." | O chefe elogiou o Minho: "Foi uma boa ideia."
+아낀=아끼다:descp 돈|으로|는 과일|을 더 사기로=사다:giro 했어요=하다:pp. | With the money they saved, they decided to buy more fruit. | Con el dinero ahorrado decidieron comprar más fruta. | Com o dinheiro economizado, decidiram comprar mais fruta.
+"다음|에|는 커피 컵|도 줄일=줄이다:fut 수 있을=있다:fut 것 같아요=같다:pol." | "Next, I think we can cut down on coffee cups too." | "Creo que la próxima vez también podemos reducir los vasos de café." | "Acho que da próxima vez dá para reduzir os copos de café também."
+
+@ k3-51 K3.5.5 Health text
+# 잠 못 드는 밤 | Sleepless Nights | Noches sin dormir | Noites sem dormir
+? What was the cause of Minho's bad sleep? | ¿Cuál era la causa de que Minho durmiera mal? | Qual era a causa do sono ruim do Minho?
+- Looking at his phone at night | Mirar el móvil por la noche | Olhar o celular à noite
+- A noisy neighbour | Un vecino ruidoso | Um vizinho barulhento
+- Eating too late | Cenar demasiado tarde | Comer tarde demais
+? What did the doctor say? | ¿Qué dijo el médico? | O que o médico disse?
+- His sleep was below the healthy standard | Que dormía menos de lo recomendado | Que o sono dele estava abaixo do recomendado
+- He needed medicine | Que necesitaba medicinas | Que ele precisava de remédio
+- Nothing was wrong | Que no pasaba nada | Que não havia nada de errado
+g 0 1 neunde
+g 1 2 n-ji
+g 3 0 nikka
+p m-sleep
+요즘 @민호|는 밤|마다 잠|을 잘 못 자요=자다:pol. | Lately, Minho can't sleep well at night. | Últimamente Minho duerme mal todas las noches. | Ultimamente o Minho não consegue dormir bem à noite.
+피곤한데=피곤하다:neunde 누우면=눕다:if 눈|이 말똥말똥해요=말똥말똥하다:pol. | He's tired, but when he lies down he's wide awake. | Está cansado, pero cuando se acuesta se le quita el sueño. | Ele está cansado, mas quando deita fica com os olhos bem abertos.
+그래서 병원|에 가서=가다:aseo 상담|을 받았어요=받다:pp. | So he went to a clinic for advice. | Así que fue al médico a consultarlo. | Então ele foi ao médico pedir uma consulta.
+p m-doctor
+의사|가 말했어요=말하다:pp. "건강한=건강하다:desc 잠|의 기준|은 일곱 시간|이에요=이다:pol." | The doctor said, "The standard for healthy sleep is seven hours." | El médico dijo: "Lo recomendado para un sueño sano son siete horas." | O médico disse: "O padrão para um sono saudável é de sete horas."
+"@민호 씨|는 다섯 시간|이니까=이다:nikka 수준|이 많이 낮아요=낮다:pol." | "You get five hours, so you're well below that." | "Usted duerme cinco, así que está muy por debajo." | "O senhor dorme cinco, então está bem abaixo."
+"먼저 원인|이 무엇|인지=이다:whether 같이 분석해=분석하다:aux 봐요=보다:pol." | "First, let's work out together what the cause is." | "Primero analicemos juntos cuál es la causa." | "Primeiro vamos analisar juntos qual é a causa."
+p device-mobile
+@민호|는 자기 전|에 한 시간|씩 휴대폰|을 보고=보다:go 있었어요=있다:pp. | Minho had been looking at his phone for an hour every night before bed. | Minho se pasaba una hora mirando el móvil antes de dormir. | O Minho ficava uma hora no celular antes de dormir.
+"휴대폰 빛|이 바로 범인|이에요=이다:pol. 오늘|부터 꺼=끄다:aux 두세요=두다:req." | "The light from your phone is the culprit. Starting tonight, keep it switched off." | "La luz del móvil es la culpable. A partir de hoy, déjelo apagado." | "A luz do celular é a culpada. A partir de hoje, deixe desligado."
+"진짜요=진짜:pol? 그것|만 바꿔도=바꾸다:ado 돼요=되다:pol?" | "Really? Is changing just that enough?" | "¿En serio? ¿Basta con cambiar eso?" | "Sério? Só mudar isso já resolve?"
+p m-weather-night
+@민호|는 일주일 동안 밤|에 휴대폰|을 안 봤어요=보다:pp. | For a week, Minho didn't look at his phone at night. | Durante una semana, Minho no miró el móvil por la noche. | Durante uma semana, o Minho não olhou o celular à noite.
+효과|는 생각|보다 컸어요=크다:pp. 금방 잠|이 들었거든요=들다:geodeunyo. | The effect was bigger than he'd expected. He fell asleep quickly, you see. | El efecto fue mayor de lo que pensaba. Es que se dormía enseguida. | O efeito foi maior do que ele imaginava. É que ele pegava no sono rapidinho.
+아침|에|도 머리|가 훨씬 맑았어요=맑다:pp. | His head felt much clearer in the mornings too. | Por las mañanas también tenía la cabeza mucho más despejada. | De manhã a cabeça também ficava muito mais leve.
+
+@ k3-52 K3.6.1 Mystery text
+# 야식 범인 | The Late-Night Snack Thief | El ladrón del tentempié | O ladrão do lanche da madrugada
+? What went missing from the fridge? | ¿Qué desapareció de la nevera? | O que sumiu da geladeira?
+- Tteokbokki | Tteokbokki | Tteokbokki
+- Kimchi | Kimchi | Kimchi
+- Milk | Leche | Leite
+? Who was the culprit? | ¿Quién era el culpable? | Quem era o culpado?
+- Dad | Papá | O pai
+- Juni | Juni | O Juni
+- The cat | El gato | O gato
+g 0 2 l-geoyeyo
+g 2 1 janayo
+g 3 0 neyo
+p moon
+밤 열한 시, @수아|는 배|가 고파서=고프다:aseo 야식|을 먹으려고=먹다:ryeogo 냉장고|를 열었어요=열다:pp. | At eleven at night, Suah was hungry, so she opened the fridge for a late-night snack. | A las once de la noche, Suah tenía hambre y abrió la nevera para picar algo. | Às onze da noite, a Suah estava com fome e abriu a geladeira para fazer um lanche.
+그런데 아까 사 온=오다:descp 떡볶이|가 없었어요=없다:pp. | But the tteokbokki she'd bought earlier was gone. | Pero el tteokbokki que había comprado antes no estaba. | Mas o tteokbokki que ela tinha comprado mais cedo não estava lá.
+"누가 먹었지=먹다:casp? 범인|을 꼭 찾을=찾다:fut 거|야=이다:cas." | "Who ate it? I'm going to find the culprit." | "¿Quién se lo ha comido? Pienso encontrar al culpable." | "Quem comeu? Eu vou achar o culpado."
+p magnifying-glass
+식탁 위|에 빈=비다:desc 그릇|이 있었어요=있다:pp. 국물|이 조금 남아=남다:aux 있었어요=있다:pp. | There was an empty bowl on the table. A little broth was left in it. | En la mesa había un cuenco vacío. Quedaba un poco de caldo. | Em cima da mesa havia uma tigela vazia. Ainda restava um pouco de caldo.
+@수아|는 국물|을 맛봤어요=맛보다:pp. 간|이 아주 셌어요=세다:pp. | Suah tasted the broth. It was very salty. | Suah probó el caldo. Estaba muy salado. | A Suah provou o caldo. Estava bem salgado.
+"짠=짜다:desc 것|을 좋아하는=좋아하다:desc 사람|은 우리 집|에 한 명|뿐이야=이다:cas." | "There's only one person in this house who likes salty food." | "En esta casa solo hay una persona a la que le gusta lo salado." | "Só tem uma pessoa nesta casa que gosta de coisa salgada."
+p m-human-male
+@수아|는 아빠 방|으로 갔어요=가다:pp. 아빠|는 입|을 닦고=닦다:go 있었어요=있다:pp. | Suah went to her dad's room. Her dad was wiping his mouth. | Suah fue a la habitación de su padre. Él se estaba limpiando la boca. | A Suah foi ao quarto do pai. Ele estava limpando a boca.
+"아빠, 떡볶이 먹었잖아요=먹다:janayo!" "어, 미안=미안하다:cas... 식감|이 너무 좋아서=좋다:aseo 다 먹었어=먹다:casp." | "Dad, you ate the tteokbokki!" "Oh, sorry... The texture was so good I ate it all." | "¡Papá, te has comido el tteokbokki!" "Ay, perdona... Tenía una textura tan rica que me lo comí todo." | "Pai, você comeu o tteokbokki!" "Ah, desculpa... A textura estava tão boa que comi tudo."
+"대신 내일 재료|를 사서=사다:aseo 아빠|가 직접 만들어=만들다:aux 줄게=주다:will." | "To make up for it, tomorrow I'll buy the ingredients and make it for you myself." | "A cambio, mañana compro los ingredientes y te lo hago yo." | "Em troca, amanhã eu compro os ingredientes e faço para você."
+p bowl-steam
+다음 날 밤, 아빠|가 떡볶이|를 만들었어요=만들다:pp. | The next night, her dad made tteokbokki. | La noche siguiente, su padre preparó tteokbokki. | Na noite seguinte, o pai fez tteokbokki.
+"이번|에|는 간|이 딱 좋네요=좋다:neyo!" @수아|가 웃었어요=웃다:pp. | "This time it's seasoned just right!" Suah laughed. | "¡Esta vez está en su punto de sal!", se rio Suah. | "Desta vez o sal está no ponto!", riu a Suah.
+두 사람|은 같이 야식|을 먹으면서=먹다:myeonseo 이야기|를 나눴어요=나누다:pp. | The two of them ate their late-night snack together, chatting away. | Los dos picaron algo juntos mientras charlaban. | Os dois lancharam juntos e ficaram conversando.
+
+@ k3-53 K3.6.2 Food text
+# 맛집 탐방 | The Food Tour | Ruta gastronómica | Roteiro gastronômico
+? What did Sujin lose? | ¿Qué perdió Sujin? | O que a Sujin perdeu?
+- A restaurant's contact details | El contacto de un restaurante | O contato de um restaurante
+- Her wallet | La cartera | A carteira
+- Her umbrella | El paraguas | O guarda-chuva
+? What was the bakery's bread like? | ¿Cómo era el pan de la panadería? | Como era o pão da padaria?
+- Crispy outside and sweet inside | Crujiente por fuera y dulce por dentro | Crocante por fora e doce por dentro
+- Hard and salty | Duro y salado | Duro e salgado
+- Cold and dry | Frío y seco | Frio e seco
+g 0 1 go
+g 2 0 geot-gatda
+g 3 1 myeonseo
+p map-trifold
+주말|에 @수진|은 @하나|하고 맛집 탐방|을 했어요=하다:pp. | At the weekend, Sujin went on a food tour with Hana. | El fin de semana, Sujin hizo una ruta gastronómica con Hana. | No fim de semana, a Sujin fez um roteiro gastronômico com a Hana.
+첫 번째 가게|는 냉면집|이었어요=이다:pp. 면|이 쫄깃하고=쫄깃하다:go 국물|이 시원했어요=시원하다:pp. | The first place was a cold-noodle restaurant. The noodles were chewy and the broth was refreshing. | El primer sitio fue un restaurante de fideos fríos. Los fideos eran elásticos y el caldo, refrescante. | O primeiro lugar foi uma casa de macarrão frio. O macarrão era elástico e o caldo, refrescante.
+두 번째|는 생선구이집|이었는데=이다:neunde 맛|이 아주 담백했어요=담백하다:pp. | The second was a grilled-fish place, and the flavour was very light and clean. | El segundo fue un asador de pescado, de sabor muy suave. | O segundo foi uma casa de peixe grelhado, com um sabor bem leve.
+p bread
+마지막|으로 유명한=유명하다:desc 빵집|에 가려고=가다:ryeogo 했어요=하다:pp. | Last of all, they tried to go to a famous bakery. | Por último, quisieron ir a una panadería famosa. | Por último, elas quiseram ir a uma padaria famosa.
+그런데 @수진|이 빵집 연락처|를 잃어버렸어요=잃어버리다:pp. | But Sujin had lost the bakery's contact details. | Pero Sujin había perdido el contacto de la panadería. | Mas a Sujin tinha perdido o contato da padaria.
+"어쩌면 지도 앱|에 있을=있다:fut 거|야=이다:cas." @하나|가 말했어요=말하다:pp. | "Maybe it's on the map app," Hana said. | "A lo mejor está en la aplicación de mapas", dijo Hana. | "Talvez esteja no aplicativo de mapas", disse a Hana.
+p m-map-marker
+다행히 지도 앱|에서 빵집|을 찾을=찾다:fut 수 있었어요=있다:pp. | Luckily, they found the bakery on the map app. | Por suerte, encontraron la panadería en la aplicación de mapas. | Por sorte, elas acharam a padaria no aplicativo de mapas.
+가게 앞|에|는 줄|이 길었지만=길다:pjiman 기다릴=기다리다:fut 만한=만하다:desc 것 같았어요=같다:pp. | There was a long queue outside, but it seemed worth waiting for. | Había una cola larga en la puerta, pero parecía merecer la pena. | Tinha uma fila longa na frente, mas parecia valer a pena esperar.
+드디어 빵|을 한 입 먹었어요=먹다:pp. 겉|은 바삭하고=바삭하다:go 속|은 달콤했어요=달콤하다:pp. | Finally they took a bite of bread. It was crispy outside and sweet inside. | Por fin le dieron un bocado al pan. Crujiente por fuera y dulce por dentro. | Finalmente deram uma mordida no pão. Crocante por fora e doce por dentro.
+p m-heart
+"오늘 먹은=먹다:descp 것|중|에 이게 최고|야=이다:cas!" | "This is the best thing we've eaten today!" | "¡Esto es lo mejor que hemos comido hoy!" | "Isso é a melhor coisa que a gente comeu hoje!"
+두 사람|은 빵|을 먹으면서=먹다:myeonseo 다음 맛집 탐방|을 계획했어요=계획하다:pp. | Eating their bread, the two of them planned their next food tour. | Mientras comían el pan, planearon su próxima ruta gastronómica. | Comendo o pão, as duas planejaram o próximo roteiro.
+이번|에|는 @수진|이 가게 연락처|를 전부 저장했어요=저장하다:pp. | This time, Sujin saved all the places' contact details. | Esta vez Sujin guardó el contacto de todos los sitios. | Desta vez, a Sujin salvou o contato de todos os lugares.
+
+@ k3-54 K3.6.3 Healthy eating text
+# 배달 음식 줄이기 | Cutting Down on Delivery | Menos comida a domicilio | Menos comida por delivery
+? Why did Mark want to change his diet? | ¿Por qué quería Mark cambiar su dieta? | Por que o Mark queria mudar a alimentação?
+- He spent too much on delivery food | Gastaba demasiado en comida a domicilio | Gastava demais com delivery
+- His doctor told him to | Se lo dijo el médico | O médico mandou
+- He moved to a new city | Se mudó de ciudad | Mudou de cidade
+? What did Mark try first? | ¿Qué probó Mark primero? | O que o Mark experimentou primeiro?
+- Meal kits | Kits de comida | Kits de refeição
+- A cooking school | Una escuela de cocina | Uma escola de culinária
+- Eating at his parents' | Comer en casa de sus padres | Comer na casa dos pais
+g 0 0 go-itda
+g 1 2 myeon
+g 3 0 ge-doeda
+p m-food-takeout-box
+@마크|는 거의 매일 배달 음식|을 시켜=시키다:aux 먹고=먹다:go 있었어요=있다:pp. | Mark was ordering delivery food almost every day. | Mark pedía comida a domicilio casi todos los días. | O Mark pedia comida por delivery quase todo dia.
+한 달 카드 내역|을 보고=보다:go 깜짝 놀랐어요=놀라다:pp. 너무 많이 썼거든요=쓰다:geodeunyo. | He was shocked when he saw his monthly card statement. He'd spent so much, you see. | Se llevó un susto al ver el extracto de la tarjeta del mes. Es que había gastado muchísimo. | Ele levou um susto ao ver a fatura do cartão do mês. É que tinha gastado demais.
+"배달|을 줄이고=줄이다:go 식단|을 바꿔야겠다=바꾸다:must." @마크|는 결심했어요=결심하다:pp. | "I need to cut down on delivery and change my diet," Mark decided. | "Tengo que pedir menos a domicilio y cambiar mi dieta", decidió Mark. | "Tenho que diminuir o delivery e mudar minha alimentação", decidiu o Mark.
+p m-package-variant-closed
+처음|에|는 밀키트|를 사 봤어요=보다:pp. 재료|가 다 들어=들다:aux 있어서=있다:aseo 편했어요=편하다:pp. | First he tried meal kits. All the ingredients were included, so it was easy. | Primero probó los kits de comida. Venían todos los ingredientes, así que era cómodo. | Primeiro ele experimentou kits de refeição. Vinham todos os ingredientes, então era prático.
+하지만 밀키트|도 매일 사면=사다:if 비쌌어요=비싸다:pp. | But meal kits got expensive too if he bought them every day. | Pero los kits también salían caros si los compraba a diario. | Mas os kits também saíam caros se ele comprasse todo dia.
+그래서 시장|에서 채소|를 사서=사다:aseo 직접 요리하기=요리하다:noun 시작했어요=시작하다:pp. | So he started buying vegetables at the market and cooking for himself. | Así que empezó a comprar verdura en el mercado y a cocinar él mismo. | Então ele começou a comprar legumes na feira e cozinhar sozinho.
+p m-leaf
+@지우|가 채식 요리|를 몇 가지 가르쳐=가르치다:aux 줬어요=주다:pp. | Jiu taught him a few vegetarian dishes. | Jiu le enseñó unos cuantos platos vegetarianos. | A Jiu ensinou alguns pratos vegetarianos para ele.
+"채소|는 유통기한|이 짧으니까=짧다:nikka 조금씩 사는=사다:desc 게 좋아=좋다:cas." | "Vegetables don't keep long, so it's better to buy a little at a time." | "La verdura caduca pronto, así que mejor compra poco cada vez." | "Legume estraga rápido, então é melhor comprar pouco de cada vez."
+@마크|는 냉장고|에 유통기한|을 적은=적다:descp 메모|를 붙였어요=붙이다:pp. | Mark stuck a note on the fridge listing the expiry dates. | Mark pegó en la nevera una nota con las fechas de caducidad. | O Mark colou na geladeira um bilhete com as datas de validade.
+p m-cash
+두 달 후, @마크|는 식비|를 절반|으로 줄이게=줄이다:ge 됐어요=되다:pp. | Two months later, Mark had cut his food spending in half. | Dos meses después, Mark había reducido a la mitad lo que gastaba en comida. | Dois meses depois, o Mark tinha cortado pela metade os gastos com comida.
+몸|도 가벼워지고=가벼워지다:go 피부|도 좋아졌어요=좋아지다:pp. | He felt lighter and his skin improved too. | Se sentía más ligero y también tenía mejor la piel. | Ele se sentia mais leve e a pele também melhorou.
+가끔|은 배달 음식|도 먹지만=먹다:jiman 이제|는 특별한=특별하다:desc 날|에|만 먹어요=먹다:pol. | He still has delivery food sometimes, but now only on special days. | Aún pide a domicilio de vez en cuando, pero solo en días especiales. | Às vezes ele ainda pede delivery, mas agora só em dias especiais.
+
+@ k3-55 K3.6.4 Home text
+# 새 원룸 | The New Studio Flat | El estudio nuevo | O novo quitinete
+? What problem did Hana find in the flat? | ¿Qué problema encontró Hana en el piso? | Que problema a Hana encontrou no apartamento?
+- Mould in the bathroom | Moho en el baño | Mofo no banheiro
+- A broken window | Una ventana rota | Uma janela quebrada
+- No hot water | Que no había agua caliente | Falta de água quente
+? How did the landlord speak at first? | ¿Cómo hablaba el casero al principio? | Como o dono falava no começo?
+- Coldly | Con frialdad | Com frieza
+- Very kindly | Muy amablemente | Com muita gentileza
+- In English | En inglés | Em inglês
+g 0 2 jiman
+g 2 0 neunde
+g 3 1 a-boda
+p m-door-open
+@하나|는 회사 근처 원룸|으로 이사했어요=이사하다:pp. | Hana moved into a studio flat near her office. | Hana se mudó a un estudio cerca de la oficina. | A Hana se mudou para uma quitinete perto do trabalho.
+월세|는 싸고=싸다:go 관리비|도 많이 안 나왔어요=나오다:pp. | The rent was cheap, and the maintenance fee wasn't much either. | El alquiler era barato y los gastos de comunidad tampoco eran muchos. | O aluguel era barato e o condomínio também não era caro.
+방|은 좁았지만=좁다:pjiman 햇빛|이 잘 들어와서=들어오다:aseo 마음|에 들었어요=들다:pp. | The room was small, but she liked it because it got lots of sunlight. | La habitación era pequeña, pero le gustó porque entraba mucha luz. | O quarto era pequeno, mas ela gostou porque batia bastante sol.
+p warning
+그런데 첫날 밤, 화장실 벽|에서 곰팡이|를 발견했어요=발견하다:pp. | But on the first night, she found mould on the bathroom wall. | Pero la primera noche encontró moho en la pared del baño. | Mas na primeira noite, ela achou mofo na parede do banheiro.
+@하나|는 집주인|에게 전화했어요=전화하다:pp. 집주인|의 말투|는 차가웠어요=차갑다:pp. | Hana called the landlord. His tone was cold. | Hana llamó al casero. Le habló con frialdad. | A Hana ligou para o dono. O jeito dele de falar era frio.
+"이사 오기=오다:noun 전|에 봤잖아요=보다:janayo." 하지만 @하나|는 사진|을 보내면서=보내다:myeonseo 차분하게=차분하다:ge 설명했어요=설명하다:pp. | "You saw it before you moved in." But Hana calmly explained, sending him photos. | "Ya lo vio antes de mudarse." Pero Hana se lo explicó con calma y le mandó fotos. | "A senhora viu antes de se mudar." Mas a Hana explicou com calma e mandou fotos.
+p m-wrench
+사진|을 보니까=보다:nikka 집주인|의 표정|이 바뀌었어요=바뀌다:pp. | When the landlord saw the photos, his expression changed. | Al ver las fotos, al casero le cambió la cara. | Quando o dono viu as fotos, a expressão dele mudou.
+"생각|보다 심하네요=심하다:neyo. 내일 바로 고쳐=고치다:aux 드릴게요=드리다:will." | "It's worse than I thought. I'll get it fixed for you tomorrow." | "Es peor de lo que pensaba. Mañana mismo se lo arreglo." | "É pior do que eu pensava. Amanhã mesmo eu conserto."
+다음 날 수리|가 끝나고=끝나다:go 화장실|이 깨끗해졌어요=깨끗해지다:pp. | The next day, the repair was done and the bathroom was clean again. | Al día siguiente terminaron el arreglo y el baño quedó limpio. | No dia seguinte, o conserto terminou e o banheiro ficou limpo.
+p m-home-heart
+@하나|는 주말|에 작은=작다:desc 화분|하고 사진|으로 방|을 꾸몄어요=꾸미다:pp. | At the weekend, Hana decorated her room with little plants and photos. | El fin de semana, Hana decoró la habitación con plantitas y fotos. | No fim de semana, a Hana decorou o quarto com plantinhas e fotos.
+저녁|에|는 편의점 도시락|을 전자레인지|에 데워=데우다:aux 먹었어요=먹다:pp. | In the evening, she heated up a convenience-store lunch box in the microwave and ate it. | Por la noche calentó en el microondas una fiambrera de la tienda y se la comió. | À noite, ela esquentou uma marmita de loja de conveniência no micro-ondas e comeu.
+"작지만=작다:jiman 여기|가 이제 내 집|이야=이다:cas." | "It's small, but this is my home now." | "Es pequeño, pero ahora esta es mi casa." | "É pequeno, mas agora esta é a minha casa."
+
+@ k3-56 K3.7.0 Business trip text
+# 부산 출장 | The Busan Business Trip | Viaje de trabajo a Busan | Viagem de trabalho a Busan
+? Why was Minho late for the meeting? | ¿Por qué llegó tarde Minho a la reunión? | Por que o Minho se atrasou para a reunião?
+- The train was delayed | El tren se retrasó | O trem atrasou
+- He overslept | Se quedó dormido | Ele perdeu a hora
+- He got lost | Se perdió | Ele se perdeu
+? What did Minho do after the meeting? | ¿Qué hizo Minho después de la reunión? | O que o Minho fez depois da reunião?
+- Visited a famous spot by the sea | Visitó un lugar famoso junto al mar | Visitou um lugar famoso perto do mar
+- Went straight home | Volvió directamente a casa | Voltou direto para casa
+- Went shopping | Fue de compras | Foi fazer compras
+g 0 1 aya
+g 1 2 neunde
+g 3 0 go-naseo
+p m-train
+@민호|는 부산 거래처|에 출장|을 가게=가다:ge 됐어요=되다:pp. | Minho ended up going on a business trip to a client in Busan. | A Minho le tocó un viaje de trabajo para ver a un cliente en Busan. | O Minho acabou indo a uma viagem de trabalho para visitar um cliente em Busan.
+떠나기=떠나다:noun 전|에 거래처|에 메일|을 보내야=보내다:must 했어요=하다:pp. | Before leaving, he had to send the client an email. | Antes de salir, tenía que mandarle un correo al cliente. | Antes de sair, ele tinha que mandar um e-mail para o cliente.
+"회의 자료|를 첨부|했습니다=하다:formalp. 확인하시고=확인하다:go 회신 부탁드립니다=부탁드리다:formal." | "I have attached the meeting materials. Please check them and reply." | "Le adjunto los documentos de la reunión. Revíselos y respóndame, por favor." | "Segue em anexo o material da reunião. Por favor, confira e responda."
+p m-clock-alert
+다음 날 아침, 기차|가 사고 때문|에 연착됐어요=연착되다:pp. | The next morning, the train was delayed because of an accident. | A la mañana siguiente, el tren se retrasó por un accidente. | Na manhã seguinte, o trem atrasou por causa de um acidente.
+@민호|는 거래처|에 바로 전화했어요=전화하다:pp. "정말 죄송합니다=죄송하다:formal." | Minho called the client right away. "I'm terribly sorry." | Minho llamó enseguida al cliente: "Lo siento muchísimo." | O Minho ligou na hora para o cliente: "Peço mil desculpas."
+"괜찮아요=괜찮다:pol. 기차 연착|은 어쩔=어쩌다:fut 수 없죠=없다:right?" 거래처 부장님|은 친절했는데=친절하다:neunde 그래도 미안했어요=미안하다:pp. | "That's fine. You can't help a train delay." The client's manager was kind, but Minho still felt bad. | "No pasa nada. Un retraso del tren no se puede evitar." El director fue amable, pero Minho se sentía mal igualmente. | "Tudo bem. Atraso de trem não tem jeito." O diretor foi gentil, mas o Minho ficou chateado mesmo assim.
+p m-account-tie
+회의|에서|는 새 제품|의 수입|에 대해서=대하다:aseo 이야기했어요=이야기하다:pp. | In the meeting, they talked about importing a new product. | En la reunión hablaron de importar un producto nuevo. | Na reunião, falaram sobre a importação de um novo produto.
+미리 보낸=보내다:descp 자료|덕분|에 회의|는 빨리 끝났어요=끝나다:pp. | Thanks to the materials he'd sent ahead, the meeting finished quickly. | Gracias a los documentos que había enviado antes, la reunión terminó pronto. | Graças ao material que ele tinha mandado antes, a reunião acabou rápido.
+부장님|이 말했어요=말하다:pp. "근처|에 유명한=유명하다:desc 명소|가 있으니까=있다:nikka 꼭 가 보세요=보다:req." | The manager said, "There's a famous spot nearby, so be sure to go and see it." | El director le dijo: "Cerca hay un sitio muy famoso; no deje de visitarlo." | O diretor disse: "Tem um lugar famoso aqui perto, não deixe de visitar."
+p m-waves
+회의|가 끝나고=끝나다:go 나서=나다:go_naseo @민호|는 바닷가 명소|에 갔어요=가다:pp. | After the meeting, Minho went to the famous spot by the sea. | Después de la reunión, Minho fue a ese lugar famoso junto al mar. | Depois da reunião, o Minho foi ao lugar famoso perto do mar.
+파란=파랗다:desc 바다|를 보면서=보다:myeonseo 아침|의 걱정|을 다 잊었어요=잊다:pp. | Looking at the blue sea, he forgot all his worries from the morning. | Mirando el mar azul, se olvidó de todas las preocupaciones de la mañana. | Olhando o mar azul, ele esqueceu todas as preocupações da manhã.
+돌아오는=돌아오다:desc 기차|는 다행히 제시간|에 출발했어요=출발하다:pp. | Luckily, the train back left on time. | Por suerte, el tren de vuelta salió puntual. | Por sorte, o trem de volta saiu no horário.
+
+@ k3-57 K3.7.1 Office text
+# 설문 조사 보고서 | The Survey Report | El informe de la encuesta | O relatório da pesquisa
+? What did Jiu's team investigate? | ¿Qué investigó el equipo de Jiu? | O que a equipe da Jiu investigou?
+- Why sales had dropped | Por qué habían bajado las ventas | Por que as vendas tinham caído
+- Where to have a party | Dónde hacer una fiesta | Onde fazer uma festa
+- Who to hire | A quién contratar | Quem contratar
+? What did customers want? | ¿Qué querían los clientes? | O que os clientes queriam?
+- To pay in instalments | Pagar a plazos | Pagar parcelado
+- A bigger shop | Una tienda más grande | Uma loja maior
+- Cheaper delivery | Envíos más baratos | Entrega mais barata
+g 0 2 ryeogo
+g 2 1 ji-anta
+g 3 2 aya
+p m-briefcase-clock
+요즘 @지우|의 회사|는 매출|이 계속 떨어지고=떨어지다:go 있어요=있다:pol. | These days, sales at Jiu's company keep falling. | Últimamente las ventas de la empresa de Jiu no paran de bajar. | Ultimamente as vendas da empresa da Jiu não param de cair.
+회의록|을 보니까=보다:nikka 이유|를 아무|도 모르고=모르다:go 있었어요=있다:pp. | Reading the meeting minutes, she saw that nobody knew why. | Al leer el acta de la reunión, vio que nadie sabía por qué. | Lendo a ata da reunião, ela viu que ninguém sabia por quê.
+팀|은 원인|을 찾으려고=찾다:ryeogo 고객|들|에게 설문 조사|를 하기로=하다:giro 했어요=하다:pp. | To find the cause, the team decided to survey their customers. | Para dar con la causa, el equipo decidió hacer una encuesta a los clientes. | Para achar a causa, a equipe decidiu fazer uma pesquisa com os clientes.
+p file-text
+@지우|는 질문 내용|을 작성해서=작성하다:aseo 팀장님|께 보여=보이다:aux 드렸어요=드리다:pp. | Jiu wrote up the questions and showed them to her team leader. | Jiu redactó las preguntas y se las enseñó al jefe. | A Jiu escreveu as perguntas e mostrou para o chefe.
+"질문|이 너무 길어요=길다:pol. 짧게=짧다:ge 수정해=수정하다:aux 주세요=주다:req." | "The questions are too long. Please revise them to be shorter." | "Las preguntas son demasiado largas. Córtalas un poco, por favor." | "As perguntas estão longas demais. Por favor, deixe mais curtas."
+@지우|는 질문|을 열 개|에서 다섯 개|로 줄였어요=줄이다:pp. | Jiu cut the questions down from ten to five. | Jiu redujo las preguntas de diez a cinco. | A Jiu reduziu as perguntas de dez para cinco.
+p chart-line-up
+일주일 동안 고객 오백 명|을 조사했어요=조사하다:pp. | Over a week, they surveyed five hundred customers. | Durante una semana encuestaron a quinientos clientes. | Durante uma semana, eles pesquisaram quinhentos clientes.
+결과|는 놀라웠어요=놀랍다:pp. 가격|이 문제|가 아니었거든요=아니다:geodeunyo. | The results were surprising. The price wasn't the problem, you see. | Los resultados fueron sorprendentes. Es que el precio no era el problema. | Os resultados foram surpreendentes. É que o preço não era o problema.
+고객|들|은 한 번|에 내지=내다:ji 않고=않다:go 할부|로 사고=사다:go 싶어=싶다:aux 했어요=하다:pp. | The customers wanted to buy in instalments rather than pay all at once. | Los clientes querían comprar a plazos en vez de pagar de una vez. | Os clientes queriam comprar parcelado em vez de pagar tudo de uma vez.
+p m-thumb-up
+회사|는 다음 달|부터 할부 결제|를 시작했어요=시작하다:pp. | From the next month, the company started offering instalment payments. | A partir del mes siguiente, la empresa empezó a ofrecer pago a plazos. | A partir do mês seguinte, a empresa começou a oferecer pagamento parcelado.
+석 달 후, 매출|이 다시 오르기=오르다:noun 시작했어요=시작하다:pp. | Three months later, sales started rising again. | Tres meses después, las ventas volvieron a subir. | Três meses depois, as vendas voltaram a subir.
+"고객|의 목소리|를 먼저 들어야=듣다:must 해요=하다:pol." @지우|는 그날|을 잊지=잊다:ji 않았어요=않다:pp. | "You have to listen to customers first." Jiu never forgot that day. | "Primero hay que escuchar a los clientes." Jiu nunca olvidó aquel día. | "Primeiro é preciso ouvir os clientes." A Jiu nunca esqueceu aquele dia.
+
+@ k3-58 K3.7.2 Travel text
+# 배낭여행 계획 | Planning a Backpacking Trip | Planear un viaje de mochilero | Planejando um mochilão
+? Where does the flight stop on the way? | ¿Dónde hace escala el vuelo? | Onde o voo faz escala?
+- Bangkok | Bangkok | Bangcoc
+- Tokyo | Tokio | Tóquio
+- Paris | París | Paris
+? Why did Minsu want to go on weekdays? | ¿Por qué quería Minsu ir entre semana? | Por que o Minsu queria ir em dias de semana?
+- It's cheaper | Es más barato | É mais barato
+- He has no work | No tiene trabajo | Ele não tem trabalho
+- The weather is better | Hace mejor tiempo | O tempo é melhor
+g 0 1 neunde
+g 1 2 nikka
+g 3 2 myeonseo
+p m-forum
+@민수|는 대학 친구|들|하고 여행 계획|을 세우려고=세우다:ryeogo 모였어요=모이다:pp. | Minsu got together with his university friends to plan a trip. | Minsu se reunió con sus amigos de la universidad para planear un viaje. | O Minsu se reuniu com os amigos da faculdade para planejar uma viagem.
+오늘|의 안건|은 세 가지|였는데=이다:neunde 첫 번째|는 장소|였어요=이다:pp. | There were three items on today's agenda, and the first was where to go. | En el orden del día había tres puntos, y el primero era el destino. | A pauta de hoje tinha três itens, e o primeiro era o destino.
+"동남아 배낭여행|은 어때=어떻다:cas? 한 달 동안 여러 나라|를 돌아다니는=돌아다니다:desc 거|야=이다:cas." | "How about backpacking around Southeast Asia? We'd travel through several countries for a month." | "¿Qué tal un viaje de mochileros por el Sudeste Asiático? Recorrer varios países durante un mes." | "Que tal um mochilão pelo Sudeste Asiático? Rodar vários países durante um mês."
+p airplane-takeoff
+두 번째 안건|은 비행기표|였어요=이다:pp. | The second agenda item was plane tickets. | El segundo punto eran los billetes de avión. | O segundo item da pauta eram as passagens.
+"직항|은 비싸니까=비싸다:nikka 방콕|을 경유하는=경유하다:desc 게 좋겠어=좋다:will_surely." | "Direct flights are expensive, so it'd be better to go via Bangkok." | "Los vuelos directos son caros, así que mejor hacer escala en Bangkok." | "Voo direto é caro, então é melhor fazer escala em Bangcoc."
+"그리고 주중|에 출발하면=출발하다:if 훨씬 싸=싸다:cas." @민수|가 덧붙였어요=덧붙이다:pp. | "And if we leave on a weekday, it's much cheaper," Minsu added. | "Y si salimos entre semana es mucho más barato", añadió Minsu. | "E se a gente sair em dia de semana é bem mais barato", acrescentou o Minsu.
+p wallet
+마지막 안건|은 돈|이었어요=이다:pp. 모두 한동안 아르바이트|를 해야=하다:must 했어요=하다:pp. | The last item was money. They'd all have to work part-time jobs for a while. | El último punto era el dinero. Todos tendrían que trabajar a tiempo parcial durante una temporada. | O último item era o dinheiro. Todos teriam que fazer bico por um tempo.
+"돈|을 모으는=모으다:desc 동안 매주 만나서=만나다:aseo 계획|을 확인하자=확인하다:lets." | "While we save up, let's meet every week to check the plan." | "Mientras ahorramos, quedemos cada semana para revisar el plan." | "Enquanto juntamos dinheiro, vamos nos encontrar toda semana para conferir o plano."
+회의|가 끝나자=끝나다:as_soon_as 모두 들떠서=들뜨다:aseo 이야기|를 멈추지=멈추다:ji 못했어요=못하다:pp. | As soon as the meeting ended, everyone was so excited they couldn't stop talking. | En cuanto terminó la reunión, estaban tan emocionados que no paraban de hablar. | Assim que a reunião acabou, todos estavam tão animados que não paravam de falar.
+p m-palm-tree
+그날 밤 @민수|는 여행 사진|을 찾아보면서=찾아보다:myeonseo 잠|을 못 잤어요=자다:pp. | That night, Minsu couldn't sleep because he kept looking up travel photos. | Esa noche Minsu no pegó ojo mirando fotos de viajes. | Naquela noite, o Minsu não dormiu procurando fotos de viagem.
+마치 벌써 바닷가|에 있는=있다:desc 것 같았어요=같다:pp. | It felt as if he were already on the beach. | Era como si ya estuviera en la playa. | Era como se ele já estivesse na praia.
+"빨리 여름|이 왔으면=오다:if_had 좋겠다=좋다:wish." | "I wish summer would hurry up and come." | "Ojalá llegue pronto el verano." | "Tomara que o verão chegue logo."
++ 오염 | pollution | noun | contaminación | poluição
++ 에너지 | energy | noun | energía | energia
++ 절약하다 | to save, economise | verb | ahorrar, economizar | economizar, poupar
++ 재능 | talent | noun | talento | talento
++ 태도 | attitude | noun | actitud | atitude
++ 전기 | electricity | noun | electricidad | eletricidade, energia
++ 기술 | technology, skill | noun | tecnología, técnica | tecnologia, técnica
++ 줄다 | to decrease | verb | disminuir | diminuir
++ 구청 | district office | noun | oficina de distrito | subprefeitura
++ 제공하다 | to provide | verb | proporcionar | fornecer, oferecer
++ 증가하다 | to increase | verb | aumentar | aumentar
++ 낭비하다 | to waste | verb | desperdiciar | desperdiçar
++ 발생하다 | to occur | verb | ocurrir | ocorrer
++ 붙이다 | to stick, attach | verb | pegar | colar, grudar
++ 감소하다 | to decrease | verb | disminuir | diminuir
++ 유지하다 | to maintain | verb | mantener | manter
++ 기준 | standard, criterion | noun | estándar, criterio | padrão, critério
++ 수준 | level, standard | noun | nivel, estándar | nível, padrão
++ 원인 | cause | noun | causa | causa
++ 분석하다 | to analyse | verb | analizar | analisar
++ 효과 | effect | noun | efecto | efeito
++ 맛보다 | to taste | verb | probar (sabor) | provar
++ 식감 | texture (of food) | noun | textura (de comida) | textura (de comida)
++ 쫄깃하다 | chewy | adjective | elástico, gomoso | borrachudo, elástico
++ 담백하다 | light, clean-tasting | adjective | ligero, de sabor limpio | leve, de sabor suave
++ 연락처 | contact details | noun | datos de contacto | dados de contato
++ 어쩌면 | perhaps | adverb | tal vez | talvez
++ 바삭하다 | crispy | adjective | crujiente | crocante
++ 식단 | diet, meal plan | noun | dieta, plan de alimentación | dieta, cardápio
++ 밀키트 | meal kit | noun | kit de comida | kit de refeição
++ 채식 | vegetarian diet | noun | dieta vegetariana | dieta vegetariana
++ 유통기한 | expiry date | noun | fecha de vencimiento | data de validade
++ 곰팡이 | mould | noun | moho | mofo
++ 말투 | way of speaking | noun | forma de hablar | jeito de falar
++ 화분 | flowerpot, plant | noun | maceta, planta | vaso de planta, planta
++ 꾸미다 | to decorate | verb | decorar | decorar, enfeitar
++ 도시락 | lunch box | noun | almuerzo empacado | marmita
++ 전자레인지 | microwave | noun | microondas | micro-ondas
++ 데우다 | to heat up | verb | calentar | esquentar
++ 연착 | delay (train, plane) | noun | retraso (tren, avión) | atraso (trem, avião)
++ 수입 | import, income | noun | importación, ingresos | importação, receita
++ 명소 | famous place, landmark | noun | lugar famoso, lugar emblemático | lugar famoso, ponto turístico
++ 회의록 | meeting minutes | noun | actas de la reunión | ata da reunião
++ 조사하다 | to investigate, survey | verb | investigar, sondear | investigar, pesquisar
++ 할부 | instalments | noun | cuotas | parcelas
++ 결제 | payment | noun | pago | pagamento
++ 안건 | agenda item | noun | punto del orden del día | item da pauta
++ 배낭여행 | backpacking | noun | mochilero | mochilão
++ 주중 | weekdays | noun | entre semana | dias úteis
++ 한동안 | for a while | adverb | por un rato | por um tempo
++ 마치 | as if | adverb | como si | como se
++ 포스터 | poster | noun | cartel | cartaz
++ 행동 | action, behaviour | noun | acción, gesto | atitude, ação
++ 아이디어 | idea | noun | idea | ideia
++ 눕다 | to lie down | verb | acostarse, tumbarse | deitar
++ 말똥말똥하다 | to be wide awake | adjective | estar totalmente despierto | estar bem acordado
++ 빛 | light | noun | luz | luz
++ 그것 | that, it | pronoun | eso | isso
++ 탐방 | tour, visit | noun | recorrido, visita | roteiro, visita
++ 냉면집 | cold-noodle restaurant | noun | restaurante de fideos fríos | restaurante de macarrão frio
++ 생선구이집 | grilled-fish restaurant | noun | asador de pescado | restaurante de peixe grelhado
++ 겉 | outside, surface | noun | exterior, por fuera | parte de fora
++ 계획하다 | to plan | verb | planear | planejar
++ 내역 | statement, breakdown | noun | extracto, detalle | extrato, detalhamento
++ 결심하다 | to make up one's mind | verb | decidirse | decidir, tomar uma decisão
++ 조금씩 | a little at a time | adverb | poco a poco | aos pouquinhos
++ 식비 | food expenses | noun | gastos en comida | gastos com comida
++ 거래처 | client, business partner | noun | cliente (empresa) | cliente (empresa)
++ 연착되다 | to be delayed | verb | retrasarse | atrasar
++ 제시간 | the right time, on time | noun | la hora prevista | horário certo
++ 오백 | five hundred | number | quinientos | quinhentos
++ 놀랍다 | to be surprising | adjective | ser sorprendente | ser surpreendente
++ 장소 | place | noun | lugar | lugar
++ 동남아 | Southeast Asia | noun | Sudeste Asiático | Sudeste Asiático
++ 돌아다니다 | to go around, to travel around | verb | recorrer | rodar, andar por aí
++ 직항 | direct flight | noun | vuelo directo | voo direto
++ 방콕 | Bangkok | noun | Bangkok | Bangcoc
++ 경유하다 | to go via, to stop over | verb | hacer escala | fazer escala
++ 덧붙이다 | to add (a remark) | verb | añadir | acrescentar
++ 들뜨다 | to be excited, giddy | verb | estar emocionado | ficar animado
++ 요리하다 | to cook | verb | cocinar | cozinhar
++ 만하다 | to be worth (doing) | adjective | merecer la pena | valer a pena
++ 어쩌다 | to do (what), to help it | verb | hacer (qué), remediarlo | fazer (o quê), ter jeito
