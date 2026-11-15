@@ -2,7 +2,7 @@
 [[hooks]]
 stage = "pre_build"
 command = "cargo"
-command_arguments = ["run", "-q", "--release", "-p", "kotobu-content", "--", "web", "../content", "assets/content"]
+command_arguments = ["run", "-q", "--release", "-p", "kotobu-content", "--", "web", "../content", "assets/content", "src"]
 
 [watch]
 ignore = ["assets/content"]

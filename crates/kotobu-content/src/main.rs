@@ -31,7 +31,7 @@ fn main() -> ExitCode {
     let (cmd, dir) = match (args.first(), args.get(1)) {
         (Some(c), Some(d)) => (c.as_str(), Path::new(d)),
         _ => {
-            eprintln!("usage: kotobu-content check|warnings|build|web <content dir> [out]");
+            eprintln!("usage: kotobu-content check|warnings|build|web <content dir> [out] [app src]");
             return ExitCode::from(2);
         }
     };
@@ -69,6 +69,26 @@ fn main() -> ExitCode {
             eprintln!("web needs an output folder");
             return ExitCode::from(2);
         };
+        // the app's own text, when the app's source folder is given
+        if let Some(src) = args.get(3) {
+            match export::export_ui(&content, Path::new(src), Path::new(out)) {
+                Ok(missing) if missing.is_empty() => {}
+                Ok(missing) => {
+                    eprintln!("{} app strings have no Spanish or Portuguese yet (content/i18n/app.tsv):", missing.len());
+                    for m in &missing {
+                        eprintln!("{m}");
+                    }
+                    // KOTOBU_DRAFT=1 lets a preview build go ahead in English while the text is still being written
+                    if std::env::var_os("KOTOBU_DRAFT").is_none() {
+                        return ExitCode::FAILURE;
+                    }
+                }
+                Err(e) => {
+                    eprintln!("Could not read the app's text: {e}");
+                    return ExitCode::FAILURE;
+                }
+            }
+        }
         match export::export_web(&content, Path::new(out)) {
             Ok(n) => println!("Wrote {n} files to {out}"),
             Err(e) => {

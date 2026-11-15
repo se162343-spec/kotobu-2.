@@ -16,6 +16,18 @@ fn path(name: &str) -> &'static str {
         "prev" => r#"<path d="M15 6l-6 6 6 6"/>"#,
         "next" => r#"<path d="M9 6l6 6-6 6"/>"#,
         "settings" => r#"<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>"#,
+        "sound" => r#"<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>"#,
+        "search" => r#"<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>"#,
+        "pause" => r#"<path d="M9 6v12M15 6v12"/>"#,
+        "snow" => r#"<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>"#,
+        "chart" => r#"<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>"#,
+        "seal" => r#"<circle cx="12" cy="10" r="6"/><path d="M8.5 15 7 21l5-2.5 5 2.5-1.5-6M9.5 10l2 2 3.5-3.5"/>"#,
+        "flag" => r#"<path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6"/>"#,
+        "cards" => r#"<rect x="3.5" y="6" width="9" height="13" rx="2" transform="rotate(-8 8 12.5)"/><rect x="11.5" y="5" width="9" height="13" rx="2" transform="rotate(8 16 11.5)"/>"#,
+        "tiles" => r#"<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>"#,
+        "train" => r#"<rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 10.5h14M8.5 20l1.5-3.5M15.5 20 14 16.5M9 13.5h.01M15 13.5h.01"/>"#,
+        "match" => r#"<path d="M4 8h6M14 8h6M4 16h6M14 16h6M10 8c3 0 1 8 4 8M10 16c3 0 1-8 4-8"/>"#,
+        "quiz" => r#"<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 16.5h.01"/>"#,
         _ => r#"<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>"#, // book
     }
 }

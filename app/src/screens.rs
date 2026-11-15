@@ -1,12 +1,18 @@
-//! The screens: Today, Learn, a lesson's phrases, Settings, and the tabs still to come.
-use chrono::Local;
-use kotobu_core::lang::{japanese, korean};
+//! The screens with the journey on them: Today, Learn, and the monthly checkpoint.
+use std::sync::Arc;
+
+use chrono::{Datelike, Local};
 use kotobu_core::path::BONUS_XP;
 use leptos::prelude::*;
 
-use crate::data::{fetch_json, next_stop, time_of_day, today, Art, At, LessonFile, LessonRef, Level, Saved};
+use crate::audio;
+use crate::data::{self, next_stop, now_ms, sky_of, t, today, Art, At, LessonRef, Level, Saved, StoryRef};
 use crate::icons::icon;
 use crate::map::{RailMap, State};
+use crate::profile::{skipped_day, Notices};
+use crate::read::{load_stories, next_story};
+use crate::review::{load_deck, WARMUP_CAP};
+use crate::ui::{failed, load, loading, Choice, Say, TopBar};
 use crate::{Ctx, View};
 
 pub fn city(lang: &str) -> &'static str {
@@ -17,7 +23,7 @@ pub fn city(lang: &str) -> &'static str {
     }
 }
 
-fn level_name(id: &str) -> String {
+pub fn level_name(id: &str) -> String {
     match id {
         "KANA" => "Kana".into(),
         "HANGUL" => "Hangul".into(),
@@ -27,15 +33,15 @@ fn level_name(id: &str) -> String {
 
 fn lesson_meta(l: &LessonRef) -> String {
     if l.kind == "script" {
-        format!("New letters · about {} min", l.minutes)
+        t("New letters · about {n} min").replace("{n}", &l.minutes.to_string())
     } else {
-        format!("{} new phrases · about {} min", l.phrases, l.minutes)
+        t("{p} new phrases · about {n} min").replace("{p}", &l.phrases.to_string()).replace("{n}", &l.minutes.to_string())
     }
 }
 
 fn eyebrow(levels: &[Level], at: At) -> String {
     let l = &levels[at.level];
-    format!("{} · Unit {} of {}", level_name(&l.id), at.unit + 1, l.units.len())
+    t("{l} · Unit {n} of {m}").replace("{l}", &level_name(&l.id)).replace("{n}", &(at.unit + 1).to_string()).replace("{m}", &l.units.len().to_string())
 }
 
 // ---------------- shared bits ----------------
@@ -50,9 +56,9 @@ pub fn LangSwitch(#[prop(optional)] compact: bool) -> impl IntoView {
     };
     let on = move |lang: &'static str| move || (ctx.saved.with(|s| s.lang == lang)).to_string();
     view! {
-        <div class=if compact { "switch sm" } else { "switch" } role="radiogroup" aria-label="Language you're learning">
-            <button class="ja" role="radio" aria-checked=on("ja") on:click=pick("ja")><span class="dot"></span>{if compact { "JP" } else { "Japanese" }}</button>
-            <button class="ko" role="radio" aria-checked=on("ko") on:click=pick("ko")><span class="dot"></span>{if compact { "KR" } else { "Korean" }}</button>
+        <div class=if compact { "switch sm" } else { "switch" } role="radiogroup" aria-label=t("Language you're learning")>
+            <button class="ja" role="radio" aria-checked=on("ja") on:click=pick("ja")><span class="dot"></span>{if compact { "JP".to_string() } else { t("Japanese") }}</button>
+            <button class="ko" role="radio" aria-checked=on("ko") on:click=pick("ko")><span class="dot"></span>{if compact { "KR".to_string() } else { t("Korean") }}</button>
         </div>
     }
 }
@@ -62,18 +68,26 @@ pub fn Streak() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let n = move || ctx.saved.with(|s| s.progress.streak.current(today()));
     view! {
-        <span class="chip" role="img" aria-label=move || format!("{} day streak", n())>{icon("flame")}<span class="n">{n}</span></span>
+        <button class="chip" aria-label=move || t("{n} day streak").replace("{n}", &n().to_string()) on:click=move |_| ctx.view.set(View::Streak)>{icon("flame")}<span class="n">{n}</span></button>
     }
 }
 
 #[component]
 pub fn ProfileButton() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    view! { <button class="chip round" aria-label="Settings" on:click=move |_| ctx.view.set(View::Settings)>{icon("user")}</button> }
+    view! { <button class="chip round" aria-label=t("Profile") on:click=move |_| ctx.view.set(View::Profile)>{icon("user")}</button> }
 }
 
-fn loading() -> AnyView {
-    view! { <div class="loading" role="status">"Getting the line ready…"</div> }.into_any()
+/// A monthly checkpoint is offered in the first ten days of a month, once, to someone who studied
+/// on five days of the month before and has finished three lessons.
+pub fn checkpoint_due(s: &Saved, day: chrono::NaiveDate) -> bool {
+    let this = (day.year(), day.month());
+    let prev = day.with_day(1).and_then(|d| d.pred_opt()).map(|d| (d.year(), d.month()));
+    let of = |d: &chrono::NaiveDate| Some((d.year(), d.month()));
+    day.day() <= 10
+        && !s.passed.values().any(|d| of(d) == Some(this))
+        && s.progress.xp.log.keys().filter(|d| of(d) == prev).count() >= 5
+        && s.done.values().filter(|d| **d != skipped_day()).count() >= 3
 }
 
 // ---------------- Today ----------------
@@ -82,6 +96,26 @@ fn loading() -> AnyView {
 pub fn Today() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let art = expect_context::<StoredValue<Art>>();
+    let lang = Memo::new(move |_| ctx.saved.with(|s| s.lang.clone()));
+    let stories = RwSignal::new(load_stories(&lang.get_untracked()));
+    let deck = RwSignal::new(load_deck(&lang.get_untracked()));
+    Effect::new(move |prev: Option<String>| {
+        let l = lang.get();
+        if prev.is_some_and(|p| p != l) {
+            stories.set(load_stories(&l));
+            deck.set(load_deck(&l));
+        }
+        l
+    });
+    // finished lessons always have their cards (after a restore, or a level skipped at the start)
+    Effect::new(move |_| {
+        if let Some(Ok(d)) = deck.get().get() {
+            let mut s = ctx.saved.get_untracked();
+            if s.adopt(&d) {
+                ctx.saved.set(s);
+            }
+        }
+    });
     move || {
         let Some(levels) = ctx.levels.get() else { return loading() };
         let s: Saved = ctx.saved.get();
@@ -90,17 +124,18 @@ pub fn Today() -> impl IntoView {
         let flags = [stops.warmup, stops.lesson, stops.use_it];
         let now = flags.iter().position(|d| !d);
         let left = flags.iter().filter(|d| !**d).count();
-        let tod = time_of_day();
-        let late = matches!(tod, "evening" | "night");
-        let when = format!("{} {}", Local::now().format("%A"), tod);
-        let head = match left {
-            0 => "All three stops done".to_string(),
-            n => format!(
-                "{} stop{} left {}",
-                ["One", "Two", "Three"][n - 1],
-                if n > 1 { "s" } else { "" },
-                if late { "tonight" } else { "today" }
-            ),
+        let tod = sky_of(&s);
+        let late = Local::now().format("%H").to_string().parse::<u32>().is_ok_and(|h| h >= 17 || h < 5);
+        let wd = t(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][day.weekday().num_days_from_monday() as usize]);
+        let when = format!("{wd} · {}", t(data::time_of_day()));
+        let head = match (left, late) {
+            (0, _) => t("All three stops done"),
+            (1, false) => t("One stop left today"),
+            (1, true) => t("One stop left tonight"),
+            (2, false) => t("Two stops left today"),
+            (2, true) => t("Two stops left tonight"),
+            (_, false) => t("Three stops today"),
+            (_, true) => t("Three stops tonight"),
         };
         let c = city(&s.lang);
         let scene = |part: &str| format!("assets/scenery/{c}-{part}{tod}.webp");
@@ -124,61 +159,99 @@ pub fn Today() -> impl IntoView {
             let inner = if flags[i] { icon("check").into_any() } else { (i + 1).into_any() };
             view! { <span class=format!("stop s{i} {cls}")>{inner}</span> }
         };
-        let labels = ["Warm-up", "Lesson", "Use it"];
-        let lab = |i: usize| view! { <span class=format!("lab l{i}{}", if now == Some(i) { " on" } else { "" })>{labels[i]}</span> };
-        let aria =
-            labels.iter().zip(flags).map(|(l, d)| format!("{l} {}", if d { "done" } else { "to do" })).collect::<Vec<_>>().join(", ");
+        let labels = [t("Warm-up"), t("Lesson"), t("Use it")];
+        let lab = |i: usize| view! { <span class=format!("lab l{i}{}", if now == Some(i) { " on" } else { "" })>{labels[i].clone()}</span> };
+        let aria = labels.iter().zip(flags).map(|(l, d)| format!("{l}: {}", if d { t("done") } else { t("to do") })).collect::<Vec<_>>().join(", ");
 
+        // stop 1: the warm-up
+        let due = s.due(&s.lang, now_ms()).len().min(WARMUP_CAP);
+        let warm_card = view! {
+            <div class="lesson-card review-card">
+                <div class="txt">
+                    <p class="eyebrow"><span class="dot"></span>{t("Stop 1 · Warm-up")}</p>
+                    <h2 class="t">{if due == 1 { t("1 card to warm up") } else { t("{n} cards to warm up").replace("{n}", &due.to_string()) }}</h2>
+                    <p class="meta">{t("Yesterday's misses come first · about {n} min").replace("{n}", &(due / 6 + 1).to_string())}</p>
+                </div>
+                <div class="go"><button class="btn" on:click=move |_| ctx.view.set(View::Session(true))>{t("Start the warm-up")}{icon("arrow")}</button></div>
+            </div>
+        };
+
+        // stop 2: the lesson
         let next = next_stop(&levels, &s.done);
-        let card = match next {
+        let lesson_card = match next {
             Some(at) => {
                 let l = levels[at.level].units[at.unit].lessons[at.lesson].clone();
                 let id = l.id.clone();
                 let lm = art.with_value(|a| a.landmark(&s.lang, at.unit));
-                let story = l.story.is_some();
-                let unit = &levels[at.level].units[at.unit];
-                let later = unit.lessons.iter().enumerate().skip(at.lesson + 1).take(3).map(|(k, x)| view! {
-                    <li><span class="tile">{k + 1}</span><span class="tx"><b>{x.title.get(&s.ui)}</b><span>{format!("Stop {} · {} min", k + 1, x.minutes)}</span></span></li>
-                }).collect_view();
-                let unit_title = unit.title.get(&s.ui);
+                let again = stops.lesson;
                 view! {
                     <div class="lesson-card">
                         <div class="art" aria-hidden="true" inner_html=lm></div>
                         <div class="txt">
-                            <p class="eyebrow"><span class="dot"></span>{format!("{} · Stop {}", eyebrow(&levels, at), at.lesson + 1)}</p>
+                            <p class="eyebrow"><span class="dot"></span>{format!("{} · {}", eyebrow(&levels, at), t("Stop {n}").replace("{n}", &(at.lesson + 1).to_string()))}</p>
                             <h2 class="t">{l.title.get(&s.ui)}</h2>
                             <p class="meta">{lesson_meta(&l)}</p>
                         </div>
                         <div class="go">
-                            <button class="btn" on:click=move |_| ctx.view.set(View::Lesson(id.clone()))>"Board the train"{icon("arrow")}</button>
+                            <button class=if again { "btn ghost" } else { "btn" } on:click=move |_| ctx.view.set(View::Lesson(id.clone()))>
+                                {if again { t("Ride one more stop") } else { t("Board the train") }}{icon("arrow")}
+                            </button>
                         </div>
-                    </div>
-                    <button class="row" on:click=move |_| ctx.view.set(View::Read)>
-                        <span class="ic">{icon("book")}</span>
-                        <span class="tx">
-                            <b>{if story { "Then: a story" } else { "Then: use it" }}</b>
-                            <span>{if story { "Made from words you know" } else { "A story or a quick game" }}</span>
-                        </span>
-                        <span class="xp">{format!("+{BONUS_XP} XP")}</span>
-                    </button>
-                    <div class="later pc-only">
-                        <p class="eyebrow">{format!("Later on this line · {unit_title}")}</p>
-                        <ul>{later}</ul>
                     </div>
                 }
                 .into_any()
             }
             None => view! {
                 <div class="lesson-card"><div class="txt" style="padding-bottom: 20px">
-                    <h2 class="t">"You've reached the end of the line"</h2>
-                    <p class="meta">"Every lesson is done. Reviews keep it all fresh."</p>
+                    <h2 class="t">{t("You've reached the end of the line")}</h2>
+                    <p class="meta">{t("Every lesson is done. Reviews keep it all fresh.")}</p>
                 </div></div>
             }
             .into_any(),
         };
 
+        // stop 3: a story made of words the learner knows, else a game
+        let story: Option<StoryRef> = stories.get().get().and_then(|r| r.ok()).and_then(|l| next_story(&l, &s));
+        let use_row = {
+            let done = stops.use_it;
+            let (title, sub, target) = match &story {
+                Some(st) => (t("A story: {x}").replace("{x}", &st.te.get(&s.ui)), t("Made from words you know"), View::Story(st.id.clone())),
+                None => (t("A quick game"), t("With the words from your last lessons"), View::Game("quiz".into())),
+            };
+            view! {
+                <button class="row" class:now=now == Some(2) on:click=move |_| ctx.view.set(target.clone())>
+                    <span class="ic">{icon(if story.is_some() { "book" } else { "play" })}</span>
+                    <span class="tx"><b>{t("Stop 3 · Use it")}</b><span>{title}" · "{sub}</span></span>
+                    {if done { view! { <span class="xp ok">{icon("check")}</span> }.into_any() } else { view! { <span class="xp">{format!("+{BONUS_XP} XP")}</span> }.into_any() }}
+                </button>
+            }
+        };
+
+        let catchup = (s.missed.len() >= 8).then(|| view! {
+            <button class="row" on:click=move |_| ctx.view.set(View::Game("catchup".into()))>
+                <span class="ic">{icon("review")}</span>
+                <span class="tx"><b>{t("Catch-up")}</b><span>{t("A short round on the {n} cards that keep slipping").replace("{n}", &s.missed.len().to_string())}</span></span>{icon("next")}
+            </button>
+        });
+        let checkpoint = checkpoint_due(&s, day).then(|| {
+            let st = next.map_or(4, |a| a.level as u32 + 1);
+            view! {
+                <button class="row" on:click=move |_| ctx.view.set(View::Checkpoint(st.to_string()))>
+                    <span class="ic">{icon("flag")}</span>
+                    <span class="tx"><b>{t("Monthly checkpoint")}</b><span>{t("A real-life task to see how far you've come")}</span></span>{icon("next")}
+                </button>
+            }
+        });
+        let later = next.map(|at| {
+            let unit = &levels[at.level].units[at.unit];
+            let items = unit.lessons.iter().enumerate().skip(at.lesson + 1).take(3).map(|(k, x)| view! {
+                <li><span class="tile">{k + 1}</span><span class="tx"><b>{x.title.get(&s.ui)}</b><span>{t("Stop {n}").replace("{n}", &(k + 1).to_string())}" · "{x.minutes}" min"</span></span></li>
+            }).collect_view();
+            view! { <div class="later pc-only"><p class="eyebrow">{t("Later on this line")}" · "{unit.title.get(&s.ui)}</p><ul>{items}</ul></div> }
+        });
+
         view! {
-            <section class="today" aria-label="Today">
+            <section class="today" aria-label=t("Today")>
                 <div class="toprow">
                     <LangSwitch/>
                     <div class="end"><Streak/><ProfileButton/></div>
@@ -199,7 +272,13 @@ pub fn Today() -> impl IntoView {
                         {stop(0)}{stop(1)}{stop(2)}
                         {lab(0)}{lab(1)}{lab(2)}
                     </div>
-                    {card}
+                    <Notices/>
+                    {(now == Some(0)).then_some(warm_card)}
+                    {lesson_card}
+                    {use_row}
+                    {catchup}
+                    {checkpoint}
+                    {later}
                 </div>
             </section>
         }
@@ -245,6 +324,8 @@ pub fn Learn() -> impl IntoView {
                 }
             })
             .collect();
+        // "N5.3" from "N5.3.0"
+        let unit_key = unit.lessons.first().and_then(|l| l.id.rsplit_once('.')).map(|x| x.0.to_string()).unwrap_or_default();
         let done_n = states.iter().filter(|x| **x == State::Done).count();
         let total = unit.lessons.len();
 
@@ -285,18 +366,18 @@ pub fn Learn() -> impl IntoView {
             view! {
                 <div class="next-bar">
                     <span class="n t">{k + 1}</span>
-                    <div class="tx"><b>{l.title.get(&s.ui)}</b><span>{format!("Next stop · {}", lesson_meta(&l))}</span></div>
-                    <button class="btn" on:click=move |_| ctx.view.set(View::Lesson(id.clone()))>"Board the train"{icon("arrow")}</button>
+                    <div class="tx"><b>{l.title.get(&s.ui)}</b><span>{t("Next stop")}" · "{lesson_meta(&l)}</span></div>
+                    <button class="btn" on:click=move |_| ctx.view.set(View::Lesson(id.clone()))>{t("Board the train")}{icon("arrow")}</button>
                 </div>
             }
         });
 
         view! {
-            <section class="learn" aria-label="Learn">
+            <section class="learn" aria-label=t("Learn")>
                 <div class="top toprow">
-                    <h1 class="t">"Learn"</h1>
+                    <h1 class="t">{t("Learn")}</h1>
                     <div class="end phone-only"><LangSwitch compact=true/><ProfileButton/></div>
-                    <div class="levels" role="group" aria-label="Level">{chips}</div>
+                    <div class="levels" role="group" aria-label=t("Level")>{chips}</div>
                 </div>
                 <div class="unit-card">
                     <div aria-hidden="true">
@@ -310,150 +391,141 @@ pub fn Learn() -> impl IntoView {
                         <h2 class="t">{unit.title.get(&s.ui)}</h2>
                         <div class="bar">
                             <div aria-hidden="true"><div style=format!("width: {}%", done_n * 100 / total.max(1))></div></div>
-                            <span>{format!("{done_n} of {total} stops")}</span>
+                            <span>{t("{n} of {m} stops").replace("{n}", &done_n.to_string()).replace("{m}", &total.to_string())}</span>
                             <div class="unit-nav">
-                                <button aria-label="Previous unit" disabled=prev.is_none() on:click=move |_| sel.set(prev)>{icon("prev")}</button>
-                                <button aria-label="Next unit" disabled=next.is_none() on:click=move |_| sel.set(next)>{icon("next")}</button>
+                                <button aria-label=t("Previous unit") disabled=prev.is_none() on:click=move |_| sel.set(prev)>{icon("prev")}</button>
+                                <button aria-label=t("Next unit") disabled=next.is_none() on:click=move |_| sel.set(next)>{icon("next")}</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <RailMap unit=unit states=states lang=s.lang.clone() ui=s.ui.clone() width=width wide=wide on_open=open/>
                 {next_bar}
+                {(done_n == total).then(|| {
+                    let key = format!("unit:{}", unit_key.clone());
+                    view! {
+                        <div class="next-bar">
+                            <span class="n t">{icon("review")}</span>
+                            <div class="tx"><b>{t("Unit review")}</b><span>{t("A quick round on everything from this unit")}</span></div>
+                            <button class="btn ghost" on:click=move |_| ctx.view.set(View::Game(key.clone()))>{t("Review the unit")}{icon("arrow")}</button>
+                        </div>
+                    }
+                })}
             </section>
         }
         .into_any()
     }
 }
 
-// ---------------- a lesson's phrases ----------------
+// ---------------- the monthly checkpoint ----------------
 
+/// A real-life reading or listening task for the stage the learner is on.
 #[component]
-pub fn LessonPreview(id: String) -> impl IntoView {
+pub fn Checkpoint(id: String) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    let file = RwSignal::new(None::<Result<LessonFile, String>>);
-    let (lang, ui) = ctx.saved.with_untracked(|s| (s.lang.clone(), s.ui.clone()));
-    let url = format!("assets/content/{lang}/lessons/{id}.{ui}.json");
-    leptos::task::spawn_local(async move { file.set(Some(fetch_json(&url).await)) });
-    let title = ctx.levels.with_untracked(|l| {
-        l.as_ref()
-            .and_then(|l| l.iter().flat_map(|v| &v.units).flat_map(|u| &u.lessons).find(|x| x.id == id).map(|x| x.title.get(&ui)))
-            .unwrap_or_default()
-    });
-    let ko = lang == "ko";
-    let finish = {
-        let id = id.clone();
-        move |_| {
-            ctx.saved.update(|s| s.finish(&id, today()));
-            ctx.view.set(View::Today);
-        }
-    };
-    let body = move || match file.get() {
-        None => loading(),
-        Some(Err(e)) => view! { <p class="note" role="alert">{format!("This lesson didn't load: {e}")}</p> }.into_any(),
-        Some(Ok(f)) => f
-            .lesson
-            .phrases
+    let lang = ctx.saved.with_untracked(|s| s.lang.clone());
+    let all = load::<Vec<data::Checkpoint>>(format!("assets/content/{lang}/checkpoints.json"));
+    let stage: u32 = id.parse().unwrap_or(1);
+    on_cleanup(audio::hush);
+    move || {
+        let list = match all.get() {
+            Some(Ok(l)) => l,
+            Some(Err(e)) => return failed(&e),
+            None => return loading(),
+        };
+        // a task of this stage not passed yet, else an earlier one, else any of this stage again
+        let passed = ctx.saved.with_untracked(|s| s.passed.clone());
+        let task = list
             .iter()
-            .map(|p| {
-                let big = match f.furi.get(&p.text) {
-                    Some(html) => japanese::sanitize_ruby(html),
-                    None => japanese::escape_html(&p.text),
-                };
-                let said = if ko {
-                    korean::romanize(&p.text)
-                } else {
-                    let r = p.card.as_ref().map(|c| c.reading.clone()).filter(|r| !r.is_empty()).unwrap_or_else(|| p.text.clone());
-                    japanese::kana_to_romaji(&r)
-                };
-                let sit = (!p.situation.is_empty()).then(|| p.situation.clone());
-                view! {
-                    <article class="phrase">
-                        <p class="big jp" lang=if ko { "ko" } else { "ja" } inner_html=big></p>
-                        <p class="rd">{said}</p>
-                        <p class="mn">{p.meaning.clone()}</p>
-                        {sit.map(|s| view! { <p class="sit">{s}</p> })}
-                    </article>
-                }
-            })
-            .collect_view()
-            .into_any(),
-    };
-    view! {
-        <section class="page" aria-label="Lesson">
-            <div class="head">
-                <h1 class="t">{title}</h1>
-                <button class="chip round" aria-label="Close" on:click=move |_| ctx.view.set(View::Learn)>{icon("close")}</button>
-            </div>
-            {body}
-            <p class="note">"The full lesson, with voices and practice, arrives in the next build. For now you can read the phrases and move the train along."</p>
-            <button class="btn" on:click=finish>"Finish this stop"{icon("check")}</button>
-        </section>
+            .find(|c| c.st == stage && !passed.contains_key(&c.id))
+            .or_else(|| list.iter().rev().find(|c| c.st < stage && !passed.contains_key(&c.id)))
+            .or_else(|| list.iter().find(|c| c.st == stage))
+            .or(list.first())
+            .cloned();
+        match task {
+            Some(task) => view! { <Task task=Arc::new(task)/> }.into_any(),
+            None => failed("no checkpoint"),
+        }
     }
 }
 
-// ---------------- Settings ----------------
-
-const PALETTES: [(&str, &str, &str, &str); 6] = [
-    ("night", "Night", "#0D1222", "#F5B94A"),
-    ("sakura", "Sakura", "#18121A", "#F4A6BE"),
-    ("matcha", "Matcha", "#0F1411", "#A9CC6E"),
-    ("ember", "Ember", "#17110E", "#FF8A5C"),
-    ("storm", "Storm", "#0F1418", "#9DB7E8"),
-    ("wisteria", "Wisteria", "#14101F", "#B79CF5"),
-];
-
 #[component]
-pub fn Settings() -> impl IntoView {
+fn Task(task: Arc<data::Checkpoint>) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    let s = ctx.saved;
-    let seg = |opts: &'static [(&'static str, &'static str)], get: fn(&Saved) -> &String, set: fn(&mut Saved, &str)| {
-        opts.iter()
-            .map(|(k, label)| {
-                view! { <button aria-pressed=move || s.with(|v| get(v) == k).to_string() on:click=move |_| s.update(|v| set(v, k))>{*label}</button> }
-            })
-            .collect_view()
-    };
-    view! {
-        <section class="page" aria-label="Settings">
-            <div class="head">
-                <h1 class="t">"Settings"</h1>
-                <button class="chip round" aria-label="Close" on:click=move |_| ctx.view.set(View::Today)>{icon("close")}</button>
-            </div>
-            <div class="group">
-                <h2>"Palette"</h2>
-                <div class="swatches">
-                    {PALETTES.iter().map(|(k, name, bg, acc)| view! {
-                        <button class="swatch" aria-pressed=move || s.with(|v| v.palette == *k).to_string() on:click=move |_| s.update(|v| v.palette = k.to_string())>
-                            <span class="pv" style=format!("background: linear-gradient(135deg, {bg} 50%, {acc} 50%)")></span>{*name}
-                        </button>
-                    }).collect_view()}
+    let ui = ctx.saved.with_untracked(|s| s.ui.clone());
+    let pos = RwSignal::new(0usize);
+    let score = RwSignal::new(0u32);
+    let n = task.qs.len();
+    let listen = task.kind == "listen";
+    let next = Callback::new(move |right: bool| {
+        score.update(|s| *s += right as u32);
+        pos.update(|p| *p += 1);
+    });
+    let close = Callback::new(move |_| ctx.view.set(View::Today));
+    let body = move || {
+        let i = pos.get();
+        let Some(q) = task.qs.get(i) else {
+            let id = task.id.clone();
+            ctx.saved.update(|s| {
+                s.passed.insert(id, today());
+            });
+            return view! {
+                <div class="step finish">
+                    <div class="stamp" aria-hidden="true">{icon("flag")}</div>
+                    <h1 class="t">{t("Checkpoint reached")}</h1>
+                    <p class="mn center">{task.title.get(&ui)}</p>
+                    <ul class="gains"><li><b>{format!("{}/{n}", score.get_untracked())}</b><span>{t("right")}</span></li></ul>
+                    <button class="btn" on:click=move |_| ctx.view.set(View::Today)>{t("Back to Today")}{icon("arrow")}</button>
                 </div>
+            }
+            .into_any();
+        };
+        let whole: String = task.lines.iter().map(|l| l.0.as_str()).collect::<Vec<_>>().join(" ");
+        // a reading task shows its text; a listening task is heard, and the text stays hidden
+        let material = if listen {
+            view! { <div class="hear"><Say text=whole big=true auto={i == 0}/></div> }.into_any()
+        } else {
+            view! { <div class="signs">{task.lines.iter().map(|l| view! { <p class="jp">{l.0.clone()}</p> }).collect_view()}</div> }.into_any()
+        };
+        let options: Vec<String> = q.a.iter().map(|a| a.get(&ui)).collect();
+        let answer = options.get(q.ok).cloned().unwrap_or_default();
+        view! {
+            <div class="step">
+                <p class="eyebrow"><span class="dot"></span>{t("Monthly checkpoint")}" · "{task.title.get(&ui)}</p>
+                <p class="setting">{task.intro.get(&ui)}</p>
+                {material}
+                <h2 class="t ask">{q.q.get(&ui)}</h2>
+                <Choice options=options answer=answer on_done=next/>
             </div>
-            <div class="group">
-                <h2>"Look"</h2>
-                <div class="seg">{seg(&[("dark", "Dark"), ("light", "Light")], |v| &v.theme, |v, k| v.theme = k.into())}</div>
-            </div>
-            <div class="group">
-                <h2>"Explanations in"</h2>
-                <div class="seg">{seg(&[("en", "English"), ("es", "Español"), ("pt", "Português")], |v| &v.ui, |v, k| v.ui = k.into())}</div>
-            </div>
+        }
+        .into_any()
+    };
+    view! {
+        <section class="page lesson" aria-label=t("Monthly checkpoint")>
+            <TopBar done=pos.into() total=n.max(1) on_close=close/>
+            {body}
         </section>
     }
 }
 
-// ---------------- the tabs still to come ----------------
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use chrono::NaiveDate;
 
-#[component]
-pub fn Soon(title: &'static str, line: &'static str, art_n: usize) -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    let art = expect_context::<StoredValue<Art>>();
-    let lm = move || art.with_value(|a| a.landmark(&ctx.saved.with(|s| s.lang.clone()), art_n));
-    view! {
-        <section class="soon" aria-label=title>
-            <div class="art" aria-hidden="true" inner_html=lm></div>
-            <h1 class="t">{title}</h1>
-            <p>{line}</p>
-        </section>
+    #[test]
+    fn a_checkpoint_comes_once_at_the_start_of_a_month_to_someone_who_studied() {
+        let d = |m, day| NaiveDate::from_ymd_opt(2026, m, day).unwrap();
+        let mut s = Saved::default();
+        assert!(!checkpoint_due(&s, d(12, 2)));
+        for day in 1..=5 {
+            s.progress.xp.log.insert(d(11, day), 100);
+            s.done.insert(format!("N5.0.{day}"), d(11, day));
+        }
+        assert!(checkpoint_due(&s, d(12, 2)));
+        assert!(!checkpoint_due(&s, d(12, 11))); // too late in the month
+        assert!(!checkpoint_due(&s, d(11, 6))); // October had no study days
+        s.passed.insert("ja1a".into(), d(12, 2));
+        assert!(!checkpoint_due(&s, d(12, 3))); // never twice in a month
     }
 }

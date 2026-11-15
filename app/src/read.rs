@@ -1,0 +1,415 @@
+//! Read: graded stories, a reader with furigana and tap-to-look-up, and the dictionary.
+use std::sync::Arc;
+
+use kotobu_core::lang::{japanese, korean};
+use leptos::prelude::*;
+
+use crate::audio;
+use crate::data::{t, today, DictEntry, Story, StoryLine, StoryRef};
+use crate::icons::icon;
+use crate::screens::{LangSwitch, ProfileButton};
+use crate::ui::{failed, load, loading, Choice, Say, TopBar};
+use crate::{Ctx, View};
+
+pub fn pic(name: &Option<String>, class: &'static str) -> Option<impl IntoView> {
+    // one-ink pictures, tinted by the theme through a mask
+    name.as_ref().filter(|n| !n.is_empty()).map(|n| view! { <span class=format!("pic {class}") aria-hidden="true" style=format!("--src: url(assets/pics/{n}.svg)")></span> })
+}
+
+pub fn load_stories(lang: &str) -> RwSignal<Option<Result<Arc<Vec<StoryRef>>, String>>> {
+    load::<Vec<StoryRef>>(format!("assets/content/{lang}/stories.json"))
+}
+
+/// The story Today's third stop offers: unread, its lesson done, the newest lesson first.
+pub fn next_story(list: &[StoryRef], s: &crate::data::Saved) -> Option<StoryRef> {
+    list.iter()
+        .filter(|x| !s.read.contains_key(&x.id))
+        .filter_map(|x| x.home.as_ref().and_then(|h| s.done.get(h)).map(|d| (d, x)))
+        .max_by_key(|(d, x)| (**d, std::cmp::Reverse(x.id.clone())))
+        .map(|(_, x)| x.clone())
+}
+
+#[component]
+pub fn Read() -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let lang = Memo::new(move |_| ctx.saved.with(|s| s.lang.clone()));
+    let stories = RwSignal::new(load_stories(&lang.get_untracked()));
+    let level = RwSignal::new(None::<String>);
+    Effect::new(move |prev: Option<String>| {
+        let l = lang.get();
+        if prev.is_some_and(|p| p != l) {
+            stories.set(load_stories(&l));
+            level.set(None);
+        }
+        l
+    });
+    move || {
+        let list = match stories.get().get() {
+            Some(Ok(l)) => l,
+            Some(Err(e)) => return failed(&e),
+            None => return loading(),
+        };
+        let s = ctx.saved.get();
+        let next = next_story(&list, &s);
+        let mut levels: Vec<String> = vec![];
+        for x in list.iter() {
+            if !levels.contains(&x.lv) {
+                levels.push(x.lv.clone());
+            }
+        }
+        // easiest first: N5 before N3, K1 before K3
+        levels.sort_by_key(|l| if l.starts_with('N') { -(l[1..].parse::<i32>().unwrap_or(0)) } else { l[1..].parse().unwrap_or(0) });
+        // open on the level the learner is reading in
+        let lv = level.get().or_else(|| next.as_ref().map(|n| n.lv.clone())).or_else(|| levels.first().cloned()).unwrap_or_default();
+        let chips = levels
+            .iter()
+            .map(|l| {
+                let l2 = l.clone();
+                view! { <button aria-pressed=(*l == lv).to_string() on:click=move |_| level.set(Some(l2.clone()))>{l.clone()}</button> }
+            })
+            .collect_view();
+        let read_n = list.iter().filter(|x| x.lv == lv && s.read.contains_key(&x.id)).count();
+        let total = list.iter().filter(|x| x.lv == lv).count();
+        // grouped by topic, in the course's order
+        let mut groups: Vec<(String, Vec<StoryRef>)> = vec![];
+        for x in list.iter().filter(|x| x.lv == lv) {
+            let arc = x.arc.get(&s.ui);
+            match groups.last_mut() {
+                Some((a, v)) if *a == arc => v.push(x.clone()),
+                _ => groups.push((arc, vec![x.clone()])),
+            }
+        }
+        let jl = s.lang.clone();
+        let row = |x: &StoryRef| {
+            let id = x.id.clone();
+            let read = s.read.contains_key(&x.id);
+            let ready = x.home.as_ref().is_some_and(|h| s.done.contains_key(h));
+            view! {
+                <button class="story" class:read=read on:click=move |_| ctx.view.set(View::Story(id.clone()))>
+                    {pic(&x.pic, "sm")}
+                    <span class="tx"><b class="jp" lang=jl.clone()>{x.tj.clone()}</b><span>{x.te.get(&s.ui)}</span></span>
+                    {if read { Some(view! { <span class="tag ok">{icon("check")}</span> }.into_any()) } else if ready { Some(view! { <span class="tag">{t("Ready")}</span> }.into_any()) } else { None }}
+                </button>
+            }
+        };
+        let hero = next.map(|n| {
+            let id = n.id.clone();
+            view! {
+                <div class="lesson-card story-card">
+                    {pic(&n.pic, "lg")}
+                    <div class="txt">
+                        <p class="eyebrow"><span class="dot"></span>{t("Next for you")}" · "{n.lv.clone()}</p>
+                        <h2 class="t jp" lang=s.lang.clone()>{n.tj.clone()}</h2>
+                        <p class="meta">{n.te.get(&s.ui)}" · "{t("made from words you know")}</p>
+                    </div>
+                    <div class="go"><button class="btn" on:click=move |_| ctx.view.set(View::Story(id.clone()))>{t("Read the story")}{icon("arrow")}</button></div>
+                </div>
+            }
+        });
+        view! {
+            <section class="read" aria-label=t("Read")>
+                <div class="top toprow">
+                    <h1 class="t">{t("Read")}</h1>
+                    <div class="end">
+                        <button class="chip" on:click=move |_| ctx.view.set(View::Dictionary)>{icon("search")}<span class="n">{t("Dictionary")}</span></button>
+                        <span class="phone-only" style="display: contents"><LangSwitch compact=true/><ProfileButton/></span>
+                    </div>
+                    <div class="levels" role="group" aria-label=t("Level")>{chips}</div>
+                </div>
+                {hero}
+                <p class="count">{t("{n} of {m} stories read").replace("{n}", &read_n.to_string()).replace("{m}", &total.to_string())}</p>
+                {groups.iter().map(|(arc, v)| view! {
+                    <div class="group"><h2>{arc.clone()}</h2><div class="stories">{v.iter().map(row).collect_view()}</div></div>
+                }).collect_view()}
+            </section>
+        }
+        .into_any()
+    }
+}
+
+// ---------------- the reader ----------------
+
+/// The plain text of a line, as the voice list has it.
+fn line_text(l: &StoryLine) -> String {
+    l.t.iter().map(|t| t.0.as_str()).collect()
+}
+
+#[component]
+pub fn Reader(id: String) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let lang = ctx.saved.with_untracked(|s| s.lang.clone());
+    let story = load::<Story>(format!("assets/content/{lang}/stories/{id}.json"));
+    on_cleanup(audio::hush);
+    move || match story.get() {
+        Some(Ok(st)) => view! { <Pages st=st/> }.into_any(),
+        Some(Err(e)) => failed(&e),
+        None => loading(),
+    }
+}
+
+#[component]
+fn Pages(st: Arc<Story>) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let s0 = ctx.saved.get_untracked();
+    let ui = s0.ui.clone();
+    let jl = s0.lang.clone();
+    // picture books turn page by page; longer reads scroll, then the questions
+    let paged = st.mode == "swipe";
+    let n_pages = if paged { st.pages.len() } else { 1 };
+    let total = n_pages + st.q.len();
+    let pos = RwSignal::new(0usize);
+    let look = RwSignal::new(None::<(String, String, String, String)>);
+    let show_tr = RwSignal::new(false);
+    let wrong = RwSignal::new(0u32);
+    let close = Callback::new(move |_| ctx.view.set(View::Read));
+    let next = Callback::new(move |right: bool| {
+        if !right {
+            wrong.update(|w| *w += 1);
+        }
+        audio::hush();
+        look.set(None);
+        pos.update(|p| *p += 1);
+        window().scroll_to_with_x_and_y(0.0, 0.0);
+    });
+
+    let st2 = st.clone();
+    let ui_p = ui.clone();
+    let page_view = move |pi: usize| {
+        let st = st2.clone();
+        let ui = ui_p.clone();
+        let p = &st.pages[pi];
+        let lines = p
+            .lines
+            .iter()
+            .enumerate()
+            .map(|(li, l)| {
+                let text = line_text(l);
+                let furi = ctx.saved.with_untracked(|s| s.furigana);
+                let toks = l
+                    .t
+                    .iter()
+                    .map(|(shown, reading, parts, w, form, kind)| {
+                        let body = match parts.as_array().filter(|_| furi) {
+                            Some(ps) => ps
+                                .iter()
+                                .map(|p| {
+                                    let (k, r) = (p[0].as_str().unwrap_or("").to_string(), p[1].as_str().unwrap_or("").to_string());
+                                    if r.is_empty() { k.into_any() } else { view! { <ruby>{k}<rt>{r}</rt></ruby> }.into_any() }
+                                })
+                                .collect_view()
+                                .into_any(),
+                            None => shown.clone().into_any(),
+                        };
+                        let Some(word) = (*kind != 2).then(|| st.words.get(&w.to_string())).flatten() else {
+                            return view! { <span>{body}</span> }.into_any();
+                        };
+                        let form = form.as_str().unwrap_or("").to_string();
+                        let said = if jl == "ko" { korean::romanize(shown) } else { japanese::kana_to_romaji(if reading.is_empty() { shown } else { reading }) };
+                        let entry = (shown.clone(), if reading.is_empty() { said } else { format!("{reading} · {said}") }, word.2.get(&ui), form);
+                        let dict = word.0.clone();
+                        let shown = shown.clone();
+                        let cls = if *kind == 1 { "w p" } else { "w" };
+                        view! {
+                            <button class=cls on:click=move |_| {
+                                ctx.saved.with_untracked(|s| audio::speak(s, &shown));
+                                let mut e = entry.clone();
+                                if dict != e.0 { e.3 = if e.3.is_empty() { dict.clone() } else { format!("{dict} · {}", e.3) }; }
+                                look.set(Some(e));
+                            }>{body}</button>
+                        }
+                        .into_any()
+                    })
+                    .collect_view();
+                let notes = st
+                    .g
+                    .iter()
+                    .filter(|g| g.page == pi && g.line == li)
+                    .map(|g| view! { <details class="gram"><summary class="jp">{g.t.clone()}</summary><p>{g.e.get(&ui)}</p></details> })
+                    .collect_view();
+                let tr = l.tr.get(&ui);
+                view! {
+                    <div class="sline">
+                        <Say text=text/>
+                        <div class="tx">
+                            <p class="jp" lang=jl.clone()>{toks}</p>
+                            {move || show_tr.get().then(|| view! { <p class="tr">{tr.clone()}</p> })}
+                            {notes}
+                        </div>
+                    </div>
+                }
+            })
+            .collect_view();
+        view! { <div class="spage">{pic(&p.pic, "page")}{lines}</div> }
+    };
+
+    let st3 = st.clone();
+    let body = move || {
+        let i = pos.get();
+        let st = st3.clone();
+        if i < n_pages {
+            let pages = if paged { page_view(i).into_any() } else { (0..st.pages.len()).map(&page_view).collect_view().into_any() };
+            let last = i + 1 == n_pages;
+            return view! {
+                <div class="step story-step">
+                    {(i == 0).then(|| view! { <h1 class="t jp">{st.tj.clone()}</h1><p class="mn">{st.te.get(&ui)}</p> })}
+                    {pages}
+                    <div class="rowbtns">
+                        <button class="btn ghost" aria-pressed=move || show_tr.get().to_string() on:click=move |_| show_tr.update(|v| *v = !*v)>
+                            {move || if show_tr.get() { t("Hide the translation") } else { t("Show the translation") }}
+                        </button>
+                        <button class="btn" on:click=move |_| next.run(true)>{if last && !st.q.is_empty() { t("To the questions") } else { t("Continue") }}{icon("arrow")}</button>
+                    </div>
+                </div>
+            }
+            .into_any();
+        }
+        if let Some(q) = st.q.get(i - n_pages) {
+            let options: Vec<String> = q.a.iter().map(|a| a.get(&ui)).collect();
+            let answer = options.get(q.ok).cloned().unwrap_or_default();
+            return view! {
+                <div class="step">
+                    <p class="eyebrow"><span class="dot"></span>{t("Did you get it?")}</p>
+                    <h2 class="t ask">{q.q.get(&ui)}</h2>
+                    <Choice options=options answer=answer on_done=next/>
+                </div>
+            }
+            .into_any();
+        }
+        // finished: the story counts as today's "Use it" stop
+        let id = st.id.clone();
+        let before = ctx.saved.with_untracked(|s| s.progress.xp.total);
+        ctx.saved.update(|s| {
+            s.read.entry(id.clone()).or_insert(today());
+            s.used();
+        });
+        let xp = ctx.saved.with_untracked(|s| s.progress.xp.total) - before;
+        view! {
+            <div class="step finish">
+                <div class="stamp" aria-hidden="true">{icon("check")}</div>
+                <h1 class="t">{t("Story read")}</h1>
+                <p class="mn center jp">{st.tj.clone()}</p>
+                <ul class="gains">
+                    {(xp > 0).then(|| view! { <li><b>{format!("+{xp} XP")}</b><span>{t("for using what you know")}</span></li> })}
+                    {(!st.q.is_empty()).then(|| view! { <li><b>{format!("{}/{}", st.q.len() as u32 - wrong.get_untracked().min(st.q.len() as u32), st.q.len())}</b><span>{t("questions right")}</span></li> })}
+                </ul>
+                <button class="btn" on:click=move |_| ctx.view.set(View::Read)>{t("Continue")}{icon("arrow")}</button>
+            </div>
+        }
+        .into_any()
+    };
+    let sheet = move || {
+        look.get().map(|(w, r, m, form)| view! {
+            <div class="sheet" role="dialog" aria-label=t("Word")>
+                <div class="tx">
+                    <b class="jp">{w.clone()}</b>
+                    <span class="rd">{r}</span>
+                    <span class="mn">{m}</span>
+                    {(!form.is_empty()).then(|| view! { <span class="form jp">{form}</span> })}
+                </div>
+                <Say text=w/>
+                <button class="chip round" aria-label=t("Close") on:click=move |_| look.set(None)>{icon("close")}</button>
+            </div>
+        })
+    };
+    view! {
+        <section class="page lesson reader" aria-label=t("Story")>
+            <TopBar done=pos.into() total=total.max(1) on_close=close/>
+            {body}
+            {sheet}
+        </section>
+    }
+}
+
+// ---------------- the dictionary ----------------
+
+/// Entries that match what was typed: whole-word hits first, then the rest, at most 60.
+pub fn search<'a>(d: &'a [DictEntry], q: &str, ui: &str) -> Vec<&'a DictEntry> {
+    let q = q.trim().to_lowercase();
+    if q.is_empty() {
+        return vec![];
+    }
+    let hira = japanese::to_hira(&q);
+    let mut hits: Vec<(u8, &DictEntry)> = d
+        .iter()
+        .filter_map(|e| {
+            let m = e.2.get(ui).to_lowercase();
+            let rank = if e.0 == q || e.1 == q || japanese::to_hira(&e.1) == hira || m == q {
+                0
+            } else if e.0.starts_with(&q) || e.1.starts_with(&q) || m.split(|c: char| !c.is_alphanumeric()).any(|w| w == q) {
+                1
+            } else if e.0.contains(&q) || e.1.contains(&q) || m.contains(&q) {
+                2
+            } else {
+                return None;
+            };
+            Some((rank, e))
+        })
+        .collect();
+    hits.sort_by_key(|(r, e)| (*r, e.1.chars().count()));
+    hits.into_iter().take(60).map(|(_, e)| e).collect()
+}
+
+#[component]
+pub fn Dictionary() -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let (lang, ui) = ctx.saved.with_untracked(|s| (s.lang.clone(), s.ui.clone()));
+    let dict = load::<Vec<DictEntry>>(format!("assets/content/{lang}/dict.json"));
+    let q = RwSignal::new(String::new());
+    let results = move || {
+        let d = match dict.get() {
+            Some(Ok(d)) => d,
+            Some(Err(e)) => return failed(&e),
+            None => return loading(),
+        };
+        let query = q.get();
+        let hits = search(&d, &query, &ui);
+        if query.trim().is_empty() {
+            return view! { <p class="note">{t("{n} words. Type in English, Spanish, Portuguese, or in the language you're learning.").replace("{n}", &d.len().to_string())}</p> }.into_any();
+        }
+        if hits.is_empty() {
+            return view! { <p class="note">{t("No word found. Try a shorter spelling.")}</p> }.into_any();
+        }
+        hits.into_iter()
+            .map(|e| {
+                let word = if e.0.is_empty() { e.1.clone() } else { e.0.clone() };
+                let said = if lang == "ko" { korean::romanize(&e.1) } else { japanese::kana_to_romaji(&e.1) };
+                let rd = if e.0.is_empty() { said } else { format!("{} · {said}", e.1) };
+                view! {
+                    <div class="wotd">
+                        <Say text=word.clone()/>
+                        <div class="tx"><b class="jp" lang=lang.clone()>{word}</b><span class="rd">{rd}</span><span>{e.2.get(&ui)}</span></div>
+                        <span class="tag">{t(&e.3)}</span>
+                    </div>
+                }
+            })
+            .collect_view()
+            .into_any()
+    };
+    view! {
+        <section class="page" aria-label=t("Dictionary")>
+            <div class="head">
+                <h1 class="t">{t("Dictionary")}</h1>
+                <button class="chip round" aria-label=t("Close") on:click=move |_| ctx.view.set(View::Read)>{icon("close")}</button>
+            </div>
+            <input class="search" type="search" autofocus placeholder=t("Search a word") aria-label=t("Search a word")
+                prop:value=move || q.get() on:input=move |e| q.set(event_target_value(&e))/>
+            <div class="results">{results}</div>
+        </section>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::data::Tr;
+
+    #[test]
+    fn the_dictionary_finds_words_from_either_side() {
+        let e = |k: &str, r: &str, m: &str| (k.to_string(), r.to_string(), Tr { en: m.into(), es: String::new(), pt: String::new() }, "noun".to_string());
+        let d = vec![e("水", "みず", "water"), e("水曜日", "すいようび", "Wednesday"), e("", "ウォーター", "water (loanword)"), e("火", "ひ", "fire")];
+        assert_eq!(search(&d, "water", "en").iter().map(|x| x.1.as_str()).collect::<Vec<_>>(), ["みず", "ウォーター"]);
+        assert_eq!(search(&d, "水", "en").iter().map(|x| x.1.as_str()).collect::<Vec<_>>(), ["みず", "すいようび"]);
+        assert_eq!(search(&d, "ミズ", "en").len(), 1); // katakana typed, hiragana stored
+        assert!(search(&d, "  ", "en").is_empty());
+    }
+}

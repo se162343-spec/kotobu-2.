@@ -10,9 +10,61 @@ use serde_json::{json, Value};
 
 use crate::load::{levels, Content, LANGS, UI};
 
+/// Empty (null) fields are left out, so the app reads every missing field as its default.
+fn no_nulls(v: &mut Value) {
+    match v {
+        Value::Object(m) => {
+            m.retain(|_, x| !x.is_null());
+            m.values_mut().for_each(no_nulls);
+        }
+        Value::Array(a) => a.iter_mut().for_each(no_nulls),
+        _ => {}
+    }
+}
+
 fn write(path: &Path, v: &Value) -> std::io::Result<()> {
+    let mut v = v.clone();
+    no_nulls(&mut v);
     fs::create_dir_all(path.parent().unwrap())?;
-    fs::write(path, serde_json::to_vec(v)?)
+    fs::write(path, serde_json::to_vec(&v)?)
+}
+
+#[test]
+fn nulls_are_left_out() {
+    let mut v = json!({ "a": null, "b": [{ "c": null, "d": 1 }, null] });
+    no_nulls(&mut v);
+    assert_eq!(v, json!({ "b": [{ "d": 1 }, null] }));
+}
+
+/// The app's own text for Spanish and Portuguese: every `t("...")` in the app's source, translated by
+/// `i18n/app.tsv` (English, Spanish, Portuguese) or, failing that, by the 1.0 translations.
+/// Returns the English strings that still have no translation.
+pub fn export_ui(c: &Content, app_src: &Path, out: &Path) -> std::io::Result<Vec<String>> {
+    let lit = regex::Regex::new(r#"\bt\(\s*"((?:[^"\\]|\\.)*)""#).unwrap();
+    let mut keys = std::collections::BTreeSet::new();
+    for f in fs::read_dir(app_src)? {
+        let src = fs::read_to_string(f?.path())?;
+        keys.extend(lit.captures_iter(&src).map(|m| m[1].replace("\\\"", "\"").replace("\\\\", "\\")));
+    }
+    let own = fs::read_to_string(c.dir.join("i18n/app.tsv")).unwrap_or_default();
+    let rows: Vec<Vec<&str>> = own.lines().filter(|l| !l.is_empty() && !l.starts_with('#')).map(|l| l.split('\t').collect()).collect();
+    keys.extend(rows.iter().map(|r| r[0].to_string()));
+    let mut missing = vec![];
+    for (col, ui) in [(1, "es"), (2, "pt")] {
+        let mut m = serde_json::Map::new();
+        for k in &keys {
+            let hit = rows.iter().find(|r| r[0] == k).and_then(|r| r.get(col)).filter(|x| !x.is_empty()).map(|x| x.to_string());
+            match hit.or_else(|| c.i18n[ui]["M"][k.as_str()].as_str().map(String::from)) {
+                Some(v) => {
+                    m.insert(k.clone(), Value::String(v));
+                }
+                None if !missing.contains(k) => missing.push(k.clone()),
+                None => {}
+            }
+        }
+        write(&out.join(format!("ui.{ui}.json")), &Value::Object(m))?;
+    }
+    Ok(missing)
 }
 
 pub fn export_web(c: &Content, out: &Path) -> std::io::Result<usize> {
@@ -38,7 +90,19 @@ pub fn export_web(c: &Content, out: &Path) -> std::io::Result<usize> {
                 units.push(json!({ "id": ue.id, "symbol": ue.symbol, "title": { "en": ue.title, "es": us.title, "pt": up.title }, "lessons": lessons }));
             }
             lvs.push(json!({ "id": lv, "name": c.index[lang]["names"][*lv], "units": units }));
+            let home: BTreeMap<u64, &str> = c.spine[lang]["w"]
+                .as_object()
+                .into_iter()
+                .flatten()
+                .filter(|(l, _)| l.starts_with(&format!("{lv}.")))
+                .flat_map(|(l, ws)| ws.as_array().into_iter().flatten().filter_map(Value::as_u64).map(move |w| (w, l.as_str())))
+                .collect();
             for (ui, p) in [("en", en), ("es", es), ("pt", pt)] {
+                // the cards a lesson hands out: its phrase cards and the core words that live there
+                let cards_of = |l: &crate::model::Lesson| -> Vec<String> {
+                    let phrase = l.phrases.iter().enumerate().filter(|(_, p)| p.card.is_some()).map(|(k, _)| format!("{}#{k}", l.id));
+                    phrase.chain(home.iter().filter(|(_, h)| **h == l.id).map(|(i, _)| format!("{lang}:{lv}:{i}"))).collect()
+                };
                 for (_, l) in p.lessons() {
                     // the furigana this lesson's lines need
                     let furi: BTreeMap<&str, &str> =
@@ -47,17 +111,10 @@ pub fn export_web(c: &Content, out: &Path) -> std::io::Result<usize> {
                         json!({ "text": b["t"], "reading": b["r"], "ruby": b["ru"], "translation": b["tr"][ui],
                                 "reply": { "speaker": b["rp"]["who"][ui], "text": b["rp"]["t"], "reading": b["rp"]["r"], "ruby": b["rp"]["ru"], "translation": b["rp"]["tr"][ui] } })
                     });
-                    write(&out.join(format!("{lang}/lessons/{}.{ui}.json", l.id)), &json!({ "lesson": l, "furi": furi, "branch": branch }))?;
+                    write(&out.join(format!("{lang}/lessons/{}.{ui}.json", l.id)), &json!({ "lesson": l, "furi": furi, "branch": branch, "cards": cards_of(l) }))?;
                     files += 1;
                 }
             }
-            let home: BTreeMap<u64, &str> = c.spine[lang]["w"]
-                .as_object()
-                .into_iter()
-                .flatten()
-                .filter(|(l, _)| l.starts_with(&format!("{lv}.")))
-                .flat_map(|(l, ws)| ws.as_array().into_iter().flatten().filter_map(Value::as_u64).map(move |w| (w, l.as_str())))
-                .collect();
             for (i, w) in c.core(lang, lv).iter().enumerate() {
                 let Some(h) = home.get(&(i as u64)) else { continue };
                 cards.push(json!({ "id": format!("{lang}:{lv}:{i}"), "home": h, "front": w[0], "reading": w[1], "meaning": tr(c, &w[2]),
