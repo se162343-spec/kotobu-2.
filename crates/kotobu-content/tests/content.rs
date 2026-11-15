@@ -25,7 +25,8 @@ fn the_content_passes_every_check() {
     assert_eq!(r.counts["lessons (ja)"], 504);
     assert_eq!(r.counts["lessons (ko)"], 516);
     assert_eq!(r.counts["stories (ja)"], 602);
-    assert_eq!(r.counts["stories (ko)"], 149);
+    // Korean grows from 1.0's 149 toward 602 as new stories are written (tools/stories)
+    assert!(r.counts["stories (ko)"] >= 149);
     assert_eq!(r.counts["core words (ja)"], 2134);
     assert_eq!(r.counts["core words (ko)"], 2617);
     assert_eq!(r.counts["kanji"], 1263);
@@ -76,9 +77,9 @@ fn the_database_builds_and_holds_everything() {
     let db = rusqlite::Connection::open(&out).unwrap();
     let n = |sql: &str| db.query_row(sql, [], |r| r.get::<_, i64>(0)).unwrap();
     assert_eq!(n("SELECT count(*) FROM lesson"), 1020);
-    assert_eq!(n("SELECT count(*) FROM story"), 751);
+    assert_eq!(n("SELECT count(*) FROM story"), 602 + check(content()).counts["stories (ko)"] as i64);
     assert_eq!(n("SELECT count(*) FROM word WHERE home_lesson IS NULL"), 0);
-    assert_eq!(n("SELECT count(*) FROM voice_line"), 31_664);
+    assert!(n("SELECT count(*) FROM voice_line") >= 31_664);
     // a lesson body reads back in the lesson format
     let body: String = db.query_row("SELECT body_pt FROM lesson WHERE id = 'K2.14.5'", [], |r| r.get(0)).unwrap();
     let l: kotobu_content::model::Lesson = serde_json::from_str(&body).unwrap();
