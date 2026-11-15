@@ -1,0 +1,393 @@
+@ k3-129 K3.21.2 First aid text
+# 구급 상자 | The First-Aid Kit | El botiquín | O kit de primeiros socorros
+? What did Suah put in the first-aid kit? | ¿Qué metió Suah en el botiquín? | O que a Suah colocou no kit?
+- Plasters, patches and medicine | Tiritas, parches y medicinas | Curativos, adesivos e remédios
+- Sweets | Caramelos | Balas
+- Books | Libros | Livros
+? How did Suah feel after helping her teammate? | ¿Cómo se sintió Suah después de ayudar a su compañera? | Como a Suah se sentiu depois de ajudar a colega?
+- A real sense of reward | Muy satisfecha | Muito realizada
+- Tired and angry | Cansada y enfadada | Cansada e brava
+- Bored | Aburrida | Entediada
+g 0 1 ryeogo
+g 2 0 neunde
+g 3 1 geot-gatda
+p m-run
+@수아|는 학교 농구부 매니저|가 됐어요=되다:pp. | Suah became the manager of the school basketball team. | Suah se convirtió en la mánager del equipo de baloncesto del colegio. | A Suah virou gerente do time de basquete da escola.
+선수|들|이 자주 다쳐서=다치다:aseo 구급 상자|를 스스로 만들기로=만들다:giro 했어요=하다:pp. | The players often got hurt, so she decided to make a first-aid kit herself. | Los jugadores se lesionaban a menudo, así que decidió preparar ella misma un botiquín. | Os jogadores se machucavam muito, então ela decidiu montar sozinha um kit de primeiros socorros.
+약국|에 가서=가다:aseo 반창고, 파스, 진통제|를 샀어요=사다:pp. | She went to the pharmacy and bought plasters, pain-relief patches and painkillers. | Fue a la farmacia y compró tiritas, parches para el dolor y analgésicos. | Ela foi à farmácia e comprou curativos, adesivos para dor e analgésicos.
+p pill
+"감기약|도 넣어=넣다:aux 둘까=두다:shall?" 약사|가 친절하게=친절하다:ge 설명해=설명하다:aux 줬어요=주다:pp. | "Shall I add some cold medicine too?" The pharmacist explained kindly. | "¿Meto también medicina para el resfriado?" El farmacéutico se lo explicó con amabilidad. | "Coloco também remédio para resfriado?" O farmacêutico explicou com gentileza.
+"진통제|는 하루|에 세 번|까지|만 드세요=들다:req." | "Take no more than three painkillers a day." | "No tome más de tres analgésicos al día." | "Tome no máximo três analgésicos por dia."
+@수아|는 약|마다 사용법|을 적은=적다:descp 메모|를 붙였어요=붙이다:pp. | Suah stuck a note on each medicine with instructions. | Suah pegó en cada medicina una nota con las instrucciones. | A Suah colou um bilhete com o modo de usar em cada remédio.
+p m-account-injury
+경기 날, 한 선수|가 넘어져서=넘어지다:aseo 무릎|을 다쳤는데=다치다:neunde 피|가 났어요=나다:pp. | On match day, a player fell and hurt her knee, and it was bleeding. | El día del partido, una jugadora se cayó y se hizo daño en la rodilla, y le salía sangre. | No dia do jogo, uma jogadora caiu e machucou o joelho, e estava sangrando.
+@수아|는 침착하게=침착하다:ge 상처|를 씻고=씻다:go 반창고|를 붙여=붙이다:aux 줬어요=주다:pp. | Suah calmly cleaned the wound and put a plaster on. | Suah le limpió la herida con calma y le puso una tirita. | A Suah limpou o machucado com calma e colocou um curativo.
+발목|에|는 파스|도 붙였어요=붙이다:pp. "조금 쉬면=쉬다:if 괜찮아질=괜찮아지다:fut 거|야=이다:cas." | She put a patch on the ankle too. "You'll be fine if you rest a bit." | También le puso un parche en el tobillo: "Si descansas un poco, se te pasará." | Ela também colocou um adesivo no tornozelo: "Se você descansar um pouco, vai melhorar."
+p m-trophy
+그 선수|는 후반|에 다시 뛰어서=뛰다:aseo 마지막 골|을 넣었어요=넣다:pp. | That player went back on in the second half and scored the final basket. | La jugadora volvió a salir en la segunda parte y metió la última canasta. | A jogadora voltou no segundo tempo e fez a última cesta.
+"@수아 덕분|이야=이다:cas! 고마워=고맙다:cas!" 선수|들|이 @수아|를 안아=안다:aux 줬어요=주다:pp. | "It's all thanks to you, Suah! Thank you!" The players gave her a hug. | "¡Gracias a ti, Suah!" Las jugadoras le dieron un abrazo. | "Graças a você, Suah! Obrigada!" As jogadoras abraçaram ela.
+@수아|는 이 일|에 큰=크다:desc 보람|을 느끼는=느끼다:desc 것 같았어요=같다:pp. | Suah seemed to feel a great sense of reward in this work. | Suah parecía sentirse muy realizada con este trabajo. | A Suah parecia muito realizada com aquele trabalho.
+
+@ k3-130 K3.21.3 Sleep text
+# 불면증 | Insomnia | Insomnio | Insônia
+? Why did Minho go to hospital? | ¿Por qué fue Minho al hospital? | Por que o Minho foi ao hospital?
+- He couldn't sleep | No podía dormir | Ele não conseguia dormir
+- He broke his arm | Se rompió el brazo | Quebrou o braço
+- He had a fever | Tenía fiebre | Estava com febre
+? What embarrassing thing happened? | ¿Qué cosa vergonzosa pasó? | Que coisa constrangedora aconteceu?
+- He fell asleep during the test | Se durmió durante la prueba | Ele dormiu durante o exame
+- He fell over | Se cayó | Ele caiu
+- He forgot his name | Se olvidó de su nombre | Esqueceu o próprio nome
+g 0 1 neunde
+g 1 2 myeon
+g 3 0 geot-gatda
+p m-weather-night
+@민호|는 몇 달 동안 밤|에 잠|을 못 잤어요=자다:pp. | For several months, Minho couldn't sleep at night. | Hacía meses que Minho no podía dormir por la noche. | Fazia meses que o Minho não conseguia dormir à noite.
+누우면=눕다:if 생각|이 많아져서=많아지다:aseo 새벽 세 시|까지 깨어=깨다:aux 있었어요=있다:pp. | When he lay down his mind would race, and he'd be awake until three in the morning. | Al acostarse le venían mil pensamientos y se quedaba despierto hasta las tres. | Quando ele deitava, a cabeça não parava, e ficava acordado até as três da manhã.
+결국 병원|에 가서=가다:aseo 수면 검사|를 받기로=받다:giro 했어요=하다:pp. | In the end, he went to hospital to have a sleep test. | Al final fue al hospital a hacerse un estudio del sueño. | No fim, ele foi ao hospital fazer um exame do sono.
+p m-hospital
+간호사|가 먼저 혈압|을 쟀는데=재다:neunde 조금 높았어요=높다:pp. | The nurse first took his blood pressure, which was a little high. | La enfermera le tomó primero la tensión, y la tenía un poco alta. | A enfermeira mediu a pressão primeiro, e estava um pouco alta.
+의사|가 말했어요=말하다:pp. "불면증|은 스트레스 때문|인=이다:desc 경우|가 많아요=많다:pol." | The doctor said, "Insomnia is often caused by stress." | El médico le dijo: "El insomnio suele deberse al estrés." | O médico disse: "A insônia muitas vezes é causada pelo estresse."
+"자기 전|에 스트레칭|을 하면=하다:if 도움|이 될=되다:fut 거|예요=이다:pol." | "Doing some stretching before bed will help." | "Hacer estiramientos antes de dormir le ayudará." | "Fazer alongamento antes de dormir vai ajudar."
+p m-bed
+검사|는 병원|에서 하룻밤|을 자면서=자다:myeonseo 하는=하다:desc 거|였어요=이다:pp. | The test involved spending a night sleeping at the hospital. | El estudio consistía en dormir una noche en el hospital. | O exame era feito dormindo uma noite no hospital.
+그런데 @민호|는 기계|를 달자마자=달다:jamaja 바로 잠|이 들었어요=들다:pp. | But the moment the machines were attached, Minho fell straight asleep. | Pero en cuanto le pusieron los aparatos, Minho se quedó dormido. | Mas assim que colocaram os aparelhos, o Minho pegou no sono na hora.
+아침|에 간호사|가 웃었어요=웃다:pp. "아홉 시간|이나 푹 주무셨어요=주무시다:pp." | In the morning, the nurse laughed. "You slept soundly for nine whole hours." | Por la mañana, la enfermera se rio: "Ha dormido nueve horas de un tirón." | De manhã, a enfermeira riu: "O senhor dormiu nove horas seguidas."
+p m-emoticon-happy
+@민호|는 너무 민망해서=민망하다:aseo 쥐구멍|에|라도 숨고=숨다:go 싶었어요=싶다:pp. | Minho was so embarrassed he wanted the ground to swallow him up. | Minho tenía tanta vergüenza que quería que se lo tragara la tierra. | O Minho ficou com tanta vergonha que queria um buraco para se esconder.
+"집|에서|는 왜 못 자는지=자다:whether 이제 알겠네=알다:neyo. 휴대폰|이 없으니까=없다:nikka 잘 자요=자다:pol." | "Now I know why I can't sleep at home. Without my phone, I sleep fine." | "Ya sé por qué no duermo en casa. Sin el móvil duermo perfectamente." | "Agora eu sei por que não durmo em casa. Sem o celular, eu durmo bem."
+그날|부터 @민호|는 침실|에 휴대폰|을 가져가지=가져가다:ji 않아요=않다:pol. | Since that day, Minho doesn't take his phone into the bedroom. | Desde ese día, Minho no se lleva el móvil al dormitorio. | Desde aquele dia, o Minho não leva o celular para o quarto.
+
+@ k3-131 K3.21.4 Confidence text
+# 나만의 매력 | My Own Charm | Mi propio encanto | Meu próprio charme
+? What was Sujin sensitive about? | ¿Qué le acomplejaba a Sujin? | Com o que a Sujin era sensível?
+- Her looks and build | Su aspecto y su complexión | A aparência e o porte físico
+- Her grades | Sus notas | As notas
+- Her voice | Su voz | A voz
+? What did her friend say was Sujin's charm? | ¿Qué dijo su amiga que era el encanto de Sujin? | O que a amiga disse que era o charme da Sujin?
+- Her laugh and individuality | Su risa y su personalidad | A risada e a personalidade
+- Her clothes | Su ropa | As roupas
+- Her money | Su dinero | O dinheiro
+g 0 2 neunde
+g 2 0 myeonseo
+g 3 1 geot-gatda
+p m-mirror
+@수진|은 요즘 외모|에 예민해요=예민하다:pol. | Sujin has been sensitive about her looks lately. | Últimamente Sujin está muy sensible con su aspecto. | Ultimamente a Sujin está sensível com a aparência.
+인터넷|에|는 날씬하고=날씬하다:go 예쁜=예쁘다:desc 사람|들|만 나와요=나오다:pol. | Online, only slim, pretty people appear. | En internet solo sale gente delgada y guapa. | Na internet só aparece gente magra e bonita.
+@수진|은 체격|이 큰=크다:desc 편|인데=이다:neunde 그게 늘 신경|이 쓰였어요=쓰이다:pp. | Sujin is fairly big-built, and it had always bothered her. | Sujin es de complexión grande, y eso siempre le había preocupado. | A Sujin tem o corpo grande, e isso sempre a incomodou.
+p m-coffee
+어느 날 @수진|은 @하나|에게 마음|을 털어놓았어요=털어놓다:pp. | One day, Sujin opened up to Hana. | Un día, Sujin se desahogó con Hana. | Um dia, a Sujin desabafou com a Hana.
+"나|는 왜 이렇게 생겼을까=생기다:I_wonder? 매력|이 하나|도 없는=없다:desc 것 같아=같다:cas." | "Why do I look like this? I don't think I have any charm at all." | "¿Por qué seré así? Creo que no tengo ningún encanto." | "Por que eu sou assim? Acho que não tenho charme nenhum."
+@하나|는 깜짝 놀랐어요=놀라다:pp. "무슨 소리|야=이다:cas? 네 웃음소리|가 얼마나 좋은데=좋다:neunde!" | Hana was shocked. "What are you on about? Your laugh is wonderful!" | Hana se quedó de piedra: "¿Pero qué dices? ¡Con lo bonita que es tu risa!" | A Hana se espantou: "Que bobagem é essa? Sua risada é linda!"
+p m-forum
+"너|는 사람|들|을 웃게=웃다:ge 하잖아=하다:janayo. 그게 네 개성|이야=이다:cas." | "You make people laugh. That's your individuality." | "Haces reír a la gente. Esa es tu personalidad." | "Você faz as pessoas rirem. Essa é a sua personalidade."
+@하나|는 @수진|의 좋은=좋다:desc 점|을 하나씩 말하면서=말하다:myeonseo 웃었어요=웃다:pp. | Hana listed Sujin's good points one by one, smiling. | Hana fue enumerando sonriendo las virtudes de Sujin. | A Hana foi listando sorrindo as qualidades da Sujin.
+"친절하고=친절하다:go 힘|도 세고=세다:go 노래|도 잘하고=잘하다:go..." | "You're kind, you're strong, you sing well..." | "Eres amable, fuerte, cantas bien..." | "Você é gentil, forte, canta bem..."
+p m-heart
+@수진|은 눈물|이 나면서=나다:myeonseo 웃음|도 났어요=나다:pp. | Sujin found herself crying and laughing at the same time. | A Sujin se le saltaron las lágrimas y la risa a la vez. | A Sujin começou a chorar e a rir ao mesmo tempo.
+그날|부터 @수진|은 거울|을 볼=보다:fut 때|마다 "괜찮아=괜찮다:cas." 하고 말해요=말하다:pol. | Since that day, every time Sujin looks in the mirror, she says, "You're fine." | Desde ese día, cada vez que se mira al espejo, Sujin se dice: "Estás bien." | Desde aquele dia, toda vez que se olha no espelho, a Sujin diz: "Você está bem."
+"남|하고 비교하지=비교하다:ji 않으니까=않다:nikka 마음|이 편해진=편해지다:descp 것 같아=같다:cas." | "Now that I don't compare myself with others, I feel much more at ease." | "Ahora que no me comparo con los demás, estoy mucho más tranquila." | "Agora que eu não me comparo com os outros, fico muito mais tranquila."
+
+@ k3-132 K3.21.5 Family text
+# 단골 분식집 | The Regular Snack Bar | La cafetería de siempre | A lanchonete de sempre
+? How are the shop owners related? | ¿Qué relación tienen los dueños de la tienda? | Qual é a relação entre os donos da lanchonete?
+- They are brother and sister | Son hermanos | São irmãos
+- They are a couple | Son pareja | São um casal
+- They are neighbours | Son vecinos | São vizinhos
+? What surprised Juni? | ¿Qué sorprendió a Juni? | O que surpreendeu o Juni?
+- His parents met there as a couple | Sus padres se conocieron allí de novios | Os pais dele namoraram ali
+- The food was free | La comida era gratis | A comida era de graça
+- The shop was closing | La tienda iba a cerrar | A lanchonete ia fechar
+g 0 1 neunde
+g 2 1 geodeunyo
+g 3 0 geot-gatda
+p m-store
+@준이|는 학교 앞 분식집|의 단골|이에요=이다:pol. | Juni is a regular at the snack bar in front of his school. | Juni es cliente habitual de la cafetería que hay frente al colegio. | O Juni é cliente fiel da lanchonete em frente à escola.
+이 가게|는 남매|가 하는데=하다:neunde 누나|가 맏이|고=이다:go 남동생|이 막내|예요=이다:pol. | It's run by a brother and sister; the sister is the eldest and the brother the youngest. | La llevan dos hermanos: ella es la mayor y él, el pequeño. | Ela é tocada por dois irmãos: ela é a mais velha e ele, o caçula.
+"나|는 외동|이라서=이다:aseo 남매|가 부러워요=부럽다:pol." @준이|가 말했어요=말하다:pp. | "I'm an only child, so I envy brothers and sisters," Juni said. | "Soy hijo único, así que os tengo envidia", dijo Juni. | "Eu sou filho único, então tenho inveja de irmãos", disse o Juni.
+p m-human-male-female
+"매일 싸워요=싸우다:pol. 부러워할=부러워하다:fut 거 없어요=없다:pol." 남동생|이 웃었어요=웃다:pp. | "We fight every day. Nothing to envy," the brother laughed. | "Nos peleamos a diario. No hay nada que envidiar", se rio el hermano. | "A gente briga todo dia. Não tem o que invejar", riu o irmão.
+누나|는 떡볶이|를 주면서=주다:myeonseo 오래된=오래되다:descp 사진|을 보여=보이다:aux 줬어요=주다:pp. | Handing him tteokbokki, the sister showed him an old photo. | Mientras le servía tteokbokki, la hermana le enseñó una foto antigua. | Entregando o tteokbokki, a irmã mostrou uma foto antiga.
+"이 가게|가 삼십 년|이 됐거든=되다:geodeunyo. 우리 부모님|이 처음 여셨어=열다:honp." | "This shop is thirty years old, you see. Our parents first opened it." | "Es que la tienda tiene treinta años. La abrieron nuestros padres." | "É que esta lanchonete tem trinta anos. Nossos pais que abriram."
+p m-camera
+사진 속|에|는 교복|을 입은=입다:descp 연인|이 떡볶이|를 먹고=먹다:go 있었어요=있다:pp. | In the photo, a young couple in school uniforms were eating tteokbokki. | En la foto había una pareja de novios con uniforme escolar comiendo tteokbokki. | Na foto, um casal de namorados de uniforme escolar comia tteokbokki.
+@준이|는 깜짝 놀랐어요=놀라다:pp. 그 연인|은 바로 @준이|의 엄마 아빠|였어요=이다:pp! | Juni was stunned. That couple was his own mum and dad! | Juni se quedó de piedra. ¡Esa pareja eran sus padres! | O Juni ficou chocado. Aquele casal eram os pais dele!
+"어? 우리 엄마 아빠|예요=이다:pol!" "정말=정말? 세상 참 좁다=좁다:plain!" | "Huh? That's my mum and dad!" "Really? What a small world!" | "¿Eh? ¡Son mis padres!" "¿En serio? ¡Qué pequeño es el mundo!" | "Ué? São meus pais!" "Sério? Que mundo pequeno!"
+p m-home-heart
+그날 저녁, @준이|는 부모님|께 사진|을 보여=보이다:aux 드렸어요=드리다:pp. | That evening, Juni showed the photo to his parents. | Esa noche, Juni les enseñó la foto a sus padres. | Naquela noite, o Juni mostrou a foto para os pais.
+엄마|는 얼굴|이 빨개지셨고=빨개지다:hongo 아빠|는 크게 웃으셨어요=웃다:honp. | His mum went red, and his dad roared with laughter. | Su madre se puso roja y su padre se echó a reír. | A mãe ficou vermelha, e o pai riu alto.
+주말|에 세 가족|은 다 같이 그 분식집|에 갔어요=가다:pp. | At the weekend, the three of them all went to the snack bar together. | El fin de semana, los tres fueron juntos a la cafetería. | No fim de semana, os três foram juntos à lanchonete.
+
+@ k3-133 K3.22.0 Love text
+# 짝사랑 | A Secret Crush | Un amor secreto | Uma paixão secreta
+? Who did Minsu have a crush on? | ¿De quién estaba enamorado Minsu? | Por quem o Minsu era apaixonado?
+- A friend from his club | Una amiga de su club | Uma amiga do clube
+- His teacher | Su profesora | A professora
+- A singer | Una cantante | Uma cantora
+? What happened in the end? | ¿Qué pasó al final? | O que aconteceu no fim?
+- They became a couple | Se hicieron pareja | Eles começaram a namorar
+- She moved away | Ella se mudó | Ela se mudou
+- He gave up | Él se rindió | Ele desistiu
+g 0 1 neunde
+g 2 0 myeonseo
+g 3 1 geot-gatda
+p m-heart
+@민수|는 독서 동아리|의 @수아|를 오랫동안 짝사랑했어요=짝사랑하다:pp. | Minsu had secretly loved Suah from his reading club for a long time. | Minsu llevaba mucho tiempo enamorado en secreto de Suah, del club de lectura. | O Minsu era apaixonado em segredo pela Suah, do clube de leitura, havia muito tempo.
+@수아|는 @민수|의 이상형|이었는데=이다:neunde 책|을 좋아하고=좋아하다:go 웃음|이 많았어요=많다:pp. | Suah was Minsu's ideal type: she loved books and laughed a lot. | Suah era su tipo ideal: le encantaban los libros y se reía mucho. | A Suah era o tipo ideal do Minsu: adorava livros e ria muito.
+하지만 @민수|는 고백|할=하다:fut 용기|가 없었어요=없다:pp. | But Minsu didn't have the courage to confess. | Pero Minsu no se atrevía a declararse. | Mas o Minsu não tinha coragem de se declarar.
+p m-forum
+친구|들|은 "빨리 고백해=고백하다:cas!" 하고 놀렸어요=놀리다:pp. | His friends teased him: "Hurry up and tell her!" | Sus amigos se burlaban: "¡Díselo ya!" | Os amigos zoavam: "Se declara logo!"
+"거절하면=거절하다:if 다시|는 못 볼=보다:fut 것 같아=같다:cas." | "If she says no, I don't think I'll be able to face her again." | "Si me dice que no, creo que no podré volver a verla." | "Se ela recusar, acho que não vou conseguir mais olhar para ela."
+@민수|는 이별|이 무서워서=무섭다:aseo 시작|도 못 하고=하다:go 있었어요=있다:pp. | Minsu was so scared of a breakup that he couldn't even begin. | A Minsu le daba tanto miedo una ruptura que no se atrevía ni a empezar. | O Minsu tinha tanto medo de uma separação que nem conseguia começar.
+p books
+그러던=그러다:descp 어느 날, @수아|가 동아리|를 그만둔다는=그만두다:quote_desc 소식|을 들었어요=듣다:pp. | Then one day, he heard that Suah was leaving the club. | Hasta que un día se enteró de que Suah dejaba el club. | Até que um dia ele soube que a Suah ia sair do clube.
+@민수|는 책|에 편지|를 끼워서=끼우다:aseo @수아|에게 줬어요=주다:pp. | Minsu slipped a letter into a book and gave it to Suah. | Minsu metió una carta dentro de un libro y se lo dio a Suah. | O Minsu colocou uma carta dentro de um livro e deu para a Suah.
+"사실 오래전|부터 좋아했어=좋아하다:casp. 답|은 천천히 해도=하다:ado 돼=되다:cas." | "The truth is, I've liked you for a long time. You can take your time answering." | "La verdad es que me gustas desde hace mucho. Contéstame cuando quieras." | "Na verdade, eu gosto de você há muito tempo. Pode responder com calma."
+p m-cellphone-message
+그날 밤, @수아|한테서 메시지|가 왔어요=오다:pp. | That night, a message came from Suah. | Esa noche le llegó un mensaje de Suah. | Naquela noite, chegou uma mensagem da Suah.
+"나|도 너|를 좋아했어=좋아하다:casp. 이사 때문|에 동아리|는 그만두지만=그만두다:jiman 우리 계속 만나자=만나다:lets." | "I liked you too. I'm leaving the club because I'm moving, but let's keep seeing each other." | "Tú también me gustabas. Dejo el club porque me mudo, pero sigamos viéndonos." | "Eu também gostava de você. Vou sair do clube por causa da mudança, mas vamos continuar nos vendo."
+그렇게 두 사람|은 커플|이 됐어요=되다:pp. 짝사랑|이 끝나는=끝나다:desc 순간|이었어요=이다:pp. | And so the two of them became a couple. It was the moment his secret crush came to an end. | Y así se hicieron pareja. Fue el final de su amor secreto. | E assim os dois começaram a namorar. Foi o fim da paixão secreta.
+
+@ k3-134 K3.22.1 Expressions text
+# 어쩐지 | No Wonder | Con razón | Não é à toa
+? Why was the office so quiet? | ¿Por qué estaba la oficina tan silenciosa? | Por que o escritório estava tão quieto?
+- Everyone was preparing a surprise party | Todos preparaban una fiesta sorpresa | Todos preparavam uma festa surpresa
+- It was a holiday | Era festivo | Era feriado
+- There was a power cut | Se había ido la luz | Tinha acabado a luz
+? What was the party for? | ¿Para qué era la fiesta? | Para que era a festa?
+- Jiu's tenth year at the company | Los diez años de Jiu en la empresa | Os dez anos da Jiu na empresa
+- A wedding | Una boda | Um casamento
+- A new product | Un producto nuevo | Um produto novo
+g 0 1 neunde
+g 1 1 geot-gatda
+g 3 0 myeonseo
+p m-office-building
+금요일 오후, 사무실|이 이상하게=이상하다:ge 조용했어요=조용하다:pp. | On Friday afternoon, the office was strangely quiet. | El viernes por la tarde, la oficina estaba extrañamente silenciosa. | Na sexta à tarde, o escritório estava estranhamente quieto.
+동료|들|은 @지우|가 다가가면=다가가다:if 휴대폰|을 숨겼는데=숨기다:neunde 이유|를 몰랐어요=모르다:pp. | Her colleagues hid their phones whenever Jiu came near, and she didn't know why. | Sus compañeros escondían el móvil cada vez que Jiu se acercaba, y ella no sabía por qué. | Os colegas escondiam o celular quando a Jiu chegava perto, e ela não sabia por quê.
+"설마 나|만 모르는=모르다:desc 일|이 있나=있다:question?" @지우|는 조금 불안했어요=불안하다:pp. | "Surely there isn't something only I don't know about?" Jiu felt a bit uneasy. | "¿No habrá algo que solo yo no sé?" Jiu estaba algo inquieta. | "Será que tem alguma coisa que só eu não sei?" A Jiu ficou um pouco inquieta.
+p m-clock
+여섯 시|가 되자=되다:as_soon_as 팀장님|이 말했어요=말하다:pp. "오늘|도 수고하셨습니다=수고하다:formalp." | When six o'clock came, the team leader said, "Thank you for your hard work today." | A las seis, el jefe dijo: "Gracias por el trabajo de hoy." | Quando deu seis horas, o chefe disse: "Obrigado pelo trabalho de hoje."
+"아무튼 @지우 씨|는 잠깐 회의실|로 와 주세요=주다:req." | "Anyway, Jiu, could you come to the meeting room for a moment?" | "En fin, Jiu, ¿puedes venir un momento a la sala de reuniones?" | "Enfim, Jiu, pode vir um minutinho à sala de reunião?"
+@지우|가 문|을 열자=열다:as_soon_as 불|이 켜지면서=켜지다:myeonseo 모두|가 소리쳤어요=소리치다:pp. | As soon as Jiu opened the door, the lights came on and everyone shouted. | Nada más abrir Jiu la puerta, se encendieron las luces y todos gritaron. | Assim que a Jiu abriu a porta, as luzes se acenderam e todos gritaram.
+p m-party-popper
+"입사 십 주년 축하해요=축하하다:pol!" | "Congratulations on ten years at the company!" | "¡Felicidades por tus diez años en la empresa!" | "Parabéns pelos dez anos de empresa!"
+"어쩐지=어쩐지! 다들 이상했어요=이상하다:pp!" @지우|가 웃으면서=웃다:while 말했어요=말하다:pp. | "No wonder! Everyone was acting so weird!" Jiu said, laughing. | "¡Con razón! ¡Estabais todos rarísimos!", dijo Jiu riéndose. | "Não é à toa! Todo mundo estava esquisito!", disse a Jiu rindo.
+"하여튼 @지우 씨|는 눈치|가 너무 빨라서=빠르다:aseo 준비|하기=하다:noun 힘들었어요=힘들다:pp." | "Honestly, Jiu, you notice everything, so it was hard to prepare." | "Es que, Jiu, te das cuenta de todo, así que costó prepararlo." | "Sinceramente, Jiu, você percebe tudo, então foi difícil preparar."
+p m-heart
+케이크|에|는 우리 팀|의 기둥|이라고=이다:quote 쓰여=쓰이다:aux 있었어요=있다:pp. | The cake said "The pillar of our team". | En la tarta ponía "El pilar de nuestro equipo". | No bolo estava escrito "O pilar da nossa equipe".
+@지우|는 동료|들|의 편지|를 읽으면서=읽다:myeonseo 눈물|을 참았어요=참다:pp. | Reading her colleagues' letters, Jiu held back tears. | Leyendo las cartas de sus compañeros, Jiu contuvo las lágrimas. | Lendo as cartas dos colegas, a Jiu segurou o choro.
+"어쨌든 앞으로|도 잘 부탁해요=부탁하다:pol!" 모두 다 같이 건배|했어요=하다:pp. | "Anyway, here's to many more years together!" They all raised a toast. | "En cualquier caso, ¡a por muchos años más!" Todos brindaron juntos. | "De qualquer forma, conto com vocês daqui para a frente!" Todos brindaram juntos.
+
+@ k3-135 K3.22.2 Airports text
+# 오싹한 출국 | A Chilling Departure | Una salida escalofriante | Uma partida arrepiante
+? Why did Hana get goosebumps? | ¿Por qué se le puso la piel de gallina a Hana? | Por que a Hana ficou arrepiada?
+- She thought she'd lost her passport | Creyó que había perdido el pasaporte | Achou que tinha perdido o passaporte
+- She saw a ghost | Vio un fantasma | Viu um fantasma
+- It was cold | Hacía frío | Estava frio
+? Where was the passport? | ¿Dónde estaba el pasaporte? | Onde estava o passaporte?
+- In her duty-free shopping bag | En la bolsa del duty-free | Na sacola do free shop
+- At home | En casa | Em casa
+- On the plane | En el avión | No avião
+g 0 1 neunde
+g 1 2 geot-gatda
+g 3 0 myeonseo
+p m-passport
+@하나|는 휴가|로 일본 여행|을 가려고=가다:ryeogo 공항|에 갔어요=가다:pp. | Hana went to the airport for a holiday trip to Japan. | Hana fue al aeropuerto para irse de vacaciones a Japón. | A Hana foi ao aeroporto para viajar de férias ao Japão.
+출국 심사|를 마치고=마치다:go 면세점|에서 쇼핑|을 했는데=하다:neunde 정말 즐거웠어요=즐겁다:pp. | She went through departure control and shopped at the duty-free, which was really fun. | Pasó el control de salida y se fue de compras al duty-free, que le encantó. | Ela passou pela imigração e fez compras no free shop, o que foi muito divertido.
+화장품|하고 초콜릿|을 사고=사다:go 탑승구|로 갔어요=가다:pp. | She bought cosmetics and chocolate and headed to the gate. | Compró cosméticos y chocolate y fue a la puerta de embarque. | Ela comprou cosméticos e chocolate e foi para o portão de embarque.
+p warning
+그런데 가방|을 열어=열다:aux 보니까=보다:nikka 여권|이 없었어요=없다:pp. | But when she opened her bag, her passport wasn't there. | Pero al abrir el bolso, el pasaporte no estaba. | Mas quando abriu a bolsa, o passaporte não estava lá.
+온몸|에 소름|이 돋았어요=돋다:pp. 너무 오싹했어요=오싹하다:pp. | Goosebumps spread all over her body. It was chilling. | Se le puso la piel de gallina de arriba abajo. Fue escalofriante. | O corpo todo ficou arrepiado. Foi assustador.
+"여권|이 없으면=없다:if 입국|도 못 하는데=하다:neunde 어떡하지=어떡하다:what_should_I_do?" | "Without a passport I can't even get into the country. What do I do?" | "Sin pasaporte no puedo ni entrar en el país. ¿Qué hago?" | "Sem passaporte eu nem consigo entrar no país. O que eu faço?"
+p shopping-bag
+@하나|는 침착하려고=침착하다:ryeogo 숨|을 크게 쉬었어요=쉬다:pp. | Hana took a deep breath to try to stay calm. | Hana respiró hondo para intentar calmarse. | A Hana respirou fundo para tentar ficar calma.
+그럼에도 손|이 떨리면서=떨리다:myeonseo 아까 간=가다:descp 가게|들|을 하나씩 떠올렸어요=떠올리다:pp. | Even so, with her hands shaking, she recalled the shops she'd been to one by one. | Aun así, con las manos temblando, fue recordando una por una las tiendas en las que había estado. | Mesmo assim, com as mãos tremendo, ela foi lembrando uma por uma as lojas por onde passou.
+그때 면세점 봉투|를 열었는데=열다:neunde 거기|에 여권|이 있었어요=있다:pp! | Then she opened the duty-free bag, and there was her passport! | Entonces abrió la bolsa del duty-free, ¡y allí estaba el pasaporte! | Então ela abriu a sacola do free shop, e o passaporte estava lá!
+p m-airplane
+계산|할=하다:fut 때 여권|을 보여=보이다:aux 주고=주다:go 봉투|에 같이 넣은=넣다:descp 거|였어요=이다:pp. | She'd shown it at the till and then put it in the bag with her shopping. | Lo había enseñado al pagar y lo había metido en la bolsa con la compra. | Ela tinha mostrado o passaporte no caixa e colocado na sacola junto com as compras.
+@하나|는 비행기|에 타서=타다:aseo|도 한참 동안 가슴|이 두근거렸어요=두근거리다:pp. | Even after boarding the plane, Hana's heart kept pounding for a long time. | Incluso ya en el avión, a Hana le latía el corazón a mil durante un buen rato. | Mesmo depois de embarcar, o coração da Hana ficou disparado por um bom tempo.
+"다음|부터|는 여권|을 목|에 걸고=걸다:go 다녀야겠다=다니다:must." | "From now on I'll keep my passport around my neck." | "A partir de ahora llevaré el pasaporte colgado del cuello." | "Daqui para a frente, vou andar com o passaporte pendurado no pescoço."
+
+@ k3-136 K3.22.3 Surprises text
+# 깜짝 여행 | The Surprise Trip | El viaje sorpresa | A viagem surpresa
+? What did Mark plan secretly? | ¿Qué planeó Mark en secreto? | O que o Mark planejou em segredo?
+- A trip for his parents | Un viaje para sus padres | Uma viagem para os pais
+- A new job | Un trabajo nuevo | Um emprego novo
+- A party for Hana | Una fiesta para Hana | Uma festa para a Hana
+? What kind of trip was it? | ¿Qué tipo de viaje era? | Que tipo de viagem era?
+- An independent trip, not a package tour | Un viaje por libre, no organizado | Uma viagem independente, não um pacote
+- A cruise | Un crucero | Um cruzeiro
+- A school trip | Una excursión escolar | Uma excursão escolar
+g 0 2 neunde
+g 1 1 ryeogo
+g 3 1 geot-gatda
+p m-gift
+@마크|의 부모님|이 결혼 삼십 주년|을 맞으셨어요=맞다:honp. | Mark's parents were celebrating their thirtieth wedding anniversary. | Los padres de Mark cumplían treinta años de casados. | Os pais do Mark estavam completando trinta anos de casados.
+@마크|는 몰래 부모님|을 한국|으로 초대하는=초대하다:desc 계획|을 세웠는데=세우다:neunde 동생|만 알았어요=알다:pp. | Mark secretly planned to invite his parents to Korea, and only his younger sibling knew. | Mark planeó en secreto invitar a sus padres a Corea, y solo lo sabía su hermano. | O Mark planejou em segredo convidar os pais para a Coreia, e só o irmão sabia.
+비행기표|는 동생|이 생일 선물|이라고=이다:quote 하고 전해=전하다:aux 줬어요=주다:pp. | His sibling handed over the plane tickets, saying they were a birthday present. | Su hermano les dio los billetes de avión diciendo que eran un regalo de cumpleaños. | O irmão entregou as passagens dizendo que eram presente de aniversário.
+p m-map
+@마크|는 패키지여행 대신 자유여행|을 준비했어요=준비하다:pp. | Instead of a package tour, Mark arranged an independent trip. | En lugar de un viaje organizado, Mark preparó un viaje por libre. | Em vez de um pacote de turismo, o Mark preparou uma viagem independente.
+부모님|이 좋아하실=좋아하다:fut 곳|만 골라서=고르다:aseo 직접 투어|를 짰어요=짜다:pp. | He picked only places his parents would like and put together the tour himself. | Escogió solo sitios que les gustarían a sus padres y organizó él mismo la ruta. | Ele escolheu só lugares de que os pais iam gostar e montou o roteiro sozinho.
+"아빠|는 산|을 좋아하시고=좋아하다:hongo 엄마|는 시장|을 좋아하시니까=좋아하다:honnikka..." | "Dad likes mountains and Mum likes markets, so..." | "A papá le gusta la montaña y a mamá los mercados, así que..." | "O papai gosta de montanha e a mamãe gosta de feira, então..."
+p m-airplane
+공항|에서 부모님|을 본=보다:descp 순간 @마크|는 깜짝 놀라게=놀라다:ge 하려고=하다:ryeogo 숨었어요=숨다:pp. | The moment he saw his parents at the airport, Mark hid to surprise them. | En cuanto vio a sus padres en el aeropuerto, Mark se escondió para darles una sorpresa. | Assim que viu os pais no aeroporto, o Mark se escondeu para fazer surpresa.
+"엄마, 아빠!" @마크|가 나타나자=나타나다:as_soon_as 엄마|가 소리|를 지르셨어요=지르다:honp. | "Mum, Dad!" As soon as Mark appeared, his mum screamed. | "¡Mamá, papá!" En cuanto apareció Mark, su madre soltó un grito. | "Mãe, pai!" Assim que o Mark apareceu, a mãe deu um grito.
+아빠|는 아무 말|도 없이 @마크|를 꼭 안으셨어요=안다:honp. | His dad hugged Mark tight without a word. | Su padre lo abrazó fuerte sin decir nada. | O pai abraçou o Mark forte, sem dizer nada.
+p m-heart
+일주일 동안 세 사람|은 서울|하고 부산|을 여행했어요=여행하다:pp. | For a week, the three of them travelled around Seoul and Busan. | Durante una semana, los tres recorrieron Seúl y Busan. | Durante uma semana, os três viajaram por Seul e Busan.
+엄마|는 시장|에서 상인|들|하고 손짓|으로 이야기하면서=이야기하다:myeonseo 즐거워하셨어요=즐거워하다:honp. | His mum had a great time chatting with the market traders using hand gestures. | Su madre disfrutó charlando por señas con los vendedores del mercado. | A mãe se divertiu conversando por gestos com os feirantes.
+"이번 여행|은 평생 잊지=잊다:ji 못할=못하다:fut 것 같아=같다:cas." 엄마|의 말|에 @마크|는 큰=크다:desc 감동|을 받았어요=받다:pp. | "I don't think I'll ever forget this trip." Mark was deeply moved by his mum's words. | "Creo que nunca olvidaré este viaje." A Mark le emocionaron mucho las palabras de su madre. | "Acho que nunca vou esquecer esta viagem." O Mark ficou muito emocionado com as palavras da mãe.
+
+@ k3-137 K3.22.4 Guesthouse text
+# 시골 민박 | The Country Guesthouse | La casa rural | A pousada no interior
+? Why did Sujin choose a guesthouse instead of a hotel? | ¿Por qué eligió Sujin una casa rural en vez de un hotel? | Por que a Sujin escolheu uma pousada em vez de um hotel?
+- To experience local life | Para conocer la vida local | Para viver a vida local
+- Hotels were full | Los hoteles estaban llenos | Os hotéis estavam lotados
+- It was free | Era gratis | Era de graça
+? What did the owner serve for breakfast? | ¿Qué sirvió la dueña para desayunar? | O que a dona serviu no café da manhã?
+- Vegetables from her garden | Verduras de su huerto | Legumes da horta dela
+- Bread and jam | Pan con mermelada | Pão com geleia
+- Nothing | Nada | Nada
+g 0 2 neunde
+g 2 0 myeonseo
+g 3 1 geot-gatda
+p house
+@수진|은 이번|에|는 호텔 대신 시골 민박|에서 숙박|하기로=하다:giro 했어요=하다:pp. | This time Sujin decided to stay at a country guesthouse instead of a hotel. | Esta vez Sujin decidió alojarse en una casa rural en lugar de en un hotel. | Desta vez a Sujin decidiu se hospedar numa pousada do interior em vez de um hotel.
+호텔 객실|은 깨끗하지만=깨끗하다:jiman 현지 생활|을 경험하고=경험하다:go 싶었거든요=싶다:geodeunyo. | Hotel rooms are clean, but she wanted to experience local life, you see. | Es que las habitaciones de hotel están limpias, pero quería conocer la vida local. | É que os quartos de hotel são limpos, mas ela queria viver a vida local.
+민박집|에|는 할머니 한 분|이 혼자 사셨는데=살다:honneunde 아주 반갑게=반갑다:ge 맞아=맞다:aux 주셨어요=주시다:pp. | An old lady lived alone at the guesthouse, and she welcomed Sujin very warmly. | En la casa vivía sola una abuela, que la recibió con muchísimo cariño. | Na pousada morava sozinha uma senhora, que recebeu a Sujin com muito carinho.
+p m-food
+다음 날 아침, 할머니|가 조식|을 차려=차리다:aux 주셨어요=주시다:pp. | The next morning, the old lady laid out breakfast. | A la mañana siguiente, la abuela le preparó el desayuno. | Na manhã seguinte, a senhora preparou o café da manhã.
+반찬|은 다 텃밭|에서 키운=키우다:descp 채소|로 만드셨어요=만들다:honp. | All the side dishes were made with vegetables she'd grown in her garden. | Todas las guarniciones estaban hechas con verduras de su huerto. | Os acompanhamentos eram todos feitos com legumes da horta dela.
+"호텔 조식|보다 훨씬 맛있어요=맛있다:pol!" @수진|이 말했어요=말하다:pp. | "This is so much tastier than a hotel breakfast!" Sujin said. | "¡Esto está mucho más rico que el desayuno de un hotel!", dijo Sujin. | "É muito mais gostoso que café da manhã de hotel!", disse a Sujin.
+p m-leaf
+오후|에|는 할머니|를 도와서=돕다:aseo 고추|를 따고=따다:go 감자|를 캤어요=캐다:pp. | In the afternoon, she helped the old lady pick chillies and dig up potatoes. | Por la tarde ayudó a la abuela a recoger pimientos y a sacar patatas. | À tarde, ela ajudou a senhora a colher pimentas e arrancar batatas.
+허리|가 아팠지만=아프다:pjiman 땀|을 흘리면서=흘리다:myeonseo 일하니까=일하다:nikka 기분|이 좋았어요=좋다:pp. | Her back ached, but working up a sweat felt good. | Le dolía la espalda, pero sudar trabajando la hizo sentir bien. | As costas doíam, mas trabalhar suando fez ela se sentir bem.
+저녁|에|는 둘|이 마루|에 앉아서=앉다:aseo 별|을 봤어요=보다:pp. | In the evening, the two of them sat on the wooden porch and looked at the stars. | Por la noche, las dos se sentaron en el porche de madera a mirar las estrellas. | À noite, as duas se sentaram na varanda de madeira olhando as estrelas.
+p m-weather-night
+"도시|에|는 별|이 거의 안 보여요=보이다:pol." "그래서 여기|가 좋은=좋다:desc 거|야=이다:cas." | "You can hardly see the stars in the city." "That's why it's so nice here." | "En la ciudad casi no se ven las estrellas." "Por eso se está tan bien aquí." | "Na cidade quase não dá para ver estrelas." "Por isso aqui é tão bom."
+@수진|은 이 여행|으로 한 뼘 더 성장한=성장하다:descp 것 같았어요=같다:pp. | Sujin felt she'd grown a little through this trip. | Sujin sintió que había crecido un poco con este viaje. | A Sujin sentiu que tinha crescido um pouco com essa viagem.
+떠나는=떠나다:desc 날, 할머니|는 감자|를 한 봉지 싸=싸다:aux 주셨어요=주시다:pp. | On the day she left, the old lady packed her a bag of potatoes. | El día que se marchó, la abuela le preparó una bolsa de patatas. | No dia em que ela foi embora, a senhora embrulhou um saco de batatas para ela.
+
+@ k3-138 K3.22.5 Holiday text
+# 길치의 여행 | A Holiday with No Sense of Direction | Las vacaciones de un despistado | A viagem de quem não tem senso de direção
+? Why did they get lost? | ¿Por qué se perdieron? | Por que eles se perderam?
+- Minho has no sense of direction | Minho no tiene sentido de la orientación | O Minho não tem senso de direção
+- The map was wrong | El mapa estaba mal | O mapa estava errado
+- The car broke down | Se estropeó el coche | O carro quebrou
+? How did the trip end? | ¿Cómo terminó el viaje? | Como a viagem terminou?
+- Happily, at a nice cottage | Felizmente, en una casita bonita | Feliz, numa casinha bonita
+- At the police station | En comisaría | Na delegacia
+- At home early | En casa antes de tiempo | Em casa mais cedo
+g 0 1 neunde
+g 1 2 myeon
+g 3 0 geot-gatda
+p m-car
+@민호|하고 @지우|는 국내 여행|으로 강원도|에 갔어요=가다:pp. | Minho and Jiu took a trip within the country, to Gangwon Province. | Minho y Jiu hicieron un viaje por el país, a la provincia de Gangwon. | O Minho e a Jiu fizeram uma viagem nacional, para a província de Gangwon.
+리조트|는 비싸서=비싸다:aseo 바닷가 근처|의 작은=작다:desc 펜션|을 예약했어요=예약하다:pp. | Resorts were expensive, so they'd booked a little holiday cottage near the beach. | Los complejos turísticos eran caros, así que reservaron una casita cerca de la playa. | Os resorts eram caros, então reservaram uma casinha perto da praia.
+운전|은 @민호|가 했는데=하다:neunde 사실 @민호|는 유명한=유명하다:desc 길치|예요=이다:pol. | Minho was driving, but the truth is he's famous for having no sense of direction. | Conducía Minho, pero la verdad es que es famoso por perderse. | Quem dirigia era o Minho, mas na verdade ele é famoso por não ter senso de direção.
+p m-map-marker-question
+내비게이션|이 있었는데=있다:neunde|도 세 번|이나 길|을 잘못 들었어요=들다:pp. | Even with the satnav, he took a wrong turn three times. | Aunque llevaban GPS, se equivocó de camino tres veces. | Mesmo com GPS, ele errou o caminho três vezes.
+산길|이 구불구불해서=구불구불하다:aseo @지우|는 멀미|까지 났어요=나다:pp. | The mountain roads were so winding that Jiu even got car sick. | Las carreteras de montaña tenían tantas curvas que Jiu hasta se mareó. | As estradas da montanha eram tão sinuosas que a Jiu até ficou enjoada.
+"잠깐 쉬었다=쉬다:then 가자=가다:lets. 속|이 안 좋아=좋다:cas." | "Let's stop for a bit. I feel sick." | "Paremos un momento. Tengo el estómago revuelto." | "Vamos parar um pouco. Estou enjoada."
+p m-coffee
+작은=작다:desc 휴게소|에서 쉬다가=쉬다:daga 두 사람|은 우연히 멋진=멋지다:desc 호수|를 발견했어요=발견하다:pp. | While resting at a small service area, they happened upon a gorgeous lake. | Descansando en un área de servicio pequeña, descubrieron por casualidad un lago precioso. | Descansando num posto pequeno, os dois descobriram por acaso um lago lindo.
+"길|을 잃지=잃다:ji 않았으면=않다:if_had 여기|를 못 봤을=보다:would_have 거|야=이다:cas." @민호|가 웃었어요=웃다:pp. | "If we hadn't got lost, we'd never have seen this place," Minho laughed. | "Si no nos hubiéramos perdido, nunca habríamos visto esto", se rio Minho. | "Se a gente não tivesse se perdido, não teria visto isso", riu o Minho.
+@지우|도 어이없어서=어이없다:aseo 같이 웃고=웃다:go 말았어요=말다:pp. | Jiu found it so absurd that she ended up laughing along with him. | A Jiu le pareció tan absurdo que acabó riéndose con él. | A Jiu achou tão absurdo que acabou rindo junto.
+p m-home-heart
+결국 두 시간 늦게 펜션|에 도착했지만=도착하다:pjiman 사장님|이 따뜻하게=따뜻하다:ge 맞아=맞다:aux 주셨어요=주시다:pp. | In the end they reached the cottage two hours late, but the owner welcomed them warmly. | Al final llegaron a la casita con dos horas de retraso, pero el dueño los recibió con mucho cariño. | No fim chegaram à casinha com duas horas de atraso, mas o dono recebeu os dois com carinho.
+밤|에|는 바비큐|를 하면서=하다:myeonseo 오늘|의 모험|을 이야기했어요=이야기하다:pp. | That night, over a barbecue, they talked about the day's adventure. | Por la noche hicieron una barbacoa y comentaron la aventura del día. | À noite, fizeram churrasco e conversaram sobre a aventura do dia.
+"이 여행|의 결말|은 해피 엔딩|인=이다:desc 것 같아=같다:cas." @지우|가 말했어요=말하다:pp. | "I think this trip had a happy ending," Jiu said. | "Creo que este viaje ha tenido un final feliz", dijo Jiu. | "Acho que esta viagem teve um final feliz", disse a Jiu.
++ 반창고 | plaster, bandage | noun | curita, vendaje | curativo, band-aid
++ 파스 | pain relief patch | noun | parche para aliviar el dolor | adesivo para dor
++ 진통제 | painkiller | noun | analgésico | analgésico
++ 침착하다 | composed | adjective | sereno | sereno, controlado
++ 수면 | sleep | noun | sueño (dormir) | sono
++ 혈압 | blood pressure | noun | presión arterial | pressão arterial
++ 불면증 | insomnia | noun | insomnio | insônia
++ 스트레칭 | stretching | noun | estiramiento | alongamento
++ 외모 | appearance, looks | noun | apariencia, aspecto | aparência, visual
++ 날씬하다 | slim | adjective | delgado | magro
++ 체격 | build, physique | noun | constitución, físico | compleição, físico
++ 매력 | charm | noun | encanto | charme
++ 개성 | individuality | noun | individualidad | individualidade
++ 남매 | brother and sister | noun | hermano y hermana | irmão e irmã
++ 맏이 | eldest child | noun | hijo mayor | filho mais velho
++ 막내 | youngest child | noun | niño menor | filho caçula
++ 외동 | only child | noun | hijo único | filho único
++ 연인 | lovers, couple | noun | novios, pareja | namorados, casal
++ 이상형 | ideal type | noun | tipo ideal | tipo ideal
++ 고백 | confession (of love) | noun | confesión (de amor) | declaração (de amor)
++ 이별 | breakup, parting | noun | ruptura, despedida | término, separação
++ 커플 | couple | noun | pareja | casal
++ 짝사랑 | one-sided love | noun | amor no correspondido | amor não correspondido
++ 설마 | surely not | adverb | seguramente no | não pode ser
++ 아무튼 | anyway | adverb | de todos modos | de qualquer forma
++ 어쩐지 | no wonder | adverb | no es de extrañar | não é à toa
++ 하여튼 | anyhow, at any rate | adverb | de todos modos, en cualquier caso | enfim, de todo modo
++ 어쨌든 | in any case | adverb | en cualquier caso | de qualquer forma
++ 출국 | departure from a country | noun | salida de un país | saída do país
++ 면세점 | duty-free shop | noun | tienda libre de impuestos | free shop
++ 탑승구 | boarding gate | noun | puerta de embarque | portão de embarque
++ 입국 | entering a country | noun | entrada a un país | entrada no país
++ 그럼에도 | even so, nevertheless | adverb | aun así, sin embargo | mesmo assim, no entanto
++ 몰래 | secretly | adverb | secretamente | secretamente, às escondidas
++ 패키지여행 | package tour | noun | paquete turístico | pacote turístico
++ 자유여행 | independent travel | noun | viajes independientes | viagem independente
++ 투어 | tour | noun | recorrido | excursão
++ 감동 | being moved, touched | noun | emoción, estar conmovido | emoção, estar comovido
++ 민박 | guesthouse, homestay | noun | casa de huéspedes, alojamiento familiar | pousada, hospedagem em casa de família
++ 숙박 | lodging, staying | noun | alojamiento, estancia | hospedagem, estadia
++ 객실 | guest room | noun | habitación (de hotel) | quarto (de hotel)
++ 경험하다 | to experience | verb | experimentar | vivenciar, experimentar
++ 조식 | breakfast (at a hotel) | noun | desayuno (en un hotel) | café da manhã (de hotel)
++ 허리 | lower back, waist | noun | parte baja de la espalda, cintura | lombar, cintura
++ 성장하다 | to grow (as a person) | verb | crecer (como persona) | crescer (como pessoa)
++ 국내 | domestic | noun | nacional | nacional, doméstico
++ 펜션 | holiday cottage | noun | casa de vacaciones | chalé de temporada
++ 길치 | someone with no sense of direction | noun | alguien sin sentido de dirección | pessoa sem senso de direção
++ 내비게이션 | satnav | noun | GPS | GPS
++ 멀미 | motion sickness | noun | mareo por movimiento | enjoo de movimento
++ 농구부 | basketball team (club) | noun | equipo de baloncesto | time de basquete
++ 매니저 | manager | noun | mánager | gerente
++ 구급 | first aid | noun | primeros auxilios | primeiros socorros
++ 약사 | pharmacist | noun | farmacéutico | farmacêutico
++ 사용법 | how to use, instructions | noun | modo de uso | modo de usar
++ 후반 | second half | noun | segunda parte | segundo tempo
++ 골 | goal, basket (score) | noun | gol, canasta | gol, cesta
++ 깨다 | to be awake, to wake up | verb | estar despierto, despertarse | estar acordado, acordar
++ 재다 | to measure | verb | medir | medir
++ 주무시다 | to sleep (honorific) | verb | dormir (honorífico) | dormir (honorífico)
++ 쓰이다 | to be written; to weigh on one's mind | verb | estar escrito; preocupar | estar escrito; incomodar
++ 남 | others, other people | noun | los demás | os outros
++ 부러워하다 | to envy | verb | envidiar | invejar
++ 짝사랑하다 | to love one-sidedly | verb | amar en secreto | amar em segredo
++ 고백하다 | to confess (love) | verb | declararse | se declarar
++ 놀리다 | to tease | verb | burlarse de | zoar, provocar
++ 그러다 | to do so, to be like that | verb | hacer así | fazer assim
++ 끼우다 | to insert, to slip in | verb | meter, insertar | colocar, encaixar
++ 오래전 | long ago | noun | hace mucho tiempo | há muito tempo
++ 이상하다 | strange | adjective | raro, extraño | estranho
++ 입사 | joining a company | noun | entrada en la empresa | entrada na empresa
++ 주년 | anniversary (years) | noun | aniversario | aniversário
++ 기둥 | pillar | noun | pilar | pilar
++ 심사 | inspection, screening | noun | control, inspección | inspeção, controle
++ 마치다 | to finish | verb | terminar | terminar
++ 초콜릿 | chocolate | noun | chocolate | chocolate
++ 온몸 | whole body | noun | todo el cuerpo | corpo todo
++ 숨 | breath | noun | respiración, aliento | respiração, fôlego
++ 상인 | merchant, trader | noun | comerciante, vendedor | comerciante, feirante
++ 손짓 | hand gesture | noun | gesto con la mano | gesto com a mão
++ 즐거워하다 | to enjoy, to have fun | verb | disfrutar | se divertir
++ 민박집 | guesthouse (home) | noun | casa de huéspedes | pousada
++ 캐다 | to dig up | verb | sacar (de la tierra), cavar | arrancar, cavar
++ 마루 | wooden floor, porch | noun | suelo de madera, porche | varanda de madeira, assoalho
++ 뼘 | span (of a hand) | noun | palmo | palmo
++ 리조트 | resort | noun | complejo turístico | resort
++ 산길 | mountain road | noun | camino de montaña | estrada de montanha
++ 구불구불하다 | winding | adjective | sinuoso, con curvas | sinuoso
++ 휴게소 | service area, rest stop | noun | área de servicio | posto de parada
++ 멋지다 | wonderful, gorgeous | adjective | precioso, genial | lindo, incrível
++ 바비큐 | barbecue | noun | barbacoa | churrasco
++ 모험 | adventure | noun | aventura | aventura
++ 해피 | happy (loanword) | noun | feliz (préstamo) | feliz (empréstimo)
++ 엔딩 | ending | noun | final | final
