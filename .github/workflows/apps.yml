@@ -4,6 +4,11 @@ on:
   push:
     branches: [main, "week-*", "claude/**"]
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Also put the installer and the APK on a download page (a GitHub pre-release)"
+        type: boolean
+        default: false
 
 jobs:
   # Built on Linux with cargo-xwin: GitHub's Windows machines can't hold a folder named "kotobu-2." (Windows drops the final dot).
@@ -20,6 +25,8 @@ jobs:
             echo "$(find shell/voices -name '*.kv' | wc -l) voice packs"
           else
             echo "::warning::no voices branch yet; this build uses the online voice only"
+            # a download for David must never go out without the voices
+            if [ "${{ inputs.release }}" = "true" ]; then exit 1; fi
           fi
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -57,6 +64,8 @@ jobs:
             echo "$(find shell/voices -name '*.kv' | wc -l) voice packs"
           else
             echo "::warning::no voices branch yet; this build uses the online voice only"
+            # a download for David must never go out without the voices
+            if [ "${{ inputs.release }}" = "true" ]; then exit 1; fi
           fi
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -92,3 +101,28 @@ jobs:
           name: kotobu-beta-android
           path: shell/gen/android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
+
+  # One download page for David: the Windows installer and the Android APK side by side.
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.release
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Publish the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=v2.0.0-beta.2
+          mkdir files
+          cp out/kotobu-beta-windows/*.exe "files/Kotobu-2.0-beta.2-Windows-setup.exe"
+          cp "$(find out/kotobu-beta-android -name '*.apk' | head -1)" "files/Kotobu-2.0-beta.2-Android.apk"
+          ls -l files
+          gh release delete "$tag" -y --cleanup-tag || true
+          gh release create "$tag" files/* --prerelease --target "$GITHUB_SHA" --title "Kotobu 2.0 beta 2" \
+            --notes "Kotobu 2.0, second beta. Windows: run the setup file. Android: open the APK on the phone and allow installing from this source. Both install next to Kotobu 1.0, which keeps working."
