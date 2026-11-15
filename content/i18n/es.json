@@ -1721,7 +1721,6 @@
   "What does this mean?": "¿Qué significa esto?",
   "Playing… if you hear nothing, raise the media volume": "Reproduciendo… si no oyes nada, sube el volumen multimedia",
   "Voice is still loading, try again in a second": "La voz aún está cargando, inténtalo en un segundo",
-  "Google's online female voice. Offline, your device voice takes over.": "La voz femenina en línea de Google. Sin conexión, la reemplaza la voz de tu dispositivo.",
   "Google's male voice (Google Speech Services on this phone)": "La voz masculina de Google (Servicios de voz de Google en este teléfono)",
   "its male voice from Google Speech Services": "su voz masculina de los Servicios de voz de Google",
   "this phone's male voice": "la voz masculina de este teléfono",
@@ -2070,13 +2069,10 @@
   "This word is hidden · restore it in Library › Hidden cards": "Esta palabra está oculta · restáurala en Biblioteca › Tarjetas ocultas",
   "Could not add the word": "No se pudo añadir la palabra",
   "Audio is not available on this device": "El audio no está disponible en este dispositivo",
-  "Device voice": "Voz del dispositivo",
   "Speech not supported on this device": "La voz no es compatible con este dispositivo",
   "Online voice": "Voz en línea",
-  "Online voice unavailable · using device voice": "Voz en línea no disponible · usando la voz del dispositivo",
   "Online lookup is off (Settings › Privacy)": "La búsqueda en línea está desactivada (Ajustes › Privacidad)",
   "lookup off": "búsqueda desactivada",
-  "Offline · using device voice": "Sin conexión · usando la voz del dispositivo",
   "before 1.5": "antes de 1.5",
   "Something went wrong · your data is safe": "Algo salió mal · tus datos están a salvo",
   "Unknown error": "Error desconocido",
@@ -52853,7 +52849,6 @@
   "Modern · Soft geometric, made for Kasumi": "Moderna · geométrica y suave, hecha para Kasumi",
   "Friendly · Round, soft and easy on the eyes": "Amigable · redonda, suave y descansada para la vista",
   "The Play tab and its bonus XP. Missions, levels and seals stay on.": "La pestaña Jugar y su XP extra. Las misiones, niveles y sellos siguen activos.",
-  "Clear, natural voice for every card, including long phrases. Needs internet; offline it uses your device voice.": "Voz clara y natural para cada tarjeta, incluso frases largas. Necesita internet; sin conexión usa la voz de tu dispositivo.",
   "Play audio automatically": "Reproducir audio automáticamente",
   "Cards and lessons speak by themselves. Off: audio plays only when you tap a speaker.": "Las tarjetas y lecciones hablan solas. Apagado: el audio suena solo cuando tocas un altavoz.",
   "Soft sounds for answers, lessons and games": "Sonidos suaves para respuestas, lecciones y juegos",
@@ -52927,10 +52922,6 @@
   "this phone's male Japanese voice": "la voz masculina en japonés de este celular",
   "No male Korean voice yet. Open Voice settings, pick Google Speech Services, and install the Korean voice data to get Google's male voices.": "Todavía no hay voz masculina en coreano. Abre los ajustes de voz, elige Servicios de voz de Google e instala los datos de voz en coreano para tener las voces masculinas de Google.",
   "No male Japanese voice yet. Open Voice settings, pick Google Speech Services, and install the Japanese voice data to get Google's male voices.": "Todavía no hay voz masculina en japonés. Abre los ajustes de voz, elige Servicios de voz de Google e instala los datos de voz en japonés para tener las voces masculinas de Google.",
-  "No Korean device voice is installed yet (Voice settings below).": "Todavía no hay una voz en coreano instalada en el dispositivo (ajustes de voz, abajo).",
-  "No Japanese device voice is installed yet (Voice settings below).": "Todavía no hay una voz en japonés instalada en el dispositivo (ajustes de voz, abajo).",
-  "No Korean device voice found.": "No se encontró una voz en coreano en el dispositivo.",
-  "No Japanese device voice found.": "No se encontró una voz en japonés en el dispositivo.",
   "Your device has female and male Korean voices.": "Tu dispositivo tiene voces femeninas y masculinas en coreano.",
   "Your device has female and male Japanese voices.": "Tu dispositivo tiene voces femeninas y masculinas en japonés.",
   "No Korean voice installed. Add one in Android Settings › Text-to-speech output": "No hay voz en coreano instalada. Agrega una en Ajustes de Android › Salida de texto a voz",
@@ -53022,7 +53013,6 @@
   "Easier-to-read text": "Texto más fácil de leer",
   "Clearer letter shapes, made for low vision and dyslexia": "Letras más claras, pensadas para baja visión y dislexia",
   "Easier to read": "Más fácil de leer",
-  "Voice credits: Supertonic 3 by Supertone (OpenRAIL-M). Google TTS is a free online service that could change or stop working. Device voice is the backup that always stays available.": "Créditos de voz: Supertonic 3 de Supertone (OpenRAIL-M). Google TTS es un servicio en línea gratuito que podría cambiar o dejar de funcionar. La voz del dispositivo es el respaldo que siempre está disponible.",
   "That one says": "Esa dice",
   "Two missions today.": "Dos misiones hoy.",
   "All done. See you tomorrow.": "Todo listo. Hasta mañana.",
@@ -53033,17 +53023,12 @@
   "A story or a game": "Una historia o un juego",
   "Bonus": "Extra",
   "Pick the female or the male voice. Mix gives each word its own voice.": "Elige la voz femenina o la masculina. Mezcla le da a cada palabra su propia voz.",
-  "AI-generated voices built into the app for every card, lesson line and story line, in a female and a male voice. Anything not recorded uses your device voice.": "Voces generadas por IA integradas en la app para cada tarjeta, frase de lección y frase de historia, en una voz femenina y otra masculina. Lo que no está grabado usa la voz de tu dispositivo.",
-  "AI-generated with Supertonic 3 by Supertone, OpenRAIL-M license (Japanese and Korean). The voice clips may not be used to break the law, harm minors, deceive or impersonate people, harass, discriminate, spread disinformation or harmful personal data, pass the audio off as human-made, or for any other use the license forbids.": "Generadas por IA con Supertonic 3 de Supertone, licencia OpenRAIL-M (japonés y coreano). Los audios de voz no se pueden usar para infringir la ley, dañar a menores, engañar o suplantar a personas, acosar, discriminar, difundir desinformación o datos personales dañinos, hacer pasar el audio por hecho por personas, ni para ningún otro uso que la licencia prohíba.",
   "person (respectful)": "persona (respetuoso)",
   "newcomer, new recruit": "recién llegado, nuevo empleado",
   "locksmith": "cerrajero",
   "a i u e o": "a i u e o",
   "Female is Mio, male is Ren. Mix gives each word its own voice.": "La voz femenina es Mio y la masculina es Ren. Mezcla le da a cada palabra su propia voz.",
   "Female is ひまり, male is 龍星. Mix gives each word its own voice. A few lesson lines only have the female voice.": "La voz femenina es ひまり y la masculina es 龍星. Mezcla le da a cada palabra su propia voz. Algunas frases de lección solo tienen voz femenina.",
-  "Studio-recorded voices built into the app for every card, lesson line and story line. Japanese: ひまり and 龍星. Korean: Mio and Ren. Anything not recorded uses your device voice.": "Voces grabadas en estudio incluidas en la app para cada tarjeta, frase de lección y línea de historia. Japonés: ひまり y 龍星. Coreano: Mio y Ren. Lo que no esté grabado usa la voz de tu dispositivo.",
-  "Voice credits: VOICEVOX:冥鳴ひまり, VOICEVOX:青山龍星, Supertonic 3 by Supertone (OpenRAIL-M). Google TTS is a free online service that could change or stop working. Device voice is the backup that always stays available.": "Créditos de voz: VOICEVOX:冥鳴ひまり, VOICEVOX:青山龍星, Supertonic 3 de Supertone (OpenRAIL-M). Google TTS es un servicio en línea gratuito que podría cambiar o dejar de funcionar. La voz del dispositivo es el respaldo que siempre está disponible.",
-  "VOICEVOX:冥鳴ひまり, VOICEVOX:青山龍星 (Japanese). Supertonic 3 by Supertone, OpenRAIL-M license (Korean): the clips may not be used to deceive, impersonate, harass or break the law.": "VOICEVOX:冥鳴ひまり, VOICEVOX:青山龍星 (japonés). Supertonic 3 de Supertone, licencia OpenRAIL-M (coreano): los audios no se pueden usar para engañar, suplantar, acosar ni infringir la ley.",
   "Every day is now three stops: a warm-up that brings back your mistakes, a lesson, and a story or game with today's words.": "Cada día ahora tiene tres paradas: un repaso que te trae de vuelta tus errores, una lección y una historia o un juego con las palabras de hoy.",
   "Korean 1, 2 and 3 are complete. Lessons add scenes that branch on your answer, a Say it step and a checkpoint each month. Menus are simpler, and Kotobu now speaks Brazilian Portuguese too.": "Coreano 1, 2 y 3 están completos. Las lecciones suman escenas que cambian según tu respuesta, un paso de Dilo y un control cada mes. Los menús son más simples, y Kotobu ahora también habla portugués de Brasil.",
   "Kotobu 1.0": "Kotobu 1.0",
@@ -54008,10 +53993,6 @@
    "Mismo {0} y significado. Se queda la copia con más progreso."
   ],
   [
-   "No {0} device voice is installed yet (Voice settings below).",
-   "Todavía no hay una voz de {0} instalada en el dispositivo (ajustes de voz abajo)."
-  ],
-  [
    "Cards you have studied at least once ({0} of {1} in your deck)",
    "Tarjetas que has estudiado al menos una vez ({0} de {1} en tu mazo)"
   ],
@@ -54122,10 +54103,6 @@
   [
    "{0} words + {1} real-life phrases · {2} topics",
    "{0} palabras + {1} frases de la vida real · {2} temas"
-  ],
-  [
-   "Device voices: {0} (female) and {1} (male).",
-   "Voces del dispositivo: {0} (femenina) y {1} (masculina)."
   ],
   [
    "Your record is {0} days. Keep climbing!",
@@ -54414,10 +54391,6 @@
   [
    "{0} achievements unlocked!",
    "¡{0} logros desbloqueados!"
-  ],
-  [
-   "No {0} device voice found.",
-   "No se encontró una voz de {0} en el dispositivo."
   ],
   [
    "{0} skipped · starting at {1}",

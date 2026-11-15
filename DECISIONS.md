@@ -59,7 +59,7 @@ Part 1 is everything up to Kotobu 1.0.3 (Nov 1 to Nov 11, 2026), copied from the
 - Supertonic 3 for BOTH Japanese and Korean (Nov 8). David listened to VOICEVOX, AivisSpeech (several voices; "too childish") and Supertonic and chose Supertonic.
 - Voices picked: F3 (female) and M1 (male).
 - The app says the voices are AI-generated, and Kotobu's terms include the OpenRAIL-M banned-use list.
-- A missing clip falls back to the device voice.
+- A missing clip falls back to the device voice. (2.0 drops device voices, see Nov 15 in Part 2.)
 
 ### Signing and installs
 
@@ -93,3 +93,4 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - Nov 14 2026: Move fast, but at top quality.
 - Nov 15 2026: David approved the rebuilt Learn map ("You nailed it! remember that design"): one illustrated neighbourhood with textured ground, streets with trees and lamps, planted parks, a river with shores and a bridge, a track with rails and sleepers lit gold where travelled, platform rings and a pulse on the next stop, and a top-down train in the line's colour. Screenshots: `/mnt/project-files/beta1-previews/map-v3-*.png`. Keep it.
 - Nov 15 2026: Voices: Qwen3-TTS (open source, Apache 2.0), generated on David's PC (RTX 5060 Ti) and shipped as clips, replacing the Azure plan. David picked by ear on the listening page: female Ono Anna (Japanese) and Sohee (Korean), male Ryan (both languages). Every line is made in both a female and a male voice so Settings' voice choice keeps working. Slow lines play at 85% speed.
+- Nov 15 2026: Only two voices in 2.0: the Kotobu voices (the Qwen clips) and Google TTS online, each the quiet backup for the other, never an error on screen. No device voices. Supertonic clips, code and credits are gone from 2.0, and the 1.0 translations of the device-voice and Supertonic wording were removed from `content/i18n`.
