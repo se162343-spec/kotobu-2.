@@ -1,0 +1,384 @@
+@ k3-249 K3.13.3 Work text
+# 또 까먹은 비밀번호 | The Forgotten Password | La contraseña olvidada | A senha esquecida
+? Why couldn't Sujin change the password herself? | ¿Por qué no podía Sujin cambiar la contraseña ella misma? | Por que a Sujin não podia trocar a senha sozinha?
+- She didn't have the permission | No tenía permiso | Ela não tinha permissão
+- Her computer was broken | Se le había roto el ordenador | O computador dela estava quebrado
+- It was the weekend | Era fin de semana | Era fim de semana
+? What did Sujin and the IT worker have in common? | ¿Qué tenían en común Sujin y el informático? | O que a Sujin e o técnico tinham em comum?
+- They both forget passwords | Los dos olvidan las contraseñas | Os dois esquecem senhas
+- They both changed jobs | Los dos cambiaron de trabajo | Os dois mudaram de emprego
+- They're from the same town | Son del mismo pueblo | São da mesma cidade
+g 1 2 neunde
+g 2 3 myeon
+g 4 1 jiman
+p laptop
+@수진|은 월요일 아침|에 컴퓨터|를 켰어요=켜다:pp. | Sujin switched on her computer on Monday morning. | Sujin encendió el ordenador el lunes por la mañana. | A Sujin ligou o computador na segunda de manhã.
+비밀번호|를 넣었는데=넣다:neunde 틀렸어요=틀리다:pp. | She typed her password, but it was wrong. | Puso la contraseña, pero estaba mal. | Ela digitou a senha, mas estava errada.
+"또 까먹었어=까먹다:casp!" | "I've forgotten it again!" | "¡Se me ha vuelto a olvidar!" | "Esqueci de novo!"
+p m-head-cog
+@수진|은 비밀번호|를 바꾸려고=바꾸다:ryeogo 했지만=하다:pjiman 권한|이 없었어요=없다:pp. | Sujin tried to change the password, but she didn't have permission. | Sujin intentó cambiar la contraseña, pero no tenía permiso. | A Sujin tentou trocar a senha, mas não tinha permissão.
+그래서 전산팀|에 전화했어요=전화하다:pp. | So she called the IT team. | Así que llamó al equipo de informática. | Então ela ligou para a equipe de TI.
+"걱정 마세요=말다:req. 제가=저:subject 말씀드리는=말씀드리다:desc 대로 하시면=하다:hon_if 돼요=되다:pol." | "Don't worry. If you do as I tell you, it'll be fine." | "No se preocupe. Si hace lo que le digo, no hay problema." | "Não se preocupe. Se a senhora fizer o que eu disser, tudo bem."
+p list-checks
+직원|은 한 단계|씩 천천히 설명했어요=설명하다:pp. | The worker explained it slowly, one step at a time. | El empleado se lo explicó despacio, paso a paso. | O técnico explicou devagar, passo a passo.
+"월요일|마다 이런 전화|가 많아요=많다:pol. 주말|에 쉬면=쉬다:if 생기는=생기다:desc 현상|이에요=이다:pol." | "We get lots of calls like this on Mondays. It's something that happens after a weekend off." | "Los lunes recibimos muchas llamadas así. Es algo que pasa después del fin de semana." | "Toda segunda recebemos muitas ligações assim. É uma coisa que acontece depois do fim de semana."
+"사실|은 저|도 자주 까먹어요=까먹다:pol." | "Actually, I often forget mine too." | "En realidad, a mí también se me olvida a menudo." | "Na verdade, eu também esqueço sempre."
+p m-emoticon-happy
+두 사람|은 웃었지만=웃다:pjiman 공통점|이 하나 더 있었어요=있다:pp. | They both laughed, and they had one more thing in common. | Los dos se rieron, y tenían algo más en común. | Os dois riram, e ainda tinham mais uma coisa em comum.
+둘 다 작년|에 이직해서=이직하다:aseo 이 회사|에 왔어요=오다:pp. | Both of them had changed jobs last year and come to this company. | Los dos habían cambiado de trabajo el año pasado y habían llegado a esta empresa. | Os dois tinham mudado de emprego no ano passado e vindo para essa empresa.
+"다음|에|는 비밀번호|를 수첩|에 적어=적다:aux 둘게요=두다:lgeyo." | "Next time, I'll write my password down in a notebook." | "La próxima vez, apuntaré la contraseña en una libreta." | "Da próxima vez, vou anotar a senha num caderninho."
+
+@ k3-250 K3.13.4 Work text
+# 임시 매장 | The Pop-Up Shop | La tienda temporal | A loja temporária
+? What did Hana plan? | ¿Qué planeó Hana? | O que a Hana planejou?
+- A pop-up shop for a month | Una tienda temporal durante un mes | Uma loja temporária por um mês
+- A new café | Una cafetería nueva | Um café novo
+- A trip abroad | Un viaje al extranjero | Uma viagem ao exterior
+? Why did the boss say yes? | ¿Por qué dijo que sí la jefa? | Por que a chefe disse sim?
+- The plan showed it could make a profit | El plan mostraba que podía dar beneficios | O plano mostrava que podia dar lucro
+- Hana cried | Hana lloró | A Hana chorou
+- It was free | Era gratis | Era de graça
+g 1 3 ryeogo
+g 2 2 myeon-an-dwaeyo
+g 4 2 neyo
+p lightbulb
+@하나|는 회사|에서 새 기획|을 맡았어요=맡다:pp. | Hana was put in charge of a new project at work. | A Hana le encargaron un proyecto nuevo en el trabajo. | A Hana ficou responsável por um projeto novo no trabalho.
+한 달 동안 홍대|에서 임시 매장|을 여는=열다:desc 기획|이에요=이다:pol. | It's a plan to open a pop-up shop in Hongdae for a month. | Es un plan para abrir una tienda temporal en Hongdae durante un mes. | É um plano para abrir uma loja temporária em Hongdae por um mês.
+@하나|는 사장님|을 설득하려고=설득하다:ryeogo 자료|를 만들었어요=만들다:pp. | Hana made some documents to persuade the boss. | Hana preparó unos documentos para convencer a la jefa. | A Hana preparou uns documentos para convencer a chefe.
+p chart-line-up
+사장님|은 "돈|을 투자하면=투자하다:if 이익|이 나야=나다:must 해요=하다:pol" 하고 말씀하셨어요=말씀하다:honp. | The boss said, "If we invest money, it has to make a profit." | La jefa dijo: "Si invertimos dinero, tiene que dar beneficios." | A chefe disse: "Se a gente investir dinheiro, tem que dar lucro."
+"그리고 회사 규칙|에|는 예외|가 있으면=있다:if 안 돼요=되다:pol." | "And there can't be any exceptions to the company rules." | "Y no puede haber excepciones a las normas de la empresa." | "E não pode ter exceção às regras da empresa."
+@하나|는 "최대한 돈|을 아껴서=아끼다:aseo 하겠습니다=하다:formal_will" 하고 대답했어요=대답하다:pp. | Hana answered, "I'll do it while saving as much money as possible." | Hana respondió: "Lo haré ahorrando todo lo posible." | A Hana respondeu: "Vou fazer economizando o máximo possível."
+p storefront
+드디어 임시 매장|이 문|을 열었어요=열다:pp. | At last, the pop-up shop opened its doors. | Por fin, la tienda temporal abrió sus puertas. | Finalmente, a loja temporária abriu as portas.
+첫날|부터 손님|이 줄|을 섰어요=서다:pp. | From the very first day, customers queued up. | Desde el primer día, los clientes hacían cola. | Desde o primeiro dia, os clientes fizeram fila.
+한 달 뒤|에 이익|이 예상|보다 두 배|나 많았어요=많다:pp. | A month later, the profit was twice what they'd expected. | Un mes después, los beneficios fueron el doble de lo previsto. | Um mês depois, o lucro foi o dobro do esperado.
+p m-trophy
+사장님|이 @하나|를 불러서=부르다:aseo 칭찬하셨어요=칭찬하다:honp. | The boss called Hana in and praised her. | La jefa llamó a Hana y la felicitó. | A chefe chamou a Hana e elogiou.
+"@하나|씨, 기획|이 정말 좋았네요=좋다:neyo!" | "Hana, your plan was really good!" | "¡Hana, tu plan fue estupendo!" | "Hana, seu plano foi ótimo!"
+"내년|에|는 부산|에|도 열어=열다:aux 봐요=보다:lets." | "Next year, let's try opening one in Busan too." | "El año que viene, probemos a abrir otra en Busan." | "Ano que vem, vamos tentar abrir uma em Busan também."
+
+@ k3-251 K3.13.5 Family text
+# 천장 속의 돈 | Money in the Ceiling | Dinero en el techo | Dinheiro no teto
+? Where did Grandpa keep his money? | ¿Dónde guardaba el dinero el abuelo? | Onde o avô guardava o dinheiro?
+- In the ceiling | En el techo | No teto
+- In the bank | En el banco | No banco
+- In stocks | En acciones | Em ações
+? What did Minsu help Grandpa do? | ¿En qué ayudó Minsu al abuelo? | No que o Minsu ajudou o avô?
+- Open a savings account | Abrir una cuenta de ahorro | Abrir uma conta poupança
+- Buy stocks | Comprar acciones | Comprar ações
+- Fix the roof | Arreglar el tejado | Consertar o telhado
+g 1 3 eun
+g 3 1 l-su
+g 4 3 ji-anta
+p m-hammer
+@민수|는 할아버지 댁|에서 천장|을 고쳤어요=고치다:pp. | Minsu fixed the ceiling at his grandfather's house. | Minsu arregló el techo en casa de su abuelo. | O Minsu consertou o teto na casa do avô.
+그런데 천장 속|에서 오래된=오래되다:desc 봉투|가 나왔어요=나오다:pp. | But an old envelope came out from inside the ceiling. | Pero de dentro del techo salió un sobre viejo. | Mas de dentro do teto saiu um envelope velho.
+봉투 안|에|는 돈|이 가득 있었어요=있다:pp! | The envelope was full of money! | ¡El sobre estaba lleno de dinero! | O envelope estava cheio de dinheiro!
+p m-human-cane
+"아이고, 그게=그것:subject 거기|에 있었구나=있다:exclamation!" | "Oh my, so that's where it was!" | "¡Ay, conque estaba ahí!" | "Nossa, então estava aí!"
+할아버지|는 은행|을 믿지=믿다:ji 않으셨어요=않다:honp. | Grandpa had never trusted banks. | El abuelo nunca se había fiado de los bancos. | O avô nunca tinha confiado nos bancos.
+"주식|은 무섭고=무섭다:go 은행|은 복잡해서=복잡하다:aseo 집|에 숨겼지=숨기다:casp." | "Stocks are scary and banks are complicated, so I hid it at home." | "Las acciones dan miedo y los bancos son complicados, así que lo escondí en casa." | "Ação dá medo e banco é complicado, então escondi em casa."
+p m-bank
+@민수|는 "할아버지, 적금|에 가입하면=가입하다:if 이자|도 받을=받다:fut 수 있어요=있다:pol" 하고 말했어요=말하다:pp. | Minsu said, "Grandpa, if you open a savings account, you can get interest too." | Minsu dijo: "Abuelo, si abres una cuenta de ahorro, también puedes cobrar intereses." | O Minsu disse: "Vô, se o senhor abrir uma poupança, também pode receber juros."
+다음 날 두 사람|은 같이 은행|에 갔어요=가다:pp. | The next day, the two of them went to the bank together. | Al día siguiente, los dos fueron juntos al banco. | No dia seguinte, os dois foram juntos ao banco.
+할아버지|는 서류|에 천천히 서명하셨어요=서명하다:honp. | Grandpa slowly signed the papers. | El abuelo firmó los papeles despacio. | O avô assinou os papéis devagar.
+p m-hand-okay
+"은행|과 거래|를 하는=하다:desc 것|은 처음|이야=이다:cas." | "This is the first time I've done business with a bank." | "Es la primera vez que hago tratos con un banco." | "É a primeira vez que faço negócio com um banco."
+할아버지|는 통장|을 보면서=보다:while 웃으셨어요=웃다:honp. | Grandpa smiled as he looked at his bankbook. | El abuelo sonrió mirando la libreta. | O avô sorriu olhando a caderneta.
+"이제 저축|은 천장|에 하지=하다:ji 않을게=않다:will." | "From now on, I won't do my saving in the ceiling." | "A partir de ahora, ya no ahorraré en el techo." | "Agora não vou mais guardar dinheiro no teto."
+
+@ k3-252 K3.14.0 Work text
+# 첫인상 | First Impressions Can Be Wrong | Las primeras impresiones engañan | A primeira impressão engana
+? What was Mark's first impression of Mr Kim? | ¿Qué primera impresión le dio el señor Kim a Mark? | Qual foi a primeira impressão do Mark sobre o senhor Kim?
+- He looked scary | Parecía que daba miedo | Ele parecia assustador
+- He looked funny | Parecía gracioso | Ele parecia engraçado
+- He looked young | Parecía joven | Ele parecia jovem
+? What did Mr Kim do when Mark made a mistake? | ¿Qué hizo el señor Kim cuando Mark se equivocó? | O que o senhor Kim fez quando o Mark errou?
+- He helped him calmly | Le ayudó con calma | Ajudou com calma
+- He shouted | Gritó | Gritou
+- He told the boss | Se lo dijo al jefe | Contou para o chefe
+g 1 3 ji-anta
+g 3 2 ado-dwaeyo
+g 4 3 geot-gatda
+p m-account-tie
+@마크|는 이번 달|에 무역 회사|로 옮겼어요=옮기다:pp. | This month, Mark moved to a trading company. | Este mes, Mark se cambió a una empresa de comercio exterior. | Este mês, o Mark foi para uma empresa de comércio exterior.
+이 회사|는 자동차 산업|의 부품|을 수출해요=수출하다:pol. | The company exports parts for the car industry. | La empresa exporta piezas para la industria del automóvil. | A empresa exporta peças para a indústria automobilística.
+옆자리 김 과장님|은 말|이 많지=많다:ji 않았어요=않다:pp. | Mr Kim, the manager at the next desk, didn't talk much. | El señor Kim, el jefe de la mesa de al lado, no hablaba mucho. | O senhor Kim, o gerente da mesa ao lado, não falava muito.
+p m-face-man
+김 과장님|의 첫인상|은 좀 무서웠어요=무섭다:pp. | Mr Kim's first impression was a bit scary. | La primera impresión del señor Kim daba un poco de miedo. | A primeira impressão do senhor Kim era meio assustadora.
+웃지=웃다:ji 않는=않다:desc 모습|이 화난=화나다:descp 사람|처럼 보였어요=보이다:pp. | Without a smile, he looked like an angry man. | Sin sonreír, parecía un hombre enfadado. | Sem sorrir, ele parecia um homem bravo.
+@마크|는 "인상|이 정말 무섭네=무섭다:neyo" 하고 생각했어요=생각하다:pp. | Mark thought, "He really has a fierce face." | Mark pensó: "Qué cara tan seria tiene." | O Mark pensou: "Que cara mais séria ele tem."
+p file-text
+어느 날 @마크|가 수출 서류|에서 큰=크다:desc 실수|를 했어요=하다:pp. | One day, Mark made a big mistake in some export documents. | Un día, Mark cometió un gran error en unos documentos de exportación. | Um dia, o Mark cometeu um erro grande nuns documentos de exportação.
+김 과장님|은 "괜찮아요=괜찮다:pol. 처음|에|는 틀려도=틀리다:ado 돼요=되다:pol" 하고 말씀하셨어요=말씀하다:honp. | Mr Kim said, "It's fine. It's OK to get it wrong at the start." | El señor Kim dijo: "No pasa nada. Al principio, uno puede equivocarse." | O senhor Kim disse: "Tudo bem. No começo pode errar."
+그리고 밤늦게|까지 같이 서류|를 고쳐=고치다:aux 주셨어요=주시다:pp. | And he stayed late into the night fixing the documents with him. | Y se quedó hasta tarde arreglando los documentos con él. | E ficou até tarde da noite corrigindo os documentos com ele.
+p m-coffee
+다음 날 @마크|는 김 과장님|께 커피|를 드렸어요=드리다:pp. | The next day, Mark gave Mr Kim a coffee. | Al día siguiente, Mark le llevó un café al señor Kim. | No dia seguinte, o Mark deu um café para o senhor Kim.
+김 과장님|이 처음|으로 웃으셨어요=웃다:honp. | For the first time, Mr Kim smiled. | Por primera vez, el señor Kim sonrió. | Pela primeira vez, o senhor Kim sorriu.
+"첫인상|만 보고=보다:go 판단하면=판단하다:if 안 될=되다:fut 것 같아요=같다:pol." | "I don't think you should judge people by first impressions alone." | "Creo que no hay que juzgar solo por la primera impresión." | "Acho que não dá para julgar só pela primeira impressão."
+
+@ k3-253 K3.14.1 Leisure text
+# 연차 쓰는 날 | My Day Off | Mi día libre | Meu dia de folga
+? Why did Jiu take a day off? | ¿Por qué se tomó Jiu un día libre? | Por que a Jiu tirou um dia de folga?
+- She was very tired | Estaba muy cansada | Estava muito cansada
+- She was ill | Estaba enferma | Estava doente
+- She had a wedding | Tenía una boda | Tinha um casamento
+? What was the café owner before? | ¿Qué era antes la dueña de la cafetería? | O que a dona do café era antes?
+- A freelance designer | Diseñadora autónoma | Designer freelancer
+- A teacher | Profesora | Professora
+- A banker | Banquera | Bancária
+g 1 2 ahseo
+g 2 3 n-jeogi
+g 4 1 ahseo
+p m-bed
+@지우|는 요즘 일|이 너무 많아서=많다:aseo 많이 지쳤어요=지치다:pp. | Jiu has had so much work lately that she's worn out. | Jiu ha tenido tanto trabajo últimamente que está agotada. | A Jiu anda com tanto trabalho que está exausta.
+그래서 금요일|에 연차|를 썼어요=쓰다:pp. | So she took a day of annual leave on Friday. | Así que se cogió un día de vacaciones el viernes. | Então ela tirou um dia de férias na sexta.
+늦잠|을 자고=자다:go 동네|를 천천히 걸었어요=걷다:pp. | She slept in and took a slow walk around the neighbourhood. | Durmió hasta tarde y paseó despacio por el barrio. | Ela dormiu até tarde e passeou devagar pelo bairro.
+p m-coffee
+작은 골목|에 처음 보는=보다:desc 카페|가 있었어요=있다:pp. | In a small alley, there was a café she'd never seen before. | En un callejón había una cafetería que no había visto nunca. | Num beco, tinha um café que ela nunca tinha visto.
+@지우|는 카페|의 분위기|가 한눈|에 마음|에 들었어요=들다:pp. | Jiu fell for the café's atmosphere at first sight. | A Jiu le encantó el ambiente de la cafetería a primera vista. | A Jiu se apaixonou pelo clima do café à primeira vista.
+"이런 카페|에 와=오다:aux 본=보다:descp 적|이 없어요=없다:pol." | "I've never been to a café like this." | "Nunca había estado en una cafetería así." | "Nunca vim num café assim."
+p palette
+사장님|은 예전|에 프리랜서 디자이너|였어요=이다:pp. | The owner used to be a freelance designer. | La dueña antes era diseñadora autónoma. | A dona era designer freelancer antes.
+"일|이 갑자기 끊겨서=끊기다:aseo 큰=크다:desc 위기|가 있었어요=있다:pp." | "Work suddenly dried up, and I had a big crisis." | "De repente se me acabó el trabajo y tuve una gran crisis." | "O trabalho acabou de repente, e eu tive uma crise grande."
+"그때 그림|을 걸=걸다:fut 수 있는=있다:desc 카페|를 열기로=열다:giro 했어요=하다:pp." | "That's when I decided to open a café where I could hang my pictures." | "Entonces decidí abrir una cafetería donde colgar mis cuadros." | "Foi aí que decidi abrir um café onde eu pudesse pendurar meus quadros."
+p m-emoticon-happy
+실제로 벽|은 사장님|의 그림|으로 가득했어요=가득하다:pp. | And in fact, the walls were covered with her pictures. | Y, de hecho, las paredes estaban llenas de sus cuadros. | E, de fato, as paredes estavam cheias de quadros dela.
+@지우|는 커피|를 마시면서=마시다:while 오랜만|에 푹 쉬었어요=쉬다:pp. | Jiu drank her coffee and had a proper rest for the first time in ages. | Jiu se tomó el café y descansó de verdad por primera vez en mucho tiempo. | A Jiu tomou o café e descansou de verdade depois de muito tempo.
+"다음 연차|에|도 꼭 올게요=오다:lgeyo!" | "I'll definitely come back on my next day off!" | "¡Volveré seguro en mi próximo día libre!" | "Volto com certeza na próxima folga!"
+
+@ k3-254 K3.14.2 Family text
+# 할아버지의 육아 | Grandpa the Babysitter | El abuelo canguro | O vovô babá
+? Why did Grandpa start looking after the baby? | ¿Por qué empezó el abuelo a cuidar del bebé? | Por que o avô começou a cuidar do bebê?
+- Minho's leave was over | Se había acabado el permiso de Minho | A licença do Minho tinha acabado
+- The baby was ill | El bebé estaba enfermo | O bebê estava doente
+- Grandma was away | La abuela estaba de viaje | A avó estava viajando
+? Why couldn't Grandpa look after his own children? | ¿Por qué no pudo el abuelo cuidar de sus propios hijos? | Por que o avô não pôde cuidar dos próprios filhos?
+- He worked all the time | Trabajaba todo el tiempo | Ele trabalhava o tempo todo
+- He lived abroad | Vivía en el extranjero | Ele morava fora
+- He was ill | Estaba enfermo | Ele estava doente
+g 1 2 ahseo
+g 2 3 mot
+g 4 2 ge-doeda
+p m-human-male-boy
+@민호|는 육아 휴직|이 끝나서=끝나다:aseo 다시 회사|에 나가요=나가다:pol. | Minho's parental leave is over, so he's going back to work. | El permiso de paternidad de Minho se ha acabado, así que vuelve al trabajo. | A licença parental do Minho acabou, então ele volta a trabalhar.
+아기|를 봐=보다:aux 줄=주다:fut 사람|이 없어서=없다:aseo 고민|이었어요=이다:pp. | He was worried because there was no one to look after the baby. | Estaba preocupado porque no había nadie que cuidara del bebé. | Ele estava preocupado porque não tinha ninguém para cuidar do bebê.
+그때 연금|을 받으며=받다:while 쉬시는=쉬다:hon_desc 아버지|가 전화하셨어요=전화하다:honp. | Just then, his father, who lives on his pension, called. | En ese momento llamó su padre, que vive de su pensión. | Nessa hora, o pai dele, que vive da aposentadoria, ligou.
+p phone-call
+"내가=나:subject 아기|를 볼게=보다:will." | "I'll look after the baby." | "Yo cuidaré del bebé." | "Eu cuido do bebê."
+"정말요=정말:polite? 아기|를 키워=키우다:aux 보신=보다:hon_descp 적|이 있으세요=있다:hon?" | "You, Dad? Have you ever brought up a baby?" | "¿Tú, papá? ¿Alguna vez has criado a un bebé?" | "O senhor, pai? Já criou um bebê alguma vez?"
+"평생 일|만 해서=하다:aseo 너|를 제대로 못 키웠지=키우다:casp." | "I spent my whole life working, so I couldn't really bring you up." | "Me pasé la vida trabajando, así que no pude criarte como es debido." | "Passei a vida inteira trabalhando, então não consegui te criar direito."
+p m-human-male-female-child
+첫 주|는 정말 힘드셨어요=힘들다:honp. | The first week was really hard for him. | La primera semana fue muy dura para él. | A primeira semana foi bem difícil para ele.
+기저귀|도 잘 못 가시고=갈다:hon_go 우유|도 쏟으셨어요=쏟다:honp. | He couldn't change nappies well, and he spilled the milk too. | No sabía cambiar bien los pañales y también derramó la leche. | Ele não sabia trocar fralda direito e ainda derramou o leite.
+하지만 결국 아기|가 할아버지|를 보고=보다:go 웃기=웃다:noun 시작했어요=시작하다:pp. | But in the end, the baby began to smile when it saw Grandpa. | Pero al final, el bebé empezó a sonreír al ver al abuelo. | Mas, no fim, o bebê começou a sorrir quando via o avô.
+p m-heart
+한 달 뒤|에 아버지|는 육아 전문가|가 되셨어요=되다:honp. | A month later, his father had become a childcare expert. | Un mes después, su padre se había convertido en un experto en bebés. | Um mês depois, o pai tinha virado especialista em bebê.
+"그때 못 한=하다:descp 육아|를 지금 하게=하다:ge 됐네=되다:neyo." | "So now I get to do the parenting I couldn't do back then." | "Así que ahora me toca hacer lo que no pude hacer entonces." | "Agora eu consigo fazer o que não fiz naquela época."
+@민호|는 아버지|께 정말 감사했어요=감사하다:pp. | Minho was truly grateful to his father. | Minho estaba muy agradecido a su padre. | O Minho ficou muito grato ao pai.
+
+@ k3-255 K3.14.3 Food text
+# 할머니께 가는 전 | Pancakes for Grandma | Tortitas para la abuela | Panquecas para a avó
+? What did Sua make for her grandmother? | ¿Qué le hizo Sua a su abuela? | O que a Sua fez para a avó?
+- Golden pancakes (jeon) | Unas tortitas doradas (jeon) | Panquecas douradas (jeon)
+- Kimchi | Kimchi | Kimchi
+- A cake | Una tarta | Um bolo
+? Why did Sua take the subway? | ¿Por qué cogió Sua el metro? | Por que a Sua pegou o metrô?
+- There was a traffic jam | Había un atasco | Tinha um engarrafamento
+- The bus was full | El autobús estaba lleno | O ônibus estava cheio
+- It was cheaper | Era más barato | Era mais barato
+g 1 3 ryeogo
+g 3 1 neunde
+g 4 2 jamaja
+p m-pot
+주말|에 @수아|는 할머니|께 드릴=드리다:fut 전|을 만들었어요=만들다:pp. | At the weekend, Sua made some jeon pancakes to give her grandmother. | El fin de semana, Sua hizo unas tortitas jeon para su abuela. | No fim de semana, a Sua fez panquecas jeon para dar para a avó.
+프라이팬|에 참기름|을 두르고=두르다:go 노릇노릇하게=노릇노릇하다:ge 구웠어요=굽다:pp. | She put sesame oil in the pan and fried them until they were golden. | Echó aceite de sésamo en la sartén y las doró. | Ela colocou óleo de gergelim na frigideira e fritou até ficarem douradas.
+할머니|를 기쁘게=기쁘다:ge 해=하다:aux 드리려고=드리다:ryeogo 열심히 만들었어요=만들다:pp. | She worked hard on them to make her grandmother happy. | Se esmeró para hacer feliz a su abuela. | Ela caprichou para deixar a avó feliz.
+p m-bus
+전|이 완성되고=완성되다:go @수아|는 버스|를 탔어요=타다:pp. | When the jeon were done, Sua got on a bus. | Cuando terminó las tortitas, Sua cogió el autobús. | Quando as panquecas ficaram prontas, a Sua pegou o ônibus.
+할머니 댁|은 버스 터미널 근처|에 있어요=있다:pol. | Her grandmother's house is near the bus terminal. | La casa de su abuela está cerca de la terminal de autobuses. | A casa da avó fica perto da rodoviária.
+그런데 도로|에 교통 체증|이 너무 심했어요=심하다:pp. | But the traffic on the road was terrible. | Pero había un atasco tremendo en la carretera. | Mas o engarrafamento na rua estava terrível.
+p m-subway
+삼십 분|이 지났는데=지나다:neunde 버스|가 거의 안 움직였어요=움직이다:pp. | Thirty minutes passed, but the bus barely moved. | Pasaron treinta minutos, pero el autobús apenas se movía. | Passaram trinta minutos, mas o ônibus quase não andou.
+@수아|는 버스|에서 내려서=내리다:aseo 지하철역|으로 뛰어갔어요=뛰어가다:pp. | Sua got off the bus and ran to the subway station. | Sua se bajó del autobús y corrió a la estación de metro. | A Sua desceu do ônibus e correu para a estação de metrô.
+지하철|은 막히지=막히다:ji 않아서=않다:aseo 금방 도착했어요=도착하다:pp. | The subway didn't get stuck in traffic, so she arrived quickly. | El metro no tenía atascos, así que llegó enseguida. | O metrô não pegou trânsito, então ela chegou rapidinho.
+p bowl-food
+할머니|는 전|을 보고=보다:go 깜짝 놀라셨어요=놀라다:honp. | Her grandmother was surprised to see the jeon. | La abuela se sorprendió al ver las tortitas. | A avó ficou surpresa ao ver as panquecas.
+한 입 드시자마자=드시다:jamaja "우리 @수아 솜씨|가 최고|야=이다:cas!" 하고 말씀하셨어요=말씀하다:honp. | As soon as she took a bite, she said, "My Sua is the best cook!" | Nada más probar un bocado, dijo: "¡Mi Sua cocina como nadie!" | Assim que deu uma mordida, ela disse: "Minha Sua é a melhor cozinheira!"
+두 사람|은 따뜻한=따뜻하다:desc 차|와 함께 전|을 먹었어요=먹다:pp. | The two of them ate the jeon with some warm tea. | Las dos se comieron las tortitas con un té calentito. | As duas comeram as panquecas com um chá quentinho.
+
+@ k3-256 K3.14.4 Travel text
+# 항구 가는 길 | The Road to the Harbour | El camino al puerto | O caminho para o porto
+? What did Minho and his wife argue about? | ¿Por qué discutieron Minho y su mujer? | Por que o Minho e a esposa discutiram?
+- Which road to take | Por qué carretera ir | Por qual estrada ir
+- Where to eat | Dónde comer | Onde comer
+- Who would drive | Quién conduciría | Quem ia dirigir
+? How did Minho feel after the trip? | ¿Cómo se sintió Minho después del viaje? | Como o Minho se sentiu depois da viagem?
+- Relieved | Aliviado | Aliviado
+- Angry | Enfadado | Bravo
+- Sad | Triste | Triste
+g 1 2 ryeogo
+g 2 2 boda
+g 4 3 neyo
+p m-highway
+@민호|와 아내|는 주말|에 항구 도시|로 여행|을 갔어요=가다:pp. | Minho and his wife went on a trip to a harbour town at the weekend. | Minho y su mujer se fueron de viaje a una ciudad portuaria el fin de semana. | O Minho e a esposa viajaram para uma cidade portuária no fim de semana.
+신선한=신선하다:desc 회|를 먹으려고=먹다:ryeogo 아침 일찍 출발했어요=출발하다:pp. | They set off early in the morning to eat fresh raw fish. | Salieron temprano por la mañana para comer pescado crudo fresco. | Eles saíram cedo de manhã para comer peixe cru fresquinho.
+그런데 고속도로|에서 길|이 두 개|로 나뉘었어요=나뉘다:pp. | But on the motorway, the road split in two. | Pero en la autopista, la carretera se dividía en dos. | Mas, na rodovia, a estrada se dividia em duas.
+p m-sign-direction
+아내|는 "터널|로 가는=가다:desc 길|이 더 빨라요=빠르다:pol" 하고 말했어요=말하다:pp. | His wife said, "The road through the tunnel is faster." | Su mujer dijo: "Por el túnel se va más rápido." | A esposa disse: "O caminho pelo túnel é mais rápido."
+@민호|는 "아니야=아니다:cas, 바닷가 길|이 터널|보다 가까워=가깝다:cas" 하고 말했어요=말하다:pp. | Minho said, "No, the coast road is shorter than the tunnel." | Minho dijo: "No, la carretera de la costa es más corta que el túnel." | O Minho disse: "Não, a estrada da praia é mais curta que o túnel."
+"근거|가 뭐야=뭐:it_is?" "내 느낌|이야=이다:cas!" | "What's your evidence?" "My gut feeling!" | "¿En qué te basas?" "¡En mi intuición!" | "Qual é o seu argumento?" "Minha intuição!"
+p m-map
+결국 두 사람|은 지도 앱|을 확인했어요=확인하다:pp. | In the end, they checked the map app. | Al final, los dos miraron la aplicación de mapas. | No fim, os dois olharam o aplicativo de mapa.
+아내|의 말|이 맞았어요=맞다:pp. 터널 길|이 삼십 분|이나 빨랐어요=빠르다:pp. | His wife was right. The tunnel road was a whole thirty minutes faster. | Su mujer tenía razón. Por el túnel se tardaba treinta minutos menos. | A esposa estava certa. O caminho do túnel era trinta minutos mais rápido.
+@민호|는 "미안해=미안하다:cas. 다음|에|는 당신 말|을 들을게=듣다:will" 하고 웃었어요=웃다:pp. | Minho laughed and said, "Sorry. Next time, I'll listen to you." | Minho se rio: "Perdona. La próxima vez te haré caso." | O Minho riu: "Desculpa. Da próxima vez, eu te escuto."
+p m-fish
+항구|에서 먹은=먹다:descp 회|는 정말 맛있었어요=맛있다:pp. | The raw fish they ate at the harbour was delicious. | El pescado crudo que comieron en el puerto estaba buenísimo. | O peixe cru que comeram no porto estava uma delícia.
+돌아오는=돌아오다:desc 길|에 @민호|는 아내|와 솔직하게=솔직하다:ge 이야기|를 많이 했어요=하다:pp. | On the way back, Minho had a long, honest talk with his wife. | De vuelta, Minho habló mucho y con sinceridad con su mujer. | Na volta, o Minho conversou bastante e com sinceridade com a esposa.
+"이야기|를 다 하니까=하다:bc 마음|이 후련하네=후련하다:neyo." | "Now that we've talked it all through, I feel so much lighter." | "Ahora que lo hemos hablado todo, me siento mucho más ligero." | "Agora que a gente conversou tudo, me sinto bem mais leve."
+
+@ k3-257 K3.14.5 Leisure text
+# 처음 가 본 찜질방 | My First Jjimjilbang | Mi primer jjimjilbang | Meu primeiro jjimjilbang
+? Where did Minsu take Mark? | ¿Adónde llevó Minsu a Mark? | Aonde o Minsu levou o Mark?
+- To a jjimjilbang | A un jjimjilbang | A um jjimjilbang
+- To a zoo | A un zoo | A um zoológico
+- To an amusement park | A un parque de atracciones | A um parque de diversões
+? What did Mark eat there? | ¿Qué comió Mark allí? | O que o Mark comeu lá?
+- Boiled eggs | Huevos cocidos | Ovos cozidos
+- Ice cream | Helado | Sorvete
+- Pizza | Pizza | Pizza
+g 1 3 go
+g 2 2 ieyo
+g 4 2 nikka
+p m-home-city
+토요일|에 @마크|는 @민수|와 동네|를 산책했어요=산책하다:pp. | On Saturday, Mark took a walk around the neighbourhood with Minsu. | El sábado, Mark dio un paseo por el barrio con Minsu. | No sábado, o Mark passeou pelo bairro com o Minsu.
+"예전|에|는 여기|에 목욕탕|이 있었어요=있다:pp." | "There used to be a public bathhouse here." | "Antes aquí había unos baños públicos." | "Antigamente tinha uma casa de banho aqui."
+"지금|은 세탁소|가 됐고=되다:go 큰=크다:desc 찜질방|이 새로 생겼어요=생기다:pp." | "Now it's a dry cleaner's, and a big jjimjilbang has opened instead." | "Ahora es una tintorería, y han abierto un jjimjilbang grande." | "Agora virou uma lavanderia, e abriu um jjimjilbang grande."
+p m-door-open
+@마크|는 찜질방|에 한 번|도 가=가다:aux 본=보다:descp 적|이 없었어요=없다:pp. | Mark had never been to a jjimjilbang. | Mark nunca había ido a un jjimjilbang. | O Mark nunca tinha ido a um jjimjilbang.
+"놀이공원|이나 동물원|보다 재미있어요=재미있다:pol?" | "Is it more fun than an amusement park or a zoo?" | "¿Es más divertido que un parque de atracciones o un zoo?" | "É mais divertido que um parque de diversões ou um zoológico?"
+"한번 가=가다:aux 봐요=보다:lets. 진짜 한국 문화|예요=이다:pol." | "Let's go and see. It's real Korean culture." | "Vamos a ver. Es cultura coreana de verdad." | "Vamos lá ver. É cultura coreana de verdade."
+p m-thermometer
+찜질방 안|은 사우나|처럼 아주 뜨거웠어요=뜨겁다:pp. | Inside, the jjimjilbang was very hot, like a sauna. | Dentro, el jjimjilbang estaba muy caliente, como una sauna. | Lá dentro, o jjimjilbang era muito quente, como uma sauna.
+사람|들|은 바닥|에 누워서=눕다:aseo 자거나=자다:or 텔레비전|을 봤어요=보다:pp. | People were lying on the floor, sleeping or watching TV. | La gente estaba tumbada en el suelo, durmiendo o viendo la tele. | As pessoas estavam deitadas no chão, dormindo ou vendo TV.
+@민수|가 수건|으로 양머리|를 만들어=만들다:aux 줬어요=주다:pp. | Minsu made Mark a "sheep's head" out of a towel. | Minsu le hizo a Mark una "cabeza de oveja" con una toalla. | O Minsu fez para o Mark uma "cabeça de ovelha" com uma toalha.
+p egg
+땀|을 흘린=흘리다:descp 뒤|에 두 사람|은 구운=굽다:descp 계란|을 먹었어요=먹다:pp. | After working up a sweat, the two of them ate baked eggs. | Después de sudar, los dos comieron huevos cocidos al horno. | Depois de suar, os dois comeram ovos assados.
+"땀|을 흘리고=흘리다:go 먹으니까=먹다:bc 더 맛있어요=맛있다:pol!" | "They taste even better after a good sweat!" | "¡Saben aún mejor después de sudar!" | "Fica ainda mais gostoso depois de suar!"
+@마크|는 이제 찜질방|의 팬|이 됐어요=되다:pp. | Mark is now a big jjimjilbang fan. | Ahora Mark es un fan de los jjimjilbang. | Agora o Mark é fã de jjimjilbang.
+
+@ k3-258 K3.15.0 Work text
+# 재택근무와 헬스장 | Working from Home and the Gym | El teletrabajo y el gimnasio | Home office e academia
+? Why did Hana join a gym? | ¿Por qué se apuntó Hana al gimnasio? | Por que a Hana entrou na academia?
+- She didn't move enough working from home | Se movía poco teletrabajando | Ela se mexia pouco no home office
+- Her doctor told her to | Se lo dijo el médico | O médico mandou
+- Her friend worked there | Trabajaba allí una amiga | Uma amiga trabalhava lá
+? Where was Hana's brother? | ¿Dónde estaba el hermano de Hana? | Onde estava o irmão da Hana?
+- At a PC bang | En un cibercafé | Numa lan house
+- At the gym | En el gimnasio | Na academia
+- At school | En el colegio | Na escola
+g 1 2 jiman
+g 2 3 ryeogo
+g 4 3 lgeyo
+p laptop
+@하나|는 올해|부터 재택근무|를 해요=하다:pol. | Since this year, Hana has been working from home. | Desde este año, Hana teletrabaja. | Desde este ano, a Hana trabalha em home office.
+출근 시간|이 없어서=없다:aseo 편하지만=편하다:jiman 하루 종일 집|에|만 있어요=있다:pol. | It's handy because there's no commute, but she's at home all day. | Es cómodo porque no tiene que desplazarse, pero se pasa todo el día en casa. | É prático porque não tem deslocamento, mas ela fica o dia todo em casa.
+회사|에 다닐=다니다:fut 때|는 많이 걸었어요=걷다:pp. 반면에 지금|은 거의 안 움직여요=움직이다:pol. | When she went to the office, she walked a lot. Now, on the other hand, she barely moves. | Cuando iba a la oficina, caminaba mucho. En cambio, ahora casi no se mueve. | Quando ia ao escritório, andava muito. Agora, por outro lado, quase não se mexe.
+p m-weight-lifter
+그래서 @하나|는 집 근처 헬스장|에 등록했어요=등록하다:pp. | So Hana signed up at a gym near her home. | Así que Hana se apuntó a un gimnasio cerca de casa. | Então a Hana se matriculou numa academia perto de casa.
+점심시간|마다 운동|을 하러=하다:inorder 가요=가다:pol. | She goes to work out every lunchtime. | Va a hacer ejercicio cada día a la hora de comer. | Ela vai malhar todo dia na hora do almoço.
+건강|을 지키려고=지키다:ryeogo 식단|도 바꿨어요=바꾸다:pp. | She changed her diet too, to stay healthy. | También cambió su dieta para cuidar la salud. | Ela também mudou a alimentação para cuidar da saúde.
+p m-cellphone-message
+어느 날 헬스장|에 가는=가다:desc 길|에 엄마|가 전화하셨어요=전화하다:honp. | One day, on her way to the gym, her mum called. | Un día, de camino al gimnasio, la llamó su madre. | Um dia, a caminho da academia, a mãe ligou.
+"동생|이 학원|에 안 갔대=가다:quote!" | "They say your brother didn't go to his after-school class!" | "¡Dicen que tu hermano no ha ido a la academia!" | "Disseram que seu irmão não foi para o cursinho!"
+@하나|는 동생|을 찾으러=찾다:inorder 문구점 옆 피시방|에 갔어요=가다:pp. | Hana went to the PC bang next to the stationery shop to find him. | Hana fue a buscarlo al cibercafé de al lado de la papelería. | A Hana foi procurar o irmão na lan house ao lado da papelaria.
+p m-run
+역시 동생|은 피시방|에서 게임|을 하고=하다:go 있었어요=있다:pp. | Sure enough, her brother was playing games at the PC bang. | Como era de esperar, su hermano estaba jugando en el cibercafé. | Como esperado, o irmão estava jogando na lan house.
+"말하자면 나|도 오늘|은 운동|을 못 했어=하다:casp. 너|도 나|랑 같이 걸어서=걷다:aseo 학원|에 가자=가다:lets." | "So, in a way, I didn't get my workout today either. Come on, let's walk to your class together." | "O sea, que yo tampoco he hecho ejercicio hoy. Venga, vamos andando juntos a tu academia." | "Quer dizer, eu também não malhei hoje. Vamos juntos a pé para o seu cursinho."
+@하나|는 "그래도 오늘|은 많이 걸을게=걷다:will" 하고 웃었어요=웃다:pp. | Hana laughed, "At least I'll get a good walk in today." | Hana se rio: "Por lo menos hoy caminaré mucho." | A Hana riu: "Pelo menos hoje vou andar bastante."
+
+@ k3-259 K3.15.1 Home text
+# 새집과 철물점 | The New Flat and the Hardware Shop | El piso nuevo y la ferretería | O apartamento novo e a loja de ferragens
+? What was wrong in Minho's new flat? | ¿Qué fallaba en el piso nuevo de Minho? | O que tinha de errado no apartamento novo do Minho?
+- The tap was leaking | El grifo goteaba | A torneira estava pingando
+- The door was broken | La puerta estaba rota | A porta estava quebrada
+- There was no light | No había luz | Não tinha luz
+? Who fixed the tap? | ¿Quién arregló el grifo? | Quem consertou a torneira?
+- The hardware shop owner | El dueño de la ferretería | O dono da loja de ferragens
+- Minho alone | Minho solo | O Minho sozinho
+- The estate agent | El agente inmobiliario | O corretor
+g 1 2 neunde
+g 3 1 l-su
+g 4 3 boda
+p house-line
+@민호|는 부동산|에서 소개받은=소개받다:descp 집|으로 이사했어요=이사하다:pp. | Minho moved into a flat the estate agent had found him. | Minho se mudó a un piso que le había encontrado la inmobiliaria. | O Minho se mudou para um apartamento que a imobiliária indicou.
+집|은 마음|에 들었는데=들다:neunde 부엌 수도꼭지|에서 물|이 샜어요=새다:pp. | He liked the flat, but the kitchen tap was leaking. | Le gustaba el piso, pero el grifo de la cocina goteaba. | Ele gostou do apartamento, mas a torneira da cozinha pingava.
+밤새 똑똑 소리|가 나서=나다:aseo 잠|을 잘 못 잤어요=자다:pp. | It dripped all night, so he couldn't sleep well. | Estuvo goteando toda la noche y no pudo dormir bien. | Pingou a noite toda, e ele não conseguiu dormir direito.
+p m-wrench
+다음 날 @민호|는 동네 철물점|에 갔어요=가다:pp. | The next day, Minho went to the local hardware shop. | Al día siguiente, Minho fue a la ferretería del barrio. | No dia seguinte, o Minho foi à loja de ferragens do bairro.
+사장님|은 "이 부품|만 바꾸면=바꾸다:if 돼요=되다:pol" 하고 말씀하셨어요=말씀하다:honp. | The owner said, "You just need to change this part." | El dueño dijo: "Solo hay que cambiar esta pieza." | O dono disse: "É só trocar essa peça."
+그리고 직접 집|에 와서=오다:aseo 고쳐=고치다:aux 주셨어요=주시다:pp. | And he came to the flat himself and fixed it. | Y él mismo fue al piso a arreglarlo. | E ele mesmo foi até o apartamento consertar.
+p m-glass-cocktail
+그날 저녁 @민호|는 사장님|을 집들이|에 초대했어요=초대하다:pp. | That evening, Minho invited the owner to his housewarming. | Esa noche, Minho invitó al dueño a su fiesta de inauguración. | Naquela noite, o Minho convidou o dono para o chá de casa nova.
+친구|들|도 와서=오다:aseo 작은 술자리|가 되었어요=되다:pp. | His friends came too, and it turned into a little drinking party. | También vinieron sus amigos y se convirtió en una pequeña reunión con copas. | Os amigos também vieram, e virou uma pequena reunião com bebida.
+아내|가 맛있는=맛있다:desc 안주|를 많이 준비했어요=준비하다:pp. | His wife prepared lots of tasty snacks to go with the drinks. | Su mujer preparó muchos aperitivos ricos. | A esposa preparou muitos petiscos gostosos.
+p m-party-popper
+사장님|은 "이 동네|는 사람|들|이 가족|만큼 친해요=친하다:pol" 하고 말씀하셨어요=말씀하다:honp. | The owner said, "In this neighbourhood, people are as close as family." | El dueño dijo: "En este barrio, la gente es tan cercana como una familia." | O dono disse: "Neste bairro, as pessoas são próximas como uma família."
+모두 잔|을 들고=들다:go "새집|을 위하여=위하다:for!" 하고 건배했어요=건배하다:pp. | Everyone raised their glasses and toasted, "To the new home!" | Todos alzaron la copa y brindaron: "¡Por la casa nueva!" | Todos levantaram os copos e brindaram: "À casa nova!"
+@민호|는 "이 동네|로 이사 오길=오다:noun_wish 잘했어요=잘하다:pp" 하고 생각했어요=생각하다:pp. | Minho thought, "I'm glad I moved to this neighbourhood." | Minho pensó: "Qué bien que me mudé a este barrio." | O Minho pensou: "Que bom que me mudei para este bairro."
+
+@ k3-260 K3.15.2 Family text
+# 할머니의 여름 보양식 | Grandma's Summer Feast | El festín de verano de la abuela | O banquete de verão da avó
+? What did Grandma make on the hottest day? | ¿Qué hizo la abuela el día más caluroso? | O que a avó fez no dia mais quente?
+- Samgyetang | Samgyetang | Samgyetang
+- Bingsu | Bingsu | Bingsu
+- Kimchi | Kimchi | Kimchi
+? What did they have for dessert? | ¿Qué tomaron de postre? | O que comeram de sobremesa?
+- Bingsu | Bingsu | Bingsu
+- Wine | Vino | Vinho
+- Rice cakes | Pasteles de arroz | Bolinhos de arroz
+g 1 2 ahseo
+g 3 1 jiman
+g 4 2 neyo
+p sun
+할머니|는 작년|에 학교|에서 은퇴하셨어요=은퇴하다:honp. | Last year, Grandma retired from her school. | El año pasado, la abuela se jubiló del colegio. | No ano passado, a avó se aposentou da escola.
+요즘|은 시간|이 많아서=많다:aseo 요리|를 자주 하세요=하다:hon. | She has lots of time these days, so she cooks often. | Ahora tiene mucho tiempo, así que cocina a menudo. | Agora ela tem muito tempo, então cozinha bastante.
+올해 제일 더운=덥다:desc 날 할머니|가 가족|을 모두 부르셨어요=부르다:honp. | On the hottest day of the year, Grandma invited the whole family over. | El día más caluroso del año, la abuela invitó a toda la familia. | No dia mais quente do ano, a avó chamou a família toda.
+p m-pot
+"더운=덥다:desc 날|에|는 삼계탕|이 최고|야=이다:cas!" | "On a hot day, samgyetang is the best!" | "¡En un día de calor, no hay nada como el samgyetang!" | "Em dia quente, samgyetang é o melhor!"
+할머니|는 아침|부터 큰=크다:desc 냄비|에 닭|을 끓이셨어요=끓이다:honp. | Grandma had been simmering chickens in a big pot since the morning. | La abuela llevaba desde la mañana cociendo pollos en una olla grande. | A avó estava cozinhando frangos numa panela grande desde cedo.
+@수아|와 @준이|는 인삼|과 대추|를 넣는=넣다:desc 것|을 도왔어요=돕다:pp. | Sua and Junie helped put in the ginseng and the jujubes. | Sua y Juni ayudaron a echar el ginseng y las azufaifas. | A Sua e o Juni ajudaram a colocar o ginseng e as tâmaras.
+p m-silverware-fork-knife
+삼계탕|은 뜨거웠지만=뜨겁다:pjiman 모두 땀|을 흘리면서=흘리다:while 맛있게=맛있다:ge 먹었어요=먹다:pp. | The samgyetang was hot, but everyone ate it happily, sweating away. | El samgyetang quemaba, pero todos se lo comieron a gusto, sudando. | O samgyetang estava fervendo, mas todo mundo comeu com gosto, suando.
+어른|들|은 막걸리|를 한 잔|씩 마셨어요=마시다:pp. | The grown-ups each had a glass of makgeolli. | Los mayores se tomaron un vaso de makgeolli cada uno. | Os adultos tomaram um copo de makgeolli cada um.
+아빠|는 "소주|나 와인|보다 막걸리|가 삼계탕|에 잘 맞아요=맞다:pol" 하고 말씀하셨어요=말씀하다:honp. | Dad said, "Makgeolli goes better with samgyetang than soju or wine." | Papá dijo: "El makgeolli va mejor con el samgyetang que el soju o el vino." | O pai disse: "Makgeolli combina mais com samgyetang do que soju ou vinho."
+p m-ice-cream
+후식|으로 할머니|가 팥빙수|를 만들어=만들다:aux 주셨어요=주시다:pp. | For dessert, Grandma made them red bean bingsu. | De postre, la abuela les preparó bingsu de judías rojas. | De sobremesa, a avó fez bingsu de feijão vermelho.
+"빙수|가 정말 시원하고=시원하다:go 다네요=달다:neyo!" | "The bingsu is so cool and sweet!" | "¡El bingsu está fresquito y dulce!" | "O bingsu está geladinho e docinho!"
+할머니|는 "은퇴|하니까=하다:bc 이런 날|이 제일 행복해=행복하다:cas" 하고 웃으셨어요=웃다:honp. | Grandma smiled, "Now that I'm retired, days like this make me happiest." | La abuela sonrió: "Desde que me jubilé, días así son los que más feliz me hacen." | A avó sorriu: "Depois que me aposentei, dias assim são os que mais me deixam feliz."
++ 들다! | to lift; to like (마음에 들다) | verb | levantar; gustar (마음에 들다) | levantar; agradar (마음에 들다)
++ 판단하다 | to judge | verb | juzgar | julgar
++ 느낌 | feeling, impression | noun | sensación, impresión | sensação, impressão
++ 전산팀 | IT team | noun | equipo de informática | equipe de TI
++ 이직하다 | to change jobs | verb | cambiar de trabajo | mudar de emprego
++ 가입하다 | to join, to sign up for | verb | darse de alta, abrir (una cuenta) | se inscrever, abrir (uma conta)
++ 서명하다 | to sign | verb | firmar | assinar
++ 부품 | part, component | noun | pieza | peça
++ 한눈 | a glance | noun | un vistazo | uma olhada
++ 끊기다 | to be cut off | verb | cortarse | ser cortado
++ 기저귀 | nappy | noun | pañal | fralda
++ 도로 | road | noun | carretera | estrada
++ 솜씨 | skill, touch | noun | mano, habilidad | jeito, habilidade
++ 사우나 | sauna | noun | sauna | sauna
++ 양머리 | sheep's-head towel | noun | toalla en forma de cabeza de oveja | toalha de cabeça de ovelha
++ 소개받다 | to be introduced to, to be recommended | verb | ser presentado, ser recomendado | ser apresentado, ser indicado
++ 수도꼭지 | tap | noun | grifo | torneira
++ 똑똑 | drip, drip | adverb | plic, plic | pinga, pinga
++ 새집 | new home | noun | casa nueva | casa nova
++ 건배하다 | to toast | verb | brindar | brindar
++ 인삼 | ginseng | noun | ginseng | ginseng
++ 대추 | jujube | noun | azufaifa | jujuba
++ 후식 | dessert | noun | postre | sobremesa
++ 팥빙수 | red bean bingsu | noun | bingsu de judías rojas | bingsu de feijão vermelho
++ 배! | times (두 배, twice as much) | counter | veces | vezes

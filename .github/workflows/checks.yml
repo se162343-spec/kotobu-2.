@@ -21,3 +21,19 @@ jobs:
           TZ=America/New_York cargo test -p kotobu-core
       - name: Content
         run: cargo run --release -p kotobu-content -- build content build/kotobu-content.db
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk
+      - run: cargo clippy -p kotobu-app --target wasm32-unknown-unknown -- -D warnings
+      - name: Build the app
+        working-directory: app
+        run: trunk build --release

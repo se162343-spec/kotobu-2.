@@ -3,5 +3,6 @@
 
 pub mod build;
 pub mod check;
+pub mod export;
 pub mod load;
 pub mod model;

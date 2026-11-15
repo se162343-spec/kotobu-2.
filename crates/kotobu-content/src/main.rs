@@ -1,13 +1,14 @@
 //! kotobu-content check <content dir>
 //! kotobu-content build <content dir> <out.db>
 //! kotobu-content warnings <content dir>      (lists every error and warning)
+//! kotobu-content web <content dir> <out dir> (small JSON files for the app's screens)
 
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::process::ExitCode;
 
 use kotobu_content::check::{check, Finding};
-use kotobu_content::{build, load};
+use kotobu_content::{build, export, load};
 
 fn summary(kind: &str, list: &[Finding], show: usize) {
     let mut by: BTreeMap<&str, Vec<&Finding>> = BTreeMap::new();
@@ -30,7 +31,7 @@ fn main() -> ExitCode {
     let (cmd, dir) = match (args.first(), args.get(1)) {
         (Some(c), Some(d)) => (c.as_str(), Path::new(d)),
         _ => {
-            eprintln!("usage: kotobu-content check|warnings|build <content dir> [out.db]");
+            eprintln!("usage: kotobu-content check|warnings|build|web <content dir> [out]");
             return ExitCode::from(2);
         }
     };
@@ -62,6 +63,19 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
         println!("Wrote {out} ({:.1} MB)", std::fs::metadata(out).map(|m| m.len() as f64 / 1e6).unwrap_or(0.0));
+    }
+    if cmd == "web" {
+        let Some(out) = args.get(2) else {
+            eprintln!("web needs an output folder");
+            return ExitCode::from(2);
+        };
+        match export::export_web(&content, Path::new(out)) {
+            Ok(n) => println!("Wrote {n} files to {out}"),
+            Err(e) => {
+                eprintln!("Could not write the files: {e}");
+                return ExitCode::FAILURE;
+            }
+        }
     }
     ExitCode::SUCCESS
 }

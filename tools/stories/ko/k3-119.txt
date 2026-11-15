@@ -1,0 +1,390 @@
+@ k3-119 K3.19.4 Dialects text
+# 부산 사투리 | The Busan Dialect | El dialecto de Busan | O dialeto de Busan
+? Why couldn't Mark understand at first? | ¿Por qué no entendía Mark al principio? | Por que o Mark não entendia no começo?
+- The intonation was different from standard Korean | La entonación era distinta del coreano estándar | A entonação era diferente do coreano padrão
+- People spoke English | La gente hablaba inglés | As pessoas falavam inglês
+- It was too noisy | Había demasiado ruido | Tinha barulho demais
+? How long did Mark stay in Busan? | ¿Cuánto tiempo se quedó Mark en Busan? | Quanto tempo o Mark ficou em Busan?
+- About fifteen days | Unos quince días | Uns quinze dias
+- One day | Un día | Um dia
+- A year | Un año | Um ano
+g 0 1 neunde
+g 1 2 geot-gatda
+g 3 0 ge-doeda
+p m-train
+@마크|는 회사 일|로 보름 동안 부산|에 가게=가다:ge 됐어요=되다:pp. | Mark ended up going to Busan for fifteen days for work. | A Mark le tocó ir quince días a Busan por trabajo. | O Mark acabou indo para Busan por quinze dias a trabalho.
+학원|에서|는 표준어|만 배웠는데=배우다:neunde 부산 사람|들|은 억양|이 완전히 달랐어요=다르다:pp. | At language school he'd only learned standard Korean, but people in Busan had a completely different intonation. | En la academia solo había aprendido coreano estándar, y en Busan la entonación era totalmente distinta. | No curso ele só tinha aprendido o coreano padrão, mas em Busan a entonação era totalmente diferente.
+"밥 뭇나=먹다:question?" 식당 아주머니|의 말|을 @마크|는 한참 동안 이해하지=이해하다:ji 못했어요=못하다:pp. | "Had yer tea?" For a long time Mark couldn't make out what the restaurant lady was saying. | "¿Ya comiste?" Mark tardó un buen rato en entender lo que le decía la señora del restaurante. | "Já comeu?" O Mark demorou um bom tempo para entender o que a senhora do restaurante dizia.
+p m-head-question
+"밥|을 먹었냐고=먹다:quote 물어보시는=물어보다:hondesc 거|예요=이다:pol." 동료|가 즉시 통역해=통역하다:aux 줬어요=주다:pp. | "She's asking if you've eaten," his colleague interpreted immediately. | "Te pregunta si has comido", le tradujo enseguida su compañero. | "Ela está perguntando se você já comeu", traduziu na hora o colega.
+@마크|는 처음|에|는 다들 화|가 난=나다:descp 줄 알았어요=알다:pp. 목소리|가 크고=크다:go 빨랐거든요=빠르다:geodeunyo. | At first Mark thought everyone was angry. They spoke loudly and quickly, you see. | Al principio Mark creía que todos estaban enfadados. Es que hablaban alto y rápido. | No começo o Mark achou que todo mundo estava bravo. É que falavam alto e rápido.
+"부산 사람|들|은 원래 이래요=이렇다:pol. 마음|은 따뜻해요=따뜻하다:pol." | "That's just how people in Busan are. They're warm-hearted, though." | "La gente de Busan es así. Pero tienen buen corazón." | "O pessoal de Busan é assim mesmo. Mas tem o coração quente."
+p m-fish
+주말|마다 @마크|는 시장|에 가서=가다:aseo 사투리|를 들으면서=듣다:myeonseo 회|를 먹었어요=먹다:pp. | Every weekend, Mark went to the market and ate raw fish while listening to the dialect. | Cada fin de semana, Mark iba al mercado a comer pescado crudo escuchando el dialecto. | Todo fim de semana, o Mark ia ao mercado comer peixe cru ouvindo o dialeto.
+시간|은 순식간|에 지나갔어요=지나가다:pp. | The time flew by in an instant. | El tiempo pasó en un abrir y cerrar de ojos. | O tempo passou num piscar de olhos.
+마지막 날|에|는 @마크|도 "고맙데이!" 하고 인사할=인사하다:fut 수 있었어요=있다:pp. | On the last day, Mark could even say "Ta very much!" in the local way. | El último día, Mark ya sabía despedirse con un "¡Gracias, eh!" a la manera local. | No último dia, o Mark já conseguia agradecer com um "Brigadão!" do jeito local.
+p m-heart
+서울|에 돌아와서=돌아오다:aseo @마크|는 동료|들|에게 부산 사투리|를 흉내냈어요=흉내내다:pp. | Back in Seoul, Mark imitated the Busan dialect for his colleagues. | De vuelta en Seúl, Mark imitaba el dialecto de Busan delante de sus compañeros. | De volta a Seul, o Mark imitava o dialeto de Busan para os colegas.
+다들 웃었지만=웃다:pjiman 생각|보다 잘해서=잘하다:aseo 놀랐어요=놀라다:pp. | Everyone laughed, but they were surprised at how good he was. | Todos se rieron, pero se sorprendieron de lo bien que lo hacía. | Todos riram, mas ficaram surpresos com o quanto ele era bom.
+"보름|만|에 반|은 부산 사람|이 됐네=되다:neyo!" | "In fifteen days you've become half a Busan local!" | "¡En quince días te has vuelto medio de Busan!" | "Em quinze dias você virou meio de Busan!"
+
+@ k3-120 K3.19.5 Jet lag text
+# 시차 적응 | Getting Over Jet Lag | Adaptarse al cambio de hora | Se adaptando ao fuso
+? What was the time difference? | ¿Cuál era la diferencia horaria? | Qual era a diferença de fuso?
+- Twelve hours | Doce horas | Doze horas
+- One hour | Una hora | Uma hora
+- None | Ninguna | Nenhuma
+? What helped Sujin adapt? | ¿Qué ayudó a Sujin a adaptarse? | O que ajudou a Sujin a se adaptar?
+- Sunlight in the morning | La luz del sol por la mañana | A luz do sol de manhã
+- Sleeping all day | Dormir todo el día | Dormir o dia todo
+- Drinking coffee at night | Tomar café por la noche | Tomar café à noite
+g 0 1 neunde
+g 1 2 myeon
+g 3 1 geot-gatda
+p airplane-takeoff
+@수진|은 브라질 출장|을 갔다가=가다:daga 어제 한국|에 돌아왔어요=돌아오다:pp. | Sujin got back to Korea yesterday from a business trip to Brazil. | Sujin volvió ayer a Corea de un viaje de trabajo a Brasil. | A Sujin voltou ontem para a Coreia de uma viagem de trabalho ao Brasil.
+두 나라|는 시차|가 열두 시간|인데=이다:neunde 그 후유증|이 컸어요=크다:pp. | The two countries are twelve hours apart, and the after-effects were bad. | Entre los dos países hay doce horas de diferencia, y lo notó muchísimo. | Os dois países têm doze horas de diferença, e o efeito foi forte.
+밤새 한숨|도 못 자고=자다:go 하루종일 졸았어요=졸다:pp. | She didn't sleep a wink all night, and then she nodded off all day. | No pegó ojo en toda la noche y luego se pasó el día dando cabezadas. | Ela não pregou o olho a noite toda e depois passou o dia cochilando.
+p m-sleep
+회사|에서|도 회의 중|에 눈|이 자꾸 감겼어요=감기다:pp. | At work too, her eyes kept closing during meetings. | En la oficina, se le cerraban los ojos en las reuniones. | No trabalho, os olhos ficavam fechando durante as reuniões.
+"밤낮|이 완전히 바뀌었네=바뀌다:neyo." 동료|가 걱정했어요=걱정하다:pp. | "Your day and night have completely flipped," a colleague said, worried. | "Se te ha cambiado el día por la noche", le dijo preocupado un compañero. | "Seu dia e sua noite se inverteram", disse um colega, preocupado.
+"아침|에 햇빛|을 보면=보다:if 빨리 적응할=적응하다:fut 수 있대요=있다:quote." | "They say you adapt faster if you get sunlight in the morning." | "Dicen que te adaptas antes si te da el sol por la mañana." | "Dizem que a gente se adapta mais rápido tomando sol de manhã."
+p m-weather-sunny
+다음 날|부터 @수진|은 아침|마다 공원|을 산책했어요=산책하다:pp. | From the next day, Sujin went for a walk in the park every morning. | Desde el día siguiente, Sujin salía a pasear por el parque cada mañana. | A partir do dia seguinte, a Sujin passou a caminhar no parque toda manhã.
+낮잠|은 참고=참다:go 저녁 커피|도 마시지=마시다:ji 않았어요=않다:pp. | She resisted naps and didn't drink coffee in the evening either. | Aguantó sin echarse la siesta y tampoco tomó café por la tarde. | Ela segurou o cochilo e também não tomou café à noite.
+사흘|이 지나자=지나다:as_soon_as 밤|에 잠|이 오기=오다:noun 시작했어요=시작하다:pp. | After three days, she started feeling sleepy at night. | A los tres días, empezó a tener sueño por la noche. | Depois de três dias, ela começou a sentir sono à noite.
+p m-thumb-up
+일주일 후, @수진|은 완전히 적응했어요=적응하다:pp. | A week later, Sujin had fully adjusted. | Una semana después, Sujin ya se había adaptado del todo. | Uma semana depois, a Sujin já tinha se adaptado totalmente.
+"다음 출장|에|는 비행기|에서|부터 한국 시간|에 맞춰서=맞추다:aseo 자야겠다=자다:must." | "Next trip, I'll sleep on the plane according to Korean time." | "En el próximo viaje dormiré en el avión según la hora coreana." | "Na próxima viagem, vou dormir no avião já no horário da Coreia."
+@수진|은 이번 경험|이 좋은=좋다:desc 공부|가 된=되다:descp 것 같았어요=같다:pp. | Sujin felt the experience had been a good lesson. | Sujin pensó que la experiencia le había servido de lección. | A Sujin achou que a experiência foi uma boa lição.
+
+@ k3-121 K3.20.0 Misunderstandings text
+# 서먹해진 사이 | Drifting Apart | Distanciadas | Distantes
+? Why did Hana feel hurt? | ¿Por qué se sintió dolida Hana? | Por que a Hana ficou magoada?
+- Sujin didn't reply to her message | Sujin no le contestó el mensaje | A Sujin não respondeu à mensagem
+- Sujin forgot her birthday | Sujin olvidó su cumpleaños | A Sujin esqueceu o aniversário dela
+- Sujin borrowed money | Sujin le pidió dinero | A Sujin pediu dinheiro
+? What was the real reason? | ¿Cuál era la verdadera razón? | Qual era o motivo real?
+- Sujin's phone was broken | El móvil de Sujin estaba roto | O celular da Sujin estava quebrado
+- Sujin was angry | Sujin estaba enfadada | A Sujin estava brava
+- Sujin moved away | Sujin se mudó | A Sujin se mudou
+g 0 2 neunde
+g 2 1 geodeunyo
+g 3 0 n-ji
+p m-cellphone-message
+@하나|는 @수진|에게 생일 축하 메시지|를 보냈는데=보내다:neunde 답장|이 없었어요=없다:pp. | Hana sent Sujin a birthday message, but got no reply. | Hana le mandó a Sujin un mensaje de cumpleaños, pero no le contestó. | A Hana mandou uma mensagem de aniversário para a Sujin, mas não teve resposta.
+일주일|이 지나도=지나다:ado 연락|이 없어서=없다:aseo 조금 섭섭했어요=섭섭하다:pp. | A week went by with no word, and she felt a bit hurt. | Pasó una semana sin noticias, y se sintió un poco dolida. | Passou uma semana sem notícias, e ela ficou um pouco chateada.
+"내|가 뭘 잘못했나=잘못하다:question?" @하나|는 혼자 오해했어요=오해하다:pp. | "Did I do something wrong?" Hana misunderstood, all by herself. | "¿Habré hecho algo mal?", se montó Hana su propia película. | "Será que eu fiz alguma coisa errada?", a Hana entendeu tudo errado sozinha.
+p m-emoticon-confused
+모임|에서 만났을=만나다:past_fut 때|도 두 사람|은 서먹했어요=서먹하다:pp. | When they met at a get-together, things were awkward between them. | Cuando se vieron en una reunión, hubo cierta tirantez. | Quando se encontraram num encontro, o clima entre as duas estava estranho.
+@수진|도 @하나|가 말|을 별로 안 해서=하다:aseo 서운했어요=서운하다:pp. | Sujin was hurt too, because Hana hardly spoke to her. | A Sujin también le dolió que Hana apenas le hablara. | A Sujin também ficou chateada porque a Hana quase não falou com ela.
+결국 @수진|이 먼저 물어봤어요=물어보다:pp. "@하나|야, 혹시 나|한테 화났어=화나다:casp?" | In the end, Sujin asked first. "Hana, are you angry with me?" | Al final, Sujin preguntó primero: "Hana, ¿estás enfadada conmigo?" | No fim, a Sujin perguntou primeiro: "Hana, você está brava comigo?"
+p m-forum
+"네|가 생일 메시지|에 답|을 안 해서=하다:aseo..." @하나|가 작게=작다:ge 말했어요=말하다:pp. | "You didn't answer my birthday message..." Hana said quietly. | "Es que no contestaste a mi mensaje de cumpleaños...", dijo Hana en voz baja. | "Você não respondeu à minha mensagem de aniversário...", disse a Hana baixinho.
+"아, 그때 휴대폰|이 고장 나서=나다:aseo 메시지|를 하나|도 못 봤거든=보다:geodeunyo!" | "Oh, my phone broke then, so I didn't see a single message, you see!" | "¡Ah, es que entonces se me rompió el móvil y no vi ni un mensaje!" | "Ah, é que meu celular quebrou e eu não vi nenhuma mensagem!"
+두 사람|은 서로|를 보고=보다:go 크게 웃었어요=웃다:pp. | The two of them looked at each other and burst out laughing. | Las dos se miraron y se echaron a reír. | As duas se olharam e caíram na risada.
+p m-heart
+"이제야 이유|를 알았네=알다:neyo. 괜히 오해했어=오해하다:casp." | "Only now do I know why. I misunderstood for nothing." | "Hasta ahora no sabía por qué. Me he rayado para nada." | "Só agora eu entendi. Fiquei imaginando coisa à toa."
+"나|도 미안해=미안하다:cas. 먼저 연락했어야=연락하다:must_have 했는데=하다:neunde." | "I'm sorry too. I should have got in touch first." | "Yo también lo siento. Debería haberte escrito antes." | "Desculpa também. Eu devia ter entrado em contato antes."
+오해|가 풀리자=풀리다:as_soon_as 두 사람|은 전|보다 더 가까워졌어요=가까워지다:pp. | Once the misunderstanding was cleared up, they were closer than before. | Aclarado el malentendido, se hicieron aún más amigas. | Desfeito o mal-entendido, as duas ficaram mais próximas do que antes.
+
+@ k3-122 K3.20.1 Housework text
+# 엄마의 진심 | Mum's True Feelings | Lo que de verdad sentía mamá | O que a mamãe sentia de verdade
+? What did Juni do for the first time? | ¿Qué hizo Juni por primera vez? | O que o Juni fez pela primeira vez?
+- All the laundry by himself | Toda la colada él solo | Lavou toda a roupa sozinho
+- Cooked dinner | Preparó la cena | Fez o jantar
+- Washed the car | Lavó el coche | Lavou o carro
+? What had Mum been doing all along? | ¿Qué había estado haciendo mamá todo ese tiempo? | O que a mãe vinha fazendo esse tempo todo?
+- Doing the housework without complaining | Hacer las tareas sin quejarse | Fazendo as tarefas sem reclamar
+- Working abroad | Trabajar fuera | Trabalhando fora do país
+- Sleeping | Dormir | Dormindo
+g 0 1 neunde
+g 2 0 n-jeogi
+g 3 1 geot-gatda
+p m-tshirt-crew
+엄마|가 출장|을 가셔서=가다:honaseo @준이|가 처음|으로 빨래|를 다 했어요=하다:pp. | Mum was away on a work trip, so Juni did all the laundry for the first time. | Como su madre estaba de viaje de trabajo, Juni hizo por primera vez toda la colada. | A mãe estava viajando a trabalho, então o Juni lavou toda a roupa pela primeira vez.
+세탁기|를 돌리는=돌리다:desc 건 쉬웠는데=쉽다:neunde 건조기|가 문제|였어요=이다:pp. | Running the washing machine was easy, but the tumble dryer was a problem. | Poner la lavadora fue fácil, pero la secadora fue otra historia. | Ligar a máquina de lavar foi fácil, mas a secadora foi um problema.
+엄마|의 니트|를 건조기|에 넣었는데=넣다:neunde 아기 옷|처럼 작아졌어요=작아지다:pp. | He put Mum's jumper in the dryer, and it shrank to the size of a baby's. | Metió el jersey de su madre en la secadora y se quedó del tamaño de uno de bebé. | Ele colocou o suéter da mãe na secadora, e ele encolheu até virar roupa de bebê.
+p m-emoticon-cry
+그다음|에|는 다리미|로 셔츠|를 다렸는데=다리다:neunde 셔츠|에 자국|이 남았어요=남다:pp. | Next he ironed a shirt with the iron, and it left a mark. | Después planchó una camisa y le dejó una marca. | Depois ele passou uma camisa com o ferro, e ficou uma marca.
+"여태 엄마|가 이걸=이것 다 혼자 하셨구나=하다:I_see." | "So Mum's been doing all this by herself until now." | "Así que mamá hacía todo esto sola hasta ahora." | "Então a mamãe fazia tudo isso sozinha até agora."
+@준이|는 하루 내내 집안일|만 하고=하다:go 녹초|가 됐어요=되다:pp. | Juni spent the whole day on housework and was completely worn out. | Juni se pasó el día entero haciendo tareas y acabó molido. | O Juni passou o dia todo fazendo serviço de casa e ficou exausto.
+p m-home-heart
+엄마|는 줄곧 불평 한 마디 없이 집안일|을 하셨어요=하다:honp. | All along, Mum had done the housework without a single word of complaint. | Su madre siempre había hecho las tareas sin quejarse ni una vez. | A mãe sempre fez o serviço de casa sem reclamar uma palavra.
+@준이|는 엄마|한테 처음|으로 진심|을 담아서=담다:aseo 편지|를 썼어요=쓰다:pp. | For the first time, Juni wrote his mum a heartfelt letter. | Por primera vez, Juni le escribió a su madre una carta de corazón. | Pela primeira vez, o Juni escreveu uma carta sincera para a mãe.
+"엄마, 그동안 고마웠어요=고맙다:pp. 니트|는 정말 죄송해요=죄송하다:pol." | "Mum, thank you for everything. And I'm really sorry about the jumper." | "Mamá, gracias por todo. Y perdón por lo del jersey." | "Mãe, obrigado por tudo. E me desculpa pelo suéter."
+p m-hand-heart
+다음 날 엄마|가 돌아오셔서=돌아오다:honaseo 편지|를 읽으셨어요=읽다:honp. | The next day, Mum came home and read the letter. | Al día siguiente, su madre volvió y leyó la carta. | No dia seguinte, a mãe voltou e leu a carta.
+작아진=작아지다:descp 니트|를 보고=보다:go 엄마|는 한참 웃으셨어요=웃다:honp. | Seeing the shrunken jumper, Mum laughed for ages. | Al ver el jersey encogido, su madre se rio un buen rato. | Vendo o suéter encolhido, a mãe riu por um bom tempo.
+"이건 이제 강아지 옷|으로 쓰면=쓰다:if 되겠다=되다:will_surely." 가족|이 다 같이 웃었어요=웃다:pp. | "Well, now it can be a dog jumper." The whole family laughed together. | "Bueno, ahora puede ser un jersey para el perro." Toda la familia se rio. | "Bom, agora pode virar roupa de cachorro." A família toda riu junto.
+
+@ k3-123 K3.20.2 Home appliances text
+# 유학생의 방 | The International Student's Room | La habitación del estudiante extranjero | O quarto do intercambista
+? What did Minho buy for his room? | ¿Qué compró Minho para su habitación? | O que o Minho comprou para o quarto?
+- A humidifier and an air purifier | Un humidificador y un purificador de aire | Um umidificador e um purificador de ar
+- A new bed | Una cama nueva | Uma cama nova
+- A television | Una televisión | Uma televisão
+? Why did Minho think it was a gain, not a loss? | ¿Por qué pensaba Minho que había salido ganando? | Por que o Minho achou que tinha saído ganhando?
+- He slept and studied better | Dormía y estudiaba mejor | Dormia e estudava melhor
+- He sold them later | Los vendió después | Vendeu depois
+- They were free | Eran gratis | Eram de graça
+g 0 1 ryeogo
+g 2 0 myeon
+g 3 1 geot-gatda
+p m-school
+@민호|는 대학원 유학|을 하려고=하다:ryeogo 독일|에 왔어요=오다:pp. | Minho came to Germany to study for a postgraduate degree. | Minho vino a Alemania a estudiar un posgrado. | O Minho veio para a Alemanha fazer pós-graduação.
+기숙사 방|은 겨울|에 너무 건조했어요=건조하다:pp. 아침|마다 목|이 아팠어요=아프다:pp. | His dorm room was really dry in winter. His throat hurt every morning. | La habitación de la residencia era muy seca en invierno. Cada mañana le dolía la garganta. | O quarto do alojamento ficava muito seco no inverno. Toda manhã a garganta doía.
+여름|에|는 반대로 너무 더웠는데=덥다:neunde 에어컨|이 없었어요=없다:pp. | In summer, on the other hand, it was too hot, and there was no air conditioning. | En verano, en cambio, hacía muchísimo calor y no había aire acondicionado. | No verão, ao contrário, era quente demais, e não tinha ar-condicionado.
+p m-cart
+@민호|는 가습기|하고 선풍기|를 사기로=사다:giro 했어요=하다:pp. | Minho decided to buy a humidifier and an electric fan. | Minho decidió comprarse un humidificador y un ventilador. | O Minho decidiu comprar um umidificador e um ventilador.
+가게|에서 직원|이 공기청정기|도 추천했어요=추천하다:pp. "요즘|은 미세먼지|가 많아요=많다:pol." | At the shop, the assistant recommended an air purifier too. "There's a lot of fine dust these days." | En la tienda, el dependiente le recomendó también un purificador de aire: "Ahora hay mucha contaminación." | Na loja, o vendedor também recomendou um purificador de ar: "Hoje em dia tem muita poeira fina."
+세 개|를 다 사면=사다:if 돈|이 많이 들었어요=들다:pp. 손해|가 아닐까=아니다:I_wonder 고민|이 됐어요=되다:pp. | Buying all three was expensive. He worried it might be a waste of money. | Comprar los tres salía caro. Dudaba si no sería tirar el dinero. | Comprar os três saía caro. Ele ficou pensando se não seria prejuízo.
+p m-sleep
+그래도 @민호|는 건강|이 먼저|라고=이다:quote 생각해서=생각하다:aseo 다 샀어요=사다:pp. | Still, Minho thought health came first, so he bought them all. | Aun así, Minho pensó que la salud era lo primero y se los compró todos. | Mesmo assim, o Minho achou que a saúde vinha primeiro e comprou todos.
+그날 밤|부터 목|이 안 아팠어요=아프다:pp. 잠|도 푹 잤어요=자다:pp. | From that night, his throat stopped hurting. He slept soundly too. | Desde esa noche dejó de dolerle la garganta. Además dormía de un tirón. | Desde aquela noite a garganta parou de doer. E ele dormia muito bem.
+공부|에|도 더 집중할=집중하다:fut 수 있게=있다:ge 됐어요=되다:pp. | He could concentrate on his studies better too. | También podía concentrarse mejor en los estudios. | Ele também passou a se concentrar melhor nos estudos.
+p m-thumb-up
+"이건 손해|가 아니라=아니다:not_but 이득|이야=이다:cas." @민호|는 친구|에게 말했어요=말하다:pp. | "This wasn't a loss, it was a gain," Minho told a friend. | "Esto no fue una pérdida, sino una ganancia", le dijo Minho a un amigo. | "Isso não foi prejuízo, foi lucro", disse o Minho para um amigo.
+유학|이 끝나면=끝나다:if 후배|에게 물건|을 물려줄=물려주다:fut 생각|이에요=이다:pol. | When he finishes studying abroad, he plans to pass the things on to a younger student. | Cuando termine los estudios, piensa dejarle las cosas a un estudiante más joven. | Quando terminar o intercâmbio, ele pensa em deixar as coisas para um aluno mais novo.
+"좋은=좋다:desc 물건|은 오래 쓰는=쓰다:desc 게 제일 좋은=좋다:desc 것 같아=같다:cas." | "I think the best thing to do with good stuff is use it for a long time." | "Creo que lo mejor con las cosas buenas es usarlas mucho tiempo." | "Acho que o melhor é usar as coisas boas por muito tempo."
+
+@ k3-124 K3.20.3 Repairs text
+# 고장 난 집 | The House of Breakdowns | La casa de las averías | A casa dos defeitos
+? What broke first? | ¿Qué se estropeó primero? | O que quebrou primeiro?
+- A light bulb | Una bombilla | Uma lâmpada
+- The fridge | La nevera | A geladeira
+- The door | La puerta | A porta
+? Who fixed the drain? | ¿Quién arregló el desagüe? | Quem consertou o ralo?
+- The neighbour from downstairs | El vecino de abajo | O vizinho de baixo
+- Jiu | Jiu | A Jiu
+- A plumber | Un fontanero | Um encanador
+g 0 1 neunde
+g 1 2 jiman
+g 3 0 geot-gatda
+p lightbulb
+@지우|가 이사|한=하다:descp 집|은 오래된=오래되다:descp 아파트|였어요=이다:pp. | The flat Jiu moved into was in an old apartment block. | El piso al que se mudó Jiu estaba en un edificio antiguo. | O apartamento para onde a Jiu se mudou ficava num prédio antigo.
+첫날|부터 거실 전구|가 나갔는데=나가다:neunde 콘센트|도 하나|가 안 됐어요=되다:pp. | From the first day, the living-room light bulb went, and one of the sockets didn't work either. | Desde el primer día se fundió la bombilla del salón y además un enchufe no funcionaba. | Já no primeiro dia a lâmpada da sala queimou, e uma das tomadas também não funcionava.
+@지우|는 전구|를 직접 갈았어요=갈다:pp. 콘센트|는 내일 고치기로=고치다:giro 했어요=하다:pp. | Jiu changed the bulb herself. She decided to fix the socket the next day. | Jiu cambió la bombilla ella misma. El enchufe lo dejó para el día siguiente. | A Jiu trocou a lâmpada sozinha. A tomada ela deixou para consertar no dia seguinte.
+p m-wrench
+그런데 그날 밤, 욕조|에 물|이 안 빠졌어요=빠지다:pp. | But that night, the water wouldn't drain out of the bathtub. | Pero esa noche el agua de la bañera no se iba. | Mas naquela noite, a água da banheira não descia.
+하수구|가 막혔는데=막히다:neunde 변기|까지 물|이 잘 안 내려갔어요=내려가다:pp. | The drain was blocked, and even the toilet wasn't flushing properly. | El desagüe estaba atascado, y hasta el váter tragaba mal. | O ralo estava entupido, e até a privada não estava descendo direito.
+"이 집|은 다 고장|이네=이다:neyo!" @지우|는 울고=울다:go 싶었지만=싶다:pjiman 참았어요=참다:pp. | "Everything in this flat is broken!" Jiu wanted to cry, but held it in. | "¡En esta casa está todo roto!" Jiu tenía ganas de llorar, pero se aguantó. | "Nesta casa está tudo quebrado!" A Jiu queria chorar, mas segurou.
+p m-door
+다음 날 아침, 아래층 아저씨|가 문|을 두드렸어요=두드리다:pp. | The next morning, the man from downstairs knocked on the door. | A la mañana siguiente, el vecino de abajo llamó a la puerta. | Na manhã seguinte, o vizinho de baixo bateu na porta.
+"윗집|에서 물|이 새요=새다:pol. 혹시 하수구 막혔어요=막히다:pp?" | "Water's leaking from upstairs. Is your drain blocked, by any chance?" | "Está goteando agua de arriba. ¿No tendrá el desagüe atascado?" | "Está pingando água de cima. Por acaso seu ralo está entupido?"
+아저씨|는 공구|를 가져와서=가져오다:aseo 십 분 만|에 하수구|를 뚫어=뚫다:aux 줬어요=주다:pp. | He brought his tools and unblocked the drain in ten minutes. | Trajo sus herramientas y desatascó el desagüe en diez minutos. | Ele trouxe as ferramentas e desentupiu o ralo em dez minutos.
+p m-hand-heart
+"콘센트|도 봐=보다:aux 드릴까요=드리다:shall?" 아저씨|는 콘센트|까지 고쳐=고치다:aux 주셨어요=주시다:pp. | "Shall I look at the socket too?" He fixed the socket as well. | "¿Le miro también el enchufe?" Y le arregló el enchufe también. | "Quer que eu olhe a tomada também?" Ele consertou a tomada também.
+@지우|는 고마워서=고맙다:aseo 엘리베이터|에서|는 늘 아저씨|께 먼저 양보해요=양보하다:pol. | Jiu was so grateful that in the lift she always lets him go first. | Jiu le está tan agradecida que en el ascensor siempre le cede el paso. | A Jiu ficou tão agradecida que no elevador sempre deixa ele passar primeiro.
+"오래된=오래되다:descp 집|이지만=이다:jiman 좋은=좋다:desc 이웃|이 있어서=있다:aseo 다행|인=이다:desc 것 같아=같다:cas." | "It's an old flat, but I think I'm lucky to have good neighbours." | "Es un piso viejo, pero creo que tengo suerte de tener buenos vecinos." | "É um apartamento antigo, mas acho que tenho sorte de ter bons vizinhos."
+
+@ k3-125 K3.20.4 Moving text
+# 옥상의 비밀 | The Rooftop Secret | El secreto de la azotea | O segredo do terraço
+? What did Suah find in the storeroom? | ¿Qué encontró Suah en el trastero? | O que a Suah achou no depósito?
+- Old photos of her grandfather | Fotos antiguas de su abuelo | Fotos antigas do avô
+- Money | Dinero | Dinheiro
+- A cat | Un gato | Um gato
+? What was on the rooftop? | ¿Qué había en la azotea? | O que havia no terraço?
+- A small garden | Un pequeño huerto | Uma hortinha
+- A swimming pool | Una piscina | Uma piscina
+- Nothing | Nada | Nada
+g 0 2 neunde
+g 2 1 geot-gatda
+g 3 0 myeonseo
+p m-package-variant-closed
+@수아|의 가족|은 할아버지|가 사시던=살다:honpast_modifier 집|으로 이사|를 했어요=하다:pp. | Suah's family moved into the house where her grandfather used to live. | La familia de Suah se mudó a la casa donde vivía su abuelo. | A família da Suah se mudou para a casa onde o avô morava.
+이삿짐|을 다 옮기고=옮기다:go 나니까=나다:once_done 밤 열 시|였어요=이다:pp. | By the time they'd moved all their things in, it was ten at night. | Cuando terminaron de meter todas las cosas, eran las diez de la noche. | Quando terminaram de levar todas as coisas, já eram dez da noite.
+현관|에|는 새 도어락|을 달았는데=달다:neunde 비밀번호|를 자꾸 까먹었어요=까먹다:pp. | They'd put a new digital lock on the front door, but she kept forgetting the code. | En la entrada pusieron una cerradura digital nueva, pero no paraba de olvidar el código. | Na porta instalaram uma fechadura digital nova, mas ela vivia esquecendo a senha.
+p m-door
+다음 날 @수아|는 창고|를 정리하다가=정리하다:daga 오래된=오래되다:descp 상자|를 발견했어요=발견하다:pp. | The next day, while tidying the storeroom, Suah found an old box. | Al día siguiente, ordenando el trastero, Suah encontró una caja antigua. | No dia seguinte, arrumando o depósito, a Suah achou uma caixa velha.
+상자 안|에|는 할아버지|의 젊은=젊다:desc 시절 사진|이 가득했어요=가득하다:pp. | The box was full of photos of her grandfather when he was young. | La caja estaba llena de fotos de su abuelo de joven. | A caixa estava cheia de fotos do avô quando jovem.
+사진|마다 옥상|에서 찍은=찍다:descp 것 같았어요=같다:pp. 꽃|하고 고추|가 보였어요=보이다:pp. | Every photo seemed to have been taken on the rooftop. You could see flowers and chilli plants. | Todas las fotos parecían hechas en la azotea. Se veían flores y pimientos. | Todas as fotos pareciam ter sido tiradas no terraço. Dava para ver flores e pimentas.
+p m-flower
+@수아|는 옥상|으로 올라가=올라가다:aux 봤어요=보다:pp. | Suah went up to the rooftop to have a look. | Suah subió a la azotea a echar un vistazo. | A Suah subiu no terraço para dar uma olhada.
+거기|에|는 작은=작다:desc 텃밭|이 있었어요=있다:pp. 잡초|가 많았지만=많다:pjiman 아직|도 상추|가 자라고=자라다:go 있었어요=있다:pp. | There was a little vegetable garden. It was full of weeds, but lettuce was still growing. | Había un pequeño huerto. Estaba lleno de malas hierbas, pero aún crecía lechuga. | Havia uma hortinha. Estava cheia de mato, mas ainda tinha alface crescendo.
+"할아버지|가 여기|서 매일 시간|을 보내셨구나=보내다:I_see." | "So this is where Grandpa spent his time every day." | "Así que aquí pasaba el abuelo el tiempo cada día." | "Então era aqui que o vovô passava o tempo todo dia."
+p m-leaf
+그날|부터 @수아|는 학교|가 끝나면=끝나다:if 옥상 텃밭|을 돌봤어요=돌보다:pp. | From that day, Suah looked after the rooftop garden after school. | Desde ese día, Suah cuidaba el huerto de la azotea al salir del colegio. | A partir daquele dia, a Suah cuidava da horta do terraço depois da escola.
+벽|에 기대서=기대다:aseo 앉아=앉다:aux 있으면=있다:if 할아버지|가 옆|에 계신=계시다:desc 것 같았어요=같다:pp. | Sitting leaning against the wall, she felt as if her grandfather were beside her. | Sentada apoyada en la pared, le parecía que su abuelo estaba a su lado. | Sentada encostada na parede, parecia que o avô estava do lado dela.
+여름|에 @수아|는 텃밭|에서 딴=따다:descp 상추|로 가족|하고 고기|를 구워=굽다:aux 먹으면서=먹다:myeonseo 웃었어요=웃다:pp. | In summer, Suah laughed as the family grilled meat and ate it wrapped in lettuce from the garden. | En verano, Suah reía mientras la familia asaba carne y la comía con lechuga del huerto. | No verão, a Suah ria enquanto a família assava carne e comia com a alface da horta.
+
+@ k3-126 K3.20.5 Comfort text
+# 위로의 편지 | A Letter of Comfort | Una carta de consuelo | Uma carta de conforto
+? What happened to Minsu? | ¿Qué le pasó a Minsu? | O que aconteceu com o Minsu?
+- He hurt his wrist | Se lesionó la muñeca | Machucou o pulso
+- He lost his job | Perdió el trabajo | Perdeu o emprego
+- He failed an exam | Suspendió un examen | Reprovou numa prova
+? What did Minsu do to repay his friend's kindness? | ¿Qué hizo Minsu para devolverle el favor a su amigo? | O que o Minsu fez para retribuir a gentileza do amigo?
+- Helped with the renovation of his shop | Le ayudó con la reforma de su tienda | Ajudou na reforma da loja dele
+- Gave him money | Le dio dinero | Deu dinheiro
+- Bought him a car | Le compró un coche | Comprou um carro
+g 0 1 neunde
+g 2 1 myeonseo
+g 3 0 geot-gatda
+p m-account-injury
+@민수|는 인테리어 회사|에서 일하는데=일하다:neunde 일하다가=일하다:daga 손목|을 다쳤어요=다치다:pp. | Minsu works at an interior design company, and he hurt his wrist on the job. | Minsu trabaja en una empresa de interiorismo y se lesionó la muñeca trabajando. | O Minsu trabalha numa empresa de design de interiores e machucou o pulso no trabalho.
+한 달 동안 일|을 못 하게=하다:ge 돼서=되다:aseo 마음|이 너무 무거웠어요=무겁다:pp. | He couldn't work for a month, and his heart felt very heavy. | No iba a poder trabajar durante un mes, y estaba muy desanimado. | Ele ia ficar um mês sem trabalhar e estava muito desanimado.
+그때 친구 @준이|가 반찬|을 들고=들다:go 찾아왔어요=찾아오다:pp. | Then his friend Juni came round with some side dishes. | Entonces su amigo Juni se presentó con unas guarniciones. | Então o amigo Juni apareceu trazendo uns acompanhamentos.
+p m-hand-heart
+"힘들지=힘들다:ji? 푹 쉬어=쉬다:cas. 쉬는=쉬다:desc 것|도 일|이야=이다:cas." | "It's tough, isn't it? Get some good rest. Resting is work too." | "Es duro, ¿eh? Descansa bien. Descansar también es trabajo." | "Está difícil, né? Descansa bastante. Descansar também é trabalho."
+@준이|는 매주 @민수|를 찾아와서=찾아오다:aseo 위로했어요=위로하다:pp. | Juni came to see Minsu every week to comfort him. | Juni iba a ver a Minsu cada semana para animarlo. | O Juni ia ver o Minsu toda semana para consolá-lo.
+@민수|는 친구|의 위로|가 정말 큰=크다:desc 힘|이 됐어요=되다:pp. | His friend's comfort meant a great deal to Minsu. | El apoyo de su amigo le dio muchísima fuerza. | O conforto do amigo deu muita força ao Minsu.
+p m-wrench
+손목|이 다 나은=낫다:descp 후, @준이|가 자기 카페|를 리모델링한다고=리모델링하다:quote 했어요=하다:pp. | After his wrist had healed, Juni said he was renovating his café. | Cuando se le curó la muñeca, Juni le contó que iba a reformar su cafetería. | Depois que o pulso sarou, o Juni disse que ia reformar o café dele.
+"내|가 도와줄게=도와주다:will. 이번|에|는 내|가 은혜|를 갚을=갚다:fut 차례|야=이다:cas." | "I'll help. This time it's my turn to repay your kindness." | "Yo te ayudo. Esta vez me toca a mí devolverte el favor." | "Eu ajudo. Desta vez é a minha vez de retribuir."
+@민수|는 주말|마다 카페 인테리어|를 무료|로 도와주면서=도와주다:myeonseo 아이디어|도 냈어요=내다:pp. | Every weekend, Minsu helped with the café's interior for free and came up with ideas too. | Cada fin de semana, Minsu le ayudó gratis con el interiorismo y aportó ideas. | Todo fim de semana, o Minsu ajudou de graça com o interior do café e ainda deu ideias.
+p storefront
+두 달 후, 카페|가 다시 문|을 열었어요=열다:pp. 전|보다 훨씬 밝고=밝다:go 따뜻해졌어요=따뜻해지다:pp. | Two months later, the café reopened. It was much brighter and cosier than before. | Dos meses después, la cafetería volvió a abrir, mucho más luminosa y acogedora. | Dois meses depois, o café reabriu. Estava muito mais claro e aconchegante.
+@준이|는 벽|에 작은=작다:desc 액자|를 걸었어요=걸다:pp. "고마운=고맙다:desc 친구 @민수|가 만든=만들다:descp 카페" | Juni hung a small frame on the wall. "A café made by my dear friend Minsu." | Juni colgó un pequeño cuadro en la pared: "Cafetería hecha por mi querido amigo Minsu." | O Juni pendurou um quadrinho na parede: "Café feito pelo querido amigo Minsu."
+"힘들=힘들다:fut 때 서로 도울=돕다:fut 수 있는=있다:desc 게 진짜 친구|인=이다:desc 것 같아=같다:cas." | "I think real friends are the ones who can help each other in hard times." | "Creo que los amigos de verdad son los que se ayudan en los malos momentos." | "Acho que amigo de verdade é aquele que ajuda nas horas difíceis."
+
+@ k3-127 K3.21.0 Body text
+# 자전거 사고 | The Bike Accident | El accidente de bici | O acidente de bicicleta
+? What did Mark hurt? | ¿Qué se lastimó Mark? | O que o Mark machucou?
+- His ankle, elbow and chin | El tobillo, el codo y la barbilla | O tornozelo, o cotovelo e o queixo
+- His back | La espalda | As costas
+- Nothing | Nada | Nada
+? Why did Mark's throat hurt? | ¿Por qué le dolía la garganta a Mark? | Por que a garganta do Mark doía?
+- He'd caught a cold | Se había resfriado | Ele tinha pegado um resfriado
+- He shouted too much | Había gritado demasiado | Ele gritou demais
+- He ate spicy food | Comió picante | Comeu comida apimentada
+g 0 2 neunde
+g 1 1 ahseo
+g 3 1 geot-gatda
+p m-bike
+@마크|는 한강|에서 자전거|를 타다가=타다:daga 넘어졌어요=넘어지다:pp. | Mark fell off his bike while riding by the Han River. | Mark se cayó de la bici paseando por el río Han. | O Mark caiu da bicicleta andando no rio Han.
+발목|이 접질리고=접질리다:go 팔꿈치|하고 턱|에|도 상처|가 났어요=나다:pp. | He twisted his ankle, and scraped his elbow and chin too. | Se torció el tobillo y se hizo heridas en el codo y en la barbilla. | Ele torceu o tornozelo e se machucou no cotovelo e no queixo.
+지나가던=지나가다:past_modifier 사람|들|이 달려왔는데=달려오다:neunde 한 분|이 약|을 가지고=가지다:go 계셨어요=계시다:honp. | Passers-by came running, and one of them had some first-aid supplies. | Unos transeúntes vinieron corriendo, y uno de ellos llevaba un botiquín. | Pessoas que passavam vieram correndo, e uma delas tinha remédios.
+p m-hospital
+병원|에서 의사|가 이마|하고 입술|도 살펴봤어요=살펴보다:pp. | At the hospital, the doctor checked his forehead and lips too. | En el hospital, el médico le revisó también la frente y los labios. | No hospital, o médico também examinou a testa e os lábios.
+"다행히 뼈|는 괜찮아요=괜찮다:pol. 발목|은 일주일|쯤 쉬어야=쉬다:must 해요=하다:pol." | "Luckily, your bones are fine. Your ankle needs about a week's rest." | "Por suerte, los huesos están bien. El tobillo necesita una semana de reposo." | "Por sorte, os ossos estão bem. O tornozelo precisa de uma semana de repouso."
+@마크|는 다리|에 붕대|를 감고=감다:go 집|에 돌아왔어요=돌아오다:pp. | Mark came home with his leg bandaged. | Mark volvió a casa con la pierna vendada. | O Mark voltou para casa com a perna enfaixada.
+p m-bed
+그런데 그날 밤|부터 목구멍|이 따끔따끔 아팠어요=아프다:pp. | But from that night, his throat started to sting. | Pero esa misma noche empezó a picarle la garganta. | Mas naquela noite, a garganta começou a arder.
+비|를 맞으면서=맞다:myeonseo 오래 기다려서=기다리다:aseo 감기|에|도 걸렸어요=걸리다:pp. | He'd waited a long time in the rain, so he'd caught a cold too. | Había esperado mucho rato bajo la lluvia, así que también se resfrió. | Ele tinha esperado muito tempo na chuva, então também pegou um resfriado.
+"하루|에 두 번|이나 아프네=아프다:neyo." @마크|는 웃으면서=웃다:while 한숨|을 쉬었어요=쉬다:pp. | "Two ailments in one day." Mark sighed with a laugh. | "Dos males en un día", suspiró Mark entre risas. | "Dois problemas num dia só", suspirou o Mark rindo.
+p m-food
+@하나|가 죽|을 끓여서=끓이다:aseo 가져왔어요=가져오다:pp. | Hana made some rice porridge and brought it over. | Hana le preparó gachas de arroz y se las llevó. | A Hana fez mingau de arroz e levou para ele.
+"목|이 아플=아프다:fut 때|는 죽|이 최고|야=이다:cas. 천천히 먹어=먹다:cas." | "Porridge is the best when your throat hurts. Eat it slowly." | "Cuando duele la garganta, no hay nada como unas gachas. Cómetelas despacio." | "Quando a garganta dói, mingau é o melhor. Come devagar."
+따뜻한=따뜻하다:desc 죽|을 먹으니까=먹다:nikka 몸|도 마음|도 금방 나을=낫다:fut 것 같았어요=같다:pp. | Eating the warm porridge, he felt his body and heart would soon heal. | Al comer las gachas calentitas, sintió que el cuerpo y el ánimo se le curarían pronto. | Comendo o mingau quentinho, ele sentiu que o corpo e o coração logo iam sarar.
+
+@ k3-128 K3.21.1 Exercise text
+# 운동의 흔적 | Marks of Exercise | Las huellas del ejercicio | As marcas do exercício
+? What sport did Jiu start? | ¿Qué deporte empezó Jiu? | Que esporte a Jiu começou?
+- Judo | Judo | Judô
+- Tennis | Tenis | Tênis
+- Swimming | Natación | Natação
+? What did Jiu say about her bruises? | ¿Qué dijo Jiu de sus moratones? | O que a Jiu disse sobre os hematomas?
+- They show how hard she trained | Que demostraban lo mucho que entrenaba | Que mostravam o quanto ela treinava
+- They were embarrassing | Que le daban vergüenza | Que davam vergonha
+- They hurt a lot | Que le dolían mucho | Que doíam muito
+g 0 1 geodeunyo
+g 2 0 myeonseo
+g 3 1 geot-gatda
+p m-arm-flex
+@지우|는 학생 시절|부터 유도|를 배우고=배우다:go 싶었어요=싶다:pp. | Since her student days, Jiu had wanted to learn judo. | Desde que era estudiante, Jiu quería aprender judo. | Desde a época de estudante, a Jiu queria aprender judô.
+서른 살|이 돼서야=되다:aseoya 드디어 체육관|에 등록했거든요=등록하다:geodeunyo. | She only finally signed up at a gym when she turned thirty, you see. | Es que no se apuntó al gimnasio hasta los treinta. | É que ela só se matriculou na academia quando fez trinta anos.
+첫날|부터 땀|을 많이 흘려서=흘리다:aseo 옷|이 다 젖었어요=젖다:pp. | From the first day she sweated so much that her clothes were soaked. | Desde el primer día sudó tanto que se le empapó la ropa. | Já no primeiro dia ela suou tanto que a roupa ficou encharcada.
+p m-weight-lifter
+다음 날 아침|에|는 엉덩이|하고 다리 근육|이 너무 아팠어요=아프다:pp. | The next morning, her bottom and leg muscles really ached. | A la mañana siguiente le dolían muchísimo el trasero y los músculos de las piernas. | Na manhã seguinte, o bumbum e os músculos das pernas doíam muito.
+계단|을 내려갈=내려가다:fut 때|마다 "아이고" 소리|가 저절로 나왔어요=나오다:pp. | Every time she went down the stairs, she couldn't help groaning. | Cada vez que bajaba la escalera, se le escapaba un quejido. | Toda vez que ela descia a escada, saía um "ai" sozinho.
+한 달|이 지나자=지나다:as_soon_as 팔|에|는 멍|이 여러 개 생겼어요=생기다:pp. | After a month, she had several bruises on her arms. | Al cabo de un mes, tenía varios moratones en los brazos. | Depois de um mês, ela tinha vários hematomas nos braços.
+p m-emoticon-happy
+회사 동료|가 걱정하면서=걱정하다:myeonseo 물었어요=묻다:pp. "괜찮아요=괜찮다:pol? 어디|서 다쳤어요=다치다:pp?" | A colleague asked, concerned, "Are you OK? Where did you hurt yourself?" | Una compañera le preguntó preocupada: "¿Estás bien? ¿Dónde te has hecho eso?" | Uma colega perguntou preocupada: "Tudo bem? Onde você se machucou?"
+"유도|하다가=하다:daga 생겼어요=생기다:pp. 열심히 했다는=하다:quote_desc 증거|예요=이다:pol." | "I got them at judo. They're proof I've been working hard." | "Me los hice en judo. Son la prueba de que entreno a tope." | "Foi no judô. É a prova de que estou treinando firme."
+@지우|의 무릎|에|는 어릴=어리다:fut 때 생긴=생기다:descp 흉터|도 있었어요=있다:pp. | On Jiu's knee there was also a scar from when she was little. | En la rodilla de Jiu había también una cicatriz de cuando era pequeña. | No joelho da Jiu também havia uma cicatriz de quando ela era criança.
+p m-trophy
+반 년 후, @지우|는 처음|으로 대회|에 나갔어요=나가다:pp. | Half a year later, Jiu entered a competition for the first time. | Medio año después, Jiu participó por primera vez en una competición. | Meio ano depois, a Jiu participou de um campeonato pela primeira vez.
+첫 경기|에서 졌지만=지다:pjiman 상대|하고 웃으면서=웃다:while 인사했어요=인사하다:pp. | She lost her first match, but she bowed to her opponent with a smile. | Perdió el primer combate, pero saludó a su rival con una sonrisa. | Perdeu a primeira luta, mas cumprimentou a adversária sorrindo.
+"멍|도 흉터|도 다 내 노력|의 흔적|인=이다:desc 것 같아=같다:cas." | "I think the bruises and scars are all marks of my effort." | "Creo que los moratones y las cicatrices son las huellas de mi esfuerzo." | "Acho que os hematomas e as cicatrizes são todos marcas do meu esforço."
++ 지다! | to lose (a match) | verb | perder | perder
++ 보름 | fifteen days, half a month | noun | quince días, medio mes | quinze dias, meio mês
++ 표준어 | standard language | noun | lenguaje estándar | língua padrão
++ 억양 | intonation, accent | noun | entonación, acento | entonação, sotaque
++ 즉시 | immediately | noun | inmediatamente | imediatamente
++ 통역하다 | to interpret | verb | interpretar | interpretar
++ 순식간 | an instant | noun | un instante | um instante
++ 시차 | time difference, jet lag | noun | diferencia horaria, desfase horario | fuso horário, jet lag
++ 밤새 | all night | noun | toda la noche | a noite toda
++ 하루종일 | all day long | noun | todo el día | o dia inteiro
++ 밤낮 | day and night | noun | día y noche | dia e noite
++ 적응하다 | to adapt | verb | adaptarse | adaptar-se
++ 산책하다 | to take a walk | verb | dar un paseo | dar um passeio
++ 오해하다 | to misunderstand | verb | malinterpretar | entender mal
++ 서먹하다 | to be awkward, distant | adjective | estar incómodo, distante | estar distante, sem graça
++ 화나다 | to be angry | adjective | estar enojado | estar bravo, estar com raiva
++ 이제야 | only now | noun | solo ahora | só agora
++ 괜히 | for no reason, in vain | adverb | sin motivo, en vano | à toa, em vão
++ 건조기 | tumble dryer | noun | secadora | secadora
++ 다리미 | iron (for clothes) | noun | plancha (para la ropa) | ferro de passar
++ 여태 | until now, so far | noun | hasta ahora, hasta el momento | até agora, até o momento
++ 내내 | throughout | noun | a lo largo | durante todo
++ 줄곧 | all along | noun | todo el tiempo | o tempo todo
++ 담다 | to put in, to fill | verb | poner, llenar | colocar, encher
++ 유학 | studying abroad | noun | estudios en el extranjero | estudo no exterior, intercâmbio
++ 가습기 | humidifier | noun | humidificador | umidificador
++ 선풍기 | electric fan | noun | ventilador eléctrico | ventilador elétrico
++ 공기청정기 | air purifier | noun | purificador de aire | purificador de ar
++ 손해 | loss | noun | pérdida | prejuízo, perda
++ 이득 | benefit, profit | noun | beneficio, ganancia | vantagem, lucro
++ 후배 | junior (at school or work) | noun | subordinado, menor (en la escuela o el trabajo) | calouro, colega mais novo (na escola ou no trabalho)
++ 전구 | light bulb | noun | bombilla | lâmpada
++ 콘센트 | power socket | noun | toma de corriente | tomada
++ 욕조 | bathtub | noun | bañera | banheira
++ 하수구 | drain | noun | desagüe | ralo
++ 변기 | toilet bowl | noun | taza del inodoro | vaso sanitário
++ 새다 | to leak | verb | gotear | vazar
++ 양보하다 | to give way, concede | verb | ceder, conceder | ceder, conceder
++ 이삿짐 | belongings for moving | noun | pertenencias para mudarse | coisas para a mudança
++ 현관 | entrance, front door | noun | entrada, puerta principal | entrada, porta da frente
++ 창고 | storeroom, warehouse | noun | trastero, almacén | depósito, almoxarifado
++ 옥상 | rooftop | noun | azotea | terraço
++ 고추 | chili pepper | noun | ají, chile | pimenta
++ 인테리어 | interior design | noun | diseño de interiores | design de interiores, decoração
++ 손목 | wrist | noun | muñeca | pulso
++ 위로하다 | to comfort | verb | consolar | consolar
++ 위로 | comfort | noun | consuelo | conforto, consolo
++ 은혜 | kindness, favour | noun | bondad, favor | gentileza, favor
++ 팔꿈치 | elbow | noun | codo | cotovelo
++ 턱 | chin, jaw | noun | barbilla, mandíbula | queixo, mandíbula
++ 이마 | forehead | noun | frente | testa
++ 목구멍 | throat | noun | garganta | garganta
++ 땀 | sweat | noun | sudor | suor
++ 엉덩이 | bottom, buttocks | noun | trasero, nalgas | bumbum, nádegas
++ 멍 | bruise | noun | moretón | hematoma, roxo
++ 흉터 | scar | noun | cicatriz | cicatriz
++ 이렇다 | to be like this | adjective | ser así | ser assim
++ 졸다 | to doze off | verb | dar cabezadas | cochilar
++ 감기다 | to close (eyes) | verb | cerrarse (los ojos) | fechar (os olhos)
++ 잘못하다 | to do wrong | verb | hacer algo mal | fazer algo errado
++ 답 | answer, reply | noun | respuesta | resposta
++ 풀리다 | to be resolved, cleared up | verb | resolverse, aclararse | se resolver
++ 니트 | knitted jumper | noun | jersey de punto | suéter de tricô
++ 작아지다 | to shrink | verb | encogerse | encolher
++ 자국 | mark, stain | noun | marca | marca
++ 집안일 | housework | noun | tareas de casa | serviço de casa
++ 녹초 | exhausted (worn out) | noun | molido, agotado | exausto
++ 마디 | word (a single word) | noun | palabra | palavra
++ 독일 | Germany | noun | Alemania | Alemanha
++ 집중하다 | to concentrate | verb | concentrarse | se concentrar
++ 물려주다 | to hand down, to pass on | verb | dejar en herencia, pasar | passar adiante
++ 갈다 | to change, to replace | verb | cambiar | trocar
++ 윗집 | the flat upstairs | noun | el piso de arriba | o apartamento de cima
++ 뚫다 | to unblock, to bore through | verb | desatascar | desentupir
++ 텃밭 | vegetable patch | noun | huerto | horta
++ 잡초 | weeds | noun | malas hierbas | mato
++ 상추 | lettuce | noun | lechuga | alface
++ 리모델링하다 | to renovate | verb | reformar | reformar
++ 액자 | picture frame | noun | cuadro, marco | quadro
++ 접질리다 | to sprain | verb | torcerse | torcer
++ 달려오다 | to come running | verb | venir corriendo | vir correndo
++ 살펴보다 | to examine | verb | examinar | examinar
++ 붕대 | bandage | noun | venda | atadura
++ 감다 | to wind, to wrap | verb | enrollar, vendar | enrolar, enfaixar
++ 따끔따끔 | stinging | adverb | con escozor | ardendo
++ 유도 | judo | noun | judo | judô
++ 체육관 | gym | noun | gimnasio | academia
++ 흘리다 | to shed (sweat, tears) | verb | derramar (sudor) | derramar (suor)
++ 증거 | proof, evidence | noun | prueba | prova
++ 상대 | opponent | noun | rival | adversário
++ 흔적 | trace, mark | noun | huella | marca, rastro

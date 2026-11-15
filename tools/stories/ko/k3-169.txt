@@ -1,0 +1,338 @@
+@ k3-169 K3.0.1 Residents text
+# 옥상 정원 | The Rooftop Garden | El jardín de la azotea | O jardim do terraço
+? Why was the elderly man against the garden? | ¿Por qué se oponía el señor mayor al jardín? | Por que o senhor era contra o jardim?
+- He thought it was a waste of money | Le parecía un gasto inútil | Ele achava desperdício de dinheiro
+- He hated flowers | Odiaba las flores | Ele odiava flores
+- He was moving away | Se iba a mudar | Ele ia se mudar
+? What did Minho suggest adding to the plan? | ¿Qué propuso Minho añadir al plan? | O que o Minho sugeriu incluir no plano?
+- Fixing the lift | Arreglar el ascensor | Consertar o elevador
+- A playground | Un parque infantil | Um parquinho
+- A car park | Un aparcamiento | Um estacionamento
+g 0 2 aya
+g 2 2 lkkayo
+g 3 1 geodeunyo
+p m-home-city
+@민호|의 아파트|에서 주민 회의|가 열렸어요=열리다:pp. | There was a residents' meeting at Minho's apartment block. | En el edificio de Minho hubo una reunión de vecinos. | Teve uma reunião de moradores no prédio do Minho.
+주제|는 옥상|에 정원|을 만드는=만들다:desc 것|이었어요=이다:pp. | The topic was making a garden on the roof. | El tema era hacer un jardín en la azotea. | O tema era fazer um jardim no terraço.
+정원|을 만들려면=만들다:ryeomyeon 관리비|를 조금 높여야=높이다:must 했어요=하다:pp. | To build it, they would have to raise the maintenance fee a little. | Para hacerlo, había que subir un poco la cuota de la comunidad. | Para isso, era preciso aumentar um pouco a taxa de condomínio.
+p m-account-group
+젊은=젊다:desc 주민|들|은 대부분 찬성|했어요=하다:pp. | Most of the younger residents were in favour. | La mayoría de los vecinos jóvenes estaban a favor. | A maioria dos moradores jovens era a favor.
+하지만 할아버지 한 분|이 반대|하셨어요=하다:honp. | But one elderly man was against it. | Pero un señor mayor estaba en contra. | Mas um senhor de idade era contra.
+"솔직히 돈|이 아까워요=아깝다:pol. 나|는 옥상|에 안 올라가요=올라가다:pol." | "Honestly, it's a waste of money. I never go up to the roof." | "Sinceramente, es tirar el dinero. Yo nunca subo a la azotea." | "Sinceramente, é dinheiro jogado fora. Eu nunca subo no terraço."
+p m-head-question
+@민호|가 손|을 들고=들다:go 말했어요=말하다:pp. | Minho raised his hand and spoke. | Minho levantó la mano y habló. | O Minho levantou a mão e falou.
+"개인적으로|는 할아버지 말씀|도 이해해요=이해하다:pol." | "Personally, I understand what you're saying too." | "Personalmente, entiendo lo que dice usted." | "Pessoalmente, eu entendo o que o senhor diz."
+"그럼 엘리베이터|를 고치는=고치다:desc 부분|도 계획|에 넣으면=넣다:if 어떨까요=어떻다:lkka?" | "So how about adding fixing the lift to the plan as well?" | "¿Y si añadimos al plan arreglar el ascensor?" | "Que tal a gente incluir no plano o conserto do elevador?"
+p flower
+할아버지|는 그 부분|이 마음|에 드셨어요=들다:honp. | The elderly man liked that part. | Esa parte le gustó al señor. | O senhor gostou dessa parte.
+"엘리베이터|가 늘 고장 나서=나다:aseo 힘들었거든=힘들다:geodeun." | "The lift's always breaking down, and it's been hard for me." | "Es que el ascensor siempre se estropea y lo paso mal." | "É que o elevador vive quebrando, e tem sido difícil."
+결국 모든 주민|이 찬성|했고=하다:pastgo 다음 봄|에 정원|이 생겼어요=생기다:pp. | In the end, everyone agreed, and the next spring the garden was there. | Al final todos estuvieron de acuerdo, y la primavera siguiente ya había jardín. | No fim, todos concordaram, e na primavera seguinte o jardim estava pronto.
+
+@ k3-170 K3.0.2 Holiday plan text
+# 여행지 결정 | Choosing Where to Go | Elegir destino | Escolhendo o destino
+? Where did Suah want to go at first? | ¿Adónde quería ir Suah al principio? | Para onde a Suah queria ir no começo?
+- To the seaside | A la playa | Para a praia
+- To the mountains | A la montaña | Para a montanha
+- Abroad | Al extranjero | Para o exterior
+? What did they decide in the end? | ¿Qué decidieron al final? | O que elas decidiram no fim?
+- A place with both sea and mountains | Un sitio con mar y montaña | Um lugar com mar e montanha
+- Only the mountains | Solo la montaña | Só a montanha
+- To stay at home | Quedarse en casa | Ficar em casa
+g 0 0 giro
+g 1 0 janayo
+g 3 1 go
+p m-map
+@수아|하고 @지우|는 여름 휴가|를 같이 가기로=가다:giro 했어요=하다:pp. | Suah and Jiu decided to go on their summer holiday together. | Suah y Jiu decidieron irse juntas de vacaciones en verano. | A Suah e a Jiu decidiram viajar juntas nas férias de verão.
+@수아|는 바다|가 최고|라고=이다:quote 생각했어요=생각하다:pp. | Suah thought the seaside was the best. | Suah pensaba que la playa era lo mejor. | A Suah achava que a praia era o melhor.
+@지우|는 산|에 가고=가다:go 싶어=싶다:aux 했어요=하다:pp. | Jiu wanted to go to the mountains. | Jiu quería ir a la montaña. | A Jiu queria ir para a montanha.
+p m-forum
+"바다|는 사람|이 너무 많잖아=많다:janayo." @지우|가 말했어요=말하다:pp. | "The beach is always so crowded, though," Jiu said. | "Es que en la playa hay muchísima gente", dijo Jiu. | "Mas a praia vive lotada", disse a Jiu.
+@수아|는 잠깐 생각했어요=생각하다:pp. "응, 그 말|도 일리|가 있어=있다:cas." | Suah thought for a moment. "Yeah, you've got a point." | Suah lo pensó un momento: "Sí, tienes razón." | A Suah pensou um pouco: "É, faz sentido."
+"그런데 산|은 너무 더워=덥다:cas. 그건=그것 동의하기=동의하다:noun 어려워=어렵다:cas." | "But the mountains are too hot. I can't really agree with that." | "Pero en la montaña hace demasiado calor. En eso no estoy de acuerdo." | "Mas a montanha é quente demais. Nisso eu não concordo."
+p m-island
+그때 @지우|가 좋은=좋다:desc 생각|을 했어요=하다:pp. | Then Jiu had a good idea. | Entonces a Jiu se le ocurrió una buena idea. | Aí a Jiu teve uma boa ideia.
+"바다|하고 산|이 둘 다 있는=있다:desc 곳|은 어때=어떻다:cas?" | "How about somewhere with both the sea and mountains?" | "¿Y un sitio que tenga mar y montaña?" | "Que tal um lugar com mar e montanha?"
+"좋아=좋다:cas! 동의해=동의하다:cas!" 두 사람|은 곧바로 기차표|를 샀어요=사다:pp. | "Great! I agree!" The two of them bought train tickets straight away. | "¡Genial! ¡De acuerdo!" Las dos compraron los billetes de tren enseguida. | "Ótimo! Concordo!" As duas compraram as passagens de trem na hora.
+p m-palm-tree
+두 사람|은 강원도|로 여행|을 갔어요=가다:pp. | They went on a trip to Gangwon Province. | Se fueron de viaje a la provincia de Gangwon. | Elas viajaram para a província de Gangwon.
+아침|에|는 산|을 걷고=걷다:go 오후|에|는 바다|에서 수영했어요=수영하다:pp. | In the mornings they hiked, and in the afternoons they swam in the sea. | Por las mañanas caminaban por la montaña y por las tardes se bañaban en el mar. | De manhã faziam trilha, e à tarde nadavam no mar.
+"이번 결정|이 최고|였어=이다:casp." | "That was the best decision ever." | "Fue la mejor decisión." | "Essa foi a melhor decisão."
+
+@ k3-171 K3.0.3 Festival text
+# 축제 공연 | The Festival Gig | El concierto del festival | O show do festival
+? Why was the festival postponed? | ¿Por qué se aplazó el festival? | Por que o festival foi adiado?
+- It clashed with exam period | Coincidía con los exámenes | Coincidia com a época de provas
+- The band was ill | El grupo estaba enfermo | A banda estava doente
+- The stage broke | Se rompió el escenario | O palco quebrou
+? Where did the band play in the end? | ¿Dónde tocó el grupo al final? | Onde a banda tocou no fim?
+- In the gym | En el gimnasio | No ginásio
+- Outside in the rain | Fuera, bajo la lluvia | Lá fora, na chuva
+- At a café | En una cafetería | Num café
+g 0 1 ahseo
+g 1 0 neunde
+g 3 2 ahseo
+p m-music
+@준이|의 밴드|는 학교 축제|에서 공연|을 하기로=하다:giro 했어요=하다:pp. | Juni's band was going to play at the school festival. | El grupo de Juni iba a tocar en el festival del colegio. | A banda do Juni ia tocar no festival da escola.
+그런데 축제|가 시험 기간|하고 겹쳐서=겹치다:aseo 연기됐어요=연기되다:pp. | But the festival clashed with exam period, so it was postponed. | Pero el festival coincidía con los exámenes, así que lo aplazaron. | Mas o festival coincidia com a época de provas, então foi adiado.
+게다가 예산|이 부족해서=부족하다:aseo 무대|도 작아졌어요=작아지다:pp. | On top of that, the budget was tight, so the stage got smaller too. | Además, faltaba presupuesto y el escenario se hizo más pequeño. | Além disso, o orçamento era curto, e o palco ficou menor.
+p cloud-rain
+시험|이 끝나고=끝나다:go 축제 날|이 왔는데=오다:pneunde 비|가 엄청 왔어요=오다:pp. | Exams ended and festival day came, but it poured with rain. | Acabaron los exámenes y llegó el día del festival, pero llovió a cántaros. | As provas acabaram e chegou o dia do festival, mas choveu muito.
+"야외 공연|은 모두 취소됐습니다=취소되다:formalp." 방송|이 나왔어요=나오다:pp. | An announcement came on: "All outdoor performances have been cancelled." | Se oyó un aviso: "Se cancelan todas las actuaciones al aire libre." | Saiu um aviso: "Todas as apresentações ao ar livre foram canceladas."
+@준이|하고 친구|들|은 너무 실망했어요=실망하다:pp. | Juni and his friends were really disappointed. | Juni y sus amigos se llevaron una gran decepción. | O Juni e os amigos ficaram muito decepcionados.
+p lightbulb
+그때 기타|를 치는=치다:desc @민수|가 말했어요=말하다:pp. | Then Minsu, the guitarist, spoke up. | Entonces habló Minsu, el guitarrista. | Aí o Minsu, que toca guitarra, falou.
+"다른=다르다:desc 방법|이 있어=있다:cas. 체육관|에서 하자=하다:lets!" | "There's another way. Let's do it in the gym!" | "Hay otra forma. ¡Toquemos en el gimnasio!" | "Tem outro jeito. Vamos tocar no ginásio!"
+선생님|들|도 허락해=허락하다:aux 주셔서=주다:honaseo 밴드|는 체육관|으로 장비|를 옮겼어요=옮기다:pp. | The teachers said yes, so the band moved their gear into the gym. | Los profesores dieron permiso, así que el grupo llevó el equipo al gimnasio. | Os professores deixaram, então a banda levou o equipamento para o ginásio.
+p m-party-popper
+비 때문|에 많은=많다:desc 학생|들|이 체육관|으로 모였어요=모이다:pp. | Because of the rain, loads of students crowded into the gym. | Por la lluvia, muchísimos alumnos se juntaron en el gimnasio. | Por causa da chuva, muitos alunos se reuniram no ginásio.
+결과|는 대성공|이었어요=이다:pp. | The result was a huge success. | El resultado fue un éxito total. | O resultado foi um sucesso total.
+"비|가 와서=오다:aseo 오히려 잘됐어=잘되다:casp!" @준이|가 웃었어요=웃다:pp. | "The rain actually made it better!" Juni laughed. | "¡La lluvia hasta nos vino bien!", se rio Juni. | "A chuva até ajudou!", riu o Juni.
+
+@ k3-172 K3.0.4 Return text
+# 찌그러진 주전자 | The Dented Kettle | La tetera abollada | A chaleira amassada
+? What was wrong with the kettle? | ¿Qué le pasaba a la tetera? | Qual era o problema da chaleira?
+- It was dented | Estaba abollada | Estava amassada
+- It was the wrong colour | Era de otro color | Era da cor errada
+- It never came | No llegó nunca | Nunca chegou
+? What was the staff member doing? | ¿Qué estaba haciendo el empleado? | O que o funcionário estava fazendo?
+- Smoking in a no-smoking area | Fumar en una zona de no fumadores | Fumando numa área proibida
+- Sleeping | Dormir | Dormindo
+- Eating lunch | Comer | Almoçando
+g 0 2 giro
+g 1 0 aya
+g 3 1 lgeyo
+p package
+@하나|는 온라인|으로 주전자|를 주문했어요=주문하다:pp. | Hana ordered a kettle online. | Hana pidió una tetera por internet. | A Hana pediu uma chaleira pela internet.
+그런데 상자|를 열어=열다:aux 보니=보다:nikka 주전자|가 찌그러져=찌그러지다:aux 있었어요=있다:pp. | But when she opened the box, the kettle was dented. | Pero al abrir la caja, la tetera estaba abollada. | Mas quando abriu a caixa, a chaleira estava amassada.
+@하나|는 반품|을 신청하기로=신청하다:giro 했어요=하다:pp. | Hana decided to ask for a return. | Hana decidió pedir la devolución. | A Hana decidiu pedir a devolução.
+p laptop
+반품 신청서|에|는 이유|를 써야=쓰다:must 했어요=하다:pp. | On the return form, she had to write the reason. | En el formulario de devolución tenía que escribir el motivo. | No formulário de devolução, ela tinha que escrever o motivo.
+"예|를 들면=들다:if 어디|가 어떻게 망가졌는지=망가지다:pnji 자세히 써=쓰다:aux 주세요=주다:req." | "Please describe in detail, for example, where and how it was damaged." | "Describa con detalle, por ejemplo, dónde y cómo se ha dañado." | "Descreva em detalhes, por exemplo, onde e como foi danificado."
+@하나|는 사진|도 세 장 찍어서=찍다:aseo 올렸어요=올리다:pp. | Hana took three photos too and uploaded them. | Hana también hizo tres fotos y las subió. | A Hana também tirou três fotos e enviou.
+p m-store
+며칠 후 @하나|는 주전자|를 들고=들다:go 가게|에 직접 갔어요=가다:pp. | A few days later, Hana took the kettle to the shop herself. | Unos días después, Hana llevó la tetera a la tienda en persona. | Alguns dias depois, a Hana levou a chaleira à loja pessoalmente.
+가게 뒷문|에|는 출입 금지 표지판|이 붙어=붙다:aux 있었어요=있다:pp. | There was a no-entry sign on the shop's back door. | En la puerta trasera de la tienda había un cartel de prohibido el paso. | Na porta dos fundos da loja tinha uma placa de entrada proibida.
+그런데 직원 한 명|이 금연 구역|에서 담배|를 피우고=피우다:go 있었어요=있다:pp. | But a member of staff was smoking in the no-smoking area. | Pero un empleado estaba fumando en la zona de no fumadores. | Mas um funcionário estava fumando na área de não fumantes.
+p m-cash-refund
+직원|은 @하나|를 보고=보다:go 깜짝 놀라서=놀라다:aseo 담배|를 껐어요=끄다:pp. | The staff member saw Hana, jumped, and put out his cigarette. | El empleado vio a Hana, se sobresaltó y apagó el cigarrillo. | O funcionário viu a Hana, levou um susto e apagou o cigarro.
+"죄송합니다=죄송하다:formal. 반품|은 바로 해=하다:aux 드릴게요=드리다:lgeyo." | "I'm so sorry. I'll do your return straight away." | "Disculpe. Le hago la devolución ahora mismo." | "Desculpe. Faço a devolução agora mesmo."
+@하나|는 돈|을 돌려받고=돌려받다:go 새 주전자|를 샀어요=사다:pp. | Hana got her money back and bought a new kettle. | Hana recuperó su dinero y se compró otra tetera. | A Hana recebeu o dinheiro de volta e comprou uma chaleira nova.
+
+@ k3-173 K3.0.5 Copycat text
+# 따라쟁이 | The Copycat | El copión | O imitador
+? What was the downside of the second phone? | ¿Qué inconveniente tenía el segundo móvil? | Qual era a desvantagem do segundo celular?
+- It was heavy | Pesaba mucho | Era pesado
+- The camera was bad | La cámara era mala | A câmera era ruim
+- It was expensive | Era caro | Era caro
+? What did Minsu tell Minho? | ¿Qué le dijo Minsu a Minho? | O que o Minsu disse para o Minho?
+- Ask why before copying someone | Que preguntara el porqué antes de copiar | Para perguntar o motivo antes de copiar
+- Buy a new phone | Que se comprara otro móvil | Para comprar outro celular
+- Never copy anyone | Que no copiara nunca a nadie | Para nunca copiar ninguém
+g 0 0 ryeogo
+g 0 1 jiman
+g 3 0 aya
+p device-mobile
+@민수|는 새 휴대폰|을 사려고=사다:ryeogo 두 모델|의 장단점|을 비교했어요=비교하다:pp. | To choose a new phone, Minsu compared the pros and cons of two models. | Para comprarse un móvil, Minsu comparó las ventajas e inconvenientes de dos modelos. | Para comprar um celular novo, o Minsu comparou os prós e contras de dois modelos.
+첫 번째 모델|은 카메라|가 좋지만=좋다:jiman 배터리|가 빨리 닳아요=닳다:pol. | The first model has a good camera, but the battery runs down fast. | El primero tiene buena cámara, pero la batería se gasta rápido. | O primeiro tem uma câmera boa, mas a bateria acaba rápido.
+한편 두 번째 모델|은 배터리|는 오래가지만=오래가다:jiman 무거워요=무겁다:pol. | The second, on the other hand, has a long-lasting battery but is heavy. | El segundo, en cambio, tiene una batería que dura mucho, pero pesa. | Já o segundo tem uma bateria que dura muito, mas é pesado.
+p m-head-question
+@민수|는 결국 두 번째 모델|을 샀어요=사다:pp. | In the end, Minsu bought the second model. | Al final, Minsu se compró el segundo. | No fim, o Minsu comprou o segundo modelo.
+다음 날 친구 @민호|도 똑같은=똑같다:desc 휴대폰|을 샀어요=사다:pp. | The next day, his friend Minho bought exactly the same phone. | Al día siguiente, su amigo Minho se compró exactamente el mismo. | No dia seguinte, o amigo Minho comprou exatamente o mesmo celular.
+@민호|는 @민수|가 하는=하다:desc 것|은 뭐|든지 따라해요=따라하다:pol. | Minho copies everything Minsu does. | Minho copia todo lo que hace Minsu. | O Minho copia tudo o que o Minsu faz.
+p smiley-meh
+그런데 일주일 후 @민호|가 불만|을 말했어요=말하다:pp. | But a week later, Minho started complaining. | Pero una semana después, Minho se quejó. | Mas uma semana depois, o Minho reclamou.
+"이 휴대폰|은 너무 무거워=무겁다:cas. 이런 단점|이 있는=있다:desc 줄 몰랐어=모르다:casp." | "This phone is way too heavy. I didn't know it had this downside." | "Este móvil pesa muchísimo. No sabía que tenía este inconveniente." | "Esse celular é pesado demais. Eu não sabia que tinha essa desvantagem."
+@민수|가 웃었어요=웃다:pp. "나|는 그 단점|을 알고=알다:go 샀어=사다:casp." | Minsu laughed. "I knew about that when I bought it." | Minsu se rio: "Yo ya lo sabía cuando lo compré." | O Minsu riu: "Eu sabia disso quando comprei."
+p m-hand-okay
+"남|을 따라하는=따라하다:desc 경우|에|는 그 이유|도 물어봐야=물어보다:must 해=하다:cas." | "If you're going to copy someone, you should ask them why, too." | "Cuando copies a alguien, pregúntale también el porqué." | "Quando for copiar alguém, pergunta o motivo também."
+@민호|는 머리|를 긁으면서=긁다:myeonseo 웃었어요=웃다:pp. | Minho laughed, scratching his head. | Minho se rio rascándose la cabeza. | O Minho riu, coçando a cabeça.
+그날|부터 @민호|는 뭐|든지 먼저 물어봐요=물어보다:pol. | Since that day, Minho always asks first. | Desde ese día, Minho siempre pregunta antes. | Desde aquele dia, o Minho sempre pergunta antes.
+
+@ k3-174 K3.1.0 Bad morning text
+# 최악의 아침 | The Worst Morning | La peor mañana | A pior manhã
+? What happened to Jiu's phone? | ¿Qué le pasó al móvil de Jiu? | O que aconteceu com o celular da Jiu?
+- The screen cracked | Se le rompió la pantalla | A tela rachou
+- It got wet | Se mojó | Molhou
+- It was stolen | Se lo robaron | Foi roubado
+? Who helped Jiu in the end? | ¿Quién ayudó a Jiu al final? | Quem ajudou a Jiu no fim?
+- Her landlord | Su casero | O dono do apartamento
+- Her mum | Su madre | A mãe
+- A police officer | Un policía | Um policial
+g 1 1 jiman
+g 3 1 ahseo
+g 3 2 neyo
+p m-pipe-leak
+월요일 아침, @지우|는 부엌|에서 물 소리|를 들었어요=듣다:pp. | On Monday morning, Jiu heard running water in the kitchen. | El lunes por la mañana, Jiu oyó agua en la cocina. | Na segunda de manhã, a Jiu ouviu barulho de água na cozinha.
+싱크대 밑|에서 물|이 새고=새다:go 있었어요=있다:pp! | Water was leaking from under the sink! | ¡Salía agua de debajo del fregadero! | Estava vazando água embaixo da pia!
+@지우|는 급하게=급하다:ge 수건|으로 물|을 닦았어요=닦다:pp. | Jiu quickly mopped it up with a towel. | Jiu secó el agua a toda prisa con una toalla. | A Jiu secou a água correndo com uma toalha.
+p lightbulb
+그때 갑자기 불|이 꺼졌어요=꺼지다:pp. | Then suddenly the lights went out. | Entonces, de repente, se fue la luz. | Aí, de repente, a luz apagou.
+몇 분 후|에 다시 켜졌지만=켜지다:pjiman 이번|에|는 휴대폰|을 떨어뜨렸어요=떨어뜨리다:pp. | A few minutes later they came back on, but this time she dropped her phone. | Volvió a los pocos minutos, pero esta vez se le cayó el móvil. | A luz voltou alguns minutos depois, mas dessa vez ela deixou o celular cair.
+휴대폰 화면|이 깨졌어요=깨지다:pp. | The phone screen cracked. | Se le rompió la pantalla. | A tela do celular rachou.
+p door
+@지우|는 서둘러서=서두르다:aseo 집|을 나왔어요=나오다:pp. | Jiu rushed out of the house. | Jiu salió de casa a toda prisa. | A Jiu saiu de casa correndo.
+그런데 문|이 잠긴=잠기다:descp 다음|에 열쇠|를 안|에 두고=두다:go 나온=나오다:descp 것|을 알았어요=알다:pp. | But once the door had locked behind her, she realised she'd left her keys inside. | Pero cuando la puerta ya se había cerrado, se dio cuenta de que se había dejado las llaves dentro. | Mas depois que a porta trancou, ela percebeu que tinha deixado as chaves lá dentro.
+"오늘|은 정말 최악|이야=이다:cas!" | "Today is the absolute worst!" | "¡Hoy es el peor día de mi vida!" | "Hoje é o pior dia!"
+p m-wrench
+@지우|는 집주인|에게 전화했어요=전화하다:pp. | Jiu phoned her landlord. | Jiu llamó a su casero. | A Jiu ligou para o dono do apartamento.
+집주인|이 와서=오다:aseo 문|을 열어=열다:aux 주고=주다:go 수도관|도 고쳐=고치다:aux 줬어요=주다:pp. | The landlord came, opened the door and fixed the pipe too. | El casero vino, le abrió la puerta y además arregló la tubería. | O dono veio, abriu a porta e ainda consertou o cano.
+"나쁜=나쁘다:desc 일|은 한꺼번에 오네요=오다:neyo." @지우|가 웃었어요=웃다:pp. | "Bad things really do come all at once," Jiu laughed. | "Las desgracias nunca vienen solas", se rio Jiu. | "Desgraça pouca é bobagem", riu a Jiu.
+
+@ k3-175 K3.1.1 Stomach text
+# 쓰린 속 | An Upset Stomach | Ardor de estómago | Queimação no estômago
+? What had happened to Mark's insurance? | ¿Qué le había pasado al seguro de Mark? | O que tinha acontecido com o seguro do Mark?
+- It had expired | Había caducado | Tinha vencido
+- He had lost the card | Había perdido la tarjeta | Ele tinha perdido o cartão
+- It was too expensive | Era demasiado caro | Era caro demais
+? What did Hana bring Mark? | ¿Qué le llevó Hana a Mark? | O que a Hana levou para o Mark?
+- Rice porridge | Gachas de arroz | Mingau de arroz
+- Spicy tteokbokki | Tteokbokki picante | Tteokbokki apimentado
+- Flowers | Flores | Flores
+g 0 2 jiman
+g 1 0 neunde
+g 3 1 aya
+p bowl-steam
+@마크|는 친구|들|하고 매운=맵다:desc 떡볶이|를 많이 먹었어요=먹다:pp. | Mark ate loads of spicy tteokbokki with his friends. | Mark comió muchísimo tteokbokki picante con sus amigos. | O Mark comeu muito tteokbokki apimentado com os amigos.
+그날 밤|부터 속|이 쓰리기=쓰리다:noun 시작했어요=시작하다:pp. | That night, his stomach started to burn. | Esa noche empezó a arderle el estómago. | Naquela noite, o estômago começou a queimar.
+@마크|는 아침|까지 참았지만=참다:pjiman 너무 아팠어요=아프다:pp. | Mark put up with it until morning, but it hurt too much. | Mark aguantó hasta la mañana, pero le dolía demasiado. | O Mark aguentou até de manhã, mas doía demais.
+p m-hospital
+병원|에 갔는데=가다:pneunde 문제|가 하나 더 있었어요=있다:pp. | He went to the hospital, but there was another problem. | Fue al hospital, pero había otro problema. | Ele foi ao hospital, mas tinha mais um problema.
+@마크|의 여행자 보험|이 지난주|에 만료됐어요=만료되다:pp. | Mark's travel insurance had expired the week before. | El seguro de viaje de Mark había caducado la semana anterior. | O seguro de viagem do Mark tinha vencido na semana anterior.
+"보험|이 없으면=없다:if 좀 비쌀=비싸다:fut 거|예요=이다:pol." 간호사|가 말했어요=말하다:pp. | "Without insurance, it'll be a bit expensive," the nurse said. | "Sin seguro le saldrá un poco caro", dijo la enfermera. | "Sem seguro vai ficar meio caro", disse a enfermeira.
+p pill
+의사|는 위염|이라고=이다:quote 했어요=하다:pp. | The doctor said it was gastritis. | El médico dijo que era gastritis. | O médico disse que era gastrite.
+"며칠 동안 매운=맵다:desc 음식|은 참으세요=참다:req." | "Stay away from spicy food for a few days." | "Aguante unos días sin comida picante." | "Evite comida apimentada por alguns dias."
+@마크|는 약|을 받고=받다:go 집|에 와서=오다:aseo 지쳐서=지치다:aseo 바로 잠들었어요=잠들다:pp. | Mark picked up his medicine, came home, and was so worn out he fell asleep straight away. | Mark recogió las medicinas, volvió a casa y, agotado, se durmió enseguida. | O Mark pegou o remédio, voltou para casa e, exausto, dormiu na hora.
+p m-rice
+@하나|가 죽|을 만들어서=만들다:aseo 가져왔어요=가져오다:pp. | Hana made some rice porridge and brought it round. | Hana preparó gachas de arroz y se las llevó. | A Hana fez mingau de arroz e levou para ele.
+"빨리 회복|하려면=하다:ryeomyeon 잘 먹고=먹다:go 잘 자야=자다:must 해=하다:cas." | "If you want to get better quickly, you need to eat and sleep well." | "Si quieres recuperarte rápido, tienes que comer y dormir bien." | "Para se recuperar rápido, tem que comer e dormir bem."
+삼 일 후 @마크|는 완전히 회복|했고=하다:pastgo 보험|도 다시 들었어요=들다:pp. | Three days later, Mark had fully recovered, and he took out insurance again. | Tres días después, Mark estaba recuperado del todo y volvió a contratar el seguro. | Três dias depois, o Mark estava totalmente recuperado e fez o seguro de novo.
+
+@ k3-176 K3.1.2 Airport text
+# 결항 | The Cancelled Flight | El vuelo cancelado | O voo cancelado
+? Why was the flight cancelled? | ¿Por qué se canceló el vuelo? | Por que o voo foi cancelado?
+- Because of a typhoon | Por un tifón | Por causa de um tufão
+- The pilot was ill | El piloto estaba enfermo | O piloto estava doente
+- The plane broke down | El avión se averió | O avião quebrou
+? What did the chubby man say to the staff? | ¿Qué le dijo el señor regordete a la empleada? | O que o senhor gordinho disse para a funcionária?
+- Take your time | Que se tomara su tiempo | Para ir com calma
+- Hurry up | Que se diera prisa | Para se apressar
+- I want my money back | Que quería que le devolvieran el dinero | Que queria o dinheiro de volta
+g 0 0 ryeogo
+g 1 2 ahseo
+g 3 2 neyo
+p m-airport
+@수진|은 제주도|에 가려고=가다:ryeogo 공항|에 왔어요=오다:pp. | Sujin came to the airport to fly to Jeju. | Sujin fue al aeropuerto para volar a Jeju. | A Sujin foi ao aeroporto para ir a Jeju.
+그런데 태풍 때문|에 비행기|가 계속 지연됐어요=지연되다:pp. | But because of a typhoon, the flight kept getting delayed. | Pero, por un tifón, el vuelo se retrasaba una y otra vez. | Mas por causa de um tufão, o voo atrasava cada vez mais.
+결국 오후|에 비행기|가 결항됐어요=결항되다:pp. | In the end, the flight was cancelled in the afternoon. | Al final, por la tarde, cancelaron el vuelo. | No fim, à tarde, o voo foi cancelado.
+p m-human-queue
+카운터 앞|에|는 승객|들|이 길게 줄|을 섰어요=서다:pp. | A long queue of passengers formed in front of the counter. | Delante del mostrador se formó una larga cola de pasajeros. | Na frente do balcão, os passageiros fizeram uma fila enorme.
+마른=마르다:descp 남자 한 명|이 직원|에게 소리|를 질렀어요=지르다:pp. | A thin man was shouting at the staff. | Un hombre delgado le gritaba a la empleada. | Um homem magro gritava com a funcionária.
+그 남자|는 아주 까다로워서=까다롭다:aseo 모든 것|에 불만|이 많았어요=많다:pp. | He was very fussy and complained about everything. | Era muy quisquilloso y se quejaba de todo. | Ele era muito exigente e reclamava de tudo.
+p m-human-male
+@수진|의 뒤|에|는 통통한=통통하다:desc 아저씨|가 있었어요=있다:pp. | Behind Sujin was a chubby middle-aged man. | Detrás de Sujin había un señor regordete. | Atrás da Sujin tinha um senhor gordinho.
+아저씨|는 너그럽게=너그럽다:ge 웃으면서=웃다:myeonseo 직원|에게 말했어요=말하다:pp. | The man smiled kindly and said to the staff member, | El señor sonrió con amabilidad y le dijo a la empleada: | O senhor sorriu com gentileza e disse para a funcionária:
+"날씨 때문|인데=이다:neunde 어쩔=어쩌다:fut 수 없죠=없다:jyo. 천천히 하세요=하다:req." | "It's the weather, it can't be helped. Take your time." | "Es por el tiempo, no se puede hacer nada. Tranquila." | "É o tempo, não tem o que fazer. Com calma."
+p m-hand-heart
+직원|은 고마워서=고맙다:aseo 아저씨|하고 @수진|에게 호텔|을 먼저 찾아=찾다:aux 줬어요=주다:pp. | The staff member was so grateful that she found a hotel for the man and Sujin first. | La empleada, agradecida, les buscó hotel primero al señor y a Sujin. | A funcionária, agradecida, arrumou hotel primeiro para o senhor e para a Sujin.
+다음 날 아침, 두 사람|은 같은=같다:desc 비행기|를 탔어요=타다:pp. | The next morning, the two of them got on the same plane. | A la mañana siguiente, los dos subieron al mismo avión. | Na manhã seguinte, os dois pegaram o mesmo avião.
+"너그러운=너그럽다:desc 마음|이 제일 중요하네요=중요하다:neyo." @수진|이 생각했어요=생각하다:pp. | "A generous heart really is what matters most," Sujin thought. | "Lo más importante es ser generoso", pensó Sujin. | "Ter um coração generoso é o mais importante", pensou a Sujin.
+
+@ k3-177 K3.1.3 Rice farm text
+# 할아버지의 쌀 | Grandpa's Rice | El arroz del abuelo | O arroz do vovô
+? Why doesn't Grandpa use machines? | ¿Por qué el abuelo no usa máquinas? | Por que o vovô não usa máquinas?
+- He's stubborn and thinks hand-grown rice is best | Es testarudo y cree que el arroz cultivado a mano es el mejor | Ele é teimoso e acha que arroz plantado à mão é o melhor
+- Machines are too expensive | Las máquinas son muy caras | Máquinas são caras demais
+- He can't drive | No sabe conducir | Ele não sabe dirigir
+? What happened that summer night? | ¿Qué pasó aquella noche de verano? | O que aconteceu naquela noite de verão?
+- Heavy rain and a power cut | Llovió mucho y se fue la luz | Choveu muito e faltou luz
+- A fire | Un incendio | Um incêndio
+- A snowstorm | Una tormenta de nieve | Uma nevasca
+g 0 1 ahseo
+g 1 1 ahseo
+g 3 1 myeon
+p m-rice
+@민수|의 할아버지|는 시골|에서 논|을 하세요=하다:hon. | Minsu's grandpa grows rice in the countryside. | El abuelo de Minsu cultiva arroz en el campo. | O avô do Minsu planta arroz no interior.
+할아버지|는 고집|이 세서=세다:aseo 기계|를 거의 안 쓰세요=쓰다:hon. | Grandpa is stubborn, so he hardly ever uses machines. | El abuelo es muy testarudo y casi no usa máquinas. | O vovô é teimoso e quase não usa máquinas.
+"손|으로 키운=키우다:descp 쌀|이 품질|이 제일 좋아=좋다:cas." | "Rice grown by hand is the best quality." | "El arroz cultivado a mano es el de mejor calidad." | "Arroz plantado à mão é o de melhor qualidade."
+p cloud-lightning
+어느 여름 밤, 큰=크다:desc 비|가 와서=오다:aseo 마을|이 정전됐어요=정전되다:pp. | One summer night, heavy rain came and the village lost power. | Una noche de verano llovió mucho y el pueblo se quedó sin luz. | Numa noite de verão, choveu muito e faltou luz na vila.
+@민수|는 무서워서=무섭다:aseo 가슴|이 두근거렸어요=두근거리다:pp. | Minsu was scared, and his heart was pounding. | Minsu tenía miedo y le latía el corazón con fuerza. | O Minsu ficou com medo e o coração disparou.
+할아버지|는 손전등|을 들고=들다:go 논|을 보러=보다:reo 나가셨어요=나가다:honp. | Grandpa took a torch and went out to check the paddies. | El abuelo cogió una linterna y salió a ver los arrozales. | O vovô pegou uma lanterna e saiu para ver os arrozais.
+p waves
+논|에 물|이 너무 많이 들어왔어요=들어오다:pp. | Far too much water had flooded into the paddies. | Había entrado demasiada agua en los arrozales. | Tinha entrado água demais nos arrozais.
+@민수|하고 할아버지|는 같이 물길|을 열었어요=열다:pp. | Minsu and Grandpa dug a channel together to let it out. | Minsu y su abuelo abrieron juntos un canal. | O Minsu e o vovô abriram um canal juntos.
+두 사람|은 새벽|까지 일했어요=일하다:pp. | They worked until dawn. | Trabajaron hasta el amanecer. | Os dois trabalharam até de madrugada.
+p sun-horizon
+가을|에 논|에|는 금빛 벼|가 가득했어요=가득하다:pp. | In autumn, the paddies were full of golden rice. | En otoño, los arrozales estaban llenos de arroz dorado. | No outono, os arrozais estavam cheios de arroz dourado.
+"작년|에 비하면=비하다:if 양|은 적지만=적다:jiman 맛|은 최고|야=이다:cas." | "Compared with last year there's less, but it tastes the best." | "Comparado con el año pasado hay menos, pero el sabor es el mejor." | "Comparado com o ano passado tem menos, mas o sabor é o melhor."
+@민수|는 할아버지|의 고집|이 이제 조금 이해|가 됐어요=되다:pp. | Now Minsu could understand Grandpa's stubbornness a little. | Ahora Minsu entendía un poco la testarudez de su abuelo. | Agora o Minsu entendia um pouco a teimosia do vovô.
+
+@ k3-178 K3.1.4 Chuseok text
+# 추석 메모 | The Chuseok Note | La nota de Chuseok | O bilhete do Chuseok
+? Why couldn't Jiu go home for Chuseok? | ¿Por qué no pudo ir Jiu a casa por Chuseok? | Por que a Jiu não pôde ir para casa no Chuseok?
+- She had to cover for a sick colleague | Tuvo que sustituir a un compañero enfermo | Ela teve que substituir um colega doente
+- The trains were full | Los trenes estaban llenos | Os trens estavam lotados
+- She was ill | Estaba enferma | Ela estava doente
+? What was in the box? | ¿Qué había en la caja? | O que tinha na caixa?
+- Songpyeon and rice cakes for soup | Songpyeon y pasteles de arroz para sopa | Songpyeon e bolinhos de arroz para sopa
+- Clothes | Ropa | Roupas
+- Books | Libros | Livros
+g 0 1 aya
+g 1 0 neunde
+g 2 2 ahseo
+p m-briefcase-clock
+올해 추석|에 @지우|는 고향|에 못 가요=가다:pol. | This Chuseok, Jiu can't go back to her hometown. | Este Chuseok, Jiu no puede ir a su pueblo. | Neste Chuseok, a Jiu não pode ir para a cidade natal.
+동료|가 아파서=아프다:aseo @지우|가 대리|로 일|을 해야=하다:must 했어요=하다:pp. | A colleague was ill, so Jiu had to work in their place. | Un compañero estaba enfermo y Jiu tuvo que sustituirlo. | Um colega estava doente, e a Jiu teve que trabalhar no lugar dele.
+부모님|께 전화|로 안부|를 전했어요=전하다:pp. | She called her parents to see how they were. | Llamó a sus padres para saber cómo estaban. | Ela ligou para os pais para saber como estavam.
+p cooking-pot
+엄마|는 아쉬워하셨어요=아쉬워하다:honp. "송편|을 많이 만들었는데=만들다:pneunde." | Mum was disappointed. "And I made so many songpyeon." | Su madre se apenó: "Y yo que había hecho tantos songpyeon..." | A mãe ficou chateada: "E eu que fiz tanto songpyeon..."
+"그럼 택배|로 보내=보내다:aux 주세요=주다:req!" @지우|가 웃었어요=웃다:pp. | "Then send them by post!" Jiu laughed. | "¡Pues mándamelos por mensajería!", se rio Jiu. | "Então manda pelo correio!", riu a Jiu.
+이틀 후 큰=크다:desc 상자|가 도착했어요=도착하다:pp. | Two days later, a big box arrived. | Dos días después llegó una caja enorme. | Dois dias depois, chegou uma caixa enorme.
+p gift
+상자 안|에|는 송편|하고 떡국 떡|이 가득 있었어요=있다:pp. | The box was full of songpyeon and rice cakes for rice-cake soup. | La caja estaba llena de songpyeon y de pasteles de arroz para sopa. | A caixa estava cheia de songpyeon e bolinhos de arroz para sopa.
+작은=작다:desc 메모|도 하나 있었어요=있다:pp. | There was a little note too. | También había una notita. | Tinha também um bilhetinho.
+"송편|하고 떡국 중|에 뭐|가 좋을지=좋다:lji 몰라서=모르다:aseo 둘 다 보냈어=보내다:casp. 선택|은 네|가 해=하다:cas." | "I didn't know if you'd want songpyeon or rice-cake soup, so I sent both. You choose." | "No sabía si preferirías songpyeon o sopa de arroz, así que te mando las dos cosas. Tú eliges." | "Não sabia se você ia preferir songpyeon ou sopa de arroz, então mandei os dois. Você escolhe."
+p m-hand-heart
+@지우|는 그 메모|를 읽고=읽다:go 눈물|이 났어요=나다:pp. | Jiu read the note and tears came to her eyes. | Jiu leyó la nota y se le saltaron las lágrimas. | A Jiu leu o bilhete e chorou.
+그날 저녁 @지우|는 동료|들|하고 송편|을 나눠=나누다:aux 먹었어요=먹다:pp. | That evening, Jiu shared the songpyeon with her colleagues. | Esa noche, Jiu compartió los songpyeon con sus compañeros. | Naquela noite, a Jiu dividiu o songpyeon com os colegas.
+그리고 엄마|에게 사진|하고 짧은=짧다:desc 메모|를 보냈어요=보내다:pp. "엄마, 최고|예요=이다:pol!" | And she sent Mum a photo and a short note: "Mum, you're the best!" | Y le mandó a su madre una foto y una nota corta: "¡Mamá, eres la mejor!" | E mandou para a mãe uma foto e um bilhetinho: "Mãe, você é a melhor!"
++ 금연 | no smoking | noun | prohibido fumar | proibido fumar
++ 피우다 | to smoke | verb | fumar | fumar
++ 따라하다 | to copy, to repeat after | verb | copiar, repetir después | copiar, repetir
++ 한꺼번에 | all at once | adverb | de una sola vez | de uma vez só
++ 쓰리다 | to sting, burn | verb | arder, quemar | arder, queimar
++ 만료되다 | to expire | verb | expirar | vencer, expirar
++ 지치다 | to be exhausted | verb | estar agotado | estar exausto
++ 회복 | recovery | noun | recuperación | recuperação
++ 통통하다 | to be chubby | adjective | ser gordito | ser gordinho
++ 너그럽다 | to be generous, forgiving | adjective | ser generoso, indulgente | ser generoso, tolerante
++ 고집 | stubbornness | noun | terquedad | teimosia
++ 품질 | quality | noun | calidad | qualidade
++ 정전되다 | to have a power cut | verb | tener un corte de luz | faltar luz
++ 대리 | stand-in, substitute; assistant manager | noun | sustituto; subgerente | substituto; gerente assistente
++ 정원 | garden | noun | jardín | jardim
++ 아깝다 | wasteful, a shame | adjective | dar pena (gastar) | ser desperdício
++ 밴드 | band (music) | noun | grupo de música | banda
++ 겹치다 | to overlap, to clash | verb | coincidir, solaparse | coincidir
++ 야외 | outdoors | noun | aire libre | ar livre
++ 장비 | equipment, gear | noun | equipo | equipamento
++ 대성공 | huge success | noun | gran éxito | grande sucesso
++ 온라인 | online | noun | en línea | on-line
++ 주전자 | kettle | noun | hervidor, tetera | chaleira
++ 망가지다 | to get damaged, to break | verb | estropearse | estragar, quebrar
++ 뒷문 | back door | noun | puerta trasera | porta dos fundos
++ 출입 | entry, going in and out | noun | entrada | entrada
++ 구역 | area, zone | noun | zona | área, zona
++ 모델 | model | noun | modelo | modelo
++ 닳다 | to wear down, to run down | verb | gastarse | gastar, acabar
++ 오래가다 | to last long | verb | durar mucho | durar muito
++ 든지 | any-, -ever (whatever) | particle | cualquier | qualquer
++ 긁다 | to scratch | verb | rascar | coçar
++ 싱크대 | sink | noun | fregadero | pia
++ 최악 | the worst | noun | lo peor | o pior
++ 위염 | gastritis | noun | gastritis | gastrite
++ 승객 | passenger | noun | pasajero | passageiro
++ 금빛 | golden colour | noun | color dorado | cor dourada
++ 아쉬워하다 | to feel sorry, to be disappointed | verb | lamentar, apenarse | lamentar, ficar chateado
++ 가득 | fully | adverb | lleno, a rebosar | cheio

@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
-members = ["crates/kotobu-core", "crates/kotobu-content"]
+members = ["crates/kotobu-core", "crates/kotobu-content", "app"]
+default-members = ["crates/kotobu-core", "crates/kotobu-content"]
 
 [workspace.package]
 version = "2.0.0-beta.1"
