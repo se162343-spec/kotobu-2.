@@ -1,0 +1,380 @@
+@ k3-39 K3.3.1 Speaking up text
+# 용기 내서 말하기 | Speaking Up | Atreverse a hablar | Criando coragem para falar
+? What did Hana want to ask for? | ¿Qué quería pedir Hana? | O que a Hana queria pedir?
+- A raise | Un aumento de sueldo | Um aumento
+- A day off | Un día libre | Um dia de folga
+- A new desk | Una mesa nueva | Uma mesa nova
+? What did Hana do before talking to her team leader? | ¿Qué hizo Hana antes de hablar con su jefe? | O que a Hana fez antes de falar com o chefe?
+- She looked into other companies' pay | Averiguó cuánto pagaban otras empresas | Pesquisou quanto outras empresas pagavam
+- She quit her job | Dejó el trabajo | Pediu demissão
+- She asked a friend to talk for her | Le pidió a una amiga que hablara por ella | Pediu para uma amiga falar por ela
+g 0 2 myeon
+g 1 2 lkkayo
+g 2 1 myeonseo
+p m-head-question
+@하나|는 월급|을 올려=올리다:aux 달라고=달다:quote 할지=하다:whether 오래 망설였어요=망설이다:pp. | Hana hesitated for a long time over whether to ask for a raise. | Hana dudó mucho tiempo si pedir un aumento de sueldo. | A Hana hesitou muito tempo sobre pedir ou não um aumento.
+일|은 많아졌는데=많아지다:neunde 월급|은 삼 년 동안 그대로|였거든요=이다:geodeunyo. | Her work had grown, but her pay had stayed the same for three years, you see. | Es que tenía más trabajo, pero el sueldo llevaba tres años igual. | É que o trabalho tinha aumentado, mas o salário estava igual havia três anos.
+"말|을 안 하면=하다:if 아무것|도 안 바뀌어=바뀌다:cas." 친구|가 말했어요=말하다:pp. | "If you don't say anything, nothing will change," her friend said. | "Si no dices nada, no va a cambiar nada", le dijo su amiga. | "Se você não falar nada, nada vai mudar", disse a amiga.
+p magnifying-glass
+그래서 @하나|는 먼저 다른=다르다:desc 회사|들|의 월급|을 알아봤어요=알아보다:pp. | So first, Hana looked into what other companies paid. | Así que primero Hana averiguó cuánto pagaban otras empresas. | Então primeiro a Hana pesquisou quanto outras empresas pagavam.
+비슷한=비슷하다:desc 일|을 하는=하다:desc 사람|들|은 월급|을 더 많이 받고=받다:go 있었어요=있다:pp. | People doing similar work were getting paid more. | La gente que hacía un trabajo parecido cobraba más. | Quem fazia um trabalho parecido ganhava mais.
+"차라리 다른=다르다:desc 회사|로 옮길까=옮기다:shall?" 잠깐 그런 생각|도 했어요=하다:pp. | "Should I just move to another company instead?" she wondered for a moment. | "¿Y si mejor me cambio de empresa?", llegó a pensar. | "Será que é melhor mudar de empresa?", ela chegou a pensar.
+p m-account-tie
+하지만 @하나|는 지금 회사|가 좋았어요=좋다:pp. 그래서 팀장님|하고 이야기하기로=이야기하다:giro 했어요=하다:pp. | But Hana liked her company. So she decided to talk to her team leader. | Pero a Hana le gustaba su empresa. Así que decidió hablar con su jefe. | Mas a Hana gostava da empresa. Então decidiu conversar com o chefe.
+@하나|는 자기|가 한=하다:descp 일|을 하나씩 설명하면서=설명하다:myeonseo 성과|를 강조했어요=강조하다:pp. | Going through her work one item at a time, Hana emphasised her results. | Explicando su trabajo punto por punto, Hana destacó sus resultados. | Explicando o trabalho item por item, a Hana destacou os resultados.
+무리하게=무리하다:ge 요구하지=요구하다:ji 않고=않다:go 차분하게=차분하다:ge 자기 의견|을 주장했어요=주장하다:pp. | Without demanding too much, she calmly made her case. | Sin exigir demasiado, defendió su postura con calma. | Sem exigir demais, ela defendeu sua posição com calma.
+p m-party-popper
+팀장님|은 끝까지 듣고=듣다:go 고개|를 끄덕였어요=끄덕이다:pp. | The team leader listened to the end and nodded. | El jefe la escuchó hasta el final y asintió. | O chefe ouviu até o fim e acenou com a cabeça.
+"말해=말하다:aux 줘서=주다:aseo 고마워요=고맙다:pol. 다음 달|부터 월급|을 올려=올리다:aux 줄게요=주다:will." | "Thanks for telling me. I'll raise your pay from next month." | "Gracias por decírmelo. A partir del mes que viene te subo el sueldo." | "Obrigado por me contar. A partir do mês que vem eu aumento seu salário."
+@하나|는 망설이지=망설이다:ji 않고=않다:go 말하기=말하다:noun|를 정말 잘했다고=잘하다:quote 생각했어요=생각하다:pp. | Hana felt she'd done the right thing by speaking up without holding back. | Hana pensó que había hecho muy bien en hablar sin dudar. | A Hana achou que tinha feito muito bem em falar sem hesitar.
+
+@ k3-40 K3.3.2 Choices text
+# 내 길은 내가 | My Own Path | Mi propio camino | Meu próprio caminho
+? What did Suah's parents recommend? | ¿Qué le recomendaron sus padres a Suah? | O que os pais da Suah recomendaram?
+- Studying medicine | Estudiar Medicina | Estudar medicina
+- Studying art | Estudiar Bellas Artes | Estudar artes
+- Working abroad | Trabajar en el extranjero | Trabalhar no exterior
+? What did the art teacher suggest? | ¿Qué le propuso la profesora de dibujo? | O que a professora de artes sugeriu?
+- Trying a design class first | Probar primero una clase de diseño | Fazer primeiro uma aula de design
+- Giving up drawing | Dejar de dibujar | Parar de desenhar
+- Asking her friends | Preguntar a sus amigas | Perguntar às amigas
+g 0 1 myeon
+g 1 0 geodeunyo
+g 2 2 nikka
+p m-school
+@수아|는 대학교|에서 무엇|을 공부할지=공부하다:whether 정해야=정하다:must 했어요=하다:pp. | Suah had to decide what to study at university. | Suah tenía que decidir qué estudiar en la universidad. | A Suah tinha que decidir o que estudar na faculdade.
+부모님|은 @수아|에게 의대|를 권했어요=권하다:pp. "의사|가 되면=되다:if 나중|에 편할=편하다:fut 거|야=이다:cas." | Her parents urged her to go to medical school. "If you become a doctor, life will be easier later." | Sus padres le recomendaron Medicina. "Si eres médica, luego vivirás tranquila." | Os pais recomendaram medicina. "Se você for médica, depois a vida vai ser mais fácil."
+하지만 @수아|는 그림|을 그리는=그리다:desc 게 훨씬 좋았어요=좋다:pp. | But Suah liked drawing much more. | Pero a Suah le gustaba mucho más dibujar. | Mas a Suah gostava muito mais de desenhar.
+p palette
+@수아|의 꿈|은 아주 뚜렷했어요=뚜렷하다:pp. 디자이너|가 되고=되다:go 싶었거든요=싶다:geodeunyo. | Suah's dream was very clear. She wanted to become a designer, you see. | Suah tenía un sueño muy claro. Es que quería ser diseñadora. | O sonho da Suah era bem claro. É que ela queria ser designer.
+그런데 부모님|을 실망시키고=실망시키다:go 싶지=싶다:ji 않아서=않다:aseo 말|을 못 했어요=하다:pp. | But she didn't want to disappoint her parents, so she couldn't say it. | Pero no quería decepcionar a sus padres, así que no se lo dijo. | Mas ela não queria decepcionar os pais, então não conseguiu falar.
+미술 선생님|이 @수아|에게 제안했어요=제안하다:pp. "먼저 디자인 수업|을 한번 들어=듣다:aux 봐=보다:cas." | Her art teacher suggested, "Why not try a design class first?" | Su profesora de dibujo le propuso: "Prueba primero una clase de diseño." | A professora de artes sugeriu: "Primeiro faça uma aula de design para ver."
+p m-pencil
+@수아|는 주말|마다 디자인 수업|을 들었어요=듣다:pp. 정말 재미있었어요=재미있다:pp. | Suah took a design class every weekend. It was really fun. | Suah fue a clase de diseño todos los fines de semana. Le encantó. | A Suah fez aula de design todo fim de semana. Foi muito divertido.
+수업|이 끝나고=끝나다:go @수아|는 부모님|께 솔직하게=솔직하다:ge 말했어요=말하다:pp. | When the course finished, Suah told her parents honestly. | Al terminar el curso, Suah se lo contó a sus padres con sinceridad. | Quando o curso acabou, a Suah falou com os pais com sinceridade.
+"제 인생|이니까=이다:nikka 본인|이 정하는=정하다:desc 게 맞다고=맞다:quote 생각해요=생각하다:pol." | "It's my life, so I think the person living it should decide." | "Es mi vida, así que creo que debo decidirlo yo." | "É a minha vida, então acho que quem tem que decidir sou eu."
+p m-home-heart
+부모님|은 @수아|의 그림|을 보고=보다:go 놀랐어요=놀라다:pp. | Her parents were amazed when they saw her drawings. | Sus padres se sorprendieron al ver sus dibujos. | Os pais ficaram surpresos ao ver os desenhos dela.
+"네 마음|이 이렇게 분명하면=분명하다:if 우리|도 응원할게=응원하다:will." | "If you're this sure, we'll support you too." | "Si lo tienes tan claro, nosotros también te apoyamos." | "Se você tem tanta certeza, nós também vamos te apoiar."
+@수아|는 웃으면서=웃다:while 부모님|을 꼭 안았어요=안다:pp. | Smiling, Suah hugged her parents tight. | Suah sonrió y abrazó fuerte a sus padres. | Sorrindo, a Suah abraçou os pais bem forte.
+
+@ k3-41 K3.3.4 Work life text
+# 첫 회식 | The First Team Dinner | La primera cena de equipo | O primeiro jantar da equipe
+? How did Mark feel at the start of the dinner? | ¿Cómo se sentía Mark al principio de la cena? | Como o Mark se sentia no começo do jantar?
+- Everything felt unfamiliar | Todo le parecía extraño | Tudo parecia estranho
+- He was bored | Se aburría | Estava entediado
+- He was angry | Estaba enfadado | Estava bravo
+? What did the team leader say about drinking? | ¿Qué dijo el jefe sobre beber? | O que o chefe disse sobre beber?
+- It's fine not to drink | Que no pasaba nada si no bebía | Que tudo bem não beber
+- Everyone must drink | Que todos tenían que beber | Que todo mundo tinha que beber
+- Only drink beer | Que solo bebiera cerveza | Que bebesse só cerveja
+g 1 2 ado-dwaeyo
+g 2 0 myeonseo
+p fork-knife
+회사|에 들어온=들어오다:descp 지 일주일 만|에 @마크|는 첫 회식|에 갔어요=가다:pp. | A week after joining the company, Mark went to his first team dinner. | Una semana después de entrar en la empresa, Mark fue a su primera cena de equipo. | Uma semana depois de entrar na empresa, o Mark foi ao primeiro jantar da equipe.
+한국|의 회식 문화|는 모든 게 낯설었어요=낯설다:pp. | Everything about Korean team dinners felt unfamiliar. | Todo en las cenas de empresa coreanas le resultaba extraño. | Tudo nos jantares de empresa coreanos parecia estranho.
+팀장님|은 회사|에서|는 엄한=엄하다:desc 사람|이었어요=이다:pp. 그래서 @마크|는 더 긴장했어요=긴장하다:pp. | At the office, the team leader was a strict person. So Mark was even more nervous. | En la oficina el jefe era muy estricto. Por eso Mark estaba aún más nervioso. | No escritório o chefe era uma pessoa rígida. Por isso o Mark ficou ainda mais nervoso.
+p m-food
+고기|를 굽는=굽다:desc 동안 다들 서로|에게 술|을 따라=따르다:aux 줬어요=주다:pp. | While the meat grilled, everyone poured drinks for each other. | Mientras se asaba la carne, todos se servían bebida unos a otros. | Enquanto a carne assava, todo mundo servia bebida uns para os outros.
+@마크|는 술|을 잘 못 마셔서=마시다:aseo 거절하면=거절하다:if 무례할까=무례하다:do_I 봐=보다:aux 걱정했어요=걱정하다:pp. | Mark can't drink much, so he worried saying no might be rude. | Mark aguanta poco el alcohol, así que le preocupaba parecer maleducado si decía que no. | O Mark não bebe muito, então ficou com medo de parecer grosseiro se recusasse.
+그때 팀장님|이 웃으면서=웃다:while 말했어요=말하다:pp. "안 마셔도=마시다:ado 괜찮아요=괜찮다:pol." | Then the team leader smiled and said, "It's fine if you don't drink." | Entonces el jefe le dijo sonriendo: "No pasa nada si no bebes." | Aí o chefe disse sorrindo: "Tudo bem se você não beber."
+p m-emoticon-happy
+"회식|은 같이 밥|을 먹으면서=먹다:myeonseo 친해지는=친해지다:desc 자리|예요=이다:pol." | "A team dinner is a chance to get close while eating together." | "Una cena de equipo es para hacerse amigos mientras comemos juntos." | "O jantar da equipe é para a gente ficar mais próximo comendo junto."
+회사|에서|보다 팀장님|은 훨씬 여유로웠어요=여유롭다:pp. | The team leader was much more relaxed than at the office. | El jefe estaba mucho más relajado que en la oficina. | O chefe estava muito mais tranquilo do que no escritório.
+팀장님|은 학생 때 이야기|를 하면서=하다:myeonseo 모두|를 웃게=웃다:ge 했어요=하다:pp. | The team leader made everyone laugh with stories from his student days. | El jefe hizo reír a todos contando historias de cuando era estudiante. | O chefe fez todo mundo rir contando histórias da época de estudante.
+p m-account-group
+그날 이후 @마크|는 회사 사람|들|이 덜 어려워졌어요=어려워지다:pp. | After that day, Mark found his coworkers less intimidating. | Desde ese día, a Mark le costó menos tratar con sus compañeros. | Depois daquele dia, o Mark passou a se sentir menos sem jeito com os colegas.
+몇 달|이 지나자=지나다:as_soon_as @마크|도 회식|에 완전히 익숙해졌어요=익숙해지다:pp. | A few months later, Mark was completely used to team dinners too. | Pasados unos meses, Mark ya estaba totalmente acostumbrado a las cenas de equipo. | Passados alguns meses, o Mark já estava totalmente acostumado com os jantares da equipe.
+이제|는 신입 사원|에게 먼저 말|을 거는=걸다:desc 사람|이 됐어요=되다:pp. | Now he's the one who talks to new employees first. | Ahora es él quien les habla primero a los nuevos. | Agora é ele quem puxa conversa primeiro com os novatos.
+
+@ k3-42 K3.3.5 Kindness text
+# 용감한 선택 | A Brave Choice | Una decisión valiente | Uma escolha corajosa
+? Where did Jiu find the child? | ¿Dónde encontró Jiu al niño? | Onde a Jiu encontrou a criança?
+- In the park | En el parque | No parque
+- At the station | En la estación | Na estação
+- At school | En el colegio | Na escola
+? What did Jiu do while they waited? | ¿Qué hizo Jiu mientras esperaban? | O que a Jiu fez enquanto esperavam?
+- Told the child stories about animals | Le contó al niño historias de animales | Contou histórias de animais para a criança
+- Bought ice cream | Compró un helado | Comprou sorvete
+- Called the police | Llamó a la policía | Ligou para a polícia
+g 0 0 go-itda
+g 2 1 eseo
+g 3 1 neyo
+p park
+토요일 오후, @지우|는 공원|에서 울고=울다:go 있는=있다:desc 아이|를 봤어요=보다:pp. | On Saturday afternoon, Jiu saw a child crying in the park. | El sábado por la tarde, Jiu vio a un niño llorando en el parque. | No sábado à tarde, a Jiu viu uma criança chorando no parque.
+다른=다르다:desc 사람|들|은 그냥 지나갔지만=지나가다:pjiman @지우|는 아이|에게 다가갔어요=다가가다:pp. | Other people just walked past, but Jiu went up to the child. | Los demás pasaban de largo, pero Jiu se acercó al niño. | As outras pessoas só passavam, mas a Jiu foi até a criança.
+"괜찮아=괜찮다:cas? 엄마|를 잃어버렸어=잃어버리다:casp?" 아이|는 고개|를 끄덕였어요=끄덕이다:pp. | "Are you OK? Did you lose your mum?" The child nodded. | "¿Estás bien? ¿Has perdido a tu mamá?" El niño asintió. | "Tudo bem? Você se perdeu da sua mãe?" A criança fez que sim com a cabeça.
+p m-police-badge
+@지우|는 아이|를 데리고=데리다:go 공원 안내소|에 갔어요=가다:pp. | Jiu took the child to the park information desk. | Jiu llevó al niño al punto de información del parque. | A Jiu levou a criança até o balcão de informações do parque.
+안내소 직원|의 도움|으로 방송|을 했어요=하다:pp. | With the staff's help, they made an announcement. | Con la ayuda del personal, hicieron un aviso por megafonía. | Com a ajuda dos funcionários, fizeram um anúncio no alto-falante.
+기다리는=기다리다:desc 동안 @지우|는 아이|에게 흥미로운=흥미롭다:desc 동물 이야기|를 해=하다:aux 줬어요=주다:pp. | While they waited, Jiu told the child interesting stories about animals. | Mientras esperaban, Jiu le contó al niño historias interesantes de animales. | Enquanto esperavam, a Jiu contou para a criança histórias interessantes de animais.
+p m-human-female-boy
+십 분 후, 아이|의 엄마|가 뛰어왔어요=뛰어오다:pp. | Ten minutes later, the child's mother came running. | Diez minutos después llegó corriendo la madre. | Dez minutos depois, a mãe da criança chegou correndo.
+"정말 감사합니다=감사하다:formal. 덕분|에 아이|를 찾았어요=찾다:pp." | "Thank you so much. Thanks to you, I found my child." | "Muchísimas gracias. Gracias a usted he encontrado a mi hijo." | "Muito obrigada. Graças a você eu achei meu filho."
+"우리 아이|는 저|한테 가장 소중한=소중하다:desc 사람|이에요=이다:pol." | "My child is the most precious person in the world to me." | "Mi hijo es lo más valioso que tengo." | "Meu filho é a pessoa mais preciosa para mim."
+p m-hand-heart
+집|에 와서=오다:aseo @지우|는 할머니|께 그 이야기|를 했어요=하다:pp. | When she got home, Jiu told her grandmother what had happened. | Al llegar a casa, Jiu se lo contó a su abuela. | Ao chegar em casa, a Jiu contou a história para a avó.
+"모르는=모르다:desc 아이|를 먼저 도와줬어=도와주다:casp? 정말 용감했네=용감하다:neyo." | "You helped a child you didn't even know? That was really brave." | "¿Ayudaste a un niño que no conocías? Qué valiente." | "Você ajudou uma criança que nem conhecia? Que corajosa."
+"그리고 바로 안내소|로 간=가다:descp 것|도 현명했어=현명하다:casp." 할머니|가 웃었어요=웃다:pp. | "And going straight to the information desk was wise too," her grandmother said with a smile. | "Y fue muy sensato ir directamente al punto de información", dijo su abuela sonriendo. | "E ir direto ao balcão de informações também foi sensato", disse a avó sorrindo.
+
+@ k3-43 K3.4.2 Practice text
+# 기타 연습 | Guitar Practice | Practicar la guitarra | Treino de violão
+? How long did the teacher say to practise each day? | ¿Cuánto le dijo el profesor que practicara al día? | Quanto tempo o professor mandou praticar por dia?
+- At least thirty minutes | Al menos treinta minutos | Pelo menos trinta minutos
+- Three hours | Tres horas | Três horas
+- Five minutes | Cinco minutos | Cinco minutos
+? Where did Juni play? | ¿Dónde tocó Juni? | Onde o Juni tocou?
+- At the school festival | En la fiesta del colegio | Na festa da escola
+- On the street | En la calle | Na rua
+- At a wedding | En una boda | Num casamento
+g 0 2 ahseo
+g 1 0 do
+g 3 1 myeonseo
+p music-notes
+@준이|는 올해 기타|를 배우기=배우다:noun 시작했어요=시작하다:pp. | This year, Juni started learning the guitar. | Este año Juni empezó a aprender a tocar la guitarra. | Este ano o Juni começou a aprender violão.
+선생님|은 하루|에 적어도 삼십 분|은 연습하라고=연습하다:quote 했어요=하다:pp. | His teacher told him to practise at least thirty minutes a day. | El profesor le dijo que practicara al menos treinta minutos al día. | O professor mandou ele praticar pelo menos trinta minutos por dia.
+처음|에|는 손가락|이 아파서=아프다:aseo 그만두고=그만두다:go 싶었어요=싶다:pp. | At first his fingers hurt so much he wanted to quit. | Al principio le dolían tanto los dedos que quería dejarlo. | No começo os dedos doíam tanto que ele queria desistir.
+p calendar-check
+그래도 @준이|는 매일 꾸준히 연습했어요=연습하다:pp. | Even so, Juni practised steadily every day. | Aun así, Juni practicó con constancia todos los días. | Mesmo assim, o Juni praticou com constância todos os dias.
+석 달|이 지나자=지나다:as_soon_as 손|이 저절로 움직이기=움직이다:noun 시작했어요=시작하다:pp. | After three months, his hands started moving on their own. | A los tres meses, las manos empezaron a moverse solas. | Depois de três meses, as mãos começaram a se mexer sozinhas.
+선생님|은 @준이|가 연주하는=연주하다:desc 것|을 보고=보다:go 깜짝 놀랐어요=놀라다:pp. | His teacher was amazed when he saw Juni play. | El profesor se quedó asombrado al ver tocar a Juni. | O professor ficou surpreso ao ver o Juni tocar.
+p microphone-stage
+"학교 축제|에서 한 곡 연주해=연주하다:aux 볼래=보다:want_to?" | "Do you want to play a song at the school festival?" | "¿Quieres tocar una canción en la fiesta del colegio?" | "Quer tocar uma música na festa da escola?"
+@준이|는 연주할=연주하다:fut 곡|을 고르고=고르다:go 선생님|하고 같이 검토했어요=검토하다:pp. | Juni picked a song to play and went over it with his teacher. | Juni eligió la canción y la revisó con el profesor. | O Juni escolheu a música e revisou com o professor.
+축제 전날|까지 밤|마다 그 곡|만 연습했어요=연습하다:pp. | Right up to the day before the festival, he practised only that song every night. | Hasta el día antes de la fiesta, practicó solo esa canción todas las noches. | Até a véspera da festa, ele treinou só aquela música todas as noites.
+p hands-clapping
+마침내 축제 날|이 왔어요=오다:pp. @준이|는 무대|에 올라갔어요=올라가다:pp. | At last the festival day came. Juni went up on stage. | Por fin llegó el día de la fiesta. Juni subió al escenario. | Finalmente chegou o dia da festa. O Juni subiu no palco.
+실수|도 조금 했지만=하다:pjiman 마음껏 즐기면서=즐기다:myeonseo 연주했어요=연주하다:pp. | He made a few mistakes, but he played enjoying it to his heart's content. | Se equivocó un poco, pero tocó disfrutando a tope. | Errou um pouco, mas tocou curtindo à vontade.
+연주|가 끝나자=끝나다:as_soon_as 친구|들|이 크게 박수|를 쳤어요=치다:pp. | As soon as he finished, his friends clapped loudly. | Nada más terminar, sus amigos aplaudieron con ganas. | Assim que ele terminou, os amigos aplaudiram forte.
+
+@ k3-44 K3.4.3 Dating text
+# 소개팅 | The Blind Date | La cita a ciegas | O encontro às cegas
+? Why did Sujin have to hurry? | ¿Por qué tuvo que darse prisa Sujin? | Por que a Sujin teve que correr?
+- She overslept | Se quedó dormida | Ela perdeu a hora
+- She lost her phone | Perdió el móvil | Perdeu o celular
+- The bus didn't come | No vino el autobús | O ônibus não veio
+? What did they have in common? | ¿Qué tenían en común? | O que eles tinham em comum?
+- They both like films and travel | A los dos les gustan el cine y viajar | Os dois gostam de filmes e viagens
+- They work at the same company | Trabajan en la misma empresa | Trabalham na mesma empresa
+- They were born the same year | Nacieron el mismo año | Nasceram no mesmo ano
+g 0 2 jiman
+g 1 1 aya
+g 3 1 neyo
+p m-coffee
+친구|가 @수진|에게 소개팅|을 해=하다:aux 주겠다고=주다:quote 했어요=하다:pp. | A friend offered to set Sujin up on a blind date. | Una amiga se ofreció a organizarle a Sujin una cita a ciegas. | Uma amiga se ofereceu para marcar um encontro às cegas para a Sujin.
+"좋은=좋다:desc 사람|이야=이다:cas. 당장 이번 주말|에 만나=만나다:aux 봐=보다:cas." | "He's a good guy. Meet him this weekend, right away." | "Es un buen chico. Quedad este mismo fin de semana." | "Ele é gente boa. Encontra com ele já neste fim de semana."
+@수진|은 망설였지만=망설이다:pjiman 결국 만나기로=만나다:giro 했어요=하다:pp. | Sujin hesitated, but in the end she agreed to meet him. | Sujin dudó, pero al final decidió quedar con él. | A Sujin hesitou, mas no fim decidiu encontrar com ele.
+p m-clock-alert
+그런데 토요일 아침|에 늦잠|을 잤어요=자다:pp. | But on Saturday morning she overslept. | Pero el sábado por la mañana se quedó dormida. | Mas no sábado de manhã ela perdeu a hora.
+"얼른 가야=가다:must 해=하다:cas!" @수진|은 서둘러 옷|을 입고=입다:go 나갔어요=나가다:pp. | "I have to go, quick!" Sujin threw on her clothes and rushed out. | "¡Tengo que irme ya!" Sujin se vistió a toda prisa y salió. | "Tenho que ir rápido!" A Sujin se vestiu correndo e saiu.
+카페|에 도착하니까=도착하다:nikka 그 사람|은 여전히 웃으면서=웃다:while 기다리고=기다리다:go 있었어요=있다:pp. | When she got to the café, he was still waiting with a smile. | Cuando llegó al café, él seguía esperando con una sonrisa. | Quando ela chegou ao café, ele ainda estava esperando sorrindo.
+p chats
+처음|에|는 어색했지만=어색하다:pjiman 이야기|를 할수록=하다:the_more 점차 편해졌어요=편해지다:pp. | At first it was awkward, but the more they talked, the more comfortable it got. | Al principio fue incómodo, pero cuanto más hablaban, más a gusto estaban. | No começo foi estranho, mas quanto mais conversavam, mais à vontade ficavam.
+두 사람|은 영화|하고 여행|을 좋아하는=좋아하다:desc 것|까지 같았어요=같다:pp. | They even both liked films and travel. | Hasta les gustaban las mismas cosas: el cine y viajar. | Os dois até gostavam das mesmas coisas: filmes e viagens.
+생각|보다 훨씬 더 즐거운=즐겁다:desc 시간|이었어요=이다:pp. | It was much more fun than she'd expected. | Fue mucho más divertido de lo que esperaba. | Foi muito mais divertido do que ela esperava.
+p m-heart
+집|에 가는=가다:desc 길|에 메시지|가 왔어요=오다:pp. | On her way home, a message arrived. | De camino a casa le llegó un mensaje. | No caminho de casa, chegou uma mensagem.
+"오늘 정말 즐거웠어요=즐겁다:pp. 다음 주|에|도 만날래요=만나다:want_to?" | "I had a great time today. Want to meet again next week?" | "Hoy lo he pasado genial. ¿Quedamos también la semana que viene?" | "Hoje foi muito bom. Vamos nos ver de novo semana que vem?"
+@수진|은 얼른 답장|을 보냈어요=보내다:pp. "네, 좋아요=좋다:pol!" | Sujin quickly wrote back. "Yes, sounds good!" | Sujin contestó enseguida: "¡Sí, vale!" | A Sujin respondeu rapidinho: "Sim, pode ser!"
+
+@ k3-45 K3.4.4 Rules text
+# 고양이 입양 | Adopting a Cat | Adoptar un gato | Adotar um gato
+? Who finds it hard to adopt a cat here? | ¿A quién le cuesta adoptar un gato aquí? | Quem tem dificuldade para adotar um gato aqui?
+- People who are away from home all day | Quien pasa todo el día fuera de casa | Quem fica o dia todo fora de casa
+- People with children | Quien tiene hijos | Quem tem filhos
+- People who live in flats | Quien vive en un piso | Quem mora em apartamento
+? Why did Minho fit the conditions? | ¿Por qué cumplía Minho las condiciones? | Por que o Minho atendia às condições?
+- He works from home | Trabaja desde casa | Ele trabalha de casa
+- He has a big garden | Tiene un jardín grande | Ele tem um quintal grande
+- He has other cats | Tiene otros gatos | Ele tem outros gatos
+g 0 2 myeon
+g 2 0 nikka
+g 2 1 myeonseo
+p house
+@민호|는 고양이|를 입양하고=입양하다:go 싶어서=싶다:aseo 보호소|에 갔어요=가다:pp. | Minho wanted to adopt a cat, so he went to an animal shelter. | Minho quería adoptar un gato, así que fue a una protectora. | O Minho queria adotar um gato, então foi a um abrigo.
+보호소|에|는 입양 조건|이 적힌=적히다:descp 안내문|이 있었어요=있다:pp. | At the shelter there was a notice listing the conditions for adoption. | En la protectora había un cartel con las condiciones de adopción. | No abrigo havia um aviso com as condições de adoção.
+"고양이|는 주로 혼자 있는=있다:desc 시간|이 길면=길다:if 외로워해요=외로워하다:pol." | "Cats get lonely if they're mainly left alone for long periods." | "Los gatos se sienten solos si pasan mucho tiempo sin compañía." | "Os gatos ficam solitários se passam muito tempo sozinhos."
+p file-text
+"따라서 하루 종일 집|을 비우는=비우다:desc 분|은 입양|이 어렵습니다=어렵다:formal." | "Therefore, people who are away from home all day cannot easily adopt." | "Por lo tanto, quienes pasan todo el día fuera de casa lo tienen difícil para adoptar." | "Portanto, quem passa o dia todo fora de casa tem dificuldade para adotar."
+"혹은 가족|이 함께 돌볼=돌보다:fut 수 있으면=있다:if 괜찮습니다=괜찮다:formal." | "Or, if your family can look after the cat together, that is fine." | "O bien, si la familia puede cuidarlo entre todos, no hay problema." | "Ou então, se a família puder cuidar junto, tudo bem."
+"고양이|는 평생 가족|입니다=이다:formal. 그러므로 신중하게=신중하다:ge 결정해=결정하다:aux 주세요=주다:req." | "A cat is family for life. Therefore, please decide carefully." | "Un gato es de la familia para toda la vida. Por lo tanto, decídalo con cuidado." | "Um gato é da família para a vida toda. Portanto, decida com cuidado."
+p m-home-heart
+@민호|는 재택근무|를 하니까=하다:nikka 조건|에 맞았어요=맞다:pp. | Minho works from home, so he met the conditions. | Minho trabaja desde casa, así que cumplía las condiciones. | O Minho trabalha de casa, então atendia às condições.
+직원|이 서류|를 갖다주면서=갖다주다:myeonseo 친절하게=친절하다:ge 설명해=설명하다:aux 줬어요=주다:pp. | Bringing over the forms, the staff member kindly explained everything. | El empleado le trajo los papeles y se lo explicó todo con amabilidad. | O funcionário trouxe os papéis e explicou tudo com gentileza.
+일주일 후, 작은=작다:desc 고양이 한 마리|가 @민호|의 집|에 왔어요=오다:pp. | A week later, a little cat came to Minho's home. | Una semana después, un gatito llegó a casa de Minho. | Uma semana depois, um gatinho chegou à casa do Minho.
+p m-sofa
+고양이 이름|은 구름|이에요=이다:pol. 하얗고=하얗다:go 부드럽거든요=부드럽다:geodeunyo. | The cat's name is Cloud. It's white and soft, you see. | El gato se llama Nube. Es que es blanco y suave. | O nome do gato é Nuvem. É que ele é branco e macio.
+구름|은 주로 창가|에서 잠|을 자요=자다:pol. | Cloud mostly sleeps by the window. | Nube duerme casi siempre junto a la ventana. | A Nuvem dorme quase sempre perto da janela.
+혼자 살던=살다:past_modifier @민호|의 집|이 이제|는 훨씬 따뜻해졌어요=따뜻해지다:pp. | Minho used to live alone, and now his home feels much warmer. | La casa de Minho, que antes vivía solo, ahora es mucho más cálida. | A casa do Minho, que morava sozinho, agora ficou muito mais aconchegante.
+
+@ k3-46 K3.4.5 Winter text
+# 고장 난 보일러 | The Broken Boiler | La caldera rota | O aquecedor quebrado
+? What did Hana do first? | ¿Qué hizo Hana primero? | O que a Hana fez primeiro?
+- She called the repair centre | Llamó al servicio técnico | Ligou para a assistência técnica
+- She went to a hotel | Se fue a un hotel | Foi para um hotel
+- She fixed it herself | La arregló ella misma | Consertou sozinha
+? Who brought Hana warm tea? | ¿Quién le llevó té caliente a Hana? | Quem levou chá quente para a Hana?
+- The grandmother next door | La abuela de al lado | A senhora da casa ao lado
+- Her mother | Su madre | A mãe dela
+- The repairman | El técnico | O técnico
+g 1 1 ahseo
+g 2 0 aya
+g 3 0 a-boda
+p snowflake
+추운=춥다:desc 겨울 아침, @하나|의 집 보일러|가 갑자기 고장 났어요=나다:pp. | One cold winter morning, the boiler in Hana's flat suddenly broke down. | Una fría mañana de invierno, la caldera de casa de Hana se estropeó de repente. | Numa manhã fria de inverno, o aquecedor da casa da Hana quebrou de repente.
+뉴스 기사|에서 올해|는 드물게 추운=춥다:desc 겨울|이라고=이다:quote 했어요=하다:pp. | A news article said this was an unusually cold winter. | Un artículo de las noticias decía que este invierno era excepcionalmente frío. | Uma notícia dizia que este inverno estava excepcionalmente frio.
+@하나|는 우선 수리 센터|에 전화했어요=전화하다:pp. | First of all, Hana called the repair centre. | Lo primero que hizo Hana fue llamar al servicio técnico. | Antes de tudo, a Hana ligou para a assistência técnica.
+p phone-call
+"언제쯤 와=오다:aux 주실=주시다:fut 수 있어요=있다:pol?" | "About when could you come?" | "¿Para cuándo podrían venir más o menos?" | "Mais ou menos quando vocês podem vir?"
+"오늘|은 예약|이 많아서=많다:aseo 내일 오후|에 갈=가다:fut 수 있어요=있다:pol." | "We're fully booked today, so we can come tomorrow afternoon." | "Hoy tenemos muchas citas, así que podemos ir mañana por la tarde." | "Hoje a agenda está cheia, então podemos ir amanhã à tarde."
+@하나|는 두꺼운=두껍다:desc 옷|을 입고=입다:go 전기장판|을 켰어요=켜다:pp. | Hana put on thick clothes and turned on her electric blanket. | Hana se puso ropa gruesa y encendió la manta eléctrica. | A Hana vestiu roupas grossas e ligou o cobertor elétrico.
+p t-shirt
+내일|은 중요한=중요하다:desc 면접|이 있어서=있다:aseo 셔츠|를 다려야=다리다:must 했어요=하다:pp. | She had an important interview the next day, so she had to iron a shirt. | Al día siguiente tenía una entrevista importante, así que tenía que planchar una camisa. | No dia seguinte ela tinha uma entrevista importante, então precisava passar uma camisa.
+그런데 손|이 너무 차가워서=차갑다:aseo 셔츠|를 다리기=다리다:noun|도 힘들었어요=힘들다:pp. | But her hands were so cold that even ironing was hard. | Pero tenía las manos tan frías que hasta planchar le costaba. | Mas as mãos estavam tão frias que até passar a camisa era difícil.
+옆집 할머니|가 따뜻한=따뜻하다:desc 차|를 갖다주셨어요=갖다주다:honp. | The grandmother next door brought her some warm tea. | La abuela de al lado le llevó un té calentito. | A senhora da casa ao lado trouxe um chá quentinho para ela.
+p m-thermometer
+다음 날, 수리 기사님|이 와서=오다:aseo 보일러|를 고쳐=고치다:aux 줬어요=주다:pp. | The next day, the repairman came and fixed the boiler. | Al día siguiente vino el técnico y arregló la caldera. | No dia seguinte, o técnico veio e consertou o aquecedor.
+집|이 다시 따뜻해지자=따뜻해지다:as_soon_as @하나|는 마음|이 놓였어요=놓이다:pp. | As soon as the flat was warm again, Hana felt relieved. | En cuanto la casa volvió a estar caliente, Hana se quedó tranquila. | Assim que a casa esquentou de novo, a Hana ficou aliviada.
+면접|도 잘 봤어요=보다:pp. 할머니|께|는 케이크|를 사=사다:aux 드렸어요=드리다:pp. | The interview went well too. She bought the grandmother a cake. | La entrevista también le salió bien. A la abuela le compró una tarta. | A entrevista também foi bem. Para a senhora, ela comprou um bolo.
+
+@ k3-47 K3.5.1 Cooking text
+# 비빔밥의 의미 | The Meaning of Bibimbap | El significado del bibimbap | O significado do bibimbap
+? What is special about bibimbap, according to Jiu? | Según Jiu, ¿qué tiene de especial el bibimbap? | Segundo a Jiu, o que o bibimbap tem de especial?
+- Different ingredients become one taste | Ingredientes distintos se convierten en un solo sabor | Ingredientes diferentes viram um só sabor
+- It is very spicy | Es muy picante | É muito apimentado
+- It is eaten only at festivals | Solo se come en fiestas | Só se come em festas
+? Why did Jiu's words move Mark? | ¿Por qué a Mark le llegaron tanto las palabras de Jiu? | Por que as palavras da Jiu tocaram o Mark?
+- They reminded him of his life abroad | Le recordaban su vida en el extranjero | Lembravam a vida dele no exterior
+- He was hungry | Tenía hambre | Ele estava com fome
+- He had heard them before | Ya las había oído antes | Ele já tinha ouvido antes
+g 0 1 go
+g 2 1 janayo
+g 3 1 geodeunyo
+p bowl-food
+@마크|는 @지우|의 집|에서 비빔밥 만드는=만들다:desc 법|을 배웠어요=배우다:pp. | Mark learned how to make bibimbap at Jiu's house. | Mark aprendió a hacer bibimbap en casa de Jiu. | O Mark aprendeu a fazer bibimbap na casa da Jiu.
+"우선 채소|를 잘게 썰어=썰다:cas. 그다음|에 하나씩 볶아=볶다:cas." | "First, chop the vegetables finely. After that, stir-fry them one at a time." | "Primero, pica las verduras muy finas. Después, saltéalas una a una." | "Primeiro, corte os legumes bem miudinho. Depois, refogue um por um."
+"채소|마다 색깔|이 다른=다르다:desc 게 비빔밥|의 특징|이야=이다:cas." | "Each vegetable having its own colour is what makes bibimbap special." | "Lo característico del bibimbap es que cada verdura tiene su color." | "A característica do bibimbap é que cada legume tem uma cor diferente."
+p m-chef-hat
+@마크|는 시금치|하고 당근|을 열심히 볶았어요=볶다:pp. | Mark worked hard stir-frying the spinach and carrots. | Mark salteó con esmero las espinacas y las zanahorias. | O Mark refogou com capricho o espinafre e a cenoura.
+"밥 위|에 채소|를 올리고=올리다:go 고추장|을 넣어=넣다:cas." | "Put the vegetables on top of the rice and add the gochujang." | "Pon las verduras encima del arroz y añade el gochujang." | "Coloque os legumes em cima do arroz e ponha o gochujang."
+"그리고 전부 잘 비벼=비비다:cas. 그게 제일 중요해=중요하다:cas." | "Then mix it all up well. That's the most important part." | "Y luego mézclalo todo bien. Eso es lo más importante." | "Depois misture tudo bem. Essa é a parte mais importante."
+p m-head-question
+"비빔밥|에|는 특별한=특별하다:desc 의미|도 있어=있다:cas." | "Bibimbap has a special meaning, too." | "El bibimbap también tiene un significado especial." | "O bibimbap também tem um significado especial."
+"다른=다르다:desc 재료|들|이 섞여서=섞이다:aseo 하나|의 맛|이 되잖아=되다:janayo." | "Different ingredients mix together and become one flavour, right?" | "Ingredientes diferentes se mezclan y se convierten en un solo sabor, ¿no?" | "Ingredientes diferentes se misturam e viram um só sabor, né?"
+"그래서 차이|가 있어도=있다:ado 함께 사는=살다:desc 것|을 생각하게=생각하다:ge 해=하다:cas." | "So it makes you think about living together even when we're different." | "Por eso te hace pensar en convivir aunque seamos diferentes." | "Por isso faz a gente pensar em conviver mesmo sendo diferentes."
+p globe-hemisphere-west
+@마크|는 그 말|에 깊은=깊다:desc 영향|을 받았어요=받다:pp. | Mark was deeply affected by those words. | A Mark esas palabras le influyeron mucho. | O Mark ficou profundamente tocado por aquelas palavras.
+외국|에서 사는=살다:desc 자신|의 삶|하고 비슷하다고=비슷하다:quote 느꼈거든요=느끼다:geodeunyo. | He felt it was like his own life abroad, you see. | Es que sintió que se parecía a su propia vida en el extranjero. | É que ele sentiu que era parecido com a vida dele no exterior.
+그날|부터 비빔밥|은 @마크|가 제일 좋아하는=좋아하다:desc 음식|이 됐어요=되다:pp. | From that day on, bibimbap became Mark's favourite food. | Desde ese día, el bibimbap es la comida favorita de Mark. | Desde aquele dia, o bibimbap virou a comida favorita do Mark.
+
+@ k3-48 K3.5.2 Society text
+# 권리와 의무 | Rights and Duties | Derechos y deberes | Direitos e deveres
+? What topic did Minsu's group present on? | ¿Sobre qué tema hizo la presentación el grupo de Minsu? | Sobre que tema o grupo do Minsu apresentou?
+- Peace | La paz | A paz
+- Pollution | La contaminación | A poluição
+- Money | El dinero | O dinheiro
+? What did the teacher say when a friend got sick? | ¿Qué dijo la profesora cuando un compañero se puso enfermo? | O que a professora disse quando um colega ficou doente?
+- Don't cancel, do it with the rest of you | Que no lo cancelaran y lo hicieran los demás | Para não cancelar e fazer com quem sobrou
+- Cancel the presentation | Que cancelaran la presentación | Para cancelar a apresentação
+- Do it next year | Que lo hicieran el año que viene | Para fazer no ano que vem
+g 1 2 n-ji
+g 2 1 ji-anta
+g 3 0 jiman
+p chalkboard-teacher
+사회 시간|에 선생님|이 권리|하고 의무|에 대해서=대하다:aseo 설명하셨어요=설명하다:honp. | In social studies, the teacher explained rights and duties. | En clase de Sociales, la profesora explicó los derechos y los deberes. | Na aula de estudos sociais, a professora explicou direitos e deveres.
+"투표|는 우리|의 권리|이면서=이다:myeonseo 의무|예요=이다:pol." | "Voting is both our right and our duty." | "Votar es a la vez un derecho y un deber." | "Votar é ao mesmo tempo um direito e um dever."
+그다음 학생|들|은 조|를 나눠서=나누다:aseo 발표|를 준비했어요=준비하다:pp. | After that, the students split into groups and prepared presentations. | Después, los alumnos se dividieron en grupos y prepararon una presentación. | Depois, os alunos se dividiram em grupos e prepararam uma apresentação.
+p newspaper
+@민수|의 조|는 평화|에 대해서=대하다:aseo 발표하기로=발표하다:giro 했어요=하다:pp. | Minsu's group decided to present on peace. | El grupo de Minsu decidió hablar sobre la paz. | O grupo do Minsu decidiu apresentar sobre a paz.
+그런데 발표 전날, 한 친구|가 아파서=아프다:aseo 못 온다고=오다:quote 했어요=하다:pp. | But the day before, one friend said he was sick and couldn't come. | Pero el día antes, un compañero dijo que estaba enfermo y no podía ir. | Mas na véspera, um colega disse que estava doente e não podia ir.
+@민수|는 발표|를 취소해야=취소하다:must 할지=하다:whether 고민했어요=고민하다:pp. | Minsu wondered whether they should cancel the presentation. | Minsu no sabía si tenían que cancelar la presentación. | O Minsu ficou em dúvida se deviam cancelar a apresentação.
+p m-account-group
+결국 선생님|께 진실|을 솔직하게=솔직하다:ge 말씀드렸어요=말씀드리다:pp. | In the end, he honestly told the teacher the truth. | Al final le contó la verdad a la profesora con sinceridad. | No fim, ele contou a verdade para a professora com sinceridade.
+"취소하지=취소하다:ji 말고=말다:go 남은=남다:descp 사람|들|이 해=하다:aux 보자=보다:lets." | "Don't cancel it. Let's have the rest of you give it a try." | "No lo canceléis. Que lo intenten los que quedan." | "Não cancelem. Vamos tentar com quem sobrou."
+친구|들|은 아픈=아프다:desc 친구|의 부분|까지 나눠서=나누다:aseo 연습했어요=연습하다:pp. | The friends split up the sick friend's part too and practised. | Los compañeros se repartieron también la parte del enfermo y ensayaron. | Os colegas dividiram também a parte do colega doente e ensaiaram.
+p m-trophy
+발표 날, 친구|들|은 떨렸지만=떨리다:pjiman 끝까지 잘 해냈어요=해내다:pp. | On the day, they were nervous, but they pulled it off right to the end. | El día de la presentación estaban nerviosos, pero lo hicieron muy bien hasta el final. | No dia, eles estavam nervosos, mas mandaram bem até o fim.
+마지막 말|은 @민수|가 했어요=하다:pp. "평화|는 작은=작다:desc 희망|에서 시작해요=시작하다:pol." | Minsu said the last words. "Peace starts with a small hope." | Las últimas palabras las dijo Minsu: "La paz empieza con una pequeña esperanza." | As últimas palavras foram do Minsu: "A paz começa com uma pequena esperança."
+반 친구|들|이 모두 박수|를 쳤어요=치다:pp. 아픈=아프다:desc 친구|도 메시지|로 축하해=축하하다:aux 줬어요=주다:pp. | The whole class clapped. The sick friend sent a message to congratulate them too. | Toda la clase aplaudió. El compañero enfermo también los felicitó por mensaje. | A turma toda aplaudiu. O colega doente também mandou uma mensagem dando parabéns.
++ 알아보다 | to look into; to recognise | verb | averiguar, informarse; reconocer | pesquisar, sondar; reconhecer
++ 차라리 | rather, might as well | adverb | más bien, también podría | de preferência, melhor seria
++ 강조하다 | to emphasise | verb | enfatizar | enfatizar
++ 요구하다 | to demand | verb | exigir | exigir
++ 차분하다 | to be calm | adjective | estar tranquilo | ficar calmo
++ 주장하다 | to claim, argue | verb | afirmar, sostener | afirmar, defender
++ 권하다 | to recommend, urge | verb | recomendar, instar | recomendar, aconselhar
++ 뚜렷하다 | to be distinct, clear | adjective | ser marcado, bien definido | ser nítido, bem definido
++ 제안하다 | to suggest, propose | verb | sugerir, proponer | sugerir, propor
++ 분명하다 | to be clear, obvious | adjective | ser claro, obvio | ser claro, óbvio
++ 낯설다 | to be unfamiliar | adjective | ser desconocido | ser desconhecido, estranho
++ 무례하다 | to be rude | adjective | ser grosero | ser mal-educado
++ 여유롭다 | to be relaxed, leisurely | adjective | estar relajado, pausado | ser tranquilo, folgado
++ 지나가다 | to pass by | verb | pasar | passar por
++ 방송 | broadcast | noun | transmisión | transmissão
++ 흥미롭다 | to be interesting | adjective | ser interesante | ser interessante
++ 용감하다 | to be brave | adjective | ser valiente | ser corajoso
++ 현명하다 | to be wise | adjective | ser sabio | ser sábio
++ 적어도 | at least | adverb | al menos | pelo menos
++ 꾸준히 | steadily | adverb | constantemente | com constância
++ 저절로 | by itself | adverb | por sí mismo | sozinho, por si só
++ 마침내 | at last | adverb | por fin | finalmente, enfim
++ 소개팅 | blind date | noun | cita a ciegas | encontro às cegas
++ 당장 | right now | adverb | ahora mismo | agora mesmo
++ 얼른 | quickly | adverb | rápido | rápido
++ 여전히 | still, as before | adverb | todavía, como antes | ainda, como antes
++ 점차 | gradually | adverb | poco a poco | aos poucos
++ 따라서 | therefore | adverb | por lo tanto | portanto
++ 혹은 | or | adverb | o | ou
++ 그러므로 | therefore (formal) | adverb | por lo tanto (formal) | portanto (formal)
++ 재택근무 | working from home | noun | trabajo desde casa | trabalho de casa (home office)
++ 갖다주다 | to bring, deliver | verb | traer, entregar | trazer, entregar
++ 마리 | animal (counter) | noun | animal (contador) | animal (contador)
++ 보일러 | boiler, heating | noun | caldera, calefacción | caldeira, aquecimento
++ 드물게 | rarely | adverb | raramente | raramente
++ 우선 | first of all | adverb | primero que todo | antes de tudo
++ 언제쯤 | about when | noun | más o menos cuándo | mais ou menos quando
++ 다리다 | to iron | verb | planchar | passar (roupa)
++ 차갑다 | to be cold (to the touch) | adjective | estar frío (al tacto) | estar frio (ao toque)
++ 잘게 | finely, into small pieces | noun | finamente, en trozos pequeños | bem picado, em pedaços pequenos
++ 특징 | characteristic | noun | característica | característica
++ 의미 | meaning | noun | significado | significado
++ 재료 | ingredient | noun | ingrediente | ingrediente
++ 차이 | difference | noun | diferencia | diferença
++ 영향 | influence, effect | noun | influencia, efecto | influência, efeito
++ 권리 | right (entitlement) | noun | derecho | direito
++ 의무 | duty | noun | deber | dever
++ 투표 | vote | noun | voto | voto
++ 조 | group (in class) | noun | grupo | grupo
++ 평화 | peace | noun | paz | paz
++ 취소하다 | to cancel | verb | cancelar | cancelar
++ 진실 | truth | noun | verdad | verdade
++ 희망 | hope | noun | esperanza | esperança
++ 많아지다 | to increase, to grow | verb | aumentar | aumentar
++ 그런 | such, that kind of | determiner | ese tipo de | esse tipo de
++ 성과 | results, achievements | noun | resultados, logros | resultados, conquistas
++ 끝까지 | to the end | adverb | hasta el final | até o fim
++ 의대 | medical school | noun | facultad de Medicina | faculdade de medicina
++ 실망시키다 | to disappoint | verb | decepcionar | decepcionar
++ 어려워지다 | to become hard, awkward | verb | volverse difícil | ficar difícil
++ 다가가다 | to approach, to go up to | verb | acercarse | se aproximar
++ 안내소 | information desk | noun | punto de información | balcão de informações
++ 뛰어오다 | to come running | verb | venir corriendo | vir correndo
++ 무대 | stage | noun | escenario | palco
++ 연주 | performance (music) | noun | interpretación musical | apresentação musical
++ 서둘러 | hurriedly | adverb | a toda prisa | às pressas
++ 보호소 | animal shelter | noun | protectora de animales | abrigo de animais
++ 입양 | adoption | noun | adopción | adoção
++ 적히다 | to be written | verb | estar escrito | estar escrito
++ 안내문 | notice, information sheet | noun | aviso, cartel | aviso
++ 외로워하다 | to feel lonely | verb | sentirse solo | se sentir sozinho
++ 비우다 | to empty, to leave (empty) | verb | vaciar, dejar vacío | esvaziar, deixar vazio
++ 돌보다 | to look after | verb | cuidar | cuidar
++ 신중하다 | to be careful, prudent | adjective | ser prudente | ser cuidadoso
++ 전기장판 | electric blanket | noun | manta eléctrica | cobertor elétrico
++ 색깔 | colour | noun | color | cor
++ 시금치 | spinach | noun | espinacas | espinafre
++ 비비다 | to mix, to rub | verb | mezclar, frotar | misturar, esfregar
++ 섞이다 | to be mixed | verb | mezclarse | se misturar
++ 자신 | oneself | noun | uno mismo | si mesmo
++ 삶 | life | noun | vida | vida
++ 말씀드리다 | to tell (humble) | verb | decir (humilde) | dizer (humilde)
