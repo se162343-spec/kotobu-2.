@@ -7,7 +7,7 @@
 #   ? Question | Pregunta | Pergunta              quiz question; answers follow, the right one first
 #   - Answer | Respuesta | Resposta
 #   g 0 1 eun                                     grammar note on page 0, line 1
-#   + 빵집 | bakery | noun | panadería | padaria    a new word for the story word list
+#   + 빵집 | bakery | noun | panadería | padaria    a new word for the story word list ("+ 이사! |..." adds a second sense)
 #   p bread                                       a new page with its picture
 #   빵집|에 가요=가다:polite. | English | Spanish | Portuguese
 # Korean markup: spaces are real spaces; "|" splits a word from its particles or endings; "=lemma" points a
@@ -16,7 +16,7 @@ import csv, hashlib, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / "content"
-PUNCT = '.,?!"…~·'
+PUNCT = '.,?!"…~·\''
 # short names for the forms; anything else is written out with "_" for spaces
 FORMS = {
     "pol": "polite", "pp": "polite past", "cas": "casual", "casp": "casual past", "req": "polite request",
@@ -121,7 +121,13 @@ def main():
         s, words = parse(f)
         for w in words:
             ko, en, pos, wes, wpt = w
-            if ko not in index:
+            if ko.endswith("!"):  # "+ 이사! | moving house": a second sense of a word already in the list
+                ko = ko[:-1]
+                same = [i for i, x in enumerate(L) if x[0] == ko and x[2] == en]
+                if not same:
+                    L.append([ko, "", en, "" if pos == "-" else pos])
+                index[ko] = same[0] if same else len(L) - 1
+            elif ko not in index:
                 index[ko] = len(L)
                 L.append([ko, "", en, "" if pos == "-" else pos])
             if wes != en:
