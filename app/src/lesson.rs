@@ -53,7 +53,10 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Step> {
 fn others(ps: &[Phrase], i: usize, pick: fn(&Phrase) -> &String) -> Vec<String> {
     let right = pick(&ps[i]);
     let mut seen = HashSet::new();
-    shuffled((0..ps.len()).filter(|&k| k != i).map(|k| pick(&ps[k]).clone()).filter(|x| x != right && seen.insert(x.clone())).collect()).into_iter().take(2).collect()
+    shuffled((0..ps.len()).filter(|&k| k != i).map(|k| pick(&ps[k]).clone()).filter(|x| x != right && seen.insert(x.clone())).collect())
+        .into_iter()
+        .take(2)
+        .collect()
 }
 
 #[component]
@@ -118,7 +121,12 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
             Step::Meet(k) => {
                 let p = &l.phrases[k];
                 let ruby = if p.ruby.is_empty() { f.furi.get(&p.text).cloned().unwrap_or_default() } else { p.ruby.clone() };
-                let sound = sound_of(&s, &p.text, p.card.as_ref().map_or(p.reading.as_str(), |c| if c.reading.is_empty() { &p.reading } else { &c.reading }), &p.romanization);
+                let sound = sound_of(
+                    &s,
+                    &p.text,
+                    p.card.as_ref().map_or(p.reading.as_str(), |c| if c.reading.is_empty() { &p.reading } else { &c.reading }),
+                    &p.romanization,
+                );
                 let examples = p.examples.iter().map(|e| view! { <LineRow line=e.clone()/> }).collect_view();
                 view! {
                     <p class="eyebrow"><span class="dot"></span>{t("Meet")}</p>
@@ -137,7 +145,8 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
             Step::Draw(c) => {
                 let info = kanji.get(&c).map(|k| (k.0.get(&s.ui), k.1.clone(), k.2.clone()));
                 let said = if s.lang == "ko" { kotobu_core::lang::korean::romanize(&c) } else { japanese::kana_to_romaji(&c) };
-                let board = strokes_of(&strokes, &c).map(|st| view! { <Board ch=c.clone() strokes=st on_done=Callback::new(move |_| next.run(true))/> });
+                let board = strokes_of(&strokes, &c)
+                    .map(|st| view! { <Board ch=c.clone() strokes=st on_done=Callback::new(move |_| next.run(true))/> });
                 view! {
                     <p class="eyebrow"><span class="dot"></span>{t("Write it")}</p>
                     <div class="drawcard">
@@ -159,7 +168,11 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
             Step::Hear(k) => {
                 let p = &l.phrases[k];
                 let script = l.kind == "script";
-                let (answer, mut options) = if script { (p.text.clone(), others(&l.phrases, k, |p| &p.text)) } else { (p.meaning.clone(), others(&l.phrases, k, |p| &p.meaning)) };
+                let (answer, mut options) = if script {
+                    (p.text.clone(), others(&l.phrases, k, |p| &p.text))
+                } else {
+                    (p.meaning.clone(), others(&l.phrases, k, |p| &p.meaning))
+                };
                 options.push(answer.clone());
                 view! {
                     <p class="eyebrow"><span class="dot"></span>{t("Hear it")}</p>

@@ -59,8 +59,13 @@ pub struct Ctx {
     pub vw: RwSignal<f64>,
 }
 
-const TABS: [(View, &str, &str); 5] =
-    [(View::Today, "today", "Today"), (View::Learn, "learn", "Learn"), (View::Review, "review", "Review"), (View::Read, "read", "Read"), (View::Play, "play", "Play")];
+const TABS: [(View, &str, &str); 5] = [
+    (View::Today, "today", "Today"),
+    (View::Learn, "learn", "Learn"),
+    (View::Review, "review", "Review"),
+    (View::Read, "read", "Read"),
+    (View::Play, "play", "Play"),
+];
 
 fn width() -> f64 {
     window().inner_width().ok().and_then(|v| v.as_f64()).unwrap_or(390.0)
@@ -68,7 +73,12 @@ fn width() -> f64 {
 
 #[component]
 fn App() -> impl IntoView {
-    let ctx = Ctx { saved: RwSignal::new(Saved::load()), view: RwSignal::new(View::Today), levels: RwSignal::new(None), vw: RwSignal::new(width()) };
+    let ctx = Ctx {
+        saved: RwSignal::new(Saved::load()),
+        view: RwSignal::new(View::Today),
+        levels: RwSignal::new(None),
+        vw: RwSignal::new(width()),
+    };
     provide_context(ctx);
     provide_context(StoredValue::new(Art::load()));
     let _ = window_event_listener(leptos::ev::resize, move |_| ctx.vw.set(width()));
@@ -111,7 +121,11 @@ fn App() -> impl IntoView {
     Effect::new(move |_| {
         let u = ui.get();
         leptos::task::spawn_local(async move {
-            let m = if u == "en" { HashMap::new() } else { fetch_json::<HashMap<String, String>>(&format!("assets/content/ui.{u}.json")).await.unwrap_or_default() };
+            let m = if u == "en" {
+                HashMap::new()
+            } else {
+                fetch_json::<HashMap<String, String>>(&format!("assets/content/ui.{u}.json")).await.unwrap_or_default()
+            };
             data::set_words(m);
             words.set(Some(u));
         });

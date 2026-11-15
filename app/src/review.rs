@@ -52,7 +52,9 @@ pub fn Review() -> impl IntoView {
         let week: Vec<usize> = (0..7)
             .map(|d| {
                 let end = kotobu_core::dates::start_of_day(now, d + 1);
-                mine.iter().filter(|&&i| s.cards[i].srs.as_ref().and_then(|x| x.due).is_some_and(|x| x < end && (d == 0 || x >= end - DAY))).count()
+                mine.iter()
+                    .filter(|&&i| s.cards[i].srs.as_ref().and_then(|x| x.due).is_some_and(|x| x < end && (d == 0 || x >= end - DAY)))
+                    .count()
                     + if d == 0 { mine.iter().filter(|&&i| s.cards[i].srs.is_none()).count() } else { 0 }
             })
             .collect();
@@ -155,7 +157,8 @@ pub fn Session(warmup: bool) -> impl IntoView {
             Some(Err(e)) => return failed(&e),
             None => return loading(),
         };
-        let by_id: Deck = ctx.saved.with_untracked(|s| crate::profile::with_custom(&list, s)).into_iter().map(|c| (c.id.clone(), c)).collect();
+        let by_id: Deck =
+            ctx.saved.with_untracked(|s| crate::profile::with_custom(&list, s)).into_iter().map(|c| (c.id.clone(), c)).collect();
         view! { <Cards deck=Arc::new(by_id) queue=queue.get_value() warmup=warmup/> }.into_any()
     }
 }
@@ -227,7 +230,11 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         };
         let snd = sound_of(&s, &info.front, &info.reading, "");
         let rd = if s.lang == "ja" && !info.reading.is_empty() && info.reading != info.front {
-            if snd.is_empty() { info.reading.clone() } else { format!("{} · {snd}", info.reading) }
+            if snd.is_empty() {
+                info.reading.clone()
+            } else {
+                format!("{} · {snd}", info.reading)
+            }
         } else {
             snd
         };
@@ -251,8 +258,10 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         };
         let buttons = move || {
             if shown.get() {
-                let b = |g: u8, cls: &'static str, label: String| view! {
-                    <button class=format!("grade {cls}") on:click=move |_| grade(g)><b>{label}</b><span>{when(g as usize)}</span></button>
+                let b = |g: u8, cls: &'static str, label: String| {
+                    view! {
+                        <button class=format!("grade {cls}") on:click=move |_| grade(g)><b>{label}</b><span>{when(g as usize)}</span></button>
+                    }
                 };
                 view! { <div class="grades">{b(1, "again", t("Again"))}{b(2, "hard", t("Hard"))}{b(3, "good", t("Good"))}{b(4, "easy", t("Easy"))}</div> }.into_any()
             } else {

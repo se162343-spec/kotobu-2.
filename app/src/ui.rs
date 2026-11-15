@@ -40,7 +40,8 @@ pub fn failed(e: &str) -> AnyView {
             <p class="note" role="alert">{t("This didn't load. Please try again.")}<br/><small>{e.to_string()}</small></p>
             <button class="btn" on:click=move |_| ctx.view.set(crate::View::Today)>{t("Back to Today")}</button>
         </div>
-    }.into_any()
+    }
+    .into_any()
 }
 
 /// A line as HTML: with furigana when there is some and the learner wants it.
@@ -57,7 +58,11 @@ pub fn sound_of(s: &Saved, text: &str, reading: &str, romanization: &str) -> Str
     if !s.romaji {
         String::new()
     } else if s.lang == "ko" {
-        if romanization.is_empty() { korean::romanize(text) } else { romanization.to_string() }
+        if romanization.is_empty() {
+            korean::romanize(text)
+        } else {
+            romanization.to_string()
+        }
     } else {
         japanese::kana_to_romaji(if reading.is_empty() { text } else { reading })
     }

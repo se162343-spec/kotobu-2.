@@ -13,7 +13,9 @@ use crate::{Ctx, View};
 
 pub fn pic(name: &Option<String>, class: &'static str) -> Option<impl IntoView> {
     // one-ink pictures, tinted by the theme through a mask
-    name.as_ref().filter(|n| !n.is_empty()).map(|n| view! { <span class=format!("pic {class}") aria-hidden="true" style=format!("--src: url(assets/pics/{n}.svg)")></span> })
+    name.as_ref()
+        .filter(|n| !n.is_empty())
+        .map(|n| view! { <span class=format!("pic {class}") aria-hidden="true" style=format!("--src: url(assets/pics/{n}.svg)")></span> })
 }
 
 pub fn load_stories(lang: &str) -> RwSignal<Option<Result<Arc<Vec<StoryRef>>, String>>> {
@@ -58,7 +60,10 @@ pub fn Read() -> impl IntoView {
             }
         }
         // easiest first: N5 before N3, K1 before K3
-        levels.sort_by_key(|l| if l.starts_with('N') { -(l[1..].parse::<i32>().unwrap_or(0)) } else { l[1..].parse().unwrap_or(0) });
+        levels.sort_by_key(|l| match l.strip_prefix('N') {
+            Some(n) => -n.parse::<i32>().unwrap_or(0),
+            None => l[1..].parse().unwrap_or(0),
+        });
         // open on the level the learner is reading in
         let lv = level.get().or_else(|| next.as_ref().map(|n| n.lv.clone())).or_else(|| levels.first().cloned()).unwrap_or_default();
         let chips = levels
@@ -194,7 +199,11 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                                 .iter()
                                 .map(|p| {
                                     let (k, r) = (p[0].as_str().unwrap_or("").to_string(), p[1].as_str().unwrap_or("").to_string());
-                                    if r.is_empty() { k.into_any() } else { view! { <ruby>{k}<rt>{r}</rt></ruby> }.into_any() }
+                                    if r.is_empty() {
+                                        k.into_any()
+                                    } else {
+                                        view! { <ruby>{k}<rt>{r}</rt></ruby> }.into_any()
+                                    }
                                 })
                                 .collect_view()
                                 .into_any(),
@@ -204,8 +213,13 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                             return view! { <span>{body}</span> }.into_any();
                         };
                         let form = form.as_str().unwrap_or("").to_string();
-                        let said = if jl == "ko" { korean::romanize(shown) } else { japanese::kana_to_romaji(if reading.is_empty() { shown } else { reading }) };
-                        let entry = (shown.clone(), if reading.is_empty() { said } else { format!("{reading} · {said}") }, word.2.get(&ui), form);
+                        let said = if jl == "ko" {
+                            korean::romanize(shown)
+                        } else {
+                            japanese::kana_to_romaji(if reading.is_empty() { shown } else { reading })
+                        };
+                        let entry =
+                            (shown.clone(), if reading.is_empty() { said } else { format!("{reading} · {said}") }, word.2.get(&ui), form);
                         let dict = word.0.clone();
                         let shown = shown.clone();
                         let cls = if *kind == 1 { "w p" } else { "w" };
@@ -220,12 +234,11 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                         .into_any()
                     })
                     .collect_view();
-                let notes = st
-                    .g
-                    .iter()
-                    .filter(|g| g.page == pi && g.line == li)
-                    .map(|g| view! { <details class="gram"><summary class="jp">{g.t.clone()}</summary><p>{g.e.get(&ui)}</p></details> })
-                    .collect_view();
+                let notes =
+                    st.g.iter()
+                        .filter(|g| g.page == pi && g.line == li)
+                        .map(|g| view! { <details class="gram"><summary class="jp">{g.t.clone()}</summary><p>{g.e.get(&ui)}</p></details> })
+                        .collect_view();
                 let tr = l.tr.get(&ui);
                 view! {
                     <div class="sline">
@@ -298,17 +311,19 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
         .into_any()
     };
     let sheet = move || {
-        look.get().map(|(w, r, m, form)| view! {
-            <div class="sheet" role="dialog" aria-label=t("Word")>
-                <div class="tx">
-                    <b class="jp">{w.clone()}</b>
-                    <span class="rd">{r}</span>
-                    <span class="mn">{m}</span>
-                    {(!form.is_empty()).then(|| view! { <span class="form jp">{form}</span> })}
+        look.get().map(|(w, r, m, form)| {
+            view! {
+                <div class="sheet" role="dialog" aria-label=t("Word")>
+                    <div class="tx">
+                        <b class="jp">{w.clone()}</b>
+                        <span class="rd">{r}</span>
+                        <span class="mn">{m}</span>
+                        {(!form.is_empty()).then(|| view! { <span class="form jp">{form}</span> })}
+                    </div>
+                    <Say text=w/>
+                    <button class="chip round" aria-label=t("Close") on:click=move |_| look.set(None)>{icon("close")}</button>
                 </div>
-                <Say text=w/>
-                <button class="chip round" aria-label=t("Close") on:click=move |_| look.set(None)>{icon("close")}</button>
-            </div>
+            }
         })
     };
     view! {
@@ -405,8 +420,15 @@ mod tests {
 
     #[test]
     fn the_dictionary_finds_words_from_either_side() {
-        let e = |k: &str, r: &str, m: &str| (k.to_string(), r.to_string(), Tr { en: m.into(), es: String::new(), pt: String::new() }, "noun".to_string());
-        let d = vec![e("水", "みず", "water"), e("水曜日", "すいようび", "Wednesday"), e("", "ウォーター", "water (loanword)"), e("火", "ひ", "fire")];
+        let e = |k: &str, r: &str, m: &str| {
+            (k.to_string(), r.to_string(), Tr { en: m.into(), es: String::new(), pt: String::new() }, "noun".to_string())
+        };
+        let d = vec![
+            e("水", "みず", "water"),
+            e("水曜日", "すいようび", "Wednesday"),
+            e("", "ウォーター", "water (loanword)"),
+            e("火", "ひ", "fire"),
+        ];
         assert_eq!(search(&d, "water", "en").iter().map(|x| x.1.as_str()).collect::<Vec<_>>(), ["みず", "ウォーター"]);
         assert_eq!(search(&d, "水", "en").iter().map(|x| x.1.as_str()).collect::<Vec<_>>(), ["みず", "すいようび"]);
         assert_eq!(search(&d, "ミズ", "en").len(), 1); // katakana typed, hiragana stored

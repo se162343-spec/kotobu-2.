@@ -11,6 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # the packed voice clips live on their own branch so the code's history stays small; no branch, no clips
+      - name: Voice clips
+        run: |
+          if git ls-remote --exit-code origin refs/heads/voices >/dev/null; then
+            git fetch -q --depth 1 origin voices
+            git --work-tree=shell/voices checkout FETCH_HEAD -- .
+            echo "$(find shell/voices -name '*.kv' | wc -l) voice packs"
+          else
+            echo "::warning::no voices branch yet; this build uses the online voice only"
+          fi
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown,x86_64-pc-windows-msvc
@@ -38,6 +48,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # the packed voice clips live on their own branch so the code's history stays small; no branch, no clips
+      - name: Voice clips
+        run: |
+          if git ls-remote --exit-code origin refs/heads/voices >/dev/null; then
+            git fetch -q --depth 1 origin voices
+            git --work-tree=shell/voices checkout FETCH_HEAD -- .
+            echo "$(find shell/voices -name '*.kv' | wc -l) voice packs"
+          else
+            echo "::warning::no voices branch yet; this build uses the online voice only"
+          fi
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown,aarch64-linux-android

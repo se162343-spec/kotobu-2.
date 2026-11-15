@@ -50,7 +50,10 @@ pub async fn say(s: &Saved, lang: &str, text: &str, rate: f64) {
     }
     let path = format!("voices/{}/{lang}/{}.ogg", s.voice, clip_id(lang, text));
     let q: String = js_sys::encode_uri_component(text).into();
-    let google = format!("https://translate.google.com/translate_tts?ie=UTF-8&q={q}&tl={lang}&client=tw-ob&idx=0&total=1&textlen={}", text.chars().count());
+    let google = format!(
+        "https://translate.google.com/translate_tts?ie=UTF-8&q={q}&tl={lang}&client=tw-ob&idx=0&total=1&textlen={}",
+        text.chars().count()
+    );
     speak_js(path, google, s.engine == "google", rate).await;
 }
 

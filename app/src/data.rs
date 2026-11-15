@@ -79,7 +79,6 @@ pub fn next_stop(levels: &[Level], done: &BTreeMap<String, NaiveDate>) -> Option
     })
 }
 
-
 #[derive(Clone, Debug, Deserialize)]
 pub struct LessonFile {
     pub lesson: Lesson,
@@ -467,7 +466,12 @@ impl Saved {
         let new: Vec<Card> = deck
             .iter()
             .filter(|c| self.done.contains_key(&c.home) && !have.contains(c.id.as_str()))
-            .map(|c| Card { id: c.id.clone(), skip_check: true, srs: self.pending.iter().find(|p| p.0 == c.front).map(|p| p.1.clone()), ..Card::default() })
+            .map(|c| Card {
+                id: c.id.clone(),
+                skip_check: true,
+                srs: self.pending.iter().find(|p| p.0 == c.front).map(|p| p.1.clone()),
+                ..Card::default()
+            })
             .collect();
         // saved schedules for this deck's words have had their chance
         let fronts: std::collections::HashSet<&str> = deck.iter().map(|c| c.front.as_str()).collect();

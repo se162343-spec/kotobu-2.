@@ -68,7 +68,13 @@ async fn set_reminder(app: AppHandle, time: String, title: String, body: String)
             return Err("not allowed".into());
         }
         let daily = ScheduleInterval { hour: Some(h), minute: Some(m), second: Some(0), ..Default::default() };
-        n.builder().id(1).title(title).body(body).schedule(Schedule::Interval { interval: daily, allow_while_idle: true }).show().map_err(|e| e.to_string())?;
+        n.builder()
+            .id(1)
+            .title(title)
+            .body(body)
+            .schedule(Schedule::Interval { interval: daily, allow_while_idle: true })
+            .show()
+            .map_err(|e| e.to_string())?;
     }
     #[cfg(not(mobile))]
     let _ = (app, time, title, body);

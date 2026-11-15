@@ -111,7 +111,10 @@ pub fn export_web(c: &Content, out: &Path) -> std::io::Result<usize> {
                         json!({ "text": b["t"], "reading": b["r"], "ruby": b["ru"], "translation": b["tr"][ui],
                                 "reply": { "speaker": b["rp"]["who"][ui], "text": b["rp"]["t"], "reading": b["rp"]["r"], "ruby": b["rp"]["ru"], "translation": b["rp"]["tr"][ui] } })
                     });
-                    write(&out.join(format!("{lang}/lessons/{}.{ui}.json", l.id)), &json!({ "lesson": l, "furi": furi, "branch": branch, "cards": cards_of(l) }))?;
+                    write(
+                        &out.join(format!("{lang}/lessons/{}.{ui}.json", l.id)),
+                        &json!({ "lesson": l, "furi": furi, "branch": branch, "cards": cards_of(l) }),
+                    )?;
                     files += 1;
                 }
             }
@@ -132,7 +135,10 @@ pub fn export_web(c: &Content, out: &Path) -> std::io::Result<usize> {
         }
         write(&out.join(format!("{lang}/cards.json")), &Value::Array(cards))?;
         files += 1 + stories(c, lang, out)?;
-        write(&out.join(format!("{lang}/dict.json")), &Value::Array(c.dictionary[lang].iter().map(|d| json!([d[0], d[1], tr(c, &d[2]), d[3]])).collect()))?;
+        write(
+            &out.join(format!("{lang}/dict.json")),
+            &Value::Array(c.dictionary[lang].iter().map(|d| json!([d[0], d[1], tr(c, &d[2]), d[3]])).collect()),
+        )?;
         let cps: Vec<Value> = c.checkpoints[lang].as_array().into_iter().flatten().map(|p| {
             let pair = |v: &Value| -> Vec<Value> { v.as_array().into_iter().flatten().map(|l| json!([l[0], tr(c, &l[1])])).collect() };
             let qs: Vec<Value> = p["qs"].as_array().into_iter().flatten().map(|q| json!({ "q": tr(c, &q[0]),
@@ -164,25 +170,50 @@ fn stories(c: &Content, lang: &str, out: &Path) -> std::io::Result<usize> {
     for s in all["S"].as_array().into_iter().flatten() {
         let id = s["id"].as_str().unwrap_or("");
         let mut words = serde_json::Map::new();
-        let pages: Vec<Value> = s["pages"].as_array().into_iter().flatten().map(|p| {
-            let lines: Vec<Value> = p["lines"].as_array().into_iter().flatten().map(|l| {
-                for t in l["t"].as_array().into_iter().flatten() {
-                    if let Some(w) = t[3].as_u64().and_then(|i| all["L"].get(i as usize).map(|w| (i, w))) {
-                        words.entry(w.0.to_string()).or_insert_with(|| json!([w.1[0], w.1[1], tr(c, &w.1[2]), w.1[3]]));
-                    }
-                }
-                json!({ "tr": tr(c, &l["en"]), "t": l["t"] })
-            }).collect();
-            json!({ "pic": p["pic"], "lines": lines })
-        }).collect();
-        let q: Vec<Value> = s["q"].as_array().into_iter().flatten().map(|q| json!({ "q": tr(c, &q["q"]),
-            "a": q["a"].as_array().into_iter().flatten().map(|a| tr(c, a)).collect::<Vec<_>>() })).collect();
-        let g: Vec<Value> = s["g"].as_array().into_iter().flatten().filter_map(|g| {
-            let n = all["G"].get(g[2].as_str()?)?;
-            Some(json!({ "page": g[0], "line": g[1], "t": n["t"], "e": tr(c, &n["e"]) }))
-        }).collect();
+        let pages: Vec<Value> = s["pages"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|p| {
+                let lines: Vec<Value> = p["lines"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|l| {
+                        for t in l["t"].as_array().into_iter().flatten() {
+                            if let Some(w) = t[3].as_u64().and_then(|i| all["L"].get(i as usize).map(|w| (i, w))) {
+                                words.entry(w.0.to_string()).or_insert_with(|| json!([w.1[0], w.1[1], tr(c, &w.1[2]), w.1[3]]));
+                            }
+                        }
+                        json!({ "tr": tr(c, &l["en"]), "t": l["t"] })
+                    })
+                    .collect();
+                json!({ "pic": p["pic"], "lines": lines })
+            })
+            .collect();
+        let q: Vec<Value> = s["q"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|q| {
+                json!({ "q": tr(c, &q["q"]),
+            "a": q["a"].as_array().into_iter().flatten().map(|a| tr(c, a)).collect::<Vec<_>>() })
+            })
+            .collect();
+        let g: Vec<Value> = s["g"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|g| {
+                let n = all["G"].get(g[2].as_str()?)?;
+                Some(json!({ "page": g[0], "line": g[1], "t": n["t"], "e": tr(c, &n["e"]) }))
+            })
+            .collect();
         let title = tr(c, &s["te"]);
-        write(&out.join(format!("{lang}/stories/{id}.json")), &json!({ "id": id, "tj": s["tj"], "te": title, "mode": s["mode"], "pages": pages, "words": words, "q": q, "g": g }))?;
+        write(
+            &out.join(format!("{lang}/stories/{id}.json")),
+            &json!({ "id": id, "tj": s["tj"], "te": title, "mode": s["mode"], "pages": pages, "words": words, "q": q, "g": g }),
+        )?;
         let pic = s["pages"].as_array().into_iter().flatten().find_map(|p| p["pic"].as_str().filter(|x| !x.is_empty()));
         index.push(json!({ "id": id, "lv": s["lv"], "tj": s["tj"], "te": title, "arc": tr(c, &s["arc"]), "pic": pic, "home": c.spine[lang]["s"][id] }));
     }

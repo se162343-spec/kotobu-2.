@@ -41,7 +41,10 @@ fn lesson_meta(l: &LessonRef) -> String {
 
 fn eyebrow(levels: &[Level], at: At) -> String {
     let l = &levels[at.level];
-    t("{l} · Unit {n} of {m}").replace("{l}", &level_name(&l.id)).replace("{n}", &(at.unit + 1).to_string()).replace("{m}", &l.units.len().to_string())
+    t("{l} · Unit {n} of {m}")
+        .replace("{l}", &level_name(&l.id))
+        .replace("{n}", &(at.unit + 1).to_string())
+        .replace("{m}", &l.units.len().to_string())
 }
 
 // ---------------- shared bits ----------------
@@ -125,8 +128,10 @@ pub fn Today() -> impl IntoView {
         let now = flags.iter().position(|d| !d);
         let left = flags.iter().filter(|d| !**d).count();
         let tod = sky_of(&s);
-        let late = Local::now().format("%H").to_string().parse::<u32>().is_ok_and(|h| h >= 17 || h < 5);
-        let wd = t(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][day.weekday().num_days_from_monday() as usize]);
+        let late = Local::now().format("%H").to_string().parse::<u32>().is_ok_and(|h| !(5..17).contains(&h));
+        let wd =
+            t(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+                [day.weekday().num_days_from_monday() as usize]);
         let when = format!("{wd} · {}", t(data::time_of_day()));
         let head = match (left, late) {
             (0, _) => t("All three stops done"),
@@ -160,8 +165,14 @@ pub fn Today() -> impl IntoView {
             view! { <span class=format!("stop s{i} {cls}")>{inner}</span> }
         };
         let labels = [t("Warm-up"), t("Lesson"), t("Use it")];
-        let lab = |i: usize| view! { <span class=format!("lab l{i}{}", if now == Some(i) { " on" } else { "" })>{labels[i].clone()}</span> };
-        let aria = labels.iter().zip(flags).map(|(l, d)| format!("{l}: {}", if d { t("done") } else { t("to do") })).collect::<Vec<_>>().join(", ");
+        let lab =
+            |i: usize| view! { <span class=format!("lab l{i}{}", if now == Some(i) { " on" } else { "" })>{labels[i].clone()}</span> };
+        let aria = labels
+            .iter()
+            .zip(flags)
+            .map(|(l, d)| format!("{l}: {}", if d { t("done") } else { t("to do") }))
+            .collect::<Vec<_>>()
+            .join(", ");
 
         // stop 1: the warm-up
         let due = s.due(&s.lang, now_ms()).len().min(WARMUP_CAP);
@@ -215,7 +226,9 @@ pub fn Today() -> impl IntoView {
         let use_row = {
             let done = stops.use_it;
             let (title, sub, target) = match &story {
-                Some(st) => (t("A story: {x}").replace("{x}", &st.te.get(&s.ui)), t("Made from words you know"), View::Story(st.id.clone())),
+                Some(st) => {
+                    (t("A story: {x}").replace("{x}", &st.te.get(&s.ui)), t("Made from words you know"), View::Story(st.id.clone()))
+                }
                 None => (t("A quick game"), t("With the words from your last lessons"), View::Game("quiz".into())),
             };
             view! {
@@ -485,7 +498,8 @@ fn Task(task: Arc<data::Checkpoint>) -> impl IntoView {
         let material = if listen {
             view! { <div class="hear"><Say text=whole big=true auto={i == 0}/></div> }.into_any()
         } else {
-            view! { <div class="signs">{task.lines.iter().map(|l| view! { <p class="jp">{l.0.clone()}</p> }).collect_view()}</div> }.into_any()
+            view! { <div class="signs">{task.lines.iter().map(|l| view! { <p class="jp">{l.0.clone()}</p> }).collect_view()}</div> }
+                .into_any()
         };
         let options: Vec<String> = q.a.iter().map(|a| a.get(&ui)).collect();
         let answer = options.get(q.ok).cloned().unwrap_or_default();

@@ -33,7 +33,8 @@ pub fn game_name(g: &(&str, &str, &'static str, &'static str, &str), lang: &str)
 /// learned, topped up from the start of the course so the games work on day one.
 pub fn pool(deck: &[CardInfo], s: &Saved) -> Vec<CardInfo> {
     let known: Vec<&CardInfo> = deck.iter().filter(|c| s.cards.iter().any(|x| x.id == c.id)).collect();
-    let mut last: Vec<(&chrono::NaiveDate, &String)> = s.done.iter().filter(|(id, _)| crate::data::card_lang(id) == s.lang).map(|(id, d)| (d, id)).collect();
+    let mut last: Vec<(&chrono::NaiveDate, &String)> =
+        s.done.iter().filter(|(id, _)| crate::data::card_lang(id) == s.lang).map(|(id, d)| (d, id)).collect();
     last.sort();
     let recent: Vec<&String> = last.iter().rev().take(3).map(|(_, id)| *id).collect();
     let fresh: Vec<&CardInfo> = known.iter().copied().filter(|c| recent.contains(&&c.home)).collect();
@@ -155,7 +156,11 @@ fn Rounds(kind: String, words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView 
         }
         let w = words[i].clone();
         // three other words to stand beside the right one
-        let rest = || shuffled(words.iter().filter(|x| x.id != w.id && x.meaning.en != w.meaning.en && x.front != w.front).cloned().collect::<Vec<_>>());
+        let rest = || {
+            shuffled(
+                words.iter().filter(|x| x.id != w.id && x.meaning.en != w.meaning.en && x.front != w.front).cloned().collect::<Vec<_>>(),
+            )
+        };
         let meanings = || {
             let mut o: Vec<String> = rest().iter().take(3).map(|x| x.meaning.get(&ui)).collect();
             o.push(w.meaning.get(&ui));
@@ -362,7 +367,7 @@ mod tests {
         for (l, day) in [(0, 1), (1, 2), (2, 3), (3, 4)] {
             s.done.insert(format!("N5.0.{l}"), chrono::NaiveDate::from_ymd_opt(2026, 11, day).unwrap());
         }
-        s.cards = deck.iter().filter(|c| c.home < "N5.0.4".to_string()).map(|c| Card::new(c.id.clone())).collect();
+        s.cards = deck.iter().filter(|c| c.home.as_str() < "N5.0.4").map(|c| Card::new(c.id.clone())).collect();
         let p = pool(&deck, &s);
         assert_eq!(p.len(), 12);
         assert!(p.iter().all(|c| c.home != "N5.0.0"));

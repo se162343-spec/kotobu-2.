@@ -125,10 +125,12 @@ pub fn Profile() -> impl IntoView {
         let (lo, hi) = (level_xp(lv), level_xp(lv + 1));
         let pct = (xp.total - lo) * 100 / (hi - lo).max(1);
         let (tj, te) = title(&s);
-        let link = |v: View, ic: &'static str, name: String, sub: String| view! {
-            <button class="row" on:click=move |_| ctx.view.set(v.clone())>
-                <span class="ic">{icon(ic)}</span><span class="tx"><b>{name}</b><span>{sub}</span></span>{icon("next")}
-            </button>
+        let link = |v: View, ic: &'static str, name: String, sub: String| {
+            view! {
+                <button class="row" on:click=move |_| ctx.view.set(v.clone())>
+                    <span class="ic">{icon(ic)}</span><span class="tx"><b>{name}</b><span>{sub}</span></span>{icon("next")}
+                </button>
+            }
         };
         let streak = s.progress.streak.current(today());
         let got = seals(&s).iter().filter(|x| x.3).count();
@@ -180,7 +182,7 @@ pub fn Progress() -> impl IntoView {
             })
             .collect_view();
         let (ans, ok) = s.log.values().fold((0, 0), |a, x| (a.0 + x.0, a.1 + x.1));
-        let recall = if ans > 0 { format!("{}%", ok * 100 / ans) } else { "–".into() };
+        let recall = (ok * 100).checked_div(ans).map_or("–".into(), |p| format!("{p}%"));
         let lv_rows = levels
             .iter()
             .map(|l| {
@@ -202,7 +204,11 @@ pub fn Progress() -> impl IntoView {
             .filter(|u| u.lessons.iter().all(|x| s.done.contains_key(&x.id)))
             .map(|u| u.title.get(&s.ui))
             .collect();
-        let next_can = levels.iter().flat_map(|l| &l.units).find(|u| !u.lessons.iter().all(|x| s.done.contains_key(&x.id))).map(|u| u.title.get(&s.ui));
+        let next_can = levels
+            .iter()
+            .flat_map(|l| &l.units)
+            .find(|u| !u.lessons.iter().all(|x| s.done.contains_key(&x.id)))
+            .map(|u| u.title.get(&s.ui));
         view! {
             <section class="page" aria-label=t("Your progress")>
                 <Head title=t("Your progress") back=View::Profile/>
@@ -378,7 +384,11 @@ pub fn Library() -> impl IntoView {
     let ja = lang == "ja";
     let tabs = move || {
         let names = [t("Decks"), if ja { t("Kanji") } else { t("Letters") }, t("Add words"), t("Deck health")];
-        names.into_iter().enumerate().map(|(i, n)| view! { <button aria-pressed=move || (tab.get() == i).to_string() on:click=move |_| tab.set(i)>{n}</button> }).collect_view()
+        names
+            .into_iter()
+            .enumerate()
+            .map(|(i, n)| view! { <button aria-pressed=move || (tab.get() == i).to_string() on:click=move |_| tab.set(i)>{n}</button> })
+            .collect_view()
     };
     let lang2 = lang.clone();
     let body = move || {
@@ -398,7 +408,12 @@ pub fn Library() -> impl IntoView {
                 let hits: Vec<&CardInfo> = mine
                     .iter()
                     .copied()
-                    .filter(|c| query.is_empty() || c.front.contains(&query) || c.reading.contains(&query) || c.meaning.get(&s.ui).to_lowercase().contains(&query))
+                    .filter(|c| {
+                        query.is_empty()
+                            || c.front.contains(&query)
+                            || c.reading.contains(&query)
+                            || c.meaning.get(&s.ui).to_lowercase().contains(&query)
+                    })
                     .take(80)
                     .collect();
                 // level decks: how much of each level's words the learner holds
@@ -444,7 +459,17 @@ pub fn Library() -> impl IntoView {
                         }.into_any();
                     };
                     let answer = kj.get(k).map(|x| x.0.get(&s.ui)).unwrap_or_default();
-                    let mut options: Vec<String> = shuffled(order.iter().filter(|x| *x != k).filter_map(|x| kj.get(x).map(|v| v.0.get(&s.ui))).filter(|m| *m != answer).collect()).into_iter().take(3).collect();
+                    let mut options: Vec<String> = shuffled(
+                        order
+                            .iter()
+                            .filter(|x| *x != k)
+                            .filter_map(|x| kj.get(x).map(|v| v.0.get(&s.ui)))
+                            .filter(|m| *m != answer)
+                            .collect(),
+                    )
+                    .into_iter()
+                    .take(3)
+                    .collect();
                     options.push(answer.clone());
                     let order2 = order.clone();
                     let done = Callback::new(move |right: bool| quiz.set(Some((order2.clone(), i + 1, score + right as u32))));
@@ -452,7 +477,8 @@ pub fn Library() -> impl IntoView {
                 }
                 if let Some(c) = open.get() {
                     let info = kj.get(&c).cloned();
-                    let board = strokes_of(&st, &c).map(|sv| view! { <Board ch=c.clone() strokes=sv on_done=Callback::new(move |_| open.set(None))/> });
+                    let board = strokes_of(&st, &c)
+                        .map(|sv| view! { <Board ch=c.clone() strokes=sv on_done=Callback::new(move |_| open.set(None))/> });
                     return view! {
                         <div class="drawcard">
                             <p class="big jp">{c.clone()}</p>
@@ -515,8 +541,10 @@ pub fn Library() -> impl IntoView {
                 let new = mine.iter().filter(|&&i| s.cards[i].srs.is_none()).count();
                 let known = mine.iter().filter(|&&i| s.cards[i].srs.as_ref().is_some_and(|x| x.level >= MASTERED_LEVEL)).count();
                 let due = s.due(&s.lang, now_ms()).len();
-                let mut tricky: Vec<(u32, &CardInfo)> =
-                    all.iter().filter_map(|c| state.get(c.id.as_str()).and_then(|x| x.srs.as_ref()).filter(|x| x.lapses >= 3).map(|x| (x.lapses, c))).collect();
+                let mut tricky: Vec<(u32, &CardInfo)> = all
+                    .iter()
+                    .filter_map(|c| state.get(c.id.as_str()).and_then(|x| x.srs.as_ref()).filter(|x| x.lapses >= 3).map(|x| (x.lapses, c)))
+                    .collect();
                 tricky.sort_by_key(|x| std::cmp::Reverse(x.0));
                 view! {
                     <ul class="stats3">
@@ -651,10 +679,12 @@ pub fn Settings() -> impl IntoView {
             }
         });
     };
-    let toggle = move |label: String, sub: String, get: fn(&Saved) -> bool, set: fn(&mut Saved)| view! {
-        <button class="row" role="switch" aria-checked=move || s.with(get).to_string() on:click=move |_| s.update(set)>
-            <span class="tx"><b>{label}</b><span>{sub}</span></span><span class="toggle" aria-hidden="true"></span>
-        </button>
+    let toggle = move |label: String, sub: String, get: fn(&Saved) -> bool, set: fn(&mut Saved)| {
+        view! {
+            <button class="row" role="switch" aria-checked=move || s.with(get).to_string() on:click=move |_| s.update(set)>
+                <span class="tx"><b>{label}</b><span>{sub}</span></span><span class="toggle" aria-hidden="true"></span>
+            </button>
+        }
     };
     move || {
         if let Some(p) = page.get() {
@@ -842,7 +872,8 @@ pub fn Notices() -> impl IntoView {
                     </ul>
                     <button class="btn" on:click=move |_| s.update(|v| v.seen_version = VERSION.into())>{t("Got it")}</button>
                 </div>
-            }.into_any();
+            }
+            .into_any();
         }
         if can_remind() && !v.reminder_asked && v.progress.day_paid.is_some() {
             return view! {
@@ -887,11 +918,15 @@ mod tests {
             "tobu15":{"xp":4200,"spent":0,"course":{"done":{"N5.0.0":"2026-11-01","N5.0.1":"2026-11-02"}},"stories":{"n5-01":{"done":"2026-11-02","n":1}}},
             "other":{"study":"ko","tobu15":{"xp":300,"course":{"done":{"K1.0.0":"2026-10-30"}}}}}"#;
         let r = restore(old, &Saved::default()).unwrap();
-        assert_eq!((r.done.len(), r.read.len(), r.progress.xp.total, r.progress.streak.count, r.progress.streak.best), (3, 1, 4200, 12, 20));
+        assert_eq!(
+            (r.done.len(), r.read.len(), r.progress.xp.total, r.progress.streak.count, r.progress.streak.best),
+            (3, 1, 4200, 12, 20)
+        );
         assert!(r.started);
         // the schedule of 水 waits for the deck; then the finished lessons' cards appear, 水 with its history
         assert_eq!(r.pending.len(), 1);
-        let card = |id: &str, home: &str, front: &str| CardInfo { id: id.into(), home: home.into(), front: front.into(), ..CardInfo::default() };
+        let card =
+            |id: &str, home: &str, front: &str| CardInfo { id: id.into(), home: home.into(), front: front.into(), ..CardInfo::default() };
         let mut r = r;
         r.adopt(&[card("ja:N5:0", "N5.0.0", "水"), card("ja:N5:1", "N5.0.1", "木"), card("ja:N5:2", "N5.9.9", "金")]);
         assert_eq!(r.cards.len(), 2);
