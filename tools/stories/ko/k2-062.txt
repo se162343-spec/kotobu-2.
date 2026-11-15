@@ -1,0 +1,513 @@
+// K2 stories 62–76 (Nov 15 2026)
+
+@ k2-62 K2.8.4 Food culture scroll
+# 마지막 동전 | The Last Coin | La última moneda | A última moeda
+? What was Minho making? | ¿Qué estaba preparando Minho? | O que o Minho estava fazendo?
+- Ramyeon with onion | Ramyeon con cebolla | Lámen com cebola
+- Kimchi stew | Guiso de kimchi | Ensopado de kimchi
+- Fried rice | Arroz frito | Arroz frito
+? How did he pay for the onion? | ¿Cómo pagó la cebolla? | Como ele pagou a cebola?
+- With coins from his piggy bank | Con monedas de su hucha | Com moedas do cofrinho
+- With a credit card | Con tarjeta de crédito | Com cartão de crédito
+- His friend paid | Pagó un amigo | Um amigo pagou
+g 0 0 ryeogo
+g 2 0 neunde
+g 5 0 jiman
+p m-pot
+@민호|는 라면|을 끓이려고=끓이다:ryeogo 냄비|에 물|을 넣었어요=넣다:pp. | Minho put water in the pot to make ramyeon. | Minho puso agua en la olla para hacer ramyeon. | O Minho colocou água na panela para fazer lámen.
+p m-food
+라면|에|는 양파|가 꼭 있어야=있다:must 해요=하다:pol. | Ramyeon really needs onion. | Al ramyeon no le puede faltar la cebolla. | Lámen precisa de cebola, sem falta.
+p empty
+그런데 냉장고|를 열었는데=열다:neunde 양파|가 없었어요=없다:pp. | But when he opened the fridge, there was no onion. | Pero abrió la nevera y no había cebolla. | Mas ele abriu a geladeira e não tinha cebola.
+p wallet
+지갑|에|는 지폐|가 하나|도 없었어요=없다:pp. | There wasn't a single note in his wallet. | No tenía ni un billete en la cartera. | Não tinha nenhuma nota na carteira.
+p coins
+@민호|는 저금통|에서 동전|을 꺼냈어요=꺼내다:pp. 한 달 동안 모은=모으다:descp 동전|이었어요=이다:pp. | Minho took coins out of his piggy bank. He'd been saving them for a month. | Minho sacó monedas de su hucha. Llevaba un mes ahorrándolas. | O Minho tirou moedas do cofrinho. Eram moedas que ele tinha juntado durante um mês.
+p m-store
+가게|에서 양파|를 샀지만=사다:pjiman 동전|이 하나|만 남았어요=남다:pp. | He bought an onion at the shop, but only one coin was left. | Compró una cebolla en la tienda, pero solo le quedó una moneda. | Ele comprou cebola na loja, mas só sobrou uma moeda.
+p bowl-steam
+"마지막 동전|이지만=이다:jiman 라면|은 최고|야=이다:cas!" | "It's my last coin, but this ramyeon is the best!" | "Es mi última moneda, ¡pero este ramyeon es lo mejor!" | "É minha última moeda, mas esse lámen é o melhor!"
+
+@ k2-63 K2.8.5 Food culture scroll
+# 치킨 배달 | Chicken Delivery | Pollo a domicilio | Entrega de frango
+? Why was the delivery free? | ¿Por qué el envío era gratis? | Por que a entrega foi de graça?
+- They ordered over twenty thousand won | Pidieron más de veinte mil wones | Eles pediram mais de vinte mil wons
+- It was Mark's birthday | Era el cumpleaños de Mark | Era aniversário do Mark
+- The shop made a mistake | La tienda se equivocó | A loja errou
+? What did the delivery driver say at the end? | ¿Qué dijo el repartidor al final? | O que o entregador disse no final?
+- "Enjoy your meal" | "Que aproveche" | "Bom apetite"
+- "Sorry I'm late" | "Perdón por el retraso" | "Desculpe a demora"
+- "Please pay now" | "Pague ahora, por favor" | "Pague agora, por favor"
+g 0 0 lkkayo
+g 3 0 myeon
+g 5 0 nikka
+p m-food-drumstick
+"오늘 저녁|에 치킨|을 시켜=시키다:aux 먹을까=먹다:shall?" @마크|가 물었어요=묻다:pp. | "Shall we order chicken tonight?" Mark asked. | "¿Pedimos pollo esta noche?", preguntó Mark. | "Vamos pedir frango hoje à noite?", perguntou o Mark.
+p device-mobile
+@지우|는 핸드폰|으로 배달 앱|을 열었어요=열다:pp. | Jiwoo opened a delivery app on her phone. | Jiwoo abrió una app de comida a domicilio en el móvil. | A Jiwoo abriu um app de entrega no celular.
+p receipt
+치킨 값|은 만 팔천 원|이고=이다:go 배달 비용|은 삼천 원|이었어요=이다:pp. | The chicken was eighteen thousand won, and delivery was three thousand. | El pollo costaba dieciocho mil wones y el envío, tres mil. | O frango custava dezoito mil wons e a entrega, três mil.
+p tag
+"이만 원|이 넘으면=넘다:if 배달|이 공짜|래=이다:quote!" | "It says delivery is free if you spend over twenty thousand!" | "¡Dice que si pasas de veinte mil, el envío es gratis!" | "Diz que acima de vinte mil a entrega é de graça!"
+p m-food-takeout-box
+그래서 두 사람|은 감자튀김|도 같이 주문했어요=주문하다:pp. | So they ordered fries as well. | Así que pidieron también patatas fritas. | Então os dois pediram batata frita também.
+p m-motorbike
+삼십 분 후|에 배달하는=배달하다:desc 아저씨|가 왔어요=오다:pp. "뜨거우니까=뜨겁다:nikka 조심하세요=조심하다:req." | Thirty minutes later the delivery man arrived. "It's hot, so be careful." | Media hora después llegó el repartidor. "Cuidado, que quema." | Meia hora depois o entregador chegou. "Está quente, cuidado."
+p m-hand-okay
+"네, 알겠습니다=알다:formal. 감사합니다=감사하다:formal!" "맛있게=맛있다:ge 드세요=드시다:req!" | "Yes, got it. Thank you!" "Enjoy your meal!" | "Sí, entendido. ¡Gracias!" "¡Que aproveche!" | "Sim, entendi. Obrigado!" "Bom apetite!"
+
+@ k2-64 K2.9.0 Clothes and style scroll
+# 헐렁한 바지 | The Baggy Trousers | Los pantalones anchos | A calça larga
+? Why did Sua want to save money? | ¿Por qué quería ahorrar Sua? | Por que a Sua queria economizar?
+- She is saving for a trip | Está ahorrando para un viaje | Ela está juntando para uma viagem
+- She lost her job | Se quedó sin trabajo | Ela perdeu o emprego
+- She wants a car | Quiere un coche | Ela quer um carro
+? What was wrong with the trousers? | ¿Qué les pasaba a los pantalones? | Qual era o problema da calça?
+- They were too baggy | Eran demasiado anchos | Era larga demais
+- They were too short | Eran demasiado cortos | Era curta demais
+- They were too expensive | Eran demasiado caros | Era cara demais
+g 0 0 ryeogo
+g 2 0 a-boda
+g 4 0 boda
+p coins
+@수아|는 여행|을 가려고=가다:ryeogo 돈|을 아끼고=아끼다:go 있어요=있다:pol. | Sua is saving money to go on a trip. | Sua está ahorrando dinero para irse de viaje. | A Sua está economizando para viajar.
+p m-store
+그래서 옷|도 저렴한=저렴하다:desc 가게|에서 사요=사다:pol. | So she buys her clothes at a cheap shop too. | Así que también se compra la ropa en una tienda barata. | Então ela compra roupa em uma loja barata também.
+p t-shirt
+가게|에|는 화려한=화려하다:desc 옷|이 많았어요=많다:pp. @수아|는 바지|를 입어=입다:aux 봤어요=보다:pp. | The shop had lots of flashy clothes. Sua tried on some trousers. | En la tienda había mucha ropa llamativa. Sua se probó unos pantalones. | A loja tinha muitas roupas chamativas. A Sua experimentou uma calça.
+p m-mirror
+그런데 바지|가 너무 헐렁했어요=헐렁하다:pp. | But the trousers were far too baggy. | Pero los pantalones le quedaban demasiado anchos. | Mas a calça ficou larga demais.
+p sneaker
+신발|도 신어=신다:aux 봤는데=보다:neunde 이게 저것|보다 더 편했어요=편하다:pp. | She tried on some shoes too, and these were more comfortable than those. | También se probó unos zapatos, y estos eran más cómodos que aquellos. | Ela experimentou sapatos também, e este era mais confortável do que aquele.
+p wallet
+"신발 값|은 충분해요=충분하다:pol. 바지|는 다음|에 살게요=사다:will." | "I have enough for the shoes. I'll buy trousers next time." | "Para los zapatos me llega. Los pantalones, otra vez." | "Dá para pagar o sapato. A calça eu compro outra vez."
+p shopping-bag
+점원|이 웃었어요=웃다:pp. "좋은=좋다:desc 선택|이에요=이다:pol!" | The shop assistant smiled. "Good choice!" | La dependienta sonrió. "¡Buena elección!" | A vendedora sorriu. "Boa escolha!"
+
+@ k2-65 K2.9.1 Work scroll
+# 이력서를 썼어요 | I Wrote My CV | Escribí mi currículum | Escrevi meu currículo
+? Why does Minsu need a new job? | ¿Por qué necesita Minsu un trabajo nuevo? | Por que o Minsu precisa de um emprego novo?
+- His rent went up | Le subieron el alquiler | O aluguel dele subiu
+- He moved to Busan | Se mudó a Busan | Ele se mudou para Busan
+- He hates his boss | Odia a su jefe | Ele odeia o chefe
+? What did Minsu's friend say about his suit? | ¿Qué dijo el amigo de Minsu de su traje? | O que o amigo do Minsu disse sobre o terno?
+- It was too tight | Le quedaba demasiado justo | Estava apertado demais
+- It was very stylish | Era muy elegante | Era muito elegante
+- It was too old | Era demasiado viejo | Era velho demais
+g 0 0 neunde
+g 2 0 aya
+g 5 0 nikka
+p house-line
+이번 달|부터 월세|가 올라갔는데=올라가다:neunde 월급|은 그대로|예요=이다:pol. | His rent went up this month, but his salary is the same. | Este mes le han subido el alquiler, pero el sueldo sigue igual. | O aluguel subiu este mês, mas o salário continua o mesmo.
+p newspaper
+그래서 @민수|는 새 일자리|를 찾기로=찾다:giro 했어요=하다:pp. | So Minsu decided to look for a new job. | Así que Minsu decidió buscar un trabajo nuevo. | Então o Minsu decidiu procurar um emprego novo.
+p file-text
+먼저 이력서|를 써야=쓰다:must 했어요=하다:pp. 경력|하고 자격증|을 다 적었어요=적다:pp. | First he had to write a CV. He listed all his experience and qualifications. | Primero tenía que escribir el currículum. Puso toda su experiencia y sus títulos. | Primeiro ele teve que escrever o currículo. Colocou toda a experiência e os certificados.
+p briefcase
+"어떤 직업|이 좋을까=좋다:shall?" @민수|는 오랫동안 고민했어요=고민하다:pp. | "What kind of job would be good?" Minsu thought about it for a long time. | "¿Qué tipo de trabajo me iría bien?" Minsu le dio muchas vueltas. | "Que tipo de trabalho seria bom?" O Minsu pensou nisso por muito tempo.
+p m-tie
+면접|을 보려고=보다:ryeogo 옷장|에서 양복|을 꺼냈는데=꺼내다:neunde 꽉 꼈어요=끼다:pp. | He took his suit out of the wardrobe for the interview, but it was really tight. | Sacó el traje del armario para la entrevista, pero le quedaba muy justo. | Ele tirou o terno do armário para a entrevista, mas estava bem apertado.
+p m-emoticon-tongue
+친구|가 웃었어요=웃다:pp. "너무 작으니까=작다:nikka 새로 사=사다:cas." | His friend laughed. "It's too small, so buy a new one." | Su amigo se rio. "Te queda pequeño, cómprate otro." | O amigo riu. "Está pequeno demais, compra outro."
+p m-thumb-up
+"좋아=좋다:cas. 첫 월급|으로 사야지=사다:must!" | "OK. I'll buy one with my first pay cheque!" | "Vale. ¡Me lo compraré con el primer sueldo!" | "Tá bom. Vou comprar com o primeiro salário!"
+
+@ k2-66 K2.9.2 Work scroll
+# 잘 부탁드립니다 | Nice to Work With You | Encantada de trabajar con vosotros | Prazer em trabalhar com vocês
+? Where did Jiwoo use to work? | ¿Dónde trabajaba antes Jiwoo? | Onde a Jiwoo trabalhava antes?
+- At a hospital, as a nurse | En un hospital, de enfermera | Em um hospital, como enfermeira
+- At a school | En un colegio | Em uma escola
+- At a bank | En un banco | Em um banco
+? When is payday? | ¿Cuándo es el día de cobro? | Quando é o dia do pagamento?
+- On the twenty-fifth | El día veinticinco | No dia vinte e cinco
+- On the first | El día uno | No dia primeiro
+- Every Friday | Todos los viernes | Toda sexta-feira
+g 0 0 eseo
+g 2 0 neunde
+g 6 0 seyo
+p building-office
+오늘|은 @지우|가 새 회사|에서 일하는=일하다:desc 첫날|이에요=이다:pol. | Today is Jiwoo's first day at her new company. | Hoy es el primer día de Jiwoo en la empresa nueva. | Hoje é o primeiro dia da Jiwoo na empresa nova.
+p m-office-building
+사무실|은 십 층|에 있고=있다:go 부서|에|는 사람|이 여섯 명 있어요=있다:pol. | The office is on the tenth floor, and there are six people in her department. | La oficina está en la décima planta y en su departamento son seis. | O escritório fica no décimo andar e o departamento tem seis pessoas.
+p m-hospital
+"저|는 원래 간호사|였는데=이다:neunde 이제|는 회사원|이에요=이다:pol." | "I used to be a nurse, but now I work for a company." | "Antes era enfermera, pero ahora trabajo en una empresa." | "Eu era enfermeira, mas agora trabalho em empresa."
+p m-human-greeting
+"처음 뵙겠습니다=뵙다:formal. 잘 부탁드립니다=부탁드리다:formal." | "Nice to meet you. I look forward to working with you." | "Encantada. Espero que trabajemos bien juntos." | "Muito prazer. Conto com vocês."
+p handshake
+팀장님|이 웃으면서=웃다:while 말했어요=말하다:pp. "능력|이 좋다고=좋다:quote 들었어요=듣다:pp." | The team leader said with a smile, "I've heard you're very capable." | La jefa de equipo dijo sonriendo: "Me han dicho que eres muy competente." | A chefe da equipe disse sorrindo: "Ouvi dizer que você é muito competente."
+p calendar
+옆자리 동료|가 알려=알리다:aux 줬어요=주다:pp. "월급날|은 이십오 일|이에요=이다:pol." | The colleague at the next desk told her, "Payday is the twenty-fifth." | La compañera de al lado le contó: "El día de cobro es el veinticinco." | A colega da mesa ao lado contou: "O dia do pagamento é dia vinte e cinco."
+p m-emoticon-happy
+"좋은=좋다:desc 회사|네요=이다:neyo!" @지우|는 기분|이 좋았어요=좋다:pp. | "What a nice company!" Jiwoo was in a good mood. | "¡Qué empresa tan buena!" Jiwoo estaba de buen humor. | "Que empresa boa!" A Jiwoo ficou de bom humor.
+
+@ k2-67 K2.9.5 Family scroll
+# 방학 숙제 | The Holiday Homework | Los deberes de vacaciones | A lição das férias
+? What does Juni's father do? | ¿A qué se dedica el padre de Juni? | O que o pai do Juni faz?
+- He's an engineer | Es ingeniero | Ele é engenheiro
+- He's a designer | Es diseñador | Ele é designer
+- He's a teacher | Es profesor | Ele é professor
+? What did Juni find in the envelope? | ¿Qué encontró Juni en el sobre? | O que o Juni achou no envelope?
+- Money for the school fees | Dinero para la matrícula | Dinheiro para a mensalidade
+- A letter from his teacher | Una carta de su profesora | Uma carta da professora
+- A photo | Una foto | Uma foto
+g 1 0 eun
+g 3 0 go
+g 5 0 neunde
+p backpack
+@준이|는 초등학교 육 학년|이에요=이다:pol. 지금|은 여름 방학|이에요=이다:pol. | Juni is in his sixth year of primary school. It's the summer holidays now. | Juni está en sexto de primaria. Ahora son las vacaciones de verano. | O Juni está no sexto ano. Agora são as férias de verão.
+p note-pencil
+방학 숙제|는 부모님|의 직업|이에요=이다:pol. | His holiday homework is "My parents' jobs". | Los deberes de vacaciones son "El trabajo de mis padres". | A lição das férias é "A profissão dos meus pais".
+p m-account-tie
+아빠|는 엔지니어|예요=이다:pol. 다리|하고 빌딩|을 만들어요=만들다:pol. | His dad is an engineer. He builds bridges and buildings. | Su padre es ingeniero. Construye puentes y edificios. | O pai dele é engenheiro. Ele constrói pontes e prédios.
+p paint-brush
+엄마|는 디자이너|고=이다:go 옷|을 디자인해요=디자인하다:pol. | His mum is a designer, and she designs clothes. | Su madre es diseñadora y diseña ropa. | A mãe dele é designer e desenha roupas.
+p m-school
+누나|는 중학생|이에요=이다:pol. 중학교|에서 미술|을 배워요=배우다:pol. | His older sister is at middle school. She studies art there. | Su hermana mayor está en secundaria. Allí estudia arte. | A irmã mais velha está no fundamental. Ela estuda artes lá.
+p envelope
+책상 위|에 봉투|가 있었는데=있다:neunde 안|에 누나|의 수업료|가 있었어요=있다:pp. | There was an envelope on the desk, and inside was his sister's school fees. | Encima del escritorio había un sobre con la matrícula de su hermana. | Em cima da mesa tinha um envelope com a mensalidade da irmã.
+p m-heart
+"엄마 아빠|는 우리|를 위해서=위하다:aseo 열심히 일해요=일하다:pol." | "Mum and Dad work hard for us." | "Papá y mamá trabajan mucho por nosotros." | "O papai e a mamãe trabalham muito por nós."
+
+@ k2-68 K2.10.0 School scroll
+# 외국인 친구의 통장 | A Bank Account for My Foreign Friend | Una cuenta para mi amigo extranjero | Uma conta para o meu amigo estrangeiro
+? What did Mark need? | ¿Qué necesitaba Mark? | Do que o Mark precisava?
+- A bank account | Una cuenta bancaria | Uma conta no banco
+- A new phone | Un móvil nuevo | Um celular novo
+- A visa | Un visado | Um visto
+? What subject does Mark teach? | ¿Qué asignatura enseña Mark? | Que matéria o Mark ensina?
+- Science | Ciencias | Ciências
+- Maths | Matemáticas | Matemática
+- English | Inglés | Inglês
+g 0 0 neunde
+g 2 0 aya
+g 5 0 ji-anta
+p bank
+@마크|는 외국인|인데=이다:neunde 아직 한국 통장|이 없어요=없다:pol. | Mark is a foreigner, and he doesn't have a Korean bank account yet. | Mark es extranjero y aún no tiene cuenta en un banco coreano. | O Mark é estrangeiro e ainda não tem conta em banco coreano.
+p m-school
+@마크|는 고등학교|에서 과학|을 가르쳐요=가르치다:pol. | Mark teaches science at a high school. | Mark enseña ciencias en un instituto. | O Mark ensina ciências em uma escola de ensino médio.
+p m-bank
+월급|을 받으려면=받다:inorder 통장|을 만들어야=만들다:must 해요=하다:pol. | To get paid, he has to open a bank account. | Para cobrar, tiene que abrirse una cuenta. | Para receber o salário, ele tem que abrir uma conta.
+p m-human-male-male
+그래서 @민호|가 같이 은행|에 갔어요=가다:pp. | So Minho went to the bank with him. | Así que Minho fue al banco con él. | Então o Minho foi ao banco com ele.
+p m-passport
+은행 직원|이 말했어요=말하다:pp. "외국인 등록증|하고 여권|이 필요해요=필요하다:pol." | The bank clerk said, "You need your residence card and passport." | La empleada del banco dijo: "Necesita la tarjeta de residencia y el pasaporte." | A atendente do banco disse: "Precisa do cartão de residente e do passaporte."
+p m-thumb-up
+업무|가 생각|보다 어렵지=어렵다:ji 않았어요=않다:pp. 이십 분|만|에 끝났어요=끝나다:pp. | It wasn't as hard as he'd thought. It was done in just twenty minutes. | El trámite no fue tan difícil como pensaba. Acabaron en solo veinte minutos. | O processo não foi tão difícil quanto ele pensava. Terminou em só vinte minutos.
+p m-hand-okay
+"고마워=고맙다:cas, @민호|야. 다음|에 수학 숙제|는 내|가 도와줄게=도와주다:will." | "Thanks, Minho. Next time I'll help with your maths homework." | "Gracias, Minho. La próxima vez te ayudo yo con los deberes de matemáticas." | "Valeu, Minho. Da próxima vez eu te ajudo com a lição de matemática."
+
+@ k2-69 K2.10.1 School scroll
+# 환전하러 갔어요 | Changing Money | A cambiar dinero | Fui trocar dinheiro
+? Why did Sujin change money? | ¿Por qué cambió dinero Sujin? | Por que a Sujin trocou dinheiro?
+- She's going to study in Japan | Se va a estudiar a Japón | Ela vai estudar no Japão
+- She's buying a car | Se va a comprar un coche | Ela vai comprar um carro
+- She found foreign money | Encontró dinero extranjero | Ela achou dinheiro estrangeiro
+? What did Sujin buy after the bank? | ¿Qué compró Sujin después del banco? | O que a Sujin comprou depois do banco?
+- A textbook, notebooks and pencils | Un libro de texto, cuadernos y lápices | Um livro didático, cadernos e lápis
+- A suitcase | Una maleta | Uma mala
+- Plane tickets | Billetes de avión | Passagens de avião
+g 0 0 go-sipda
+g 2 0 myeon
+g 5 0 ryeogo
+p m-airplane
+@수진|은 일본|에서 외국어|를 공부하고=공부하다:go 싶었어요=싶다:pp. | Sujin wanted to study a foreign language in Japan. | Sujin quería estudiar un idioma extranjero en Japón. | A Sujin queria estudar uma língua estrangeira no Japão.
+p m-bank
+그래서 은행|에 가서=가다:aseo 엔|으로 환전했어요=환전하다:pp. | So she went to the bank and changed her money into yen. | Así que fue al banco a cambiar dinero a yenes. | Então ela foi ao banco e trocou dinheiro por ienes.
+p m-cash-multiple
+"환전|을 많이 하면=하다:if 수수료|가 조금 싸요=싸다:pol." | "If you change a lot, the fee is a little cheaper." | "Si cambia mucho, la comisión es un poco más barata." | "Se trocar bastante, a taxa fica um pouco mais barata."
+p books
+은행|에서 나와서=나오다:aseo 서점|에 갔어요=가다:pp. | After leaving the bank, she went to a bookshop. | Al salir del banco, fue a una librería. | Depois de sair do banco, ela foi a uma livraria.
+p book-open-text
+일본어 문법 교과서|를 한 권 샀어요=사다:pp. | She bought a Japanese grammar textbook. | Se compró un libro de gramática japonesa. | Ela comprou um livro de gramática japonesa.
+p pencil
+단어|를 쓰려고=쓰다:ryeogo 공책|하고 연필|도 샀어요=사다:pp. | She also bought notebooks and pencils to write down words. | También compró cuadernos y lápices para apuntar vocabulario. | Ela também comprou cadernos e lápis para anotar palavras.
+p m-star
+"이제 준비|가 다 됐어요=되다:pp. 일본|에서 열심히 할게요=하다:will!" | "Now I'm all ready. I'll work hard in Japan!" | "Ya lo tengo todo listo. ¡En Japón me esforzaré mucho!" | "Agora está tudo pronto. Vou me dedicar no Japão!"
+
+@ k2-70 K2.10.2 School scroll
+# 성적표 | The Report Card | Las notas | O boletim
+? Why was Juni worried? | ¿Por qué estaba preocupado Juni? | Por que o Juni estava preocupado?
+- His exam results came out | Salieron las notas del examen | Saíram as notas da prova
+- He lost his pen | Perdió el bolígrafo | Ele perdeu a caneta
+- He was late for school | Llegó tarde al colegio | Ele chegou atrasado na escola
+? What did his mother do? | ¿Qué hizo su madre? | O que a mãe dele fez?
+- She praised him | Lo felicitó | Ela o elogiou
+- She got angry | Se enfadó | Ela ficou brava
+- She cried | Lloró | Ela chorou
+g 0 0 neunde
+g 3 0 ji-anta
+g 5 0 neyo
+p m-file-document-multiple
+방금 시험 성적|이 나왔는데=나오다:neunde @준이|는 보고=보다:go 싶지=싶다:ji 않았어요=않다:pp. | His exam results had just come out, but Juni didn't want to look. | Acababan de salir las notas del examen, pero Juni no quería mirarlas. | As notas da prova tinham acabado de sair, mas o Juni não queria ver.
+p pen
+시험|을 볼=보다:fut 때 볼펜|이 안 나와서=나오다:aseo 너무 당황했어요=당황하다:pp. | During the exam his ballpoint pen stopped working, and he panicked. | Durante el examen el bolígrafo dejó de escribir y le entró el pánico. | Na hora da prova a caneta parou de funcionar e ele ficou desesperado.
+p pencil
+그래서 연필|로 쓰고=쓰다:go 지우개|로 계속 지웠어요=지우다:pp. | So he wrote in pencil and kept rubbing things out. | Así que escribió a lápiz y no paraba de borrar. | Então ele escreveu a lápis e ficou apagando sem parar.
+p m-emoticon-confused
+"점수|가 안 좋으면=좋다:if 어떡하지=어떡하다:what_should_I_do?" | "What do I do if my score is bad?" | "¿Y si saco mala nota?" | "E se a nota for ruim?"
+p m-numeric-8-box
+떨리는=떨리다:desc 마음|으로 봤는데=보다:neunde 수학|이 팔십오 점|이었어요=이다:pp! | He looked with a pounding heart, and he'd got eighty-five in maths! | Miró con el corazón en un puño y ¡había sacado un ochenta y cinco en matemáticas! | Ele olhou com o coração na mão e tinha tirado oitenta e cinco em matemática!
+p m-human-female-boy
+엄마|가 웃었어요=웃다:pp. "와, 많이 올랐네=오르다:neyo! 잘했어=잘하다:casp." | His mum smiled. "Wow, that's gone up a lot! Well done." | Su madre sonrió. "¡Uau, has subido mucho! Muy bien." | A mãe sorriu. "Nossa, subiu muito! Muito bem."
+p m-trophy
+@준이|는 다음 시험|도 열심히 하기로=하다:giro 했어요=하다:pp. | Juni decided to work hard for the next exam too. | Juni decidió esforzarse también en el próximo examen. | O Juni decidiu se dedicar na próxima prova também.
+
+@ k2-71 K2.10.3 School scroll
+# 장학금 | The Scholarship | La beca | A bolsa de estudos
+? How did Sua prepare for class? | ¿Cómo se preparaba Sua para las clases? | Como a Sua se preparava para as aulas?
+- She previewed and reviewed every day | Repasaba y preparaba cada día | Ela estudava antes e revisava todo dia
+- She only studied before exams | Solo estudiaba antes de los exámenes | Ela só estudava antes da prova
+- She asked friends for notes | Pedía apuntes a sus amigos | Ela pedia as anotações dos amigos
+? What happened in the end? | ¿Qué pasó al final? | O que aconteceu no final?
+- She got the scholarship | Consiguió la beca | Ela ganhou a bolsa
+- She failed the test | Suspendió el examen | Ela reprovou na prova
+- She changed school | Se cambió de universidad | Ela mudou de faculdade
+g 0 0 go-sipda
+g 2 0 go
+g 4 0 neunde
+p graduation-cap
+@수아|는 장학금|을 받고=받다:go 싶었어요=싶다:pp. | Sua wanted to get a scholarship. | Sua quería conseguir una beca. | A Sua queria ganhar uma bolsa de estudos.
+p coins
+수업료|가 비싸서=비싸다:aseo 아르바이트|로 돈|을 모으고=모으다:go 있었어요=있다:pp. | The fees were expensive, so she was saving money from a part-time job. | La matrícula era cara, así que ahorraba con un trabajo a tiempo parcial. | A mensalidade era cara, então ela juntava dinheiro com um bico.
+p book-open
+매일 수업 전|에 예습하고=예습하다:go 수업 후|에 복습했어요=복습하다:pp. | Every day she prepared before class and reviewed after class. | Todos los días preparaba la clase antes y la repasaba después. | Todo dia ela estudava antes da aula e revisava depois.
+p projector-screen
+마지막 발표|도 아주 잘했어요=잘하다:pp. | She did really well in her final presentation too. | También le salió muy bien la presentación final. | A apresentação final também foi ótima.
+p envelope-open
+한 달 후|에 메일|이 왔는데=오다:neunde 떨리는=떨리다:desc 손|으로 열었어요=열다:pp. | A month later an email came, and she opened it with trembling hands. | Un mes después le llegó un correo y lo abrió con las manos temblando. | Um mês depois chegou um e-mail, e ela abriu com as mãos tremendo.
+p confetti
+"축하합니다=축하하다:formal. 장학금|에 합격하셨습니다=합격하다:honorific_formal_past." | "Congratulations. You have been awarded the scholarship." | "Enhorabuena. Le han concedido la beca." | "Parabéns. Você foi aprovada para a bolsa de estudos."
+p m-party-popper
+"작년|에|는 떨어졌는데=떨어지다:neunde 올해|는 붙었어요=붙다:pp!" | "I didn't get it last year, but this year I did!" | "¡El año pasado no me la dieron, pero este año sí!" | "No ano passado eu não passei, mas este ano passei!"
+
+@ k2-72 K2.10.4 Work scroll
+# 미루지 마세요 | Don't Put It Off | No lo dejes para luego | Não deixe para depois
+? What job did Minho apply for? | ¿A qué trabajo se presentó Minho? | Para que vaga o Minho se candidatou?
+- A job at a design company | Un trabajo en una empresa de diseño | Uma vaga em uma empresa de design
+- A job at a bank | Un trabajo en un banco | Uma vaga em um banco
+- A job abroad | Un trabajo en el extranjero | Uma vaga no exterior
+? What was Minho's bad habit? | ¿Qué mala costumbre tenía Minho? | Qual era o mau hábito do Minho?
+- Putting things off | Dejar las cosas para luego | Deixar tudo para depois
+- Sleeping late | Dormir hasta tarde | Dormir até tarde
+- Eating too much | Comer demasiado | Comer demais
+g 0 0 ryeogo
+g 2 0 jiman
+g 5 0 myeon-an-dwaeyo
+p briefcase
+@민호|는 디자인 회사|에 취직하려고=취직하다:ryeogo 지원했어요=지원하다:pp. | Minho applied to a design company to get a job there. | Minho se presentó a una empresa de diseño para conseguir trabajo. | O Minho se candidatou a uma empresa de design para conseguir um emprego.
+p calendar
+금요일|까지 포트폴리오|를 보내야=보내다:must 했어요=하다:pp. | He had to send his portfolio by Friday. | Tenía que enviar su portafolio antes del viernes. | Ele tinha que mandar o portfólio até sexta-feira.
+p m-sofa
+하지만 @민호|는 일|을 자꾸 미루는=미루다:desc 습관|이 있었어요=있다:pp. | But Minho had a habit of putting things off. | Pero Minho tenía la costumbre de dejar las cosas para luego. | Mas o Minho tinha o hábito de deixar tudo para depois.
+p m-clock-alert
+목요일 밤|에|도 아직 끝내지=끝내다:ji 못했어요=못하다:pp. | Even on Thursday night, he still hadn't finished. | El jueves por la noche todavía no lo había terminado. | Na quinta à noite ele ainda não tinha terminado.
+p m-face-woman
+여동생|이 말했어요=말하다:pp. "오빠, 코트 입고=입다:go 카페|에 가서=가다:aseo 해=하다:cas." | His little sister said, "Put your coat on, go to a café and do it there." | Su hermana pequeña le dijo: "Ponte el abrigo, vete a una cafetería y hazlo allí." | A irmã mais nova disse: "Põe o casaco, vai para um café e faz lá."
+p m-laptop-off
+"집|에|서|는 자꾸 놀잖아=놀다:you_know. 이제 미루면=미루다:if 안 돼=되다:cas!" | "At home you keep slacking off. You can't put it off any more!" | "En casa no paras de distraerte. ¡Ya no puedes dejarlo para luego!" | "Em casa você só fica enrolando. Não dá mais para deixar para depois!"
+p check-circle
+@민호|는 카페|에서 새벽|까지 일|을 끝내고=끝내다:go 금요일 아침|에 보냈어요=보내다:pp. | Minho finished the work at the café in the early hours and sent it on Friday morning. | Minho terminó el trabajo en la cafetería de madrugada y lo envió el viernes por la mañana. | O Minho terminou o trabalho no café de madrugada e mandou na sexta de manhã.
+
+@ k2-73 K2.11.1 Things scroll
+# 시계를 잃어버렸어요 | I Lost My Watch | Perdí el reloj | Perdi o relógio
+? Where did Jiwoo lose her watch? | ¿Dónde perdió Jiwoo el reloj? | Onde a Jiwoo perdeu o relógio?
+- At the gym | En el gimnasio | Na academia
+- On the bus | En el autobús | No ônibus
+- At school | En el colegio | Na escola
+? Who gave her the watch? | ¿Quién le regaló el reloj? | Quem deu o relógio para ela?
+- Her grandmother | Su abuela | A avó dela
+- Her boyfriend | Su novio | O namorado dela
+- Her boss | Su jefa | A chefe dela
+g 1 0 neunde
+g 3 0 ayo
+g 5 0 nikka
+p m-watch
+@지우|의 시계|는 할머니|가 주신=주시다:descp 선물|이에요=이다:pol. | Jiwoo's watch was a present from her grandmother. | El reloj de Jiwoo era un regalo de su abuela. | O relógio da Jiwoo foi um presente da avó.
+p m-weight-lifter
+어제 헬스장|에서 운동했는데=운동하다:neunde 시계|가 없어졌어요=없어지다:pp. | Yesterday she worked out at the gym, and her watch disappeared. | Ayer hizo ejercicio en el gimnasio y el reloj desapareció. | Ontem ela malhou na academia e o relógio sumiu.
+p magnifying-glass
+운동화 안|도 보고=보다:go 가방|도 다 찾아봤어요=찾아보다:pp. | She looked inside her trainers and searched her whole bag. | Miró dentro de las zapatillas y rebuscó en toda la mochila. | Ela olhou dentro do tênis e procurou na bolsa toda.
+p m-account-question
+안내 데스크|에 신고했어요=신고하다:pp. "반지|나 목걸이|는 있는데=있다:neunde 시계|는 없어요=없다:pol." | She reported it at the front desk. "We have a ring and a necklace, but no watch." | Lo comunicó en recepción. "Hay un anillo y un collar, pero ningún reloj." | Ela avisou na recepção. "Tem um anel e um colar, mas relógio não."
+p m-emoticon-cry
+@지우|는 너무 속상했어요=속상하다:pp. | Jiwoo was really upset. | Jiwoo estaba muy disgustada. | A Jiwoo ficou muito chateada.
+p phone-incoming
+다음 날 아침|에 헬스장|에서 전화|가 왔어요=오다:pp. "시계|를 찾았으니까=찾다:nikka 오세요=오다:req." | The next morning the gym called. "We've found the watch, so come and get it." | A la mañana siguiente la llamaron del gimnasio. "Hemos encontrado el reloj, venga a recogerlo." | Na manhã seguinte ligaram da academia. "Achamos o relógio, pode vir buscar."
+p m-heart
+"정말 다행이다=다행이다:cas!" @지우|는 시계|를 꼭 안았어요=안다:pp. | "What a relief!" Jiwoo held the watch tight. | "¡Menos mal!" Jiwoo abrazó el reloj con fuerza. | "Que alívio!" A Jiwoo apertou o relógio contra o peito.
+
+@ k2-74 K2.11.2 Clothes and style scroll
+# 면접 날 | Interview Day | El día de la entrevista | O dia da entrevista
+? What colour suit did Minsu wear? | ¿De qué color era el traje de Minsu? | De que cor era o terno do Minsu?
+- Grey | Gris | Cinza
+- Black | Negro | Preto
+- Blue | Azul | Azul
+? What happened to his shirt? | ¿Qué le pasó a su camisa? | O que aconteceu com a camisa dele?
+- He spilled coffee on it | Se le cayó café encima | Ele derramou café nela
+- It was torn | Estaba rota | Estava rasgada
+- It was too big | Le quedaba grande | Estava grande demais
+g 0 0 go
+g 3 0 neunde
+g 6 0 l-geoyeyo
+p m-tie
+오늘|은 @민수|의 면접 날|이에요=이다:pol. 회색 양복|을 입고=입다:go 흰 셔츠|를 입었어요=입다:pp. | Today is Minsu's interview day. He put on a grey suit and a white shirt. | Hoy es el día de la entrevista de Minsu. Se puso un traje gris y una camisa blanca. | Hoje é o dia da entrevista do Minsu. Ele vestiu um terno cinza e uma camisa branca.
+p m-calendar
+그저께|도 결혼식|에 그 옷|을 입었어요=입다:pp. | He'd worn the same clothes to a wedding the day before yesterday. | Anteayer se había puesto esa misma ropa para una boda. | Anteontem ele tinha usado a mesma roupa em um casamento.
+p m-coffee
+지하철|에서 커피|를 마셨는데=마시다:neunde 갑자기 흔들렸어요=흔들리다:pp. | He was drinking coffee on the subway when it suddenly jolted. | Estaba tomando café en el metro cuando de repente dio una sacudida. | Ele estava tomando café no metrô quando de repente o trem balançou.
+p drop
+셔츠|에 커피|가 쏟아졌어요=쏟아지다:pp! "아, 어떡해=어떡하다:cas!" | Coffee spilled all over his shirt! "Oh no, what do I do!" | ¡Se le cayó el café en la camisa! "¡Ay, qué hago!" | O café derramou na camisa! "Ai, e agora!"
+p t-shirt
+다행히 역 앞|에 옷 가게|가 있어서=있다:aseo 새 셔츠|를 샀어요=사다:pp. | Luckily there was a clothes shop outside the station, so he bought a new shirt. | Por suerte había una tienda de ropa delante de la estación y se compró otra camisa. | Por sorte tinha uma loja de roupas na frente da estação, e ele comprou uma camisa nova.
+p m-human-male-board
+면접|은 생각|보다 잘 끝났어요=끝나다:pp. | The interview went better than he'd expected. | La entrevista fue mejor de lo que esperaba. | A entrevista foi melhor do que ele esperava.
+p m-emoticon-cool
+"옛날|에|는 많이 긴장했는데=긴장하다:neunde 이제|는 괜찮아요=괜찮다:pol. 좋은=좋다:desc 결과|가 있을=있다:fut 거|예요=이다:pol." | "I used to get really nervous, but I'm fine now. I'm sure it'll go well." | "Antes me ponía muy nervioso, pero ahora estoy tranquilo. Seguro que sale bien." | "Antes eu ficava muito nervoso, mas agora estou tranquilo. Vai dar certo."
+
+@ k2-75 K2.11.3 Media scroll
+# 새벽 쇼핑 | Shopping at Dawn | Compras de madrugada | Compras de madrugada
+? When did Sujin shop online? | ¿Cuándo compró Sujin por internet? | Quando a Sujin fez compras pela internet?
+- In the early hours of the morning | De madrugada | De madrugada
+- At lunchtime | A la hora de comer | Na hora do almoço
+- After work | Después del trabajo | Depois do trabalho
+? What was the problem with the jacket? | ¿Qué problema tenía la chaqueta? | Qual era o problema da jaqueta?
+- She already had the same one | Ya tenía una igual | Ela já tinha uma igual
+- It was the wrong size | Era de otra talla | Era do tamanho errado
+- It never arrived | Nunca llegó | Nunca chegou
+g 0 0 neunde
+g 2 0 eseo
+g 5 0 neyo
+p moon-stars
+요새 @수진|은 잠|이 안 와서=오다:aseo 새벽|에 인터넷 쇼핑|을 해요=하다:pol. | These days Sujin can't sleep, so she shops online in the early hours. | Últimamente Sujin no puede dormir, así que compra por internet de madrugada. | Ultimamente a Sujin não consegue dormir, então faz compras pela internet de madrugada.
+p laptop
+최근|에 예쁜=예쁘다:desc 재킷|을 봤어요=보다:pp. "이거 사야지=사다:must!" | Recently she saw a pretty jacket. "I've got to buy this!" | Hace poco vio una chaqueta bonita. "¡Tengo que comprármela!" | Recentemente ela viu uma jaqueta bonita. "Tenho que comprar!"
+p m-package-variant-closed
+이틀 후|에 상자|가 도착했어요=도착하다:pp. | Two days later the box arrived. | Dos días después llegó la caja. | Dois dias depois a caixa chegou.
+p m-hanger
+그런데 옷장|을 열었는데=열다:neunde 똑같은=똑같다:desc 재킷|이 있었어요=있다:pp! | But when she opened her wardrobe, there was an identical jacket! | ¡Pero abrió el armario y había una chaqueta idéntica! | Mas quando ela abriu o armário, tinha uma jaqueta igualzinha!
+p m-head-question
+"이거 어디서 샀지=사다:I_wonder?" 작년 새벽|에 산=사다:descp 거|였어요=이다:pp. | "Where did I buy this?" It was one she'd bought at dawn the year before. | "¿Dónde compré esto?" Era una que había comprado de madrugada el año anterior. | "Onde eu comprei isso?" Era uma que ela tinha comprado de madrugada no ano anterior.
+p m-emoticon-tongue
+"나|는 정말 취향|이 똑같네=똑같다:neyo!" @수진|은 웃었어요=웃다:pp. | "My taste really never changes!" Sujin laughed. | "¡Tengo siempre los mismos gustos!" Sujin se rio. | "Meu gosto não muda mesmo!" A Sujin riu.
+p m-sleep
+이제|는 새벽|에 쇼핑|하지=하다:ji 않고=않다:go 일찍 자요=자다:pol. | Now she doesn't shop at dawn. She goes to bed early. | Ahora ya no compra de madrugada y se acuesta pronto. | Agora ela não faz mais compras de madrugada e dorme cedo.
+
+@ k2-76 K2.11.4 Shopping scroll
+# 교환할까, 환불할까 | Exchange or Refund? | ¿Cambio o devolución? | Troca ou reembolso?
+? Why did Mark go back to the shop? | ¿Por qué volvió Mark a la tienda? | Por que o Mark voltou à loja?
+- The shoes were too small | Los zapatos le quedaban pequeños | O sapato ficou pequeno
+- The colour was wrong | El color no era el que quería | A cor estava errada
+- They were broken | Estaban rotos | Estava estragado
+? What did Mark choose? | ¿Qué eligió Mark? | O que o Mark escolheu?
+- An exchange | Cambiarlos | A troca
+- A refund | Que le devolvieran el dinero | O reembolso
+- To keep them | Quedárselos | Ficar com eles
+g 0 0 a-boda
+g 2 0 ado-dwaeyo
+g 5 0 l-geoyeyo
+p sneaker
+@마크|는 집|에서 새 운동화|를 신어=신다:aux 봤어요=보다:pp. 그런데 너무 작았어요=작다:pp. | Mark tried on his new trainers at home. But they were too small. | Mark se probó en casa las zapatillas nuevas. Pero le quedaban pequeñas. | O Mark experimentou o tênis novo em casa. Mas ficou pequeno.
+p m-store
+다음 날 가게|에 다시 갔어요=가다:pp. | The next day he went back to the shop. | Al día siguiente volvió a la tienda. | No dia seguinte ele voltou à loja.
+p receipt
+"이거 교환해도=교환하다:ado 돼요=되다:pol? 환불|도 돼요=되다:pol?" | "Can I exchange these? Or get a refund?" | "¿Puedo cambiarlas? ¿O me devuelven el dinero?" | "Posso trocar? Ou pedir reembolso?"
+p check-circle
+"네, 영수증|이 있으면=있다:if 둘 다 돼요=되다:pol." | "Yes, if you have the receipt, you can do either." | "Sí, con el tíquet se puede cualquiera de las dos cosas." | "Sim, com o recibo dá para fazer os dois."
+p m-head-question
+@마크|는 잠깐 고민했어요=고민하다:pp. "환불하면=환불하다:if 다른=다르다:desc 가게|에 가야=가다:must 하고=하다:go..." | Mark thought about it for a moment. "If I get a refund, I'll have to go to another shop..." | Mark se lo pensó un momento. "Si me devuelven el dinero, tendré que ir a otra tienda..." | O Mark pensou um pouco. "Se eu pedir reembolso, vou ter que ir a outra loja..."
+p arrows-clockwise
+"그럼 한 사이즈 큰=크다:desc 걸로 교환할게요=교환하다:will." | "Then I'll exchange them for one size up." | "Entonces las cambio por una talla más." | "Então vou trocar por um número maior."
+p m-thumb-up
+친구|가 물었어요=묻다:pp. "어떻게 됐어요=되다:pp?" "딱 맞아요=맞다:pol! 내일|부터 신을=신다:fut 거|예요=이다:pol." | His friend asked, "How did it go?" "They fit perfectly! I'm wearing them from tomorrow." | Un amigo le preguntó: "¿Qué tal?" "¡Me quedan perfectas! Mañana me las pongo." | Um amigo perguntou: "E aí, como foi?" "Serviu certinho! Vou usar a partir de amanhã."
+
++ 감자튀김 | fries | noun | patatas fritas | batata frita
++ 값 | price | noun | precio | preço
++ 경력 | work experience | noun | experiencia laboral | experiência profissional
++ 공짜 | free (of charge) | noun | gratis | de graça
++ 공책 | notebook | noun | cuaderno | caderno
++ 과학 | science | noun | ciencias | ciências
++ 교과서 | textbook | noun | libro de texto | livro didático
++ 교환하다 | to exchange | verb | cambiar | trocar
++ 권 | volume (counter for books) | counter | libro (contador) | livro (contador)
++ 그대로 | as it is, the same | adverb | igual, tal cual | igual, do jeito que está
++ 그저께 | the day before yesterday | noun | anteayer | anteontem
++ 꽉 | tightly | adverb | muy apretado | apertado
++ 끼다 | to be tight | verb | quedar justo | ficar apertado
++ 능력 | ability | noun | capacidad | capacidade
++ 데스크 | desk, front desk | noun | recepción | recepção
++ 동전 | coin | noun | moneda | moeda
++ 디자이너 | designer | noun | diseñador | designer
++ 디자인 | design | noun | diseño | design
++ 디자인하다 | to design | verb | diseñar | desenhar
++ 뜨겁다 | hot | adjective | caliente | quente
++ 문법 | grammar | noun | gramática | gramática
++ 미술 | art | noun | arte | artes
++ 반지 | ring | noun | anillo | anel
++ 방금 | just now | adverb | hace un momento | agora há pouco
++ 방학 | school holidays | noun | vacaciones | férias
++ 배달 | delivery | noun | envío a domicilio | entrega
++ 배달하다 | to deliver | verb | repartir | entregar
++ 복습하다 | to review | verb | repasar | revisar
++ 볼펜 | ballpoint pen | noun | bolígrafo | caneta
++ 부서 | department | noun | departamento | departamento
++ 비용 | cost | noun | coste | custo
++ 새로 | new, anew | adverb | de nuevo, nuevo | de novo, novo
++ 선택 | choice | noun | elección | escolha
++ 성적 | grades, results | noun | notas | notas
++ 셔츠 | shirt | noun | camisa | camisa
++ 속상하다 | upset | adjective | disgustado | chateado
++ 수수료 | fee, commission | noun | comisión | taxa
++ 수업료 | school fees | noun | matrícula | mensalidade
++ 시키다 | to order (food) | verb | pedir | pedir
++ 신고하다 | to report | verb | denunciar, avisar | avisar, registrar
++ 쏟아지다 | to spill | verb | derramarse | derramar
++ 안내 | information, guidance | noun | información | informação
++ 안다 | to hug, hold | verb | abrazar | abraçar
++ 양파 | onion | noun | cebolla | cebola
++ 어떡하다 | what to do | verb | qué hacer | o que fazer
++ 업무 | business, task | noun | trámite, tarea | trâmite, tarefa
++ 엔 | yen | noun | yen | iene
++ 엔지니어 | engineer | noun | ingeniero | engenheiro
++ 여동생 | younger sister | noun | hermana pequeña | irmã mais nova
++ 연필 | pencil | noun | lápiz | lápis
++ 예습하다 | to prepare (before class) | verb | preparar la clase | estudar antes da aula
++ 오랫동안 | for a long time | adverb | durante mucho tiempo | por muito tempo
++ 오빠 | older brother (said by a woman) | noun | hermano mayor (dicho por una mujer) | irmão mais velho (dito por mulher)
++ 옷장 | wardrobe | noun | armario | armário
++ 외국어 | foreign language | noun | idioma extranjero | língua estrangeira
++ 요새 | these days | noun | últimamente | ultimamente
++ 위하다 | to do for (someone) | verb | por, para | por, para
++ 육 | six | number | seis | seis
++ 이력서 | CV, résumé | noun | currículum | currículo
++ 이만 | twenty thousand | number | veinte mil | vinte mil
++ 이십오 | twenty-five | number | veinticinco | vinte e cinco
++ 일본어 | Japanese (language) | noun | japonés | japonês
++ 일자리 | job | noun | puesto de trabajo | vaga, emprego
++ 자격증 | qualification, certificate | noun | título | certificado
++ 재킷 | jacket | noun | chaqueta | jaqueta
++ 저것 | that (over there) | pronoun | aquello | aquilo
++ 저금통 | piggy bank | noun | hucha | cofrinho
++ 저렴하다 | cheap | adjective | barato | barato
++ 주시다 | to give (honorific) | verb | dar (honorífico) | dar (honorífico)
++ 중학교 | middle school | noun | secundaria | ensino fundamental (anos finais)
++ 중학생 | middle-school student | noun | estudiante de secundaria | aluno do fundamental
++ 지우개 | eraser | noun | goma de borrar | borracha
++ 지우다 | to erase | verb | borrar | apagar
++ 지원하다 | to apply | verb | presentarse, solicitar | se candidatar
++ 직업 | job, occupation | noun | profesión | profissão
++ 초등학교 | primary school | noun | primaria | ensino fundamental (anos iniciais)
++ 최근 | recently | noun | recientemente | recentemente
++ 충분하다 | enough | adjective | suficiente | suficiente
++ 취직하다 | to get a job | verb | conseguir trabajo | arrumar emprego
++ 취향 | taste | noun | gustos | gosto
++ 팔십오 | eighty-five | number | ochenta y cinco | oitenta e cinco
++ 팔천 | eight thousand | number | ocho mil | oito mil
++ 포트폴리오 | portfolio | noun | portafolio | portfólio
++ 헐렁하다 | baggy, loose | adjective | ancho, holgado | largo, folgado
++ 헬스장 | gym | noun | gimnasio | academia
++ 화려하다 | flashy, colourful | adjective | llamativo | chamativo
++ 환불하다 | to get a refund | verb | devolver el dinero | pedir reembolso
++ 환전 | currency exchange | noun | cambio de moneda | câmbio
++ 환전하다 | to change money | verb | cambiar dinero | trocar dinheiro
++ 회색 | grey | noun | gris | cinza
++ 흔들리다 | to shake, jolt | verb | moverse, sacudirse | balançar
