@@ -1,0 +1,409 @@
+// K1 stories 106–120 (Nov 15 2026)
++ 에게 | to (a person) | - | a (una persona) | para (uma pessoa)
++ 이것 | this (thing) | pronoun | esto | isto
++ 인천 | Incheon | noun | Incheon | Incheon
++ 쯤 | about, around | - | más o menos | mais ou menos
++ 만 | only, just | - | solo | só
++ 딱 | exactly, just right | adverb | justo, exactamente | certinho
++ 강 | river | noun | río | rio
++ 수첩 | diary, notebook | noun | agenda, libreta | agenda, caderninho
++ 적다 | to write down | verb | apuntar | anotar
++ 벨 | bell, buzzer | noun | timbre | campainha
++ 정거장 | stop (bus) | noun | parada | parada
++ 찍다 | to tap (a card); to take (a photo) | verb | pasar (una tarjeta); sacar (una foto) | passar (um cartão); tirar (uma foto)
++ 누르다 | to press | verb | pulsar, apretar | apertar
++ 꺼내다 | to take out | verb | sacar | tirar, pegar
++ 카운터 | counter | noun | mostrador | balcão
++ 빨간색 | red | noun | rojo | vermelho
++ 복잡하다 | complicated; crowded | adjective | complicado; abarrotado | complicado; lotado
++ 깜짝 | (with a start) | adverb | (del susto) | (de susto)
++ 한식집 | Korean restaurant | noun | restaurante coreano | restaurante coreano
++ 금방 | right away, soon | adverb | enseguida | logo, rapidinho
++ 챙기다 | to take along, pack | verb | llevar, no olvidar | levar, não esquecer
++ 참 | really, very | adverb | muy, de verdad | muito, de verdade
++ 이기다 | to win | verb | ganar | ganhar
++ 고향 | hometown, home country | noun | tierra natal | terra natal
++ 십 | ten | number | diez | dez
++ 사십 | forty | number | cuarenta | quarenta
++ 다섯 | five | number | cinco | cinco
++ 번 | number (counter); time(s) | counter | número; vez | número; vez
++ 때 | time, when | noun | momento, cuando | hora, quando
++ 마음 | heart, mind | noun | corazón, mente | coração, mente
++ 들다 | to enter; to like (마음에 들다) | verb | entrar; gustar (마음에 들다) | entrar; gostar (마음에 들다)
++ 맞다 | to fit; to be right | verb | quedar bien; ser correcto | servir; estar certo
++ 파란색 | blue | noun | azul | azul
+
+@ k1-106 K1.7.2 Food swipe
+# 안 매운 거 있어요? | Anything Not Spicy? | ¿Hay algo que no pique? | Tem algo que não seja apimentado?
+? What did Mark's friend eat? | ¿Qué comió el amigo de Mark? | O que o amigo do Mark comeu?
+- Galbitang (beef soup) | Galbitang (sopa de ternera) | Galbitang (sopa de carne)
+- Spicy tteokbokki | Tteokbokki picante | Tteokbokki apimentado
+- Kimchi stew | Guiso de kimchi | Ensopado de kimchi
+g 0 0 eun
+g 2 0 jiman
++ 갈비탕 | galbitang (beef rib soup) | noun | galbitang (sopa de costilla de ternera) | galbitang (sopa de costela)
++ 안 | not (before a verb) | adverb | no (antes de un verbo) | não (antes de um verbo)
++ 맵다 | spicy | adjective | picante | apimentado
++ 미국 | the USA | noun | Estados Unidos | Estados Unidos
+p fork-knife
+@마크|는 미국 친구|와 식당|에 갔어요=가다:pp. | Mark went to a restaurant with a friend from the US. | Mark fue a un restaurante con un amigo de Estados Unidos. | O Mark foi a um restaurante com um amigo dos Estados Unidos.
+p m-chili-hot
+메뉴|가 다 빨간색|이었어요=이다:pp. | Everything on the menu was red. | Todo el menú era rojo. | O cardápio era todo vermelho.
+p m-emoticon-confused
+"저|는 매운=맵다:desc 음식|을 좋아하지만=좋아하다:jiman 친구|는 못 먹어요=먹다:pol." | "I like spicy food, but my friend can't eat it." | "A mí me gusta la comida picante, pero mi amigo no puede comerla." | "Eu gosto de comida apimentada, mas meu amigo não consegue comer."
+p m-human-female
+"안 매운=맵다:desc 거 있어요=있다:pol?" "갈비탕|은 안 매워요=맵다:pol." | "Is there anything that isn't spicy?" "The galbitang isn't spicy." | "¿Hay algo que no pique?" "El galbitang no pica." | "Tem algo que não seja apimentado?" "O galbitang não é apimentado."
+p bowl-steam
+친구|는 갈비탕|을 먹고=먹다:go @마크|는 김치찌개|를 먹었어요=먹다:pp. | His friend had galbitang, and Mark had kimchi stew. | Su amigo comió galbitang y Mark, guiso de kimchi. | O amigo comeu galbitang, e o Mark comeu ensopado de kimchi.
+p thumbs-up
+두 사람 다 맛있게=맛있다:ge 먹었어요=먹다:pp. | They both enjoyed their meal. | Los dos comieron con gusto. | Os dois comeram com gosto.
+
+@ k1-107 K1.7.4 Food swipe
+# 반찬 더 주세요 | More Side Dishes, Please | Más guarniciones, por favor | Mais acompanhamentos, por favor
+? What did Jiwoo ask for more of? | ¿De qué pidió más Jiwoo? | Do que a Jiwoo pediu mais?
+- Kimchi | Kimchi | Kimchi
+- Rice | Arroz | Arroz
+- Water | Agua | Água
+g 1 0 iga
+g 3 0 seyo
++ 반찬 | side dishes | noun | guarniciones | acompanhamentos
++ 더 | more | adverb | más | mais
++ 무료 | free (no charge) | noun | gratis | grátis
++ 놀라다 | to be surprised | verb | sorprenderse | se surpreender
+p bowl-food
+@지우|는 친구|와 한식집|에 갔어요=가다:pp. | Jiwoo went to a Korean restaurant with a friend. | Jiwoo fue a un restaurante coreano con una amiga. | A Jiwoo foi a um restaurante coreano com uma amiga.
+p fl-chopsticks-24-filled
+반찬|이 많이 나왔어요=나오다:pp. | Lots of side dishes came out. | Sacaron muchas guarniciones. | Vieram muitos acompanhamentos.
+p jar
+김치|가 정말 맛있어서=맛있다:aseo 금방 다 먹었어요=먹다:pp. | The kimchi was so good they finished it right away. | El kimchi estaba tan rico que se lo terminaron enseguida. | O kimchi estava tão gostoso que acabou rapidinho.
+p call-bell
+"저기|요, 김치 좀 더 주세요=주다:req." | "Excuse me, could we have a bit more kimchi?" | "Disculpe, ¿nos trae un poco más de kimchi?" | "Com licença, pode trazer mais um pouco de kimchi?"
+p m-human-male
+"네, 반찬|은 무료|예요=이다:pol. 많이 드세요=드시다:req." | "Sure, side dishes are free. Enjoy!" | "Claro, las guarniciones son gratis. ¡Que aproveche!" | "Claro, os acompanhamentos são de graça. Bom apetite!"
+p m-emoticon-excited
+친구|는 깜짝 놀랐어요=놀라다:pp. | Her friend was really surprised. | Su amiga se quedó muy sorprendida. | A amiga dela ficou muito surpresa.
+
+@ k1-108 K1.7.5 Food swipe
+# 계산 | The Bill | La cuenta | A conta
+? Who paid in the end? | ¿Quién pagó al final? | Quem pagou no final?
+- Minsu | Minsu | O Minsu
+- Mark | Mark | O Mark
+- They split it | Pagaron a medias | Dividiram
+g 0 0 iga
+g 4 0 lgeyo
++ 계산 | paying the bill; calculation | noun | la cuenta; cálculo | a conta; cálculo
++ 계산하다 | to pay (the bill) | verb | pagar (la cuenta) | pagar (a conta)
++ 다음 | next | noun | siguiente, próximo | próximo
++ 사다 | to buy; to treat (someone to) | verb | comprar; invitar | comprar; pagar (para alguém)
+p fork-knife
+@민수|와 @마크|가 저녁|을 다 먹었어요=먹다:pp. | Minsu and Mark finished dinner. | Minsu y Mark terminaron de cenar. | O Minsu e o Mark terminaram o jantar.
+p receipt
+"계산|은 어디|서 해요=하다:pol?" "저기 카운터|에서 하세요=하다:req." | "Where do we pay?" "At the counter over there." | "¿Dónde se paga?" "En el mostrador de allí." | "Onde a gente paga?" "No balcão ali."
+p m-wallet
+@마크|가 지갑|을 꺼냈어요=꺼내다:pp. | Mark took out his wallet. | Mark sacó la cartera. | O Mark pegou a carteira.
+p hand-palm
+"아니|에요=이다:pol. 오늘|은 제|가 살게요=사다:will." | "No, no. It's on me today." | "No, no. Hoy invito yo." | "Não, não. Hoje é por minha conta."
+p m-face-man
+"정말|요? 그럼 다음|에|는 제|가 살게요=사다:will." | "Really? Then next time it's on me." | "¿De verdad? Entonces la próxima vez invito yo." | "Sério? Então da próxima vez eu pago."
+p handshake
+@민수|가 계산했어요=계산하다:pp. | Minsu paid. | Pagó Minsu. | O Minsu pagou.
+
+@ k1-109 K1.8.1 Places in town swipe
+# 왼쪽, 오른쪽 | Left, Right | Izquierda, derecha | Esquerda, direita
+? Where was the café? | ¿Dónde estaba la cafetería? | Onde ficava a cafeteria?
+- On the right, after the bookshop | A la derecha, después de la librería | À direita, depois da livraria
+- On the left, next to the bank | A la izquierda, al lado del banco | À esquerda, do lado do banco
+- Across from the station | Enfrente de la estación | Em frente à estação
+g 1 0 eseo
+g 3 0 seyo
++ 왼쪽 | left | noun | izquierda | esquerda
++ 오른쪽 | right (side) | noun | derecha | direita
++ 서점 | bookshop | noun | librería | livraria
++ 지나다 | to pass, go past | verb | pasar | passar
++ 찾다 | to find; to look for | verb | encontrar; buscar | encontrar; procurar
+p m-map
+@아나|는 새 카페|를 찾고=찾다:고_있다_(-ing) 있었어요=있다:pp. | Ana was looking for a new café. | Ana estaba buscando una cafetería nueva. | A Ana estava procurando uma cafeteria nova.
+p m-sign-direction
+역|에서 나와서=나오다:aseo 친구|에게 전화했어요=전화하다:pp. | She came out of the station and called her friend. | Salió de la estación y llamó a su amiga. | Ela saiu da estação e ligou para a amiga.
+p phone-call
+"왼쪽|으로 가요=가다:pol? 오른쪽|으로 가요=가다:pol?" | "Do I go left? Or right?" | "¿Voy a la izquierda? ¿O a la derecha?" | "Vou para a esquerda? Ou para a direita?"
+p m-traffic-light
+"오른쪽|으로 가세요=가다:req. 서점|을 지나세요=지나다:req." | "Go right. Go past the bookshop." | "Ve a la derecha. Pasa la librería." | "Vá para a direita. Passe a livraria."
+p coffee
+서점 옆|에 작은=작다:desc 카페|가 있었어요=있다:pp. | Next to the bookshop there was a little café. | Al lado de la librería había una cafetería pequeña. | Do lado da livraria tinha uma cafeteria pequena.
+p m-emoticon-happy
+"찾았어요=찾다:pp!" | "Found it!" | "¡La encontré!" | "Achei!"
+
+@ k1-110 K1.8.2 Places in town swipe
+# 가까워요? | Is It Close? | ¿Está cerca? | Fica perto?
+? How did Minho get to the museum? | ¿Cómo llegó Minho al museo? | Como o Minho chegou ao museu?
+- By bus | En autobús | De ônibus
+- On foot | A pie | A pé
+- By taxi | En taxi | De táxi
+g 0 0 eun
+g 4 0 ahseo
++ 박물관 | museum | noun | museo | museu
++ 가깝다 | close, near | adjective | cerca | perto
++ 멀다 | far | adjective | lejos | longe
++ 걸어서 | on foot | adverb | a pie | a pé
++ 분 | minute | counter | minuto | minuto
+p m-map-marker-question
+@민호|는 박물관|에 가고=가다:want 싶었어요=싶다:pp. | Minho wanted to go to the museum. | Minho quería ir al museo. | O Minho queria ir ao museu.
+p m-human-female
+"박물관|이 가까워요=가깝다:pol?" | "Is the museum close?" | "¿El museo está cerca?" | "O museu fica perto?"
+p m-road
+"아니|요, 좀 멀어요=멀다:pol. 걸어서 사십 분|이에요=이다:pol." | "No, it's a bit far. Forty minutes on foot." | "No, está algo lejos. A cuarenta minutos a pie." | "Não, é um pouco longe. Quarenta minutos a pé."
+p m-bus-stop
+"버스|를 타세요=타다:req. 십 분|이면=이다:if 가요=가다:pol." | "Take the bus. It's ten minutes." | "Toma el autobús. Son diez minutos." | "Pegue o ônibus. São dez minutos."
+p m-bus
+@민호|는 버스|를 타서=타다:aseo 금방 도착했어요=도착하다:pp. | Minho took the bus and got there quickly. | Minho tomó el autobús y llegó enseguida. | O Minho pegou o ônibus e chegou rapidinho.
+p building-office
+박물관|은 아주 컸어요=크다:pp. | The museum was very big. | El museo era enorme. | O museu era enorme.
+
+@ k1-111 K1.9.0 The subway swipe
+# 몇 호선이에요? | Which Line Is It? | ¿Qué línea es? | Qual é a linha?
+? Which line goes to Gangnam? | ¿Qué línea va a Gangnam? | Qual linha vai para Gangnam?
+- Line 2 | La línea 2 | A linha 2
+- Line 1 | La línea 1 | A linha 1
+- Line 4 | La línea 4 | A linha 4
+g 1 0 iga
+g 4 0 lgeyo
++ 강남 | Gangnam (in Seoul) | noun | Gangnam (en Seúl) | Gangnam (em Seul)
++ 노선도 | route map | noun | plano de líneas | mapa das linhas
++ 초록색 | green | noun | verde | verde
+p m-subway
+@아나|는 강남|에 가요=가다:pol. | Ana is going to Gangnam. | Ana va a Gangnam. | A Ana vai para Gangnam.
+p map-trifold
+그런데 노선도|가 너무 복잡했어요=복잡하다:pp. | But the route map was really complicated. | Pero el plano de líneas era muy complicado. | Mas o mapa das linhas era muito complicado.
+p m-human-male
+"실례합니다. 강남|은 몇 호선|이에요=이다:pol?" | "Excuse me. Which line is Gangnam on?" | "Perdone. ¿En qué línea está Gangnam?" | "Com licença. Gangnam fica em qual linha?"
+p color-blue
+"2호선=호선|이에요=이다:pol. 초록색|이에요=이다:pol." | "Line 2. It's the green one." | "La línea 2. Es la verde." | "Linha 2. É a verde."
+p m-train
+"고맙습니다=고맙다:formal. 2호선=호선|을 탈게요=타다:will." | "Thank you. I'll take Line 2." | "Gracias. Tomaré la línea 2." | "Obrigada. Vou pegar a linha 2."
+p check-circle
+@아나|는 초록색 지하철|을 탔어요=타다:pp. | Ana got on the green train. | Ana subió al metro verde. | A Ana pegou o metrô verde.
+
+@ k1-112 K1.9.3 The subway swipe
+# 버스를 탔어요 | On the Bus | En el autobús | No ônibus
+? Where did Sujin get off? | ¿Dónde se bajó Sujin? | Onde a Sujin desceu?
+- At the hospital | En el hospital | No hospital
+- At the school | En la escuela | Na escola
+- At the market | En el mercado | No mercado
+g 0 0 eun
+g 3 0 seyo
++ 교통카드 | transit card | noun | tarjeta de transporte | cartão de transporte
++ 내리다 | to get off; to fall (rain, snow) | verb | bajarse; caer (lluvia, nieve) | descer; cair (chuva, neve)
++ 기사님 | driver (polite) | noun | conductor (con respeto) | motorista (com respeito)
++ 병원 | hospital | noun | hospital | hospital
+p m-bus-stop
+@수진|은 버스 정류장|에서 기다렸어요=기다리다:pp. | Sujin waited at the bus stop. | Sujin esperó en la parada de autobús. | A Sujin esperou no ponto de ônibus.
+p m-bus
+버스|가 와서=오다:aseo 교통카드|를 찍었어요=찍다:pp. | The bus came and she tapped her transit card. | Llegó el autobús y pasó su tarjeta de transporte. | O ônibus chegou e ela passou o cartão de transporte.
+p m-human-male
+"기사님, 이 버스 병원|에 가요=가다:pol?" | "Excuse me, does this bus go to the hospital?" | "Disculpe, ¿este autobús va al hospital?" | "Com licença, este ônibus vai para o hospital?"
+p signpost
+"네, 가요=가다:pol. 다섯 정거장|이에요=이다:pol." | "Yes, it does. Five stops." | "Sí. Son cinco paradas." | "Vai, sim. São cinco paradas."
+p bell
+@수진|은 벨|을 눌렀어요=누르다:pp. | Sujin pressed the bell. | Sujin tocó el timbre. | A Sujin apertou a campainha.
+p hospital
+그리고 병원 앞|에서 내렸어요=내리다:pp. | And she got off in front of the hospital. | Y se bajó delante del hospital. | E desceu na frente do hospital.
+
+@ k1-113 K1.9.4 The subway swipe
+# 공항까지 가 주세요 | To the Airport, Please | Al aeropuerto, por favor | Para o aeroporto, por favor
+? Why did Mark take a taxi? | ¿Por qué tomó Mark un taxi? | Por que o Mark pegou um táxi?
+- He had a big suitcase | Tenía una maleta grande | Ele tinha uma mala grande
+- The subway was closed | El metro estaba cerrado | O metrô estava fechado
+- It was raining | Estaba lloviendo | Estava chovendo
+g 1 0 ahseo
+g 2 0 seyo
++ 공항 | airport | noun | aeropuerto | aeroporto
++ 가방 | bag | noun | bolso, bolsa | bolsa, mala
++ 무겁다 | heavy | adjective | pesado | pesado
++ 트렁크 | car boot, trunk | noun | maletero | porta-malas
++ 넣다 | to put in | verb | meter, poner | colocar, pôr
+p suitcase-rolling
+@마크|는 오늘 고향|에 가요=가다:pol. | Mark is going home today. | Mark vuelve hoy a su país. | O Mark volta para o país dele hoje.
+p m-taxi
+가방|이 너무 무거워서=무겁다:aseo 택시|를 탔어요=타다:pp. | His bag was so heavy that he took a taxi. | Su maleta pesaba tanto que tomó un taxi. | A mala estava tão pesada que ele pegou um táxi.
+p m-airplane
+"인천 공항|까지 가=가다:aux 주세요=주다:req." | "Incheon Airport, please." | "Al aeropuerto de Incheon, por favor." | "Para o aeroporto de Incheon, por favor."
+p car
+기사님|이 가방|을 트렁크|에 넣었어요=넣다:pp. | The driver put his bag in the boot. | El taxista metió la maleta en el maletero. | O motorista colocou a mala no porta-malas.
+p clock
+한 시간|쯤 걸렸어요=걸리다:pp. | It took about an hour. | Tardó más o menos una hora. | Levou mais ou menos uma hora.
+p airplane-takeoff
+"감사합니다=감사하다:formal. 안녕히 계세요=계시다:req!" | "Thank you. Goodbye!" | "Gracias. ¡Adiós!" | "Obrigado. Tchau!"
+
+@ k1-114 K1.10.0 Shopping swipe
+# 겨울 옷 | Winter Clothes | Ropa de invierno | Roupa de inverno
+? What did Ana buy? | ¿Qué compró Ana? | O que a Ana comprou?
+- A coat and a scarf | Un abrigo y una bufanda | Um casaco e um cachecol
+- A dress | Un vestido | Um vestido
+- Shoes | Zapatos | Sapatos
+g 0 0 eun
+g 2 0 jiman
++ 겨울 | winter | noun | invierno | inverno
++ 코트 | coat | noun | abrigo | casaco
++ 목도리 | scarf | noun | bufanda | cachecol
++ 따뜻하다 | warm | adjective | cálido, abrigado | quente, quentinho
++ 춥다 | cold (weather) | adjective | hacer frío | estar frio
+p snowflake
+서울|의 겨울|은 정말 추워요=춥다:pol. | Winter in Seoul is really cold. | El invierno en Seúl es muy frío. | O inverno em Seul é muito frio.
+p m-emoticon-sick
+@아나|는 브라질|에서 와서=오다:aseo 겨울 옷|이 없어요=없다:pol. | Ana is from Brazil, so she has no winter clothes. | Ana es de Brasil, así que no tiene ropa de invierno. | A Ana é do Brasil, então não tem roupa de inverno.
+p coat-hanger
+가게|에 코트|가 많았지만=많다:pjiman 다 비쌌어요=비싸다:pp. | The shop had lots of coats, but they were all expensive. | La tienda tenía muchos abrigos, pero todos eran caros. | A loja tinha muitos casacos, mas eram todos caros.
+p m-sale
+그런데 할인 코트|가 하나 있었어요=있다:pp. | But there was one coat on sale. | Pero había un abrigo rebajado. | Mas tinha um casaco em promoção.
+p m-tshirt-crew
+@아나|는 코트|하고 목도리|를 샀어요=사다:pp. | Ana bought the coat and a scarf. | Ana compró el abrigo y una bufanda. | A Ana comprou o casaco e um cachecol.
+p m-emoticon-happy
+"이제 따뜻해요=따뜻하다:pol!" | "Now I'm warm!" | "¡Ahora estoy calentita!" | "Agora estou quentinha!"
+
+@ k1-115 K1.10.4 Shopping swipe
+# 너무 커요 | Too Big | Demasiado grande | Grande demais
+? What size did Minho need? | ¿Qué talla necesitaba Minho? | Que tamanho o Minho precisava?
+- 270 | 270 | 270
+- 280 | 280 | 280
+- 260 | 260 | 260
+g 1 0 jiman
+g 4 0 do
++ 운동화 | trainers, sneakers | noun | zapatillas de deporte | tênis
++ 사이즈 | size | noun | talla | tamanho
++ 신다 | to put on (shoes, socks) | verb | ponerse (zapatos, calcetines) | calçar
++ 크다 | big | adjective | grande | grande
+p sneaker
+@민호|는 새 운동화|를 사러=사다:inorder 갔어요=가다:pp. | Minho went to buy new trainers. | Minho fue a comprar zapatillas nuevas. | O Minho foi comprar tênis novos.
+p sneaker-move
+파란색 운동화|가 마음|에 들었지만=들다:pjiman 사이즈|가 280|이었어요=이다:pp. | He liked a blue pair, but they were a size 280. | Le gustaron unas azules, pero eran de la talla 280. | Ele gostou de um par azul, mas era tamanho 280.
+p m-shoe-sneaker
+신어=신다:aux 봤어요=보다:pp. 너무 컸어요=크다:pp. | He tried them on. They were too big. | Se las probó. Le quedaban demasiado grandes. | Ele experimentou. Ficaram grandes demais.
+p m-store
+"270 있어요=있다:pol?" "잠깐|만|요. 찾아=찾다:aux 볼게요=보다:will." | "Do you have a 270?" "One moment. I'll have a look." | "¿Tiene la 270?" "Un momento. Voy a mirar." | "Tem 270?" "Um momento. Vou ver."
+p package
+"여기 있어요=있다:pol. 이것|도 신어=신다:aux 보세요=보다:req." | "Here you are. Try these on too." | "Aquí tiene. Pruébese también estas." | "Aqui está. Experimente este também."
+p check-circle
+딱 맞았어요=맞다:pp! | They fit perfectly! | ¡Le quedaban perfectas! | Serviram certinho!
+
+@ k1-116 K1.11.5 Weather swipe
+# 날씨 이야기 | Talking About the Weather | Hablar del tiempo | Falando do tempo
+? What will the weather be like tomorrow? | ¿Qué tiempo hará mañana? | Como vai estar o tempo amanhã?
+- Rainy | Lluvioso | Chuvoso
+- Sunny | Soleado | Ensolarado
+- Snowy | Con nieve | Com neve
+g 0 0 iga
+g 4 0 lgeyo
++ 이야기 | talk, story | noun | conversación, historia | conversa, história
++ 할머니 | grandmother; elderly lady | noun | abuela; señora mayor | avó; senhora idosa
++ 일기예보 | weather forecast | noun | pronóstico del tiempo | previsão do tempo
+p sun
+엘리베이터|에서 옆집 할머니|를 만났어요=만나다:pp. | In the lift, I met the old lady from next door. | En el ascensor me encontré con la señora mayor de al lado. | No elevador, encontrei a senhora do apartamento ao lado.
+p m-human-cane
+"오늘 날씨|가 참 좋네요=좋다:polite_(oh,_I_see)." | "Lovely weather today, isn't it?" | "Hoy hace un tiempo estupendo, ¿verdad?" | "O tempo está ótimo hoje, né?"
+p m-weather-sunny
+"네, 정말 따뜻해요=따뜻하다:pol." | "Yes, it's really warm." | "Sí, hace muy buen tiempo." | "É, está bem quentinho."
+p m-television
+"그런데 일기예보|에서 내일|은 비|가 온대요=오다:quote." | "But the forecast says it'll rain tomorrow." | "Pero el pronóstico dice que mañana lloverá." | "Mas a previsão do tempo diz que amanhã vai chover."
+p umbrella-simple
+"그래요=그렇다:pol? 우산|을 챙길게요=챙기다:will." | "Really? I'll bring an umbrella." | "¿Ah, sí? Llevaré paraguas." | "É mesmo? Vou levar guarda-chuva."
+p hand-waving
+"좋은 하루 보내세요=보내다:req!" | "Have a nice day!" | "¡Que tenga un buen día!" | "Tenha um bom dia!"
+
+@ k1-117 K1.12.4 Hobbies swipe
+# 책하고 게임 | Books and Games | Libros y videojuegos | Livros e jogos
+? What does Jiwoo do on weekends? | ¿Qué hace Jiwoo los fines de semana? | O que a Jiwoo faz nos fins de semana?
+- Reads books | Lee libros | Lê livros
+- Plays games | Juega a videojuegos | Joga videogame
+- Goes hiking | Va de excursión | Faz trilha
+g 0 0 eun
+g 3 0 jiman
++ 동생 | younger brother or sister | noun | hermano menor, hermana menor | irmão mais novo, irmã mais nova
++ 소설 | novel | noun | novela | romance
++ 시끄럽다 | noisy, loud | adjective | ruidoso | barulhento
+p book-open
+@지우|는 책|을 좋아해요=좋아하다:pol. | Jiwoo likes books. | A Jiwoo le gustan los libros. | A Jiwoo gosta de livros.
+p books
+주말|에|는 집|에서 소설|을 읽어요=읽다:pol. | On weekends she reads novels at home. | Los fines de semana lee novelas en casa. | Nos fins de semana ela lê romances em casa.
+p game-controller
+동생 @준이|는 게임|을 좋아해요=좋아하다:pol. | Her little brother Juni likes games. | A su hermano pequeño Juni le gustan los videojuegos. | O irmão mais novo dela, o Juni, gosta de videogame.
+p m-speaker
+@준이|는 게임|을 할=하다:fut 때 시끄럽지만=시끄럽다:jiman 재미있어요=재미있다:pol. | Juni is loud when he plays, but he's fun. | Juni hace mucho ruido cuando juega, pero es divertido. | O Juni faz barulho quando joga, mas é divertido.
+p m-puzzle
+오늘|은 두 사람|이 같이 게임|을 했어요=하다:pp. | Today the two of them played a game together. | Hoy los dos jugaron juntos. | Hoje os dois jogaram juntos.
+p trophy
+@지우|가 이겼어요=이기다:pp! | Jiwoo won! | ¡Ganó Jiwoo! | A Jiwoo ganhou!
+
+@ k1-118 K1.13.0 Plans swipe
+# 내일 시간 있어요? | Are You Free Tomorrow? | ¿Tienes tiempo mañana? | Você tem tempo amanhã?
+? Why couldn't Sujin go tomorrow? | ¿Por qué Sujin no podía ir mañana? | Por que a Sujin não podia ir amanhã?
+- She had work | Tenía que trabajar | Ela tinha trabalho
+- She was sick | Estaba enferma | Ela estava doente
+- She had a class | Tenía clase | Ela tinha aula
+g 1 0 iga
+g 3 0 ahseo
++ 전시회 | exhibition | noun | exposición | exposição
++ 표 | ticket | noun | entrada, billete | ingresso, bilhete
++ 일 | work; thing, matter | noun | trabajo; asunto | trabalho; coisa
++ 미안하다 | to be sorry | adjective | sentirlo | sentir muito
++ 모레 | the day after tomorrow | noun | pasado mañana | depois de amanhã
+p ticket
+@민수|는 전시회 표|가 두 장 있었어요=있다:pp. | Minsu had two tickets to an exhibition. | Minsu tenía dos entradas para una exposición. | O Minsu tinha dois ingressos para uma exposição.
+p phone-call
+"@수진 씨, 내일 시간 있어요=있다:pol?" | "Sujin, are you free tomorrow?" | "Sujin, ¿tienes tiempo mañana?" | "Sujin, você tem tempo amanhã?"
+p m-briefcase-clock
+"미안해요=미안하다:pol. 내일|은 일|이 있어요=있다:pol." | "Sorry. I have work tomorrow." | "Lo siento. Mañana tengo trabajo." | "Desculpa. Amanhã eu tenho trabalho."
+p calendar-plus
+"그럼 모레|는 어때요=어떻다:pol?" "모레|는 괜찮아요=괜찮다:pol!" | "How about the day after, then?" "The day after is fine!" | "¿Y pasado mañana?" "¡Pasado mañana me va bien!" | "E depois de amanhã?" "Depois de amanhã está ótimo!"
+p calendar-check
+두 사람|은 모레 만나기로=만나다:decide_to_(기로) 했어요=하다:pp. | They decided to meet the day after tomorrow. | Quedaron para pasado mañana. | Os dois combinaram de se encontrar depois de amanhã.
+p m-emoticon-happy
+@민수|는 아주 기뻤어요=기쁘다:pp. | Minsu was very happy. | Minsu estaba muy contento. | O Minsu ficou muito feliz.
+
+@ k1-119 K1.13.1 Plans swipe
+# 같이 가요! | Let's Go Together! | ¡Vamos juntos! | Vamos juntos!
+? Where did they go together? | ¿Adónde fueron juntos? | Aonde eles foram juntos?
+- To the Han River | Al río Han | Ao rio Han
+- To the cinema | Al cine | Ao cinema
+- To a museum | A un museo | A um museu
+g 0 0 eun
+g 2 0 lkkayo
++ 한강 | the Han River | noun | el río Han | o rio Han
++ 치킨 | fried chicken | noun | pollo frito | frango frito
++ 피곤하다 | tired | adjective | cansado | cansado
+p sun-horizon
+금요일 저녁|이에요=이다:pol. @마크|는 피곤했어요=피곤하다:pp. | It's Friday evening. Mark was tired. | Es viernes por la tarde. Mark estaba cansado. | É sexta à noite. O Mark estava cansado.
+p chat-circle-dots
+@아나|가 문자|를 보냈어요=보내다:pp. | Ana sent him a text. | Ana le mandó un mensaje. | A Ana mandou uma mensagem para ele.
+p waves
+"한강|에 같이 갈까요=가다:shall? 날씨|가 좋아요=좋다:pol." | "Shall we go to the Han River together? The weather's nice." | "¿Vamos juntos al río Han? Hace buen tiempo." | "Vamos juntos ao rio Han? O tempo está bom."
+p m-food-drumstick
+"좋아요=좋다:pol! 치킨|도 사=사다:aux 갈게요=가다:will." | "Great! I'll bring some fried chicken." | "¡Genial! Llevo pollo frito." | "Ótimo! Eu levo frango frito."
+p m-waves
+두 사람|은 강|을 보면서=보다:while 치킨|을 먹었어요=먹다:pp. | They ate chicken while watching the river. | Comieron pollo mirando el río. | Eles comeram frango olhando o rio.
+p m-emoticon-cool
+@마크|는 이제 안 피곤해요=피곤하다:pol. | Mark isn't tired anymore. | Mark ya no está cansado. | O Mark não está mais cansado.
+
+@ k1-120 K1.13.2 Plans swipe
+# 언제, 어디서? | When and Where? | ¿Cuándo y dónde? | Quando e onde?
+? Where will they meet? | ¿Dónde van a quedar? | Onde eles vão se encontrar?
+- At exit 3 of Hongdae Station | En la salida 3 de la estación de Hongdae | Na saída 3 da estação Hongdae
+- At the café | En la cafetería | Na cafeteria
+- At school | En la escuela | Na escola
+g 1 0 lkkayo
+g 4 0 eseo
++ 홍대 | Hongdae (an area of Seoul) | noun | Hongdae (barrio de Seúl) | Hongdae (bairro de Seul)
++ 출구 | exit | noun | salida | saída
++ 약속 | plan, appointment; promise | noun | cita, plan; promesa | compromisso; promessa
+p calendar-dots
+@지우|와 @리나|는 토요일|에 만나요=만나다:pol. | Jiwoo and Lina are meeting on Saturday. | Jiwoo y Lina quedan el sábado. | A Jiwoo e a Lina vão se encontrar no sábado.
+p clock
+"몇 시|에 만날까요=만나다:shall?" "한 시 어때요=어떻다:pol?" | "What time shall we meet?" "How about one?" | "¿A qué hora quedamos?" "¿Qué tal a la una?" | "Que horas a gente se encontra?" "Que tal à uma?"
+p m-map-marker
+"어디|서 만날까요=만나다:shall?" | "Where shall we meet?" | "¿Dónde quedamos?" | "Onde a gente se encontra?"
+p m-sign-direction
+"홍대역=홍대 3번=번 출구|에서 봐요=보다:pol." | "Let's meet at exit 3 of Hongdae Station." | "Nos vemos en la salida 3 de la estación de Hongdae." | "A gente se vê na saída 3 da estação Hongdae."
+p note-pencil
+@리나|는 약속|을 수첩|에 적었어요=적다:pp. | Lina wrote the plan in her diary. | Lina apuntó la cita en su agenda. | A Lina anotou o compromisso na agenda.
+p calendar-check
+"토요일|에 봐요=보다:pol!" | "See you Saturday!" | "¡Hasta el sábado!" | "Até sábado!"

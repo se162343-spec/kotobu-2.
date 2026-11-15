@@ -97,6 +97,9 @@ def tokens(ko, index, at):
                 raise SystemExit(f"{at}: can't read {part!r}")
             surface, lemma, form = m.group(1), m.group(2) or m.group(1), m.group(3)
             form = FORMS.get(form, form.replace("_", " ")) if form else 0
+            if surface.isdigit() and lemma == surface:
+                out.append([surface, "", 0, -1, 0, 2])  # a number written in digits is read, not looked up
+                continue
             if lemma not in index:
                 MISSING.setdefault(lemma, at)
                 continue
