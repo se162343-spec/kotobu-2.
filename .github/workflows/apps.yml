@@ -1,0 +1,73 @@
+name: Apps
+# Builds the beta for Windows (installer) and Android (APK). Download them from the run's "Artifacts".
+on:
+  push:
+    branches: [main, "week-*"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target\nshell -> target"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk,tauri-cli
+      - name: Build the screens
+        working-directory: app
+        run: trunk build --release
+      - name: Build the installer
+        working-directory: shell
+        run: cargo tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotobu-beta-windows
+          path: shell/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown,aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target\nshell -> target"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk,tauri-cli
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install the NDK
+        run: |
+          sdkmanager "ndk;27.0.12077973"
+          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/27.0.12077973" >> "$GITHUB_ENV"
+      - name: Build the screens
+        working-directory: app
+        run: trunk build --release
+      - name: Make the Android project, with Kotobu's own launcher icons
+        working-directory: shell
+        run: |
+          cargo tauri android init --ci
+          cp -r icons/android-res/. gen/android/app/src/main/res/
+      # shortcut: beta APKs are signed with Android's standard debug key, so they install for testing.
+      # Store builds will be signed with kotobu-release-2.jks from GitHub secrets, never from the repo.
+      - name: Build the APK
+        working-directory: shell
+        run: cargo tauri android build --debug --apk --target aarch64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotobu-beta-android
+          path: shell/gen/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error

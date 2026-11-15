@@ -173,9 +173,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 
 .map { position: relative; margin-top: 8px; }
 .map svg.tk { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke-linecap: round; }
-.map .piece { position: absolute; pointer-events: none; }
-.map .piece.dim { opacity: .34; }
-:root[data-theme="light"] .map .piece.dim { opacity: .5; }
+.map .art .dim { opacity: .38; }
+.map .art .dim .w { opacity: .12; }
+:root[data-theme="light"] .map .art .dim { opacity: .55; }
 .map .mtrain { position: absolute; width: 96px; pointer-events: none; transition: left .6s, top .6s; }
 .st { position: absolute; display: flex; align-items: center; gap: 14px; text-align: left; }
 .st.r { flex-direction: row-reverse; text-align: right; }

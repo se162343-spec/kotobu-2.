@@ -6,6 +6,7 @@ Kotobu teaches Japanese and Korean from zero, in English, Spanish and Brazilian 
 - `crates/kotobu-core` holds the learning engine: spaced repetition, the daily path, streak and XP.
 - `crates/kotobu-content` holds the content tool, which checks every lesson, word and story and builds one database the app reads.
 - `app/` holds the screens (Leptos, Window Seat v2). They read the course as static files that `kotobu-content web` writes into `app/assets/content` before each build.
+- `shell/` holds the Tauri 2 app shell for Windows and Android (its own workspace). GitHub builds the Windows installer and Android APK on every push (Actions → Apps → Artifacts).
 - `content/` holds everything Kotobu teaches, as plain files. See `content/README.md`.
 - `tools/` holds one-off scripts: the 1.0 content export, the map art copied from 1.0, and the recording of the 1.0 engine used by the golden test.
 
