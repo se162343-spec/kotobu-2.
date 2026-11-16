@@ -106,6 +106,7 @@ fn App() -> impl IntoView {
 
     sfx::start();
     Effect::new(move |_| sfx::set_on(ctx.saved.with(|s| s.sfx)));
+    Effect::new(move |_| sfx::set_volume(ctx.saved.with(|s| s.sfx_vol) as f64 / 100.0));
 
     let lang = Memo::new(move |_| ctx.saved.with(|s| s.lang.clone()));
     Effect::new(move |_| {

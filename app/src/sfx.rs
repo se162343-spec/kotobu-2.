@@ -9,7 +9,7 @@ use wasm_bindgen::prelude::*;
 const VOL = { correct: 0.3, wrong: 0.22, flip: 0.32, tap: 0.2, good: 0.28, easy: 0.26, again: 0.22, complete: 0.42, streak: 0.3 };
 const TUNE = { correct: -10, easy: -34, good: -29, complete: -11, tap: -387, wrong: -314, again: -301, flip: -28, streak: 0 };
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
-let ac = null, out = null, on = true, run = 0, started = false;
+let ac = null, out = null, master = 0.4, on = true, run = 0, started = false;
 const bufs = {}, lastAt = {}, ringing = {};
 function ctx() {
   if (!ac) {
@@ -17,7 +17,7 @@ function ctx() {
     const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6200; lp.Q.value = 0.5;
     const comp = ac.createDynamicsCompressor();
     comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.2;
-    out = ac.createGain(); out.gain.value = 0.62;
+    out = ac.createGain(); out.gain.value = 0.62 * master;
     lp.connect(comp).connect(out).connect(ac.destination); out.input = lp;
   }
   if (ac.state === 'suspended') ac.resume();
@@ -48,6 +48,7 @@ async function play(name, semis) {
   } catch (e) {}
 }
 export function set_on(v) { on = v; }
+export function set_volume(v) { master = v; if (out) out.gain.value = 0.62 * master; }
 export function start() {
   if (started) return; started = true;
   // browsers only let sound start after a touch; the first one wakes the audio
@@ -80,5 +81,7 @@ export function start() {
 extern "C" {
     #[wasm_bindgen(js_name = set_on)]
     pub fn set_on(on: bool);
+    #[wasm_bindgen(js_name = set_volume)]
+    pub fn set_volume(v: f64);
     pub fn start();
 }

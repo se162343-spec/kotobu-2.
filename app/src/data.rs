@@ -335,6 +335,8 @@ pub struct Saved {
     pub engine: String,
     /// the sound effects (clicks, right and wrong, chimes)
     pub sfx: bool,
+    /// how loud they are, 10 to 100 (the first beta played at 100; 40 is the new default)
+    pub sfx_vol: u32,
     /// 100, 115 or 130
     pub text: u32,
     pub easy_read: bool,
@@ -380,6 +382,7 @@ impl Default for Saved {
             voice: "f".into(),
             engine: "kotobu".into(),
             sfx: true,
+            sfx_vol: 40,
             text: 100,
             easy_read: false,
             sky: "auto".into(),
