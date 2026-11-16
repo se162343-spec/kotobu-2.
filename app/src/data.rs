@@ -431,6 +431,17 @@ impl Saved {
         d
     }
 
+    /// What the Review screen offers: the due cards, then today's lesson cards, so the
+    /// flashcards are there the moment a lesson ends (the warm-up still waits a day for them).
+    pub fn ready(&self, lang: &str, now: i64) -> Vec<usize> {
+        let mut d = self.due(lang, now);
+        let new =
+            self.mine(lang).into_iter().filter(|&i| self.cards[i].srs.is_none() && queue::is_active(&self.cards[i]) && !d.contains(&i));
+        let new: Vec<usize> = new.collect();
+        d.extend(new);
+        d
+    }
+
     pub fn stops(&self, today: NaiveDate) -> Stops {
         let warm = self.warm_on == Some(today) || self.due(&self.lang, now_ms()).is_empty();
         Stops { warmup: warm, lesson: self.done.values().any(|d| *d == today), use_it: self.used_on == Some(today) }
@@ -626,6 +637,7 @@ mod lang_tests {
         s.finish("N5.0.0", &["N5.0.0#0".to_string()], day);
         let at = |d: chrono::NaiveDate| d.and_hms_opt(12, 0, 0).unwrap().and_local_timezone(chrono::Local).unwrap().timestamp_millis();
         assert!(s.due("ja", at(day)).is_empty());
+        assert_eq!(s.ready("ja", at(day)).len(), 1, "Review offers the lesson's cards the same day");
         assert_eq!(s.due("ja", at(day.succ_opt().unwrap())).len(), 1);
     }
 }

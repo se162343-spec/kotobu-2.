@@ -417,6 +417,7 @@ fn Finish(f: Arc<LessonFile>, wrong: u32) -> impl IntoView {
                 {(wrong > 0).then(|| view! { <li><b>{wrong}</b><span>{t("to look at again; they came back at the end")}</span></li> })}
             </ul>
             <button class="btn" on:click=move |_| ctx.view.set(View::Today)>{t("Back to Today")}{icon("arrow")}</button>
+            {(cards > 0).then(|| view! { <button class="btn ghost" on:click=move |_| ctx.view.set(View::Review)>{t("See your flashcards")}</button> })}
         </div>
     }
 }

@@ -110,14 +110,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 /* the living landscape: the train crosses on the viaduct, clouds drift, the sun turns, the city twinkles */
 .sky .ride { animation: ride 16s linear infinite; }
 .sky .cloud { animation: drift 120s linear infinite; }
-.sky .rays { animation: spin 90s linear infinite; }
+.sky .halo { animation: halo 6s ease-in-out infinite alternate; }
 .sky .star { animation: twinkle 5s ease-in-out infinite; }
 .sky .blink { animation: twinkle 7s steps(2, jump-none) infinite; }
 .sky .glint { animation: twinkle 4s ease-in-out infinite; }
 .sky .beacon { animation: twinkle 2.4s ease-in-out infinite; }
 @keyframes ride { 0% { transform: translateX(-560px); } 72%, 100% { transform: translateX(1200px); } }
 @keyframes drift { from { transform: translateX(-420px); } to { transform: translateX(1400px); } }
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes halo { from { transform: scale(.94); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
 @keyframes twinkle { 50% { opacity: .15; } }
 .sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 78%); }
 .today .toprow { position: absolute; left: 20px; right: 20px; top: max(16px, env(safe-area-inset-top)); z-index: 2; }
@@ -634,3 +634,18 @@ ruby rt { font-size: .5em; font-weight: 500; color: var(--faint); letter-spacing
 .stamp::before { box-shadow: -78px -52px 0 #F2C14E, 70px -64px 0 #36C2A0, -96px 18px 0 #E5484D, 92px 22px 0 #6E8BFF, -40px -92px 0 #E3A2B8, 34px -96px 0 #F2C14E, -62px 70px 0 #36C2A0, 66px 74px 0 #E5484D; }
 .stamp::after { width: 6px; height: 6px; margin: -3px; border-radius: 50%; box-shadow: -110px -20px 0 #6E8BFF, 112px -30px 0 #F2C14E, -20px -116px 0 #36C2A0, 12px 104px 0 #E3A2B8, -100px 56px 0 #F2C14E, 104px 60px 0 #E5484D, 54px -110px 0 #E5484D, -54px 100px 0 #6E8BFF; animation-delay: .22s; }
 @keyframes burst { 0% { transform: scale(.1) rotate(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1.15) rotate(25deg) translateY(14px); opacity: 0; } }
+
+/* ---------- streak calendar ---------- */
+.cal { border-radius: 24px; background: var(--surface); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.calhead { display: flex; align-items: center; justify-content: space-between; text-align: center; }
+.calhead div { display: flex; flex-direction: column; } .calhead b { font-size: 18px; } .calhead span { font-size: 13px; color: var(--dim); }
+.calhead button:disabled { opacity: .3; }
+.calgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.calgrid li { aspect-ratio: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--dim); }
+.calgrid.names li { aspect-ratio: auto; font-size: 11px; font-weight: 500; color: var(--faint); }
+.calgrid .on { background: var(--accent); color: var(--on-accent); }
+.calgrid .held { background: var(--surface-3); color: var(--dim); }
+.calgrid .today { box-shadow: inset 0 0 0 2px var(--text); color: var(--text); } .calgrid .today.on { color: var(--on-accent); }
+.calgrid .ahead { opacity: .35; }
+.lvl { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .lvl b { font-size: 13px; color: var(--accent); }
+.pips { display: flex; gap: 3px; } .pips i { width: 6px; height: 12px; border-radius: 3px; background: var(--track); } .pips i.on { background: var(--accent); }

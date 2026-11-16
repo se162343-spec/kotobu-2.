@@ -437,13 +437,14 @@ pub fn svg(city: &str, tod: &str) -> String {
     let (sx, sy, sr) = p.disc;
     let _ = write!(o, r#"<circle cx="{sx}" cy="{sy}" r="{:.0}" fill="url(#sk-glow)"/>"#, sr * 4.5);
     if !p.night {
-        // slow turning rays, like 1.0's sun
-        let mut rays = String::new();
-        for i in 0..12 {
-            let a = i as f64 * 30.0;
-            let _ = write!(rays, r#"<path d="M0 0L{:.0} -9L{:.0} 9Z" transform="rotate({a})"/>"#, sr * 5.0, sr * 5.0);
-        }
-        let _ = write!(o, r#"<g transform="translate({sx} {sy})"><g class="rays" fill="{}" opacity=".13">{rays}</g></g>"#, p.sun);
+        // a soft halo that breathes; no ray wedges around a red sun (that reads as a wartime flag)
+        let _ = write!(
+            o,
+            r#"<g transform="translate({sx} {sy})"><g class="halo" fill="none" stroke="{}"><circle r="{:.0}" stroke-width="10" opacity=".16"/><circle r="{:.0}" stroke-width="6" opacity=".09"/></g></g>"#,
+            p.sun,
+            sr * 1.7,
+            sr * 2.6
+        );
     }
     let _ = write!(o, r#"<circle cx="{sx}" cy="{sy}" r="{sr}" fill="{}"/>"#, p.sun);
     if p.night {

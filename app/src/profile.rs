@@ -235,9 +235,27 @@ pub fn Progress() -> impl IntoView {
 
 // ---------------- Streak ----------------
 
+const MONTHS: [&str; 12] =
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/// The first day of the month `back` months before `day`'s.
+fn month_start(day: NaiveDate, back: u32) -> NaiveDate {
+    let m = day.year() * 12 + day.month0() as i32 - back as i32;
+    NaiveDate::from_ymd_opt(m.div_euclid(12), m.rem_euclid(12) as u32 + 1, 1).unwrap_or(day)
+}
+
+/// A month as calendar cells, Monday first: blanks, then every day.
+fn month_days(first: NaiveDate) -> Vec<Option<NaiveDate>> {
+    let blanks = first.weekday().num_days_from_monday() as usize;
+    let days = first.iter_days().take_while(|d| d.month() == first.month()).map(Some);
+    std::iter::repeat_n(None, blanks).chain(days).collect()
+}
+
 #[component]
 pub fn StreakPage() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
+    // months back from this one, for the calendar
+    let back = RwSignal::new(0u32);
     move || {
         let s = ctx.saved.get();
         let day = today();
@@ -253,6 +271,22 @@ pub fn StreakPage() -> impl IntoView {
                 view! { <li class:on={on && !held} class:held=held><span class="dotday">{if held { icon("pause").into_any() } else if on { icon("check").into_any() } else { ().into_any() }}</span>{name}</li> }
             })
             .collect_view();
+        // the whole month: studied days, days a freeze or break covered, and today
+        let first = month_start(day, back.get());
+        let cal = month_days(first)
+            .into_iter()
+            .map(|d| match d {
+                None => view! { <li></li> }.into_any(),
+                Some(d) => {
+                    let on = s.progress.xp.log.get(&d).is_some_and(|x| *x > 0);
+                    let held = st.bridged.contains(&d);
+                    view! { <li class:on={on && !held} class:held=held class:today={d == day} class:ahead={d > day}>{d.day()}</li> }
+                        .into_any()
+                }
+            })
+            .collect_view();
+        let month = t(MONTHS[first.month0() as usize]);
+        let studied = s.progress.xp.log.iter().filter(|(d, x)| d.year() == first.year() && d.month() == first.month() && **x > 0).count();
         let revive = st.revive_info(day);
         let balance = s.progress.xp.balance();
         view! {
@@ -260,6 +294,15 @@ pub fn StreakPage() -> impl IntoView {
                 <Head title=t("Streak") back=View::Profile/>
                 <div class="bigstreak">{flame(st.last_date == Some(day), true)}<b class="t">{n}</b><span>{if n == 1 { t("day in a row") } else { t("days in a row") }}</span></div>
                 <ul class="week7">{week}</ul>
+                <div class="cal">
+                    <div class="calhead">
+                        <button class="chip round" aria-label=t("Earlier month") on:click=move |_| back.update(|b| *b += 1)>{icon("prev")}</button>
+                        <div><b class="t">{format!("{month} {}", first.year())}</b><span>{if studied == 1 { t("1 day studied") } else { t("{n} days studied").replace("{n}", &studied.to_string()) }}</span></div>
+                        <button class="chip round" aria-label=t("Later month") disabled={back.get() == 0} on:click=move |_| back.update(|b| *b = b.saturating_sub(1))>{icon("next")}</button>
+                    </div>
+                    <ul class="calgrid names" aria-hidden="true">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(|n| view! { <li>{t(n)}</li> }).collect_view()}</ul>
+                    <ul class="calgrid">{cal}</ul>
+                </div>
                 <p class="note">{t("A day counts when you do the warm-up and the lesson. Your best: {n} days.").replace("{n}", &st.best.max(n).to_string())}</p>
                 <div class="group">
                     <h2>{t("Take a break")}</h2>
@@ -439,10 +482,13 @@ pub fn Library() -> impl IntoView {
                         {hits.into_iter().map(|c| {
                             let srs = state.get(c.id.as_str()).and_then(|x| x.srs.as_ref());
                             let tag = match srs { None => t("New"), Some(x) if x.level >= MASTERED_LEVEL => t("well known"), Some(_) => t("learning") };
+                            // the flashcard level, as 1.0 showed it: six pips and the number
+                            let lv = srs.map(|x| x.level.min(6)).unwrap_or(0);
+                            let pips = (1..=6u8).map(|i| view! { <i class:on={i <= lv}></i> }).collect_view();
                             view! {
                                 <div class="wotd"><Say text=c.front.clone()/>
                                     <div class="tx"><b class="jp" lang=lang.clone()>{c.front.clone()}</b><span class="rd">{sound_of(&s, &c.front, &c.reading, "")}</span><span>{c.meaning.get(&s.ui)}</span></div>
-                                    <span class="tag">{tag}</span></div>
+                                    <span class="lvl" aria-label=t("Level {n} of 6").replace("{n}", &lv.to_string())><b>{t("Lv {n}").replace("{n}", &lv.to_string())}</b><span class="pips">{pips}</span><span class="tag">{tag}</span></span></div>
                             }
                         }).collect_view()}
                     </div>
@@ -479,11 +525,38 @@ pub fn Library() -> impl IntoView {
                     let info = kj.get(&c).cloned();
                     let board = strokes_of(&st, &c)
                         .map(|sv| view! { <Board ch=c.clone() strokes=sv on_done=Callback::new(move |_| open.set(None))/> });
+                    // how it is said: each reading with its own sound, then words that use it
+                    let said = |label: String, all: &str| {
+                        all.split(['、', ','])
+                            .map(str::trim)
+                            .filter(|r| !r.is_empty())
+                            .map(|r| {
+                                let plain: String = r.chars().filter(|ch| !"()（）.-・".contains(*ch)).collect();
+                                view! { <div class="wotd"><Say text=plain/><div class="tx"><b class="jp" lang="ja">{r.to_string()}</b><span>{label.clone()}</span></div></div> }
+                            })
+                            .collect_view()
+                    };
+                    let words = list
+                        .iter()
+                        .filter(|w| w.id.contains(':') && w.front.contains(c.as_str()))
+                        .take(4)
+                        .map(|w| view! {
+                            <div class="wotd"><Say text=w.front.clone()/>
+                                <div class="tx"><b class="jp" lang="ja">{w.front.clone()}</b><span class="rd">{sound_of(&s, &w.front, &w.reading, "")}</span><span>{w.meaning.get(&s.ui)}</span></div></div>
+                        })
+                        .collect_view();
+                    let readings = info.clone().map(|k| {
+                        view! {
+                            <div class="results">{said(t("On reading"), &k.1)}{said(t("Kun reading"), &k.2)}</div>
+                            <div class="group"><h2>{t("Words with this kanji")}</h2><div class="results">{words}</div></div>
+                        }
+                    });
                     return view! {
                         <div class="drawcard">
                             <p class="big jp">{c.clone()}</p>
                             <div class="tx">{info.map(|k| view! { <b>{k.0.get(&s.ui)}</b><span class="jp">{[k.1, k.2].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" · ")}</span> })}</div>
                         </div>
+                        {readings}
                         {board}
                         <button class="btn ghost" on:click=move |_| open.set(None)>{t("Back")}</button>
                     }.into_any();
@@ -893,6 +966,18 @@ pub fn Notices() -> impl IntoView {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_streak_calendar_lays_out_a_month() {
+        let d = |y, m, day| NaiveDate::from_ymd_opt(y, m, day).unwrap();
+        assert_eq!(month_start(d(2026, 11, 16), 0), d(2026, 11, 1));
+        assert_eq!(month_start(d(2026, 1, 16), 2), d(2025, 11, 1));
+        // November 2026 starts on a Sunday: six blanks, then 30 days
+        let cells = month_days(d(2026, 11, 1));
+        assert_eq!((cells.len(), cells[6]), (36, Some(d(2026, 11, 1))));
+        // February of a leap year
+        assert_eq!(month_days(d(2028, 2, 1)).iter().flatten().count(), 29);
+    }
+
     use super::*;
 
     #[test]

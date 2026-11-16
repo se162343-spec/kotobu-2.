@@ -45,7 +45,7 @@ pub fn Review() -> impl IntoView {
         let s = ctx.saved.get();
         let now = now_ms();
         let mine = s.mine(&s.lang);
-        let due = s.due(&s.lang, now).len();
+        let due = s.ready(&s.lang, now).len();
         let known = mine.iter().filter(|&&i| s.cards[i].srs.as_ref().is_some_and(|x| x.level >= MASTERED_LEVEL)).count();
         let learning = mine.len() - known;
         // the next seven days, today first
@@ -148,7 +148,7 @@ pub fn Session(warmup: bool) -> impl IntoView {
     let deck = load_deck(&lang);
     on_cleanup(audio::hush);
     let queue = StoredValue::new(ctx.saved.with_untracked(|s| {
-        let d = s.due(&s.lang, now_ms());
+        let d = if warmup { s.due(&s.lang, now_ms()) } else { s.ready(&s.lang, now_ms()) };
         d.into_iter().take(if warmup { WARMUP_CAP } else { 100 }).collect::<Vec<usize>>()
     }));
     move || {
