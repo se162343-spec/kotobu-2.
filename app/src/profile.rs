@@ -824,6 +824,7 @@ pub fn Settings() -> impl IntoView {
                 <div class="group">
                     <h2>{t("Text size")}</h2>
                     <div class="seg">{seg(s, &[("100", "100%"), ("115", "115%"), ("130", "130%")], |v| v.text.to_string(), |v, k| v.text = k.parse().unwrap_or(100))}</div>
+                    {toggle(t("Sound effects"), t("Taps, right and wrong, finish chimes"), |v| v.sfx, |v| v.sfx = !v.sfx)}
                     {toggle(t("Easier-to-read text"), t("Wider spacing and a plainer letter shape"), |v| v.easy_read, |v| v.easy_read = !v.easy_read)}
                     {toggle(t("Reading help"), t("Small kana above kanji"), |v| v.furigana, |v| v.furigana = !v.furigana)}
                     {toggle(t("Latin letters"), t("Show how a line sounds in a, b, c"), |v| v.romaji, |v| v.romaji = !v.romaji)}

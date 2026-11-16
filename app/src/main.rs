@@ -10,6 +10,7 @@ mod profile;
 mod read;
 mod review;
 mod screens;
+mod sfx;
 mod sky;
 mod ui;
 
@@ -102,6 +103,9 @@ fn App() -> impl IntoView {
             }
         })
     });
+
+    sfx::start();
+    Effect::new(move |_| sfx::set_on(ctx.saved.with(|s| s.sfx)));
 
     let lang = Memo::new(move |_| ctx.saved.with(|s| s.lang.clone()));
     Effect::new(move |_| {

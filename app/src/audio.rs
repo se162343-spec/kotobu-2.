@@ -16,21 +16,22 @@ async function clipUrl(path) {
 function playUrl(url, rate) {
   return new Promise((ok, no) => {
     const a = new Audio(url); cur = a; a.playbackRate = rate; a.preservesPitch = true;
-    a.onended = ok; a.onerror = no; a.play().catch(no);
+    window.__kotobuSpeaking = true; a.onended = () => { window.__kotobuSpeaking = false; ok(); }; a.onerror = () => { window.__kotobuSpeaking = false; no(); }; a.play().catch(no);
   });
 }
 export async function speak_js(path, google, googleFirst, rate) {
   const my = ++token;
   if (cur) cur.pause();
   const clip = async () => playUrl(await clipUrl(path), rate);
-  const net = () => playUrl(google, rate);
+  // Google's voice answers one client name and refuses another; try both, without a referrer
+  const net = async () => { try { return await playUrl(google, rate); } catch (e) { return playUrl(google.replace('client=tw-ob', 'client=gtx'), rate); } };
   for (const f of googleFirst ? [net, clip] : [clip, net]) {
     if (my !== token) return false;
     try { await f(); return true; } catch (e) {}
   }
   return false;
 }
-export function hush() { token++; if (cur) cur.pause(); }
+export function hush() { token++; window.__kotobuSpeaking = false; if (cur) cur.pause(); }
 "#)]
 extern "C" {
     async fn speak_js(path: String, google: String, google_first: bool, rate: f64) -> JsValue;

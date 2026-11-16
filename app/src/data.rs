@@ -333,6 +333,8 @@ pub struct Saved {
     pub voice: String,
     /// "kotobu" (the clips, offline) or "google" (online); each is the other's backup
     pub engine: String,
+    /// the sound effects (clicks, right and wrong, chimes)
+    pub sfx: bool,
     /// 100, 115 or 130
     pub text: u32,
     pub easy_read: bool,
@@ -377,6 +379,7 @@ impl Default for Saved {
             passed: BTreeMap::new(),
             voice: "f".into(),
             engine: "kotobu".into(),
+            sfx: true,
             text: 100,
             easy_read: false,
             sky: "auto".into(),
