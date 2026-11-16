@@ -1,8 +1,7 @@
 name: Apps
 # Builds the beta for Windows (installer) and Android (APK). Download them from the run's "Artifacts".
 on:
-  push:
-    branches: [main, "week-*", "claude/**"]
+  # shortcut: builds only when asked (Run workflow); every push used to build, and each build keeps 700 MB of voices, which filled the free quota
   workflow_dispatch:
     inputs:
       release:
@@ -51,6 +50,7 @@ jobs:
           name: kotobu-beta-windows
           path: shell/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
           if-no-files-found: error
+          retention-days: 3
 
   android:
     runs-on: ubuntu-latest
@@ -103,6 +103,7 @@ jobs:
           name: kotobu-beta-android
           path: shell/gen/android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
+          retention-days: 3
 
   # One download page for David: the Windows installer and the Android APK side by side.
   release:
