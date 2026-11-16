@@ -26,6 +26,31 @@ enum Step {
     SayIt(usize),
 }
 
+/// Which of the seven stages a step belongs to: Briefing, Meet, Prove, Return, Teach and prove, Scene, Completed.
+fn stage(s: &Step) -> usize {
+    match s {
+        Step::Brief => 0,
+        Step::Meet(_) => 1,
+        Step::Turn(_) => 2,
+        Step::Hear(_) => 3,
+        Step::Draw(_) | Step::Gap(_) | Step::SayIt(_) => 4,
+        Step::Beat(_) | Step::Branch => 5,
+    }
+}
+
+/// The seven stages as a strip on top of every step, so you always see where you are in the lesson.
+#[component]
+fn StageStrip(n: usize) -> impl IntoView {
+    let names = [t("Briefing"), t("Meet"), t("Prove"), t("Return"), t("Teach and prove"), t("Scene"), t("Completed")];
+    let dots = (0..7).map(|i| view! { <i class:done=i < n class:now=i == n></i> }).collect_view();
+    view! {
+        <div class="stages" role="group" aria-label=t("Lesson stages")>
+            <div class="dots">{dots}</div>
+            <p><b>{n + 1}" / 7"</b>" · "{names[n].clone()}</p>
+        </div>
+    }
+}
+
 /// The lesson's steps in order.
 fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Step> {
     let l = &f.lesson;
@@ -259,6 +284,10 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
     view! {
         <section class="page lesson" aria-label=t("Lesson")>
             <TopBar done=pos.into() total=total on_close=close/>
+            {move || {
+                let n = steps.with(|s| s.get(pos.get()).map_or(6, stage));
+                view! { <StageStrip n=n/> }
+            }}
             {body}
         </section>
     }

@@ -112,3 +112,9 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - More motion: steps and choices rise in, the finish stamp lands, the main button glows. All of it stops for "reduce motion".
 - Voices: all 71,820 Kotobu clips are being re-made with a neutral, calm narrator style on David's PC; they go into a later build once David has spot-checked them. Beta 4 still has the first set of clips.
 - Package version 2.0.4 for beta 4.
+
+## 2026-11-16 · Beta 4.1 (package 2.0.5)
+- Every lesson step shows a seven-stage strip (Briefing, Meet, Prove, Return, Teach and prove, Scene, Completed) with "n / 7 · name", so the structure David chose is visible.
+- Sign boards and the active tab are dark (no white boards). The 1.0.3 icon set (Phosphor fill) is back in the tabs and buttons, with Kotobu's line icons only where 1.0.3 had none.
+- Review has a Library row near the top. The sakura branch is redrawn: tapered limb, twigs, five-petal blossoms and buds.
+- GitHub builds run only on request and keep files 3 days (the free quota ran out). Installers are built on David's PC.

@@ -109,6 +109,11 @@ pub fn Review() -> impl IntoView {
                     <div class="end phone-only"><LangSwitch compact=true/><ProfileButton/></div>
                 </div>
                 {start}
+                <button class="row libraryrow" on:click=move |_| ctx.view.set(View::Library)>
+                    <span class="ic">{icon("book")}</span>
+                    <span class="tx"><b>{t("Library")}</b><span>{t("Your decks, kanji and your own words")}</span></span>
+                    {icon("next")}
+                </button>
                 <ul class="stats3">
                     <li><b>{mine.len()}</b><span>{t("cards")}</span></li>
                     <li><b>{learning}</b><span>{t("learning")}</span></li>

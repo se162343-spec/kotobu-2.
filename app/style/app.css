@@ -672,16 +672,16 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 .chip { box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 25%, transparent); background: var(--glass); }
 .switch { box-shadow: 0 0 0 2px var(--text); padding: 0; gap: 0; overflow: hidden; }
 .switch button { height: 42px; border-radius: 0; }
-.switch button[aria-checked="true"] { background: #F4F5FA; color: #0C1124; font-weight: 800; }
+.switch button[aria-checked="true"] { background: var(--surface-3); color: var(--text); font-weight: 800; }
 .btn { border-radius: 14px; height: 60px; justify-content: space-between; padding: 0 8px 0 20px; font-weight: 800; font-size: 18px; box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 55%, #000); }
 .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000); }
 .btn .i { width: 46px; height: 46px; padding: 11px; border-radius: 10px; background: var(--on-accent); color: var(--accent); stroke-width: 2.6; }
 .btn.ghost { box-shadow: inset 0 0 0 2px var(--line); background: transparent; }
 .btn.ghost .i { background: var(--surface-2); color: var(--text); }
-.lesson-card { border-radius: 16px; background: #F4F5FA; color: #0C1124; border-top: 12px solid var(--line-c); box-shadow: 0 16px 36px rgba(2, 4, 14, .5); }
-.lesson-card h2, .lesson-card .txt { color: #0C1124; }
+.lesson-card { border-radius: 16px; background: var(--surface); color: var(--text); border-top: 12px solid var(--line-c); box-shadow: inset 0 0 0 2px var(--line), 0 16px 36px rgba(2, 4, 14, .5); }
+.lesson-card h2, .lesson-card .txt { color: var(--text); }
 .lesson-card h2 { font-size: 24px; }
-.lesson-card .meta, .lesson-card .eyebrow { color: #4A5270; }
+.lesson-card .meta, .lesson-card .eyebrow { color: var(--dim); }
 .lesson-card .art { opacity: 1; }
 .row { border-radius: 14px; background: var(--bg-2); box-shadow: inset 0 0 0 2px var(--line); }
 .row.now { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -691,7 +691,7 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 :root[data-theme="light"] .tabs { background: #F4F5FA; }
 .tab { height: 60px; border-radius: 10px; font-size: 12px; font-weight: 600; }
 .tab[aria-current="page"] { background: transparent; color: var(--text); font-weight: 800; }
-.tab[aria-current="page"] .i { background: #F4F5FA; color: #0C1124; border-radius: 10px; width: 46px; height: 32px; padding: 4px 11px; }
+.tab[aria-current="page"] .i { background: var(--surface-3); color: var(--accent-text); border-radius: 10px; width: 46px; height: 32px; padding: 4px 11px; }
 .eyebrow { font-variant-numeric: tabular-nums; }
 .stop, .tile { border-radius: 8px; }
 .brief { list-style: none; margin: 14px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -714,3 +714,11 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 @keyframes stampin { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
 @keyframes breathe { 50% { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 55%, #000), 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .step > *, .brief li, .choices button, .stamp, .today .lesson-card .btn { animation: none; } }
+.stages { margin: 6px 0 2px; }
+.stages .dots { display: flex; gap: 4px; }
+.stages i { flex: 1; height: 6px; border-radius: 3px; background: var(--track); transition: background .3s; }
+.stages i.done { background: var(--accent); }
+.stages i.now { background: var(--line-c); box-shadow: 0 0 10px color-mix(in srgb, var(--line-c) 60%, transparent); }
+.stages p { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--dim); }
+.stages b { color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.i.ph { fill: currentColor; stroke: none; }

@@ -111,6 +111,9 @@ impl R {
     fn p(&mut self, chance: f64) -> bool {
         self.0.float() < chance
     }
+    fn pick(&mut self, lo: u32, hi: u32) -> u32 {
+        lo + (self.0.float() * (hi - lo + 1) as f64) as u32
+    }
 }
 
 /// Where the train rides, and the top of the old houses.
@@ -490,16 +493,70 @@ fn extras(o: &mut String, seoul: bool, p: &Pal) {
 /// A sakura branch reaching in from the top corner, with petals that fall past the viaduct.
 fn sakura(o: &mut String, p: &Pal) {
     let r = &mut R(Rng::seeded(5150));
-    let (wood, bloom, light) = if p.night { ("#1B1E3F", "#6A4A8C", "#8A6AB0") } else { ("#5B3A47", "#F1A9C2", "#FBD3E1") };
+    let (wood, wood2, bloom, light, heart) = if p.night {
+        ("#1B1E3F", "#2B2F5C", "#6A4A8C", "#8A6AB0", "#C9A0D8")
+    } else {
+        ("#4E2F3C", "#7A5060", "#F1A9C2", "#FBD3E1", "#D9577F")
+    };
+    // the limb tapers in three pieces, with a lighter edge along the top; twigs branch off it
     let _ = write!(
         o,
-        r#"<path d="M-20 70C120 90 230 70 330 140M120 82C150 40 200 20 250 6M230 98C270 90 330 60 380 20" stroke="{wood}" stroke-width="9" stroke-linecap="round" fill="none"/>"#
+        r#"<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-30 58C40 74 100 70 150 96" stroke="{wood}" stroke-width="15"/><path d="M150 96C200 122 250 112 292 138" stroke="{wood}" stroke-width="10"/><path d="M292 138C318 152 340 150 372 170" stroke="{wood}" stroke-width="6"/><path d="M-26 53C40 68 100 64 148 90" stroke="{wood2}" stroke-width="3" opacity=".7"/>"#
     );
-    for _ in 0..70 {
-        let t = r.f(0.0, 1.0);
-        let (x, y) = (t * 360.0 + r.f(-20.0, 20.0), 60.0 + t * 70.0 + r.f(-45.0, 45.0));
-        let c = if r.p(0.4) { light } else { bloom };
-        let _ = write!(o, r#"<circle cx="{x:.0}" cy="{y:.0}" r="{:.1}" fill="{c}" opacity="{:.2}"/>"#, r.f(6.0, 13.0), r.f(0.7, 1.0));
+    // (start, control, tip, width): the twigs
+    let twigs: [(f64, f64, f64, f64, f64, f64, f64); 7] = [
+        (60.0, 72.0, 80.0, 40.0, 130.0, 22.0, 5.0),
+        (150.0, 96.0, 175.0, 60.0, 230.0, 40.0, 4.5),
+        (150.0, 96.0, 170.0, 130.0, 205.0, 160.0, 4.0),
+        (215.0, 114.0, 250.0, 84.0, 310.0, 70.0, 4.0),
+        (250.0, 126.0, 262.0, 160.0, 300.0, 190.0, 3.5),
+        (292.0, 138.0, 330.0, 110.0, 372.0, 100.0, 3.5),
+        (100.0, 76.0, 112.0, 110.0, 150.0, 140.0, 3.5),
+    ];
+    let mut tips: Vec<(f64, f64)> = vec![];
+    for (x0, y0, cx, cy, x1, y1, w) in twigs {
+        let _ = write!(o, r#"<path d="M{x0} {y0}Q{cx} {cy} {x1} {y1}" stroke="{wood}" stroke-width="{w}"/>"#);
+        // two short sub-twigs near the end, so each tip forks
+        for k in 0..2 {
+            let (dx, dy) = (r.f(14.0, 30.0), r.f(-26.0, 26.0));
+            let (sx, sy) = (x0 + (x1 - x0) * (0.6 + 0.25 * k as f64), y0 + (y1 - y0) * (0.6 + 0.25 * k as f64));
+            let _ = write!(
+                o,
+                r#"<path d="M{sx:.0} {sy:.0}q{:.0} {:.0} {dx:.0} {dy:.0}" stroke="{wood}" stroke-width="2"/>"#,
+                dx * 0.4,
+                dy * 0.2
+            );
+            tips.push((sx + dx, sy + dy));
+        }
+        tips.push((x1, y1));
+        tips.push(((x0 + x1) / 2.0 + r.f(-10.0, 10.0), (y0 + y1) / 2.0 + r.f(-8.0, 8.0)));
+    }
+    o.push_str("</g>");
+    // blossoms in clusters at the tips: five rounded petals round a darker heart, some buds beside them
+    for (tx, ty) in tips {
+        for _ in 0..r.pick(3, 6) {
+            let (x, y, s) = (tx + r.f(-15.0, 15.0), ty + r.f(-13.0, 13.0), r.f(0.8, 1.35));
+            let c = if r.p(0.4) { light } else { bloom };
+            let rot = r.f(0.0, 72.0);
+            let _ = write!(
+                o,
+                r#"<g transform="translate({x:.0} {y:.0}) rotate({rot:.0}) scale({s:.2})" fill="{c}" opacity="{:.2}">"#,
+                r.f(0.82, 1.0)
+            );
+            for k in 0..5 {
+                let a = k as f64 * 72.0;
+                let _ = write!(o, r#"<ellipse cx="0" cy="-4.2" rx="3.3" ry="4.3" transform="rotate({a:.0})"/>"#);
+            }
+            let _ = write!(o, r#"<circle r="1.5" fill="{heart}"/></g>"#);
+        }
+        if r.p(0.7) {
+            let _ = write!(
+                o,
+                r#"<ellipse cx="{:.0}" cy="{:.0}" rx="2.4" ry="3.4" fill="{heart}" opacity=".85"/>"#,
+                tx + r.f(-16.0, 16.0),
+                ty + r.f(8.0, 18.0)
+            );
+        }
     }
     for i in 0..16 {
         let (x, d) = (r.f(40.0, W - 40.0), r.f(9.0, 17.0));
