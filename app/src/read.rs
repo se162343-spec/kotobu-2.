@@ -179,18 +179,25 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
     let pos = RwSignal::new(0usize);
     let look = RwSignal::new(None::<(String, String, String, String)>);
     let show_tr = RwSignal::new(false);
+    // "listen to this page": which line is being read, and a counter that stops an old reading
+    let active = RwSignal::new(None::<(usize, usize)>);
+    let reading = RwSignal::new(0u32);
     let wrong = RwSignal::new(0u32);
     let close = Callback::new(move |_| ctx.view.set(View::Read));
+    on_cleanup(move || reading.update(|r| *r += 1));
     let next = Callback::new(move |right: bool| {
         if !right {
             wrong.update(|w| *w += 1);
         }
         audio::hush();
+        reading.update(|r| *r += 1);
+        active.set(None);
         look.set(None);
         pos.update(|p| *p += 1);
         window().scroll_to_with_x_and_y(0.0, 0.0);
     });
 
+    let ja = jl == "ja";
     let st2 = st.clone();
     let ui_p = ui.clone();
     let page_view = move |pi: usize| {
@@ -203,7 +210,7 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
             .enumerate()
             .map(|(li, l)| {
                 let text = line_text(l);
-                let furi = ctx.saved.with_untracked(|s| s.furigana);
+                let (furi, romaji) = ctx.saved.with(|s| (s.furigana, s.romaji));
                 let toks = l
                     .t
                     .iter()
@@ -254,11 +261,22 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                         .map(|g| view! { <details class="gram"><summary class="jp">{g.t.clone()}</summary><p>{g.e.get(&ui)}</p></details> })
                         .collect_view();
                 let tr = l.tr.get(&ui);
+                // how the whole line sounds, from the readings the line carries
+                let said = romaji.then(|| {
+                    let all: String =
+                        l.t.iter().map(|(shown, reading, ..)| if reading.is_empty() { shown.as_str() } else { reading.as_str() }).collect();
+                    if jl == "ko" {
+                        korean::romanize(&all)
+                    } else {
+                        japanese::kana_to_romaji(&all)
+                    }
+                });
                 view! {
-                    <div class="sline">
+                    <div class="sline" class:active=move || active.get() == Some((pi, li))>
                         <Say text=text/>
                         <div class="tx">
                             <p class="jp" lang=jl.clone()>{toks}</p>
+                            {said.map(|r| view! { <p class="rm">{r}</p> })}
                             {move || show_tr.get().then(|| view! { <p class="tr">{tr.clone()}</p> })}
                             {notes}
                         </div>
@@ -276,14 +294,53 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
         if i < n_pages {
             let pages = if paged { page_view(i).into_any() } else { (0..st.pages.len()).map(&page_view).collect_view().into_any() };
             let last = i + 1 == n_pages;
+            // every line on screen, in order, for "listen to this page"
+            let shown: Vec<usize> = if paged { vec![i] } else { (0..st.pages.len()).collect() };
+            let queue: Vec<(usize, usize, String)> =
+                shown.iter().flat_map(|&pi| st.pages[pi].lines.iter().enumerate().map(move |(li, l)| (pi, li, line_text(l)))).collect();
+            let listen = move |_| {
+                if active.get_untracked().is_some() {
+                    audio::hush();
+                    reading.update(|r| *r += 1);
+                    active.set(None);
+                    return;
+                }
+                let me = reading.get_untracked() + 1;
+                reading.set(me);
+                let (s, queue) = (ctx.saved.get_untracked(), queue.clone());
+                leptos::task::spawn_local(async move {
+                    for (pi, li, text) in queue {
+                        if reading.get_untracked() != me {
+                            return;
+                        }
+                        active.set(Some((pi, li)));
+                        audio::say(&s, &s.lang, &text, 1.0).await;
+                    }
+                    if reading.get_untracked() == me {
+                        active.set(None);
+                    }
+                });
+            };
+            let flip = move |pick: fn(&mut crate::data::Saved)| move |_| ctx.saved.update(pick);
+            let aids = view! {
+                <div class="aids" role="group" aria-label=t("Reading aids")>
+                    <button class="aid" class:on=move || active.get().is_some() on:click=listen>{icon("sound")}{move || if active.get().is_some() { t("Stop") } else { t("Listen") }}</button>
+                    {ja.then(|| view! {
+                        <button class="aid" aria-pressed=move || ctx.saved.with(|s| s.furigana).to_string() class:on=move || ctx.saved.with(|s| s.furigana)
+                            on:click=flip(|v| v.furigana = !v.furigana)><span class="jp" lang="ja">"あ"</span>{t("Furigana")}</button>
+                    })}
+                    <button class="aid" aria-pressed=move || ctx.saved.with(|s| s.romaji).to_string() class:on=move || ctx.saved.with(|s| s.romaji)
+                        on:click=flip(|v| v.romaji = !v.romaji)><span>"Aa"</span>{t("Romaji")}</button>
+                    <button class="aid" aria-pressed=move || show_tr.get().to_string() class:on=move || show_tr.get()
+                        on:click=move |_| show_tr.update(|v| *v = !*v)><span class="jp" lang="ja">"文"</span>{t("Translation")}</button>
+                </div>
+            };
             return view! {
                 <div class="step story-step">
                     {(i == 0).then(|| view! { <h1 class="t jp">{st.tj.clone()}</h1><p class="mn">{st.te.get(&ui)}</p> })}
+                    {aids}
                     {pages}
                     <div class="rowbtns">
-                        <button class="btn ghost" aria-pressed=move || show_tr.get().to_string() on:click=move |_| show_tr.update(|v| *v = !*v)>
-                            {move || if show_tr.get() { t("Hide the translation") } else { t("Show the translation") }}
-                        </button>
                         <button class="btn" on:click=move |_| next.run(true)>{if last && !st.q.is_empty() { t("To the questions") } else { t("Continue") }}{icon("arrow")}</button>
                     </div>
                 </div>

@@ -649,3 +649,12 @@ ruby rt { font-size: .5em; font-weight: 500; color: var(--faint); letter-spacing
 .calgrid .ahead { opacity: .35; }
 .lvl { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .lvl b { font-size: 13px; color: var(--accent); }
 .pips { display: flex; gap: 3px; } .pips i { width: 6px; height: 12px; border-radius: 3px; background: var(--track); } .pips i.on { background: var(--accent); }
+
+/* ---------- story reading aids ---------- */
+.aids { display: flex; flex-wrap: wrap; gap: 8px; }
+.aid { height: 40px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--dim); transition: background .2s ease-out, color .2s ease-out; }
+.aid .i { width: 18px; height: 18px; } .aid span { font-size: 15px; }
+.aid.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.sline { border-radius: 18px; padding: 6px 8px; margin: 0 -8px; transition: background .25s ease-out; }
+.sline.active { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.sline .rm { font-size: 14px; line-height: 1.4; color: var(--dim); }
