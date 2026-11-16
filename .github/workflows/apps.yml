@@ -120,11 +120,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag=v2.0.0-beta.2
+          tag=v2.0-beta.3
           mkdir files
-          cp out/kotobu-beta-windows/*.exe "files/Kotobu-2.0-beta.2-Windows-setup.exe"
-          cp "$(find out/kotobu-beta-android -name '*.apk' | head -1)" "files/Kotobu-2.0-beta.2-Android.apk"
+          cp out/kotobu-beta-windows/*.exe "files/Kotobu-2.0-beta.3-Windows-setup.exe"
+          cp "$(find out/kotobu-beta-android -name '*.apk' | head -1)" "files/Kotobu-2.0-beta.3-Android.apk"
           ls -l files
           gh release delete "$tag" -y --cleanup-tag || true
-          gh release create "$tag" files/* --prerelease --target "$GITHUB_SHA" --title "Kotobu 2.0 beta 2" \
-            --notes "Kotobu 2.0, second beta. Windows: run the setup file. Android: open the APK on the phone and allow installing from this source. Both install next to Kotobu 1.0, which keeps working."
+          gh release create "$tag" files/* --prerelease --target "$GITHUB_SHA" --title "Kotobu 2.0 beta 3" \
+            --notes "Kotobu 2.0, third beta. It replaces any older Kotobu Beta. Windows: run the setup file. Android: open the APK on the phone and allow installing from this source. Both install next to Kotobu 1.0, which keeps working."

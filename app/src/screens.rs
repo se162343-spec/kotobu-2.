@@ -7,7 +7,7 @@ use leptos::prelude::*;
 
 use crate::audio;
 use crate::data::{self, next_stop, now_ms, sky_of, t, today, Art, At, LessonRef, Level, Saved, StoryRef};
-use crate::icons::icon;
+use crate::icons::{flame, icon};
 use crate::map::{RailMap, State};
 use crate::profile::{skipped_day, Notices};
 use crate::read::{load_stories, next_story};
@@ -70,8 +70,9 @@ pub fn LangSwitch(#[prop(optional)] compact: bool) -> impl IntoView {
 pub fn Streak() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let n = move || ctx.saved.with(|s| s.progress.streak.current(today()));
+    let lit = move || ctx.saved.with(|s| s.progress.streak.last_date == Some(today()));
     view! {
-        <button class="chip" aria-label=move || t("{n} day streak").replace("{n}", &n().to_string()) on:click=move |_| ctx.view.set(View::Streak)>{icon("flame")}<span class="n">{n}</span></button>
+        <button class="chip" aria-label=move || t("{n} day streak").replace("{n}", &n().to_string()) on:click=move |_| ctx.view.set(View::Streak)>{move || flame(lit(), false)}<span class="n">{n}</span></button>
     }
 }
 
@@ -143,8 +144,7 @@ pub fn Today() -> impl IntoView {
             (_, true) => t("Three stops tonight"),
         };
         let c = city(&s.lang);
-        let scene = |part: &str| format!("assets/scenery/{c}-{part}{tod}.webp");
-        let train = scene("train-");
+        let train = format!("assets/scenery/{c}-train-{tod}.webp");
 
         // the three stops on a little line, the train between the last done and the next
         let (fill, mini) = match now {
@@ -269,11 +269,7 @@ pub fn Today() -> impl IntoView {
                     <LangSwitch/>
                     <div class="end"><Streak/><ProfileButton/></div>
                 </div>
-                <div class="sky" aria-hidden="true">
-                    <img class="land" src=scene("") alt=""/>
-                    <img class="train" src=train.clone() alt=""/>
-                    <img class="front" src=scene("front-") alt=""/>
-                </div>
+                <div class="sky" aria-hidden="true" inner_html=crate::sky::svg(c, tod)></div>
                 <div class="body">
                     <p class="when">{when}</p>
                     <h1 class="t">{head}</h1>

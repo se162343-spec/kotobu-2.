@@ -10,6 +10,7 @@ mod profile;
 mod read;
 mod review;
 mod screens;
+mod sky;
 mod ui;
 
 use std::collections::HashMap;
@@ -157,7 +158,8 @@ fn App() -> impl IntoView {
         if !started.get() {
             return view! { <profile::Start/> }.into_any();
         }
-        match ctx.view.get() {
+        // each screen fades up as it opens (the wrapper is only rebuilt when the screen changes)
+        let inner = match ctx.view.get() {
             View::Today => view! { <Today/> }.into_any(),
             View::Learn => view! { <Learn/> }.into_any(),
             View::Review => view! { <review::Review/> }.into_any(),
@@ -175,7 +177,8 @@ fn App() -> impl IntoView {
             View::Rewards => view! { <profile::Rewards/> }.into_any(),
             View::Library => view! { <profile::Library/> }.into_any(),
             View::Settings => view! { <profile::Settings/> }.into_any(),
-        }
+        };
+        view! { <div class="screen">{inner}</div> }.into_any()
     };
 
     move || {
@@ -199,7 +202,7 @@ fn App() -> impl IntoView {
                     </nav>
                     <div class="grow"></div>
                     <div class="foot">
-                        <button class="nav" on:click=go(View::Streak)>{icon("flame")}<span><strong>{move || ctx.saved.with(|s| s.progress.streak.current(data::today()))}</strong>" "{t("day streak")}</span></button>
+                        <button class="nav" on:click=go(View::Streak)>{move || icons::flame(ctx.saved.with(|s| s.progress.streak.last_date == Some(data::today())), false)}<span><strong>{move || ctx.saved.with(|s| s.progress.streak.current(data::today()))}</strong>" "{t("day streak")}</span></button>
                         <button class="nav" aria-current=current(&View::Profile) on:click=go(View::Profile)>{icon("user")}{t("Profile")}</button>
                     </div>
                 </aside>

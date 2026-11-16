@@ -41,3 +41,17 @@ fn path(name: &str) -> &'static str {
 pub fn icon(name: &'static str) -> impl IntoView {
     view! { <svg class="i" viewBox="0 0 24 24" aria-hidden="true" inner_html=path(name)></svg> }
 }
+
+/// The living streak flame (1.0's): an outline that sways, a core that breathes, a tip that
+/// lifts off. `lit` once today counts; `big` adds the glow and embers of the Streak page.
+pub fn flame(lit: bool, big: bool) -> impl IntoView {
+    let embers = if big {
+        r#"<circle class="em" cx="10" cy="14" r="1.1" style="--x:-7px"/><circle class="em" cx="13" cy="13" r="0.9" style="--x:6px;animation-delay:.9s"/><circle class="em" cx="12" cy="15" r="1" style="--x:2px;animation-delay:1.7s"/>"#
+    } else {
+        ""
+    };
+    let svg = format!(
+        r#"<path class="o" d="M12 3c.5 3 5 5 5 10a5 5 0 0 1-10 0c0-2 .9-3.3 2-4.3.2 1.3.8 2 1.5 2.3C10.3 8 10.5 5.2 12 3z"/><path class="c" d="M12 10.5c.4 1.6 2.6 2.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1 .5-1.7 1-2.2.2.6.5 1 .9 1.1-.1-1.5.2-2.8.7-3.9z"/><ellipse class="t" cx="12" cy="4" rx="1.3" ry="1.8"/>{embers}"#
+    );
+    view! { <span class="kf" class:lit=lit class:big=big aria-hidden="true"><svg viewBox="0 0 24 24" inner_html=svg></svg></span> }
+}

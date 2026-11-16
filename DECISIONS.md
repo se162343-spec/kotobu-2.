@@ -99,3 +99,9 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - Nov 15 2026: The voice clips ship as about 1,000 bucket files (`tools/voices/pack.py`, read by `shell/src/lib.rs`) instead of 70,000+ loose files, so Android gets every clip (1.0.3 had to drop the slow clips because of the APK file limit). The packs live on their own `voices` branch, which the Apps build copies in, so the code's history stays small.
 - Nov 15 2026: Words met in a lesson come back in the next day's warm-up (not the same day).
 - Nov 15 2026: The daily reminder is Android only for now; Windows hides the setting because Tauri has no scheduled notifications on desktop yet.
+
+## 2026-11-16 · Beta 3
+- Today's landscapes are drawn in code (app/src/sky.rs) like the Learn map, so they stay sharp at any size, and they move: the train crosses the viaduct, clouds drift, the sun's rays turn, stars, windows and tower beacons twinkle. All motion stops under "reduce motion".
+- Every phone tab shows its name under the icon.
+- 1.0's living streak flame, a card turn on flashcards, a fade between screens and a confetti burst on every finish screen.
+- Package version is 2.0.3 for beta 3 (shown as "2.0 beta 3"). The old test build was 2.0.0, and installers treat "2.0.0-beta.2" as older than that, so beta 2 did not replace it on David's PC. Beta numbers now only go up.

@@ -9,12 +9,12 @@ use wasm_bindgen::prelude::*;
 
 use crate::data::{card_lang, now_ms, t, today, CardInfo, KanjiInfo, Level, Saved, Strokes, Tr};
 use crate::draw::{strokes_of, Board};
-use crate::icons::icon;
+use crate::icons::{flame, icon};
 use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0.0-beta.2";
+pub const VERSION: &str = "2.0 beta 3";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -258,7 +258,7 @@ pub fn StreakPage() -> impl IntoView {
         view! {
             <section class="page" aria-label=t("Streak")>
                 <Head title=t("Streak") back=View::Profile/>
-                <div class="bigstreak">{icon("flame")}<b class="t">{n}</b><span>{if n == 1 { t("day in a row") } else { t("days in a row") }}</span></div>
+                <div class="bigstreak">{flame(st.last_date == Some(day), true)}<b class="t">{n}</b><span>{if n == 1 { t("day in a row") } else { t("days in a row") }}</span></div>
                 <ul class="week7">{week}</ul>
                 <p class="note">{t("A day counts when you do the warm-up and the lesson. Your best: {n} days.").replace("{n}", &st.best.max(n).to_string())}</p>
                 <div class="group">
