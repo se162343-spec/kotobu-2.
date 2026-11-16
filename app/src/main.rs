@@ -41,6 +41,7 @@ pub enum View {
     Progress,
     Streak,
     Rewards,
+    Shop,
     Library,
     Settings,
 }
@@ -151,6 +152,7 @@ fn App() -> impl IntoView {
                 View::Story(_) | View::Dictionary => View::Read,
                 View::Game(_) => View::Play,
                 View::Progress | View::Streak | View::Rewards | View::Library | View::Settings => View::Profile,
+                View::Shop => View::Play,
                 _ => View::Today,
             };
             ctx.view.set(back);
@@ -180,6 +182,7 @@ fn App() -> impl IntoView {
             View::Progress => view! { <profile::Progress/> }.into_any(),
             View::Streak => view! { <profile::StreakPage/> }.into_any(),
             View::Rewards => view! { <profile::Rewards/> }.into_any(),
+            View::Shop => view! { <profile::Shop/> }.into_any(),
             View::Library => view! { <profile::Library/> }.into_any(),
             View::Settings => view! { <profile::Settings/> }.into_any(),
         };

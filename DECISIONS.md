@@ -120,3 +120,9 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - GitHub builds run only on request and keep files 3 days (the free quota ran out). Installers are built on David's PC.
 - Beta 4b lessons really run the seven stages: Prove = a pick question for every phrase, then a build-the-line exercise for every phrase that can be built (lesson tiles, the words of a spaced line, or pieces of a short line); Return = listening, alternating "what does it mean" and "which did you hear"; Teach and prove = writing, then read each phrase back for its meaning, fill the gap and say it where the lesson has them; Scene; Completed with an overview and the flashcards added.
 - Installers are named Kotobu-Beta-4b-Windows-setup.exe and Kotobu-Beta-4b-Android.apk.
+
+## 2026-11-16 · Beta 5 (code ready, waiting for the neutral voices)
+- Landscapes go back to the 1.0.3 pictures (back, front, train); everything that moves is drawn on top in code: shaded clouds in two speeds, mist, twinkling stars and windows (positions found in the pictures, `app/assets/landscape/lights.tsv`), tower and moon glow, river glints, sakura with sway and petals, birds that flap. The code-drawn skyline from beta 3 to 4b is gone.
+- Profile like 1.0.3 (picture banner, ringed avatar, three numbers) with 13 profile pictures; statistics gain a weekly bar chart and all-time totals; the streak shop has its own page, reached from Play and Settings; Settings is a list of rows with a page each.
+- Flashcards like 1.0.3: a card that turns (0.6 s with a small lift), picture on the back, two answer buttons by default (four in Settings), Romaji / Furigana / Reverse toggles, keys: Space or Enter flips, 1 and 2/Enter answer, 3 and 4 in four-button mode, P says the word, Esc ends.
+- New voices go in as soon as they are approved by ear; the build is 2.0.6 ("2.0 beta 5").

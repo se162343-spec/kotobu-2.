@@ -3,6 +3,36 @@ use leptos::prelude::*;
 
 fn path(name: &str) -> &'static str {
     match name {
+        "av-torii" => r#"<path d="M3 6.5c3 1.4 15 1.4 18 0M5 9.5h14M7 9.5V20M17 9.5V20M12 7.5v2"/>"#,
+        "av-fuji" => r#"<path d="M2 19h20M5 19l5-11h4l5 11M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/>"#,
+        "av-sakura" => {
+            r#"<g transform="translate(12 12)"><ellipse cy="-5" rx="2.6" ry="3.4"/><ellipse cy="-5" rx="2.6" ry="3.4" transform="rotate(72)"/><ellipse cy="-5" rx="2.6" ry="3.4" transform="rotate(144)"/><ellipse cy="-5" rx="2.6" ry="3.4" transform="rotate(216)"/><ellipse cy="-5" rx="2.6" ry="3.4" transform="rotate(288)"/></g><circle cx="12" cy="12" r="1.2"/>"#
+        }
+        "av-koi" => r#"<path d="M3 12c3-4.2 8-4.2 11 0-3 4.2-8 4.2-11 0zM14 12l5.5-4v8zM7.5 11h.01"/>"#,
+        "av-cat" => r#"<path d="M5 20V7.5l3.6 3h6.8L19 7.5V20z"/><path d="M9 14h.01M15 14h.01M11 17h2"/>"#,
+        "av-fan" => r#"<path d="M12 20 3 9.5a13 13 0 0 1 18 0zM12 20 7.5 8.2M12 20l4.5-11.8M12 20V7.6"/>"#,
+        "av-lantern" => r#"<path d="M9 4h6M8 6.5h8c2 2.4 2 9.6 0 12H8c-2-2.4-2-9.6 0-12zM9 20.5h6M8.4 10.5h7.2M8.4 14.5h7.2"/>"#,
+        "av-onigiri" => r#"<path d="M12 4c2 0 3.2 1.2 8 12a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3C8.800 5.200 10 4 12 4zM9.500 14.500h5V19h-5z"/>"#,
+        "av-hanok" => {
+            r#"<path d="M2 11.500c4 0 7-2 10-5.500 3 3.500 6 5.500 10 5.500M5.500 11.500V19M18.500 11.500V19M9.500 13.500V19M14.500 13.500V19M3 19h18"/>"#
+        }
+        "av-taegeuk" => r#"<circle cx="12" cy="12" r="8"/><path d="M4 12a4 4 0 0 0 8 0 4 4 0 0 1 8 0"/>"#,
+        "av-moon" => r#"<path d="M19 14.500A8 8 0 1 1 9.500 5a6.500 6.500 0 0 0 9.500 9.500zM16.500 5.500h.01"/>"#,
+        "av-daruma" => {
+            r#"<path d="M12 4c4.500 0 7 3 7 7.500S16.500 20 12 20 5 16 5 11.500 7.500 4 12 4zM8.500 10.500c1.500-1 5.500-1 7 0V13c-1.500 1-5.500 1-7 0z"/>"#
+        }
+        "bell" => r#"<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>"#,
+        "globe" => {
+            r#"<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5S14.5 18 12 20.5C9.5 18 8.5 15 8.5 12S9.5 6 12 3.5z"/>"#
+        }
+        "moon" => r#"<path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/>"#,
+        "download" => r#"<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>"#,
+        "shield" => r#"<path d="M12 3.5 5 6.5V12c0 4 3 7 7 8.5 4-1.5 7-4.5 7-8.5V6.5z"/>"#,
+        "help" => r#"<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.7a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8h.01"/>"#,
+        "reset" => r#"<path d="M4.5 12a7.5 7.5 0 1 0 2.5-5.6M4.5 4.5v4h4"/>"#,
+        "gift" => r#"<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C11 4 7 3.5 7 5.5S10 7 12 7zM12 7c1-3 5-3.5 5-1.5S14 7 12 7z"/>"#,
+        "text" => r#"<path d="M4 18 9.5 5l5.5 13M6 14h7M16.5 18l2.5-6 2.5 6M17.5 16h3"/>"#,
+        "shop" => r#"<path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"/>"#,
         "today" => r#"<path d="M3 17h18M6.5 13.5a5.5 5.5 0 0 1 11 0M12 4v2M4.6 7.6 6 9M19.4 7.6 18 9M8 20.5h8"/>"#,
         "learn" => r#"<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>"#,
         "review" => r#"<rect x="8" y="4" width="12" height="15" rx="2.5"/><path d="M4.5 8v9.5A2.5 2.5 0 0 0 7 20h8"/>"#,
@@ -95,6 +125,23 @@ fn phosphor(name: &str) -> Option<&'static str> {
         _ => None,
     }
 }
+
+/// The profile pictures: line art with a Japanese or Korean feel. "user" is the plain default.
+pub const AVATARS: [&str; 13] = [
+    "user",
+    "av-torii",
+    "av-fuji",
+    "av-sakura",
+    "av-koi",
+    "av-cat",
+    "av-fan",
+    "av-lantern",
+    "av-onigiri",
+    "av-hanok",
+    "av-taegeuk",
+    "av-moon",
+    "av-daruma",
+];
 
 pub fn icon(name: &'static str) -> impl IntoView {
     match phosphor(name) {

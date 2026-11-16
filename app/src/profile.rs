@@ -9,12 +9,12 @@ use wasm_bindgen::prelude::*;
 
 use crate::data::{card_lang, now_ms, t, today, CardInfo, KanjiInfo, Level, Saved, Strokes, Tr};
 use crate::draw::{strokes_of, Board};
-use crate::icons::{flame, icon};
+use crate::icons::{flame, icon, AVATARS};
 use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 4b";
+pub const VERSION: &str = "2.0 beta 5";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -118,6 +118,7 @@ fn Head(title: String, back: View) -> impl IntoView {
 #[component]
 pub fn Profile() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
+    let pick = RwSignal::new(false);
     move || {
         let s = ctx.saved.get();
         let xp = &s.progress.xp;
@@ -134,18 +135,42 @@ pub fn Profile() -> impl IntoView {
         };
         let streak = s.progress.streak.current(today());
         let got = seals(&s).iter().filter(|x| x.3).count();
+        let stops = s.done.values().filter(|d| **d != skipped_day()).count();
+        let first = s.done.values().chain(s.log.keys()).filter(|d| **d != skipped_day()).min().copied().unwrap_or_else(today);
+        let since = format!("{} {}", t(MONTHS[first.month0() as usize]), first.year());
         view! {
             <section class="page" aria-label=t("Profile")>
                 <Head title=t("Profile") back=View::Today/>
-                <div class="me">
-                    <div class="seal jp" aria-hidden="true">{tj}</div>
-                    <div class="tx">
-                        <input class="name t" aria-label=t("Your name") placeholder=t("Your name") prop:value=s.name.clone()
-                            on:change=move |e| ctx.saved.update(|s| s.name = event_target_value(&e).trim().chars().take(24).collect())/>
-                        <span>{te}" · "{t("Level {n}").replace("{n}", &lv.to_string())}</span>
-                        <div class="prog" aria-hidden="true"><div style=format!("width: {pct}%")></div></div>
-                        <span class="small">{format!("{} / {hi} XP", xp.total)}</span>
+                <div class="hero103" style=format!("--pic: url(assets/landscape/{}-{}.webp)", crate::screens::city(&s.lang), crate::data::sky_of(&s))>
+                    <div class="top">
+                        <button class="avatar" aria-label=t("Change picture") aria-expanded=move || pick.get().to_string() on:click=move |_| pick.update(|p| *p = !*p)>
+                            <span class="ring">{icon(AVATARS.iter().copied().find(|a| *a == s.avatar).unwrap_or("user"))}</span>
+                        </button>
+                        <div class="tx">
+                            <input class="name t" aria-label=t("Your name") placeholder=t("Add your name") prop:value=s.name.clone()
+                                on:change=move |e| ctx.saved.update(|s| s.name = event_target_value(&e).trim().chars().take(24).collect())/>
+                            <span>{if s.lang == "ko" { t("Riding the Korean line · since {m}") } else { t("Riding the Japanese line · since {m}") }.replace("{m}", &since)}</span>
+                        </div>
                     </div>
+                    <ul class="trio">
+                        <li><b class:gold=true>{streak}</b><span>{t("day streak")}</span></li>
+                        <li><b>{s.cards.len()}</b><span>{t("words learned")}</span></li>
+                        <li><b>{stops}</b><span>{t("stops cleared")}</span></li>
+                    </ul>
+                </div>
+                {move || pick.get().then(|| view! {
+                    <div class="avpick" role="group" aria-label=t("Choose a picture")>
+                        {AVATARS.iter().map(|a| {
+                            let a = *a;
+                            view! { <button aria-pressed=move || (ctx.saved.with(|s| s.avatar == a) || (a == "user" && ctx.saved.with(|s| s.avatar.is_empty()))).to_string()
+                                on:click=move |_| { ctx.saved.update(|s| s.avatar = if a == "user" { String::new() } else { a.to_string() }); pick.set(false); }>{icon(a)}</button> }
+                        }).collect_view()}
+                    </div>
+                })}
+                <div class="lvlrow">
+                    <span class="jp">{tj}</span>
+                    <div class="tx"><span>{te}" · "{t("Level {n}").replace("{n}", &lv.to_string())}</span><div class="prog" aria-hidden="true"><div style=format!("width: {pct}%")></div></div></div>
+                    <span class="small">{format!("{} / {hi} XP", xp.total)}</span>
                 </div>
                 {link(View::Progress, "chart", t("Your progress"), t("What you can do now"))}
                 {link(View::Streak, "flame", t("Streak"), if streak == 1 { t("1 day") } else { t("{n} days").replace("{n}", &streak.to_string()) })}
@@ -209,6 +234,31 @@ pub fn Progress() -> impl IntoView {
             .flat_map(|l| &l.units)
             .find(|u| !u.lessons.iter().all(|x| s.done.contains_key(&x.id)))
             .map(|u| u.title.get(&s.ui));
+        // cards answered on each of the last seven days
+        let week: Vec<(NaiveDate, u32)> = (0..7)
+            .rev()
+            .map(|i| {
+                let d = day - Duration::days(i);
+                (d, s.log.get(&d).map_or(0, |x| x.0))
+            })
+            .collect();
+        let top = week.iter().map(|w| w.1).max().unwrap_or(0).max(1);
+        let bars = week
+            .into_iter()
+            .map(|(d, n)| view! { <li><b>{n}</b><i style=format!("height: {}%", (n * 100 / top).max(4))></i><span>{t(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday().num_days_from_monday() as usize])}</span></li> })
+            .collect_view();
+        let st = &s.progress.streak;
+        let totals = [
+            (t("Words you know well"), mastered(&s).to_string()),
+            (t("Stories read"), s.read.len().to_string()),
+            (t("Game rounds"), s.games.to_string()),
+            (t("Best streak"), format!("{}", st.best.max(st.current(day)))),
+            (t("Days studied"), s.progress.xp.log.values().filter(|x| **x > 0).count().to_string()),
+            (t("Total XP"), s.progress.xp.total.to_string()),
+        ]
+        .into_iter()
+        .map(|(k, v)| view! { <li><b>{v}</b><span>{k}</span></li> })
+        .collect_view();
         view! {
             <section class="page" aria-label=t("Your progress")>
                 <Head title=t("Your progress") back=View::Profile/>
@@ -217,6 +267,8 @@ pub fn Progress() -> impl IntoView {
                     <li><b>{s.mine(&s.lang).len()}</b><span>{t("cards")}</span></li>
                     <li><b>{recall}</b><span>{t("remembered")}</span></li>
                 </ul>
+                <div class="group"><h2>{t("Cards answered this week")}</h2><ul class="wbars" aria-hidden="true">{bars}</ul></div>
+                <div class="group"><h2>{t("All time")}</h2><ul class="totals">{totals}</ul></div>
                 <div class="group"><h2>{t("The last five weeks")}</h2><div class="heat" aria-hidden="true">{cells}</div></div>
                 <div class="group"><h2>{t("Your line")}</h2>{lv_rows}</div>
                 <div class="group">
@@ -230,6 +282,53 @@ pub fn Progress() -> impl IntoView {
             </section>
         }
         .into_any()
+    }
+}
+
+/// What a learner can spend XP on: a streak freeze, and the way back for a streak that just broke.
+fn shop_group(ctx: Ctx, s: &Saved) -> impl IntoView {
+    let day = today();
+    let st = &s.progress.streak;
+    let revive = st.revive_info(day);
+    let balance = s.progress.xp.balance();
+    let (freeze, has_freeze) = (st.freeze, st.freeze > 0);
+    view! {
+        <div class="group">
+            <h2>{t("Streak shop")}" · "{format!("{balance} XP")}</h2>
+            <button class="row" disabled={has_freeze || balance < FREEZE_COST} on:click=move |_| ctx.saved.update(|s| { s.progress.buy_freeze(); })>
+                <span class="ic">{icon("snow")}</span>
+                <span class="tx"><b>{t("Streak freeze")}</b><span>{if freeze > 0 { t("You have one ready. It covers one missed day by itself.") } else { t("Covers one missed day by itself.") }}</span></span>
+                <span class="xp">{format!("{FREEZE_COST} XP")}</span>
+            </button>
+            {revive.map(|r| view! {
+                <button class="row" disabled={balance < REVIVE_COST} on:click=move |_| ctx.saved.update(|s| { s.progress.buy_revive(today()); })>
+                    <span class="ic">{icon("flame")}</span>
+                    <span class="tx"><b>{t("Bring back my {n}-day streak").replace("{n}", &r.count.to_string())}</b><span>{t("Only possible for a short while after it breaks.")}</span></span>
+                    <span class="xp">{format!("{REVIVE_COST} XP")}</span>
+                </button>
+            })}
+        </div>
+    }
+}
+
+/// The streak shop on its own page: reached from Play and from Settings.
+#[component]
+pub fn Shop() -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    move || {
+        let s = ctx.saved.get();
+        let n = s.progress.streak.current(today());
+        view! {
+            <section class="page" aria-label=t("Streak shop")>
+                <Head title=t("Streak shop") back=View::Play/>
+                <div class="bigstreak">{flame(s.progress.streak.last_date == Some(today()), true)}<b class="t">{n}</b><span>{if n == 1 { t("day in a row") } else { t("days in a row") }}</span></div>
+                {shop_group(ctx, &s)}
+                <p class="note">{t("You earn XP from lessons, reviews, stories and games.")}</p>
+                <button class="row" on:click=move |_| ctx.view.set(View::Streak)>
+                    <span class="ic">{icon("flame")}</span><span class="tx"><b>{t("Streak")}</b><span>{t("Calendar and a break from the streak")}</span></span>{icon("next")}
+                </button>
+            </section>
+        }
     }
 }
 
@@ -287,8 +386,6 @@ pub fn StreakPage() -> impl IntoView {
             .collect_view();
         let month = t(MONTHS[first.month0() as usize]);
         let studied = s.progress.xp.log.iter().filter(|(d, x)| d.year() == first.year() && d.month() == first.month() && **x > 0).count();
-        let revive = st.revive_info(day);
-        let balance = s.progress.xp.balance();
         view! {
             <section class="page" aria-label=t("Streak")>
                 <Head title=t("Streak") back=View::Profile/>
@@ -315,21 +412,7 @@ pub fn StreakPage() -> impl IntoView {
                         <span class="toggle" aria-hidden="true"></span>
                     </button>
                 </div>
-                <div class="group">
-                    <h2>{t("Streak shop")}" · "{format!("{balance} XP")}</h2>
-                    <button class="row" disabled={st.freeze > 0 || balance < FREEZE_COST} on:click=move |_| ctx.saved.update(|s| { s.progress.buy_freeze(); })>
-                        <span class="ic">{icon("snow")}</span>
-                        <span class="tx"><b>{t("Streak freeze")}</b><span>{if st.freeze > 0 { t("You have one ready. It covers one missed day by itself.") } else { t("Covers one missed day by itself.") }}</span></span>
-                        <span class="xp">{format!("{FREEZE_COST} XP")}</span>
-                    </button>
-                    {revive.map(|r| view! {
-                        <button class="row" disabled={balance < REVIVE_COST} on:click=move |_| ctx.saved.update(|s| { s.progress.buy_revive(today()); })>
-                            <span class="ic">{icon("flame")}</span>
-                            <span class="tx"><b>{t("Bring back my {n}-day streak").replace("{n}", &r.count.to_string())}</b><span>{t("Only possible for a short while after it breaks.")}</span></span>
-                            <span class="xp">{format!("{REVIVE_COST} XP")}</span>
-                        </button>
-                    })}
-                </div>
+                {shop_group(ctx, &s)}
             </section>
         }
     }
@@ -370,8 +453,8 @@ pub fn Rewards() -> impl IntoView {
                         }).collect_view()}
                     </div>
                 </div>
-                <button class="row" on:click=move |_| ctx.view.set(View::Streak)>
-                    <span class="ic">{icon("flame")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze")}</span></span>{icon("next")}
+                <button class="row" on:click=move |_| ctx.view.set(View::Shop)>
+                    <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze")}</span></span>{icon("next")}
                 </button>
             </section>
         }
@@ -722,7 +805,6 @@ pub fn Settings() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let s = ctx.saved;
     let note = RwSignal::new(None::<String>);
-    let sure = RwSignal::new(false);
     let page = RwSignal::new(None::<&'static str>);
     let backup = move |_| {
         let json = s.with_untracked(|v| serde_json::json!({ "app": "kotobu-2", "version": VERSION, "saved": v }).to_string());
@@ -760,111 +842,172 @@ pub fn Settings() -> impl IntoView {
         }
     };
     move || {
-        if let Some(p) = page.get() {
-            let (title, paras): (String, Vec<String>) = if p == "privacy" {
-                (t("Privacy"), vec![
-                    t("Kotobu has no account and no ads. Your progress stays on this device; nothing is sent to us."),
-                    t("The Kotobu voices are inside the app and work offline. If you choose the Google voice, or a line has no Kotobu clip, the text of that line is sent to Google to be read aloud."),
-                    t("A backup is a file you save yourself. Keep it somewhere safe if you change device."),
-                    t("The voices are made with AI (Qwen3-TTS) and may not be used to imitate real people."),
-                ])
-            } else {
-                (t("Help"), vec![
-                    t("Every day has three stops: a warm-up with the cards that are due, one new lesson, and a story or a game to use what you learned."),
-                    t("The streak grows when you finish the warm-up and the lesson. A story or a game gives bonus XP once a day."),
-                    t("Cards come only from lessons you finished. Rate each card honestly: Again brings it back today, Good and Easy send it further away."),
-                    t("In stories, tap any word to hear it and see what it means."),
-                    t("When you draw a letter, start at the dot and follow the arrow. It never has to be perfect."),
-                ])
-            };
-            return view! {
+        let sheet = move |title: String, body: AnyView| -> AnyView {
+            view! {
                 <section class="page" aria-label=title.clone()>
                     <div class="head"><h1 class="t">{title.clone()}</h1><button class="chip round" aria-label=t("Close") on:click=move |_| page.set(None)>{icon("close")}</button></div>
-                    {paras.into_iter().map(|p| view! { <p class="para">{p}</p> }).collect_view()}
-                    <p class="small">{format!("Kotobu {VERSION}")}</p>
+                    {body}
                 </section>
-            }.into_any();
+            }
+            .into_any()
+        };
+        if let Some(p) = page.get() {
+            return match p {
+                "privacy" | "help" => {
+                    let (title, paras): (String, Vec<String>) = if p == "privacy" {
+                        (t("Privacy"), vec![
+                            t("Kotobu has no account and no ads. Your progress stays on this device; nothing is sent to us."),
+                            t("The Kotobu voices are inside the app and work offline. If you choose the Google voice, or a line has no Kotobu clip, the text of that line is sent to Google to be read aloud."),
+                            t("A backup is a file you save yourself. Keep it somewhere safe if you change device."),
+                            t("The voices are made with AI (Qwen3-TTS) and may not be used to imitate real people."),
+                        ])
+                    } else {
+                        (t("Help"), vec![
+                            t("Every day has three stops: a warm-up with the cards that are due, one new lesson, and a story or a game to use what you learned."),
+                            t("The streak grows when you finish the warm-up and the lesson. A story or a game gives bonus XP once a day."),
+                            t("Cards come only from lessons you finished. Rate each card honestly: Again brings it back today, Good and Easy send it further away."),
+                            t("In stories, tap any word to hear it and see what it means."),
+                            t("When you draw a letter, start at the dot and follow the arrow. It never has to be perfect."),
+                        ])
+                    };
+                    sheet(title, view! {
+                        {paras.into_iter().map(|p| view! { <p class="para">{p}</p> }).collect_view()}
+                        <p class="small">{format!("Kotobu {VERSION}")}</p>
+                    }.into_any())
+                }
+                "reminder" => sheet(t("Daily reminder"), view! {
+                    <div class="group">
+                        <div class="rowline">
+                            <input type="time" aria-label=t("Daily reminder") prop:value=move || s.with(|v| v.reminder.clone())
+                                on:change=move |e| { s.update(|v| { v.reminder = event_target_value(&e); v.reminder_asked = true; }); s.with_untracked(apply_reminder) }/>
+                            {move || s.with(|v| !v.reminder.is_empty()).then(|| view! { <button class="btn ghost fit" on:click=move |_| { s.update(|v| v.reminder.clear()); s.with_untracked(apply_reminder) }>{t("Turn off")}</button> })}
+                        </div>
+                    </div>
+                }.into_any()),
+                "voice" => sheet(t("Voice"), view! {
+                    <div class="group">
+                        <div class="seg">{seg(s, &[("f", "Female"), ("m", "Male")], |v| v.voice.clone(), |v, k| v.voice = k.into())}</div>
+                        <div class="seg">{seg(s, &[("kotobu", "Kotobu voices"), ("google", "Google voice")], |v| v.engine.clone(), |v, k| v.engine = k.into())}</div>
+                        <p class="note">{t("Kotobu voices work offline. The Google voice needs the internet. If one can't play, the other steps in.")}</p>
+                    </div>
+                }.into_any()),
+                "language" => sheet(t("App language"), view! {
+                    <div class="group"><div class="seg">{seg(s, &[("en", "English"), ("es", "Español"), ("pt", "Português")], |v| v.ui.clone(), |v, k| v.ui = k.into())}</div></div>
+                }.into_any()),
+                "cards" => sheet(t("Flashcards"), view! {
+                    <div class="group">
+                        <div class="seg">{seg(s, &[("2", "Two buttons"), ("4", "Four buttons")], |v| if v.four { "4".into() } else { "2".into() }, |v, k| v.four = k == "4")}</div>
+                        <p class="note">{t("Two buttons: Don't remember or Remember. Four buttons: Again, Hard, Good, Easy.")}</p>
+                        <p class="note">{t("Keys: Space turns the card, 1 and 2 answer, P says the word, Esc ends.")}</p>
+                    </div>
+                }.into_any()),
+                "sound" => sheet(t("Sound effects"), view! {
+                    <div class="group">
+                        {toggle(t("Sound effects"), t("Taps, right and wrong, finish chimes"), |v| v.sfx, |v| v.sfx = !v.sfx)}
+                        <h2>{t("Sound effects volume")}</h2>
+                        <div class="seg">{seg(s, &[("15", "15%"), ("40", "40%"), ("70", "70%"), ("100", "100%")], |v| v.sfx_vol.to_string(), |v, k| v.sfx_vol = k.parse().unwrap_or(40))}</div>
+                    </div>
+                }.into_any()),
+                "look" => sheet(t("Appearance"), view! {
+                    <div class="group">
+                        <h2>{t("Theme and colours")}</h2>
+                        <div class="seg">{seg(s, &[("dark", "Dark"), ("light", "Light")], |v| v.theme.clone(), |v, k| v.theme = k.into())}</div>
+                        <div class="swatches">
+                            {PALETTES.iter().map(|(k, name, bg, acc)| view! {
+                                <button class="swatch" aria-pressed=move || s.with(|v| v.palette == *k).to_string() on:click=move |_| s.update(|v| v.palette = k.to_string())>
+                                    <span class="pv" style=format!("background: linear-gradient(135deg, {bg} 50%, {acc} 50%)")></span>{t(name)}
+                                </button>
+                            }).collect_view()}
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h2>{t("Sky")}</h2>
+                        <div class="seg wrap">{seg(s, &[("auto", "Follows the clock"), ("morning", "Morning"), ("afternoon", "Afternoon"), ("evening", "Evening"), ("night", "Night")], |v| v.sky.clone(), |v, k| v.sky = k.into())}</div>
+                    </div>
+                }.into_any()),
+                "reading" => sheet(t("Text and reading"), view! {
+                    <div class="group">
+                        <h2>{t("Text size")}</h2>
+                        <div class="seg">{seg(s, &[("100", "100%"), ("115", "115%"), ("130", "130%")], |v| v.text.to_string(), |v, k| v.text = k.parse().unwrap_or(100))}</div>
+                        {toggle(t("Easier-to-read text"), t("Wider spacing and a plainer letter shape"), |v| v.easy_read, |v| v.easy_read = !v.easy_read)}
+                        {toggle(t("Reading help"), t("Small kana above kanji"), |v| v.furigana, |v| v.furigana = !v.furigana)}
+                        {toggle(t("Latin letters"), t("Show how a line sounds in a, b, c"), |v| v.romaji, |v| v.romaji = !v.romaji)}
+                    </div>
+                }.into_any()),
+                "backup" => sheet(t("Backup and restore"), view! {
+                    <div class="group">
+                        <div class="rowline">
+                            <button class="btn ghost" on:click=backup>{t("Save a backup file")}</button>
+                            <button class="btn ghost" on:click=restore_it>{t("Restore from a file")}</button>
+                        </div>
+                        <p class="note">{t("A backup from Kotobu 1.0 works too: your lessons, streak and XP come along.")}</p>
+                        {move || note.get().map(|n| view! { <p class="note" role="status"><b>{n}</b></p> })}
+                    </div>
+                }.into_any()),
+                _ => sheet(t("Reset progress"), view! {
+                    <div class="group">
+                        <p class="note" role="alert">{t("This erases your lessons, cards, streak and XP in both languages. It cannot be undone.")}</p>
+                        <div class="rowline">
+                            <button class="btn ghost" on:click=move |_| page.set(None)>{t("Keep my progress")}</button>
+                            <button class="btn danger" on:click=move |_| {
+                                // settings stay; everything learned goes
+                                s.update(|v| *v = Saved { lang: v.lang.clone(), ui: v.ui.clone(), palette: v.palette.clone(), theme: v.theme.clone(), voice: v.voice.clone(),
+                                    engine: v.engine.clone(), text: v.text, easy_read: v.easy_read, sky: v.sky.clone(), started: true, seen_version: v.seen_version.clone(), ..Saved::default() });
+                                page.set(None);
+                                ctx.view.set(View::Today);
+                            }>{t("Erase everything")}</button>
+                        </div>
+                    </div>
+                }.into_any()),
+            };
         }
+        // the list: sections of rows with an icon, a title and what is set now
+        let v = s.get();
+        let on = |b: bool| if b { t("On") } else { t("Off") };
+        let row = move |p: &'static str, ic: &'static str, name: String, sub: String, danger: bool| {
+            view! {
+                <button class="row" class:danger=danger on:click=move |_| page.set(Some(p))>
+                    <span class="ic">{icon(ic)}</span><span class="tx"><b>{name}</b><span>{sub}</span></span>{icon("next")}
+                </button>
+            }
+        };
+        let theme = format!(
+            "{} · {}",
+            t(if v.theme == "light" { "Light" } else { "Dark" }),
+            t(PALETTES.iter().find(|p| p.0 == v.palette).map_or("Night", |p| p.1))
+        );
         view! {
             <section class="page" aria-label=t("Settings")>
                 <Head title=t("Settings") back=View::Profile/>
-                <div class="group" hidden=!can_remind()>
-                    <h2>{t("Daily reminder")}</h2>
-                    <div class="rowline">
-                        <input type="time" aria-label=t("Daily reminder") prop:value=move || s.with(|v| v.reminder.clone())
-                            on:change=move |e| { s.update(|v| { v.reminder = event_target_value(&e); v.reminder_asked = true; }); s.with_untracked(apply_reminder) }/>
-                        {move || s.with(|v| !v.reminder.is_empty()).then(|| view! { <button class="btn ghost fit" on:click=move |_| { s.update(|v| v.reminder.clear()); s.with_untracked(apply_reminder) }>{t("Turn off")}</button> })}
-                    </div>
+                <p class="note">{t("This is the whole list. How much you learn each day is set by the line.")}</p>
+                <div class="group">
+                    <h2>{t("You")}</h2>
+                    {can_remind().then(|| row("reminder", "bell", t("Daily reminder"), if v.reminder.is_empty() { t("Off") } else { v.reminder.clone() }, false))}
+                    {row("voice", "sound", t("Voice"), format!("{} · {}", t(if v.engine == "google" { "Google voice" } else { "Kotobu voices" }), t(if v.voice == "m" { "Male" } else { "Female" })), false)}
+                    {row("language", "globe", t("App language"), match v.ui.as_str() { "es" => "Español", "pt" => "Português", _ => "English" }.to_string(), false)}
+                    {row("cards", "cards", t("Flashcards"), if v.four { t("Four buttons") } else { t("Two buttons") }, false)}
+                    {row("sound", "sound", t("Sound effects"), if v.sfx { format!("{} · {}%", t("On"), v.sfx_vol) } else { on(false) }, false)}
                 </div>
                 <div class="group">
-                    <h2>{t("Voice")}</h2>
-                    <div class="seg">{seg(s, &[("f", "Female"), ("m", "Male")], |v| v.voice.clone(), |v, k| v.voice = k.into())}</div>
-                    <div class="seg">{seg(s, &[("kotobu", "Kotobu voices"), ("google", "Google voice")], |v| v.engine.clone(), |v, k| v.engine = k.into())}</div>
-                    <p class="note">{t("Kotobu voices work offline. The Google voice needs the internet. If one can't play, the other steps in.")}</p>
+                    <h2>{t("Look")}</h2>
+                    {row("look", "moon", t("Appearance"), theme, false)}
+                    {row("reading", "text", t("Text and reading"), format!("{}%", v.text), false)}
                 </div>
                 <div class="group">
-                    <h2>{t("App language")}</h2>
-                    <div class="seg">{seg(s, &[("en", "English"), ("es", "Español"), ("pt", "Português")], |v| v.ui.clone(), |v, k| v.ui = k.into())}</div>
-                </div>
-                <div class="group">
-                    <h2>{t("Theme and colours")}</h2>
-                    <div class="seg">{seg(s, &[("dark", "Dark"), ("light", "Light")], |v| v.theme.clone(), |v, k| v.theme = k.into())}</div>
-                    <div class="swatches">
-                        {PALETTES.iter().map(|(k, name, bg, acc)| view! {
-                            <button class="swatch" aria-pressed=move || s.with(|v| v.palette == *k).to_string() on:click=move |_| s.update(|v| v.palette = k.to_string())>
-                                <span class="pv" style=format!("background: linear-gradient(135deg, {bg} 50%, {acc} 50%)")></span>{t(name)}
-                            </button>
-                        }).collect_view()}
-                    </div>
-                </div>
-                <div class="group">
-                    <h2>{t("Sky")}</h2>
-                    <div class="seg wrap">{seg(s, &[("auto", "Follows the clock"), ("morning", "Morning"), ("afternoon", "Afternoon"), ("evening", "Evening"), ("night", "Night")], |v| v.sky.clone(), |v, k| v.sky = k.into())}</div>
-                </div>
-                <div class="group">
-                    <h2>{t("Text size")}</h2>
-                    <div class="seg">{seg(s, &[("100", "100%"), ("115", "115%"), ("130", "130%")], |v| v.text.to_string(), |v, k| v.text = k.parse().unwrap_or(100))}</div>
-                    {toggle(t("Sound effects"), t("Taps, right and wrong, finish chimes"), |v| v.sfx, |v| v.sfx = !v.sfx)}
-                    <h2>{t("Sound effects volume")}</h2>
-                    <div class="seg">{seg(s, &[("15", "15%"), ("40", "40%"), ("70", "70%"), ("100", "100%")], |v| v.sfx_vol.to_string(), |v, k| v.sfx_vol = k.parse().unwrap_or(40))}</div>
-                    {toggle(t("Easier-to-read text"), t("Wider spacing and a plainer letter shape"), |v| v.easy_read, |v| v.easy_read = !v.easy_read)}
-                    {toggle(t("Reading help"), t("Small kana above kanji"), |v| v.furigana, |v| v.furigana = !v.furigana)}
-                    {toggle(t("Latin letters"), t("Show how a line sounds in a, b, c"), |v| v.romaji, |v| v.romaji = !v.romaji)}
-                </div>
-                <div class="group">
-                    <h2>{t("Backup")}</h2>
-                    <div class="rowline">
-                        <button class="btn ghost" on:click=backup>{t("Save a backup file")}</button>
-                        <button class="btn ghost" on:click=restore_it>{t("Restore from a file")}</button>
-                    </div>
-                    <p class="note">{t("A backup from Kotobu 1.0 works too: your lessons, streak and XP come along.")}</p>
-                    {move || note.get().map(|n| view! { <p class="note" role="status"><b>{n}</b></p> })}
-                </div>
-                <div class="group">
-                    <button class="row" on:click=move |_| page.set(Some("privacy"))><span class="tx"><b>{t("Privacy")}</b></span>{icon("next")}</button>
-                    <button class="row" on:click=move |_| page.set(Some("help"))><span class="tx"><b>{t("Help")}</b></span>{icon("next")}</button>
-                    <button class="row" on:click=move |_| { s.update(|v| v.started = false); ctx.view.set(View::Today) }>
-                        <span class="tx"><b>{t("Start over")}</b><span>{t("See the welcome screens again. Your progress stays.")}</span></span>{icon("next")}
+                    <h2>{t("More")}</h2>
+                    <button class="row" on:click=move |_| ctx.view.set(View::Shop)>
+                        <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze")}</span></span>{icon("next")}
                     </button>
                 </div>
                 <div class="group">
-                    {move || if sure.get() {
-                        view! {
-                            <p class="note" role="alert">{t("This erases your lessons, cards, streak and XP in both languages. It cannot be undone.")}</p>
-                            <div class="rowline">
-                                <button class="btn ghost" on:click=move |_| sure.set(false)>{t("Keep my progress")}</button>
-                                <button class="btn danger" on:click=move |_| {
-                                    // settings stay; everything learned goes
-                                    s.update(|v| *v = Saved { lang: v.lang.clone(), ui: v.ui.clone(), palette: v.palette.clone(), theme: v.theme.clone(), voice: v.voice.clone(),
-                                        engine: v.engine.clone(), text: v.text, easy_read: v.easy_read, sky: v.sky.clone(), started: true, seen_version: v.seen_version.clone(), ..Saved::default() });
-                                    sure.set(false);
-                                    ctx.view.set(View::Today);
-                                }>{t("Erase everything")}</button>
-                            </div>
-                        }.into_any()
-                    } else {
-                        view! { <button class="btn danger" on:click=move |_| sure.set(true)>{t("Reset progress")}</button> }.into_any()
-                    }}
+                    <h2>{t("Data")}</h2>
+                    {row("backup", "download", t("Backup and restore"), t("Save a backup file"), false)}
+                    {row("privacy", "shield", t("Privacy"), t("What stays on this device"), false)}
+                    {row("help", "help", t("Help"), format!("Kotobu {VERSION}"), false)}
+                    <button class="row" on:click=move |_| { s.update(|v| v.started = false); ctx.view.set(View::Today) }>
+                        <span class="ic">{icon("flag")}</span><span class="tx"><b>{t("Start over")}</b><span>{t("See the welcome screens again. Your progress stays.")}</span></span>{icon("next")}
+                    </button>
+                    {row("reset", "reset", t("Reset progress"), t("Back to zero"), true)}
                 </div>
             </section>
         }

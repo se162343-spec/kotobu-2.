@@ -79,7 +79,7 @@ pub fn Streak() -> impl IntoView {
 #[component]
 pub fn ProfileButton() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    view! { <button class="chip round" aria-label=t("Profile") on:click=move |_| ctx.view.set(View::Profile)>{icon("user")}</button> }
+    view! { <button class="chip round" aria-label=t("Profile") on:click=move |_| ctx.view.set(View::Profile)>{move || icon(crate::icons::AVATARS.iter().copied().find(|a| ctx.saved.with(|s| s.avatar == *a)).unwrap_or("user"))}</button> }
 }
 
 /// A monthly checkpoint is offered in the first ten days of a month, once, to someone who studied

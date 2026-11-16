@@ -12,7 +12,7 @@ use crate::audio;
 use crate::data::{now_ms, t, today, CardInfo};
 use crate::icons::icon;
 use crate::screens::{LangSwitch, ProfileButton};
-use crate::ui::{failed, line_html, load, loading, sound_of, Say, TopBar};
+use crate::ui::{failed, line_html, load, loading, sound_of, Say, SayProps, TopBar};
 use crate::{Ctx, View};
 
 pub const WARMUP_CAP: usize = 20;
@@ -168,6 +168,58 @@ pub fn Session(warmup: bool) -> impl IntoView {
     }
 }
 
+/// 1.0.3's picture for a card: found from the English meaning (exact, then the first words of each sense).
+#[derive(Clone, Debug, Default, serde::Deserialize)]
+#[serde(default)]
+pub struct PicMap {
+    h: HashMap<String, String>,
+    a: Vec<String>,
+    d: HashMap<String, String>,
+}
+
+fn pic_for(m: &PicMap, en: &str) -> Option<String> {
+    if let Some(p) = m.d.get(en) {
+        return Some(p.clone());
+    }
+    let strip = |s: &str| -> String {
+        let s = s.trim().to_lowercase();
+        ["to ", "a ", "an ", "the "].iter().find_map(|p| s.strip_prefix(p).map(|r| r.trim().to_string())).unwrap_or(s)
+    };
+    for sense in en.split([';', ',', '/']).take(3) {
+        let verb = sense.trim_start().to_lowercase().starts_with("to ");
+        let s = strip(sense);
+        // the sense without its brackets, and without a trailing bracket note
+        let mut depth = 0;
+        let a: String = s
+            .chars()
+            .filter(|c| {
+                match c {
+                    '(' => depth += 1,
+                    ')' => depth = (depth - 1).max(0),
+                    _ => {}
+                }
+                depth == 0 && *c != ')'
+            })
+            .collect();
+        let a = a.split_whitespace().collect::<Vec<_>>().join(" ");
+        let b = if s.contains(')') { a.clone() } else { s.split('(').next().unwrap_or("").trim().to_string() };
+        let mut tries = vec![s.clone(), a.clone(), b, strip(&a)];
+        for x in tries.clone() {
+            if x.len() > 3 && x.ends_with('s') {
+                tries.push(x[..x.len() - 1].to_string());
+            }
+        }
+        for h in tries.into_iter().filter(|h| !h.is_empty()) {
+            if let Some(p) = m.h.get(&h) {
+                if !(verb && m.a.contains(&h)) {
+                    return Some(p.clone());
+                }
+            }
+        }
+    }
+    None
+}
+
 #[component]
 fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
@@ -195,6 +247,42 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         shown.set(false);
         pos.update(|p| *p += 1);
     };
+    let cur = RwSignal::new(String::new());
+    let rev = RwSignal::new(false);
+    let lift = RwSignal::new(false);
+    let pics = load::<PicMap>("assets/pics-map.json".into());
+    let flip = move || {
+        if shown.get_untracked() {
+            return;
+        }
+        lift.set(true);
+        set_timeout(move || lift.set(false), std::time::Duration::from_millis(600));
+        shown.set(true);
+        // the word is read aloud as the card turns, like 1.0
+        ctx.saved.with_untracked(|s| cur.with_untracked(|c| audio::speak(s, c)));
+    };
+    // 1.0.3's keys: Space (or Enter, Right arrow) turns the card; then 1 and 2/Enter in two-button mode,
+    // 1 to 4 (3 or Enter is Good) in four-button mode; P says the word
+    let keys = window_event_listener(leptos::ev::keydown, move |e| {
+        if e.ctrl_key() || e.meta_key() || e.alt_key() || pos.get_untracked() >= queue.with_untracked(|q| q.len()) {
+            return;
+        }
+        let four = ctx.saved.with_untracked(|s| s.four);
+        let k = e.key();
+        let open = shown.get_untracked();
+        match (k.as_str(), open) {
+            (" " | "Enter" | "ArrowRight", false) => flip(),
+            ("1", true) => grade(1),
+            ("2", true) => grade(if four { 2 } else { 3 }),
+            ("Enter" | "ArrowRight", true) => grade(3),
+            ("3", true) if four => grade(3),
+            ("4", true) if four => grade(4),
+            ("p" | "P", _) => ctx.saved.with_untracked(|s| cur.with_untracked(|c| audio::speak(s, c))),
+            _ => return,
+        }
+        e.prevent_default();
+    });
+    on_cleanup(move || keys.remove());
     let body = move || {
         let p = pos.get();
         let Some(i) = queue.with(|q| q.get(p).copied()) else {
@@ -243,23 +331,65 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         } else {
             snd
         };
+        cur.set(info.front.clone());
         let is_new = card.srs.is_none();
-        let front = info.front.clone();
+        let level = info.home.split('.').next().unwrap_or("").to_string();
+        let tag = {
+            let level = level.clone();
+            move || view! { <span class="ctag">{is_new.then(|| view! { <span class="new">{t("New")}</span> })}<span>{level.clone()}</span></span> }
+        };
+        let en = info.meaning.en.clone();
+        let pic = move || {
+            let name = pics.get().and_then(|r| r.ok()).and_then(|m| pic_for(&m, &en));
+            crate::read::pic(&name, "card")
+        };
         let jl = s.lang.clone();
-        let answer = move || {
-            shown.get().then(|| {
-                let ex = (!info.ex.is_empty()).then(|| view! {
-                    <div class="ex"><p class="jp" lang=jl.clone() inner_html=line_html(&s, &kotobu_core::lang::japanese::extract_kanji_kana(&info.ex).0, &info.ex)></p><p>{info.exm.get(&s.ui)}</p></div>
-                });
-                view! {
-                    <div class="back">
-                        {(!rd.is_empty()).then(|| view! { <p class="rd">{rd.clone()}</p> })}
-                        <p class="mn">{info.meaning.get(&s.ui)}</p>
-                        {ex}
-                        <Say text=front.clone() auto=true/>
-                    </div>
+        let (front_txt, meaning, ex_jp, ex_en, ui) =
+            (info.front.clone(), info.meaning.get(&s.ui), info.ex.clone(), info.exm.get(&s.ui), s.ui.clone());
+        let size = format!("font-size: clamp(22px, {}px, 54px)", 280 / info.front.chars().count().max(1));
+        let word = {
+            let (front_txt, size, jl) = (front_txt.clone(), size.clone(), jl.clone());
+            move || view! { <p class="big jp" style=size.clone() lang=jl.clone()>{front_txt.clone()}</p> }
+        };
+        let romaji = {
+            let rd = rd.clone();
+            move || (ctx.saved.with(|s| s.romaji) && !rd.is_empty()).then(|| view! { <p class="rd">{rd.clone()}</p> })
+        };
+        let example = {
+            let (jl, ex_jp, ex_en) = (jl.clone(), ex_jp.clone(), ex_en.clone());
+            move || {
+                (!ex_jp.is_empty()).then(|| {
+                    let html = ctx.saved.with(|s| line_html(s, &kotobu_core::lang::japanese::extract_kanji_kana(&ex_jp).0, &ex_jp));
+                    view! { <div class="ex"><p class="jp" lang=jl.clone() inner_html=html></p><p>{ex_en.clone()}</p></div> }
+                })
+            }
+        };
+        let _ = ui;
+        let speak = Say(SayProps { text: front_txt.clone(), big: false, auto: false });
+        let speak_back = Say(SayProps { text: front_txt.clone(), big: false, auto: false });
+        let front = {
+            let (word, romaji, tag, meaning) = (word.clone(), romaji.clone(), tag.clone(), meaning.clone());
+            move || {
+                if rev.get() {
+                    view! { <div class="mean">{tag()}<p class="mn big">{meaning.clone()}</p></div> }.into_any()
+                } else {
+                    view! { {tag()}{word()}{romaji()} }.into_any()
                 }
-            })
+            }
+        };
+        let back_face = {
+            let (word, romaji, tag, meaning) = (word.clone(), romaji.clone(), tag.clone(), meaning.clone());
+            move || {
+                let (meaning, word, romaji) = (meaning.clone(), word.clone(), romaji.clone());
+                view! {
+                    {tag()}
+                    {pic()}
+                    {move || (!rev.get()).then(|| view! { <p class="mn big">{meaning.clone()}</p> })}
+                    {move || rev.get().then(|| view! { {word()}{romaji()} })}
+                    <div class="rule"></div>
+                    {example()}
+                }
+            }
         };
         let buttons = move || {
             if shown.get() {
@@ -268,19 +398,30 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
                         <button class=format!("grade {cls}") on:click=move |_| grade(g)><b>{label}</b><span>{when(g as usize)}</span></button>
                     }
                 };
-                view! { <div class="grades">{b(1, "again", t("Again"))}{b(2, "hard", t("Hard"))}{b(3, "good", t("Good"))}{b(4, "easy", t("Easy"))}</div> }.into_any()
+                if ctx.saved.with(|s| s.four) {
+                    view! { <div class="grades">{b(1, "again", t("Again"))}{b(2, "hard", t("Hard"))}{b(3, "good", t("Good"))}{b(4, "easy", t("Easy"))}</div> }.into_any()
+                } else {
+                    view! { <div class="grades two">{b(1, "again", t("Don't remember"))}{b(3, "good", t("Remember"))}</div> }.into_any()
+                }
             } else {
-                view! { <button class="btn" on:click=move |_| shown.set(true)>{t("Show answer")}</button> }.into_any()
+                view! { <button class="btn" on:click=move |_| flip()>{t("Show answer")}</button> }.into_any()
             }
         };
         view! {
             <div class="step">
-                <div class="flash" class:open=move || shown.get()>
-                    {is_new.then(|| view! { <span class="newtag">{t("New")}</span> })}
-                    <p class="big jp" style=format!("font-size: clamp(22px, {}px, 48px)", 260 / info.front.chars().count().max(1)) lang=ctx.saved.with_untracked(|s| s.lang.clone())>{info.front.clone()}</p>
-                    {answer}
+                <div class="quick" role="group" aria-label=t("Card display")>
+                    <button aria-pressed=move || ctx.saved.with(|s| s.romaji).to_string() on:click=move |_| ctx.saved.update(|s| s.romaji = !s.romaji)><i></i>"Romaji"</button>
+                    <button aria-pressed=move || ctx.saved.with(|s| s.furigana).to_string() on:click=move |_| ctx.saved.update(|s| s.furigana = !s.furigana)><i></i>"Furigana"</button>
+                    <button aria-pressed=move || rev.get().to_string() on:click=move |_| rev.update(|r| *r = !*r)><i></i>{t("Reverse")}</button>
+                </div>
+                <div class="card-scene" class:lift=move || lift.get() tabindex="0" role="button" aria-label=t("Flashcard. Press space or enter to flip.") on:click=move |_| if !shown.get_untracked() { flip() }>
+                    <div class="card3" class:flipped=move || shown.get()>
+                        <div class="face front"><span class="spk">{speak}</span>{front}</div>
+                        <div class="face back"><span class="spk">{speak_back}</span>{back_face}</div>
+                    </div>
                 </div>
                 {buttons}
+                <p class="hint">{move || if ctx.saved.with(|s| s.four) { t("Space to flip · 1 Again · 2 Hard · 3/Enter Good · 4 Easy · P = pronounce · Esc = end") } else { t("Tap or Space to flip · 1 Don't remember · 2/Enter Remember · P = pronounce · Esc = end") }}</p>
             </div>
         }
         .into_any()

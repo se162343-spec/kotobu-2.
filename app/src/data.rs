@@ -335,6 +335,8 @@ pub struct Saved {
     pub engine: String,
     /// the sound effects (clicks, right and wrong, chimes)
     pub sfx: bool,
+    /// flashcards: four answer buttons (Again, Hard, Good, Easy) instead of Don't remember and Remember
+    pub four: bool,
     /// how loud they are, 10 to 100 (the first beta played at 100; 40 is the new default)
     pub sfx_vol: u32,
     /// 100, 115 or 130
@@ -356,6 +358,8 @@ pub struct Saved {
     pub log: BTreeMap<NaiveDate, (u32, u32)>,
     pub games: u32,
     pub name: String,
+    /// one of `icons::AVATARS`; empty is the plain person
+    pub avatar: String,
     /// words the learner added in the Library
     pub custom: Vec<CardInfo>,
     /// card schedules from a 1.0 backup, by the card's text, until their deck is opened
@@ -382,6 +386,7 @@ impl Default for Saved {
             voice: "f".into(),
             engine: "kotobu".into(),
             sfx: true,
+            four: false,
             sfx_vol: 40,
             text: 100,
             easy_read: false,
@@ -396,6 +401,7 @@ impl Default for Saved {
             log: BTreeMap::new(),
             games: 0,
             name: String::new(),
+            avatar: String::new(),
             custom: vec![],
             pending: vec![],
         }

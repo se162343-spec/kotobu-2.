@@ -119,9 +119,19 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 @keyframes drift { from { transform: translateX(-420px); } to { transform: translateX(1400px); } }
 @keyframes halo { from { transform: scale(.94); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
 @keyframes twinkle { 50% { opacity: .15; } }
+.sky .sway { transform-origin: 0 60px; animation: sway 7s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-.7deg); } to { transform: rotate(.9deg); } }
+.sky .mist { animation: mist 40s ease-in-out infinite alternate; }
+@keyframes mist { from { transform: translateX(-90px); } to { transform: translateX(120px); } }
+.sky .meteor { animation: meteor 11s linear infinite; opacity: 0; }
+@keyframes meteor { 0%, 90% { opacity: 0; transform: translate(60px, -30px); } 92% { opacity: .9; } 100% { opacity: 0; transform: translate(-200px, 110px); } }
 .sky .petal { animation: fall 12s linear infinite; }
 @keyframes fall { 0% { transform: translate(0, -20px) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(-140px, 1000px) rotate(420deg); opacity: 0; } }
 .sky .bird { animation: glide 34s linear infinite; }
+.sky .wl, .sky .wr { transform-origin: 0 0; animation: flap .5s ease-in-out infinite alternate; }
+.sky .wr { animation-name: flapr; }
+@keyframes flap { from { transform: rotate(-22deg); } to { transform: rotate(32deg); } }
+@keyframes flapr { from { transform: rotate(22deg); } to { transform: rotate(-32deg); } }
 @keyframes glide { from { transform: translateX(-60px); } to { transform: translateX(260px) translateY(-30px); } }
 .sky .boat { animation: bob 5s ease-in-out infinite alternate; }
 @keyframes bob { to { transform: translateY(-3px); } }
@@ -722,3 +732,66 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 .stages p { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--dim); }
 .stages b { color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .i.ph { fill: currentColor; stroke: none; }
+
+/* Beta 5: Profile like 1.0.3 (picture banner, ringed avatar, three numbers), picture picker, statistics, Settings as a list */
+.hero103 { border-radius: 28px; overflow: hidden; background: var(--surface); }
+.hero103 .top { display: flex; gap: 16px; align-items: center; padding: 22px 18px; min-height: 150px; color: #FFF6E8;
+  background: linear-gradient(180deg, rgb(8 12 30 / .25), rgb(8 12 30 / .6)), var(--pic) 30% 34% / 170% auto; }
+.hero103 .avatar { flex: none; padding: 4px; border-radius: 50%; background: conic-gradient(from 200deg, #E8562F, #1AA97C, #E8562F); }
+.hero103 .ring { width: 78px; height: 78px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; }
+.hero103 .ring .i { width: 38px; height: 38px; }
+.hero103 .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.hero103 .name { background: none; border: 0; color: inherit; font-size: 24px; font-weight: 700; padding: 0; width: 100%; text-shadow: 0 1px 8px rgb(0 0 0 / .45); }
+.hero103 .name::placeholder { color: #FFF6E8; opacity: .95; }
+.hero103 .tx > span { font-size: 13px; opacity: .92; text-shadow: 0 1px 6px rgb(0 0 0 / .5); }
+.trio { list-style: none; margin: 0; padding: 16px 12px 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 2px dashed color-mix(in srgb, var(--faint) 55%, transparent); }
+.trio li { display: flex; flex-direction: column; gap: 2px; }
+.trio b { font-family: var(--font-title); font-size: 24px; font-weight: 700; }
+.trio b.gold { color: var(--accent-text); }
+.trio span { font-size: 13px; color: var(--dim); }
+.avpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px; margin-top: 12px; }
+.avpick button { aspect-ratio: 1; border-radius: 20px; background: var(--surface-2); color: var(--text); display: flex; align-items: center; justify-content: center; }
+.avpick button .i { width: 32px; height: 32px; }
+.avpick button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.lvlrow { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 12px 16px; border-radius: 22px; background: var(--surface); }
+.lvlrow .jp { font-size: 20px; font-weight: 700; }
+.lvlrow .tx { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--dim); min-width: 0; }
+.wbars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 150px; }
+.wbars li { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.wbars li > i { width: 70%; border-radius: 8px 8px 3px 3px; background: var(--accent); min-height: 4px; }
+.wbars b { font-size: 12px; font-weight: 600; }
+.wbars span { font-size: 11px; color: var(--faint); }
+.totals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.totals li { border-radius: 18px; background: var(--surface); padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+.totals b { font-family: var(--font-title); font-size: 20px; font-weight: 600; }
+.totals span { font-size: 12px; color: var(--dim); }
+.row.danger .tx b { color: #E5736B; }
+.row.danger .ic { background: color-mix(in srgb, #E5736B 18%, transparent); color: #E5736B; }
+.shoprow { margin-top: 16px; }
+
+/* Beta 5: the flashcard as in 1.0.3: a card that turns over (0.6 s, with a small lift), the word on the front,
+   picture, word and meaning on the back, two answer buttons by default, keys for everything */
+.quick { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.quick button { display: flex; gap: 7px; align-items: center; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); color: var(--dim); font-size: 13px; font-weight: 600; }
+.quick i { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
+.quick button[aria-pressed="true"] { color: var(--text); }
+.quick button[aria-pressed="true"] i { background: var(--accent); }
+.card-scene { perspective: 2400px; flex: 1; min-height: 320px; max-height: 60dvh; position: relative; cursor: pointer; outline: none; }
+.card-scene:focus-visible .face { box-shadow: 0 0 0 2px var(--accent); }
+.card-scene.lift { animation: ktFlipLift .6s cubic-bezier(.32, .72, .18, 1); }
+@keyframes ktFlipLift { 0%, 100% { scale: 1; } 40% { scale: .955; } }
+.card3 { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.32, .72, .18, 1); transform-style: preserve-3d; }
+.card3.flipped { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 32px; background: linear-gradient(160deg, var(--card-top) 0%, var(--surface) 60%); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 56px 20px 28px; text-align: center; overflow: hidden; }
+.face.back { transform: rotateY(180deg); }
+.face .spk { position: absolute; top: 12px; right: 12px; }
+.face .ctag { position: absolute; top: 20px; left: 22px; display: flex; gap: 10px; font-size: 12px; font-weight: 700; color: var(--dim); letter-spacing: .06em; }
+.face .ctag .new { color: var(--accent-text); }
+.face .big { font-size: 44px; }
+.face .mn.big { font-size: 28px; font-weight: 600; }
+.face .pic.card { width: 96px; height: 96px; background: var(--accent-text); opacity: .85; }
+.face .rule { width: 56%; border-top: 1.5px dashed var(--line); }
+.face .mean { display: contents; }
+.grades.two { grid-template-columns: repeat(2, 1fr); }
+.grade.good b { color: #58C48A; }
+@media (prefers-reduced-motion: reduce) { .card3 { transition: opacity .2s; } .card-scene.lift { animation: none; } }
