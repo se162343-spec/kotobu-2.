@@ -16,15 +16,15 @@
   --m-bldg: #1C2A58; --m-bldg2: #24356B; --m-roof: #090D1A; --m-lit: #FFD58A; --m-litOp: .85; --m-casing: #090D1A; --m-track: #2A3352; --m-sleeper: rgba(246, 241, 230, .22);
   --m-blossom: #C77E98; --m-blossom2: #E3A2B8; --m-hill: #173A3A; --m-shadow: rgba(4, 8, 20, .35); --m-stone: #364066; --m-tower: #F6F1E6; --m-card: #161C30;
   --m-plate: #F6F1E6; --m-plateInk: #0D1222; --m-halo: #0D1222;
-  --font-title: "Outfit Variable", "Zen Kaku Gothic New", system-ui, sans-serif;
-  --font-ui: "Inter", "Zen Kaku Gothic New", system-ui, "Segoe UI", sans-serif;
+  --font-title: "Manrope", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --font-ui: "Manrope", "Zen Kaku Gothic New", system-ui, "Segoe UI", sans-serif;
   --font-jp: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
   color-scheme: dark;
 }
 :root[data-lang="ko"] {
-  --font-title: "Outfit Variable", "IBM Plex Sans KR", system-ui, sans-serif;
-  --font-ui: "Inter", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-jp: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-title: "Manrope", "Gothic A1", "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-ui: "Manrope", "Gothic A1", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-jp: "Gothic A1", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 /* the five other palettes (dark), from 1.0's Kotobu lines */
 :root[data-palette="sakura"] { --bg: #18121A; --bg-2: #1C151F; --surface: #231A27; --surface-2: #2C2131; --surface-3: #3D2E43; --line: #3D2E43; --track: #33263A; --text: #F7EEF2; --dim: #C3B2BC; --faint: #9D8C97; --accent: #F4A6BE; --accent-text: #F8B9CC; --on-accent: #2B0F1C; }
@@ -119,6 +119,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 @keyframes drift { from { transform: translateX(-420px); } to { transform: translateX(1400px); } }
 @keyframes halo { from { transform: scale(.94); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
 @keyframes twinkle { 50% { opacity: .15; } }
+.sky .petal { animation: fall 12s linear infinite; }
+@keyframes fall { 0% { transform: translate(0, -20px) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(-140px, 1000px) rotate(420deg); opacity: 0; } }
+.sky .bird { animation: glide 34s linear infinite; }
+@keyframes glide { from { transform: translateX(-60px); } to { transform: translateX(260px) translateY(-30px); } }
+.sky .boat { animation: bob 5s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-3px); } }
 .sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 78%); }
 .today .toprow { position: absolute; left: 20px; right: 20px; top: max(16px, env(safe-area-inset-top)); z-index: 2; }
 .today .body { position: relative; padding: 0 20px; display: flex; flex-direction: column; }
@@ -142,7 +148,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 
 .lesson-card { margin-top: 16px; border-radius: 28px; position: relative; overflow: hidden; background: linear-gradient(160deg, var(--card-top) 0%, var(--surface) 60%); }
 .lesson-card .art { position: absolute; right: -8px; top: 10px; width: 132px; height: 96px; opacity: .9; }
-.lesson-card .txt { position: relative; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 5px; max-width: 250px; }
+.lesson-card .txt { position: relative; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 5px; max-width: 210px; }
 .lesson-card h2 { font-size: 21px; line-height: 1.2; font-weight: 600; }
 .lesson-card .meta { font-size: 13px; color: var(--dim); }
 .lesson-card .go { padding: 20px 16px 16px; position: relative; }
@@ -337,7 +343,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .shell.focused .app { padding-bottom: 32px; }
 :root[data-text="115"] .app { zoom: 1.15; }
 :root[data-text="130"] .app { zoom: 1.3; }
-:root[data-easy="on"] { --font-ui: "Inter", "Zen Kaku Gothic New", "IBM Plex Sans KR", system-ui, sans-serif; --font-title: var(--font-ui); }
+:root[data-easy="on"] { --font-ui: "Manrope", "Zen Kaku Gothic New", "Gothic A1", "IBM Plex Sans KR", system-ui, sans-serif; --font-title: var(--font-ui); }
 :root[data-easy="on"] body { letter-spacing: .02em; word-spacing: .06em; line-height: 1.6; font-weight: 500; }
 :root[data-easy="on"] .jp { letter-spacing: .06em; }
 ruby rt { font-size: .5em; font-weight: 500; color: var(--faint); letter-spacing: 0; }
@@ -658,3 +664,53 @@ ruby rt { font-size: .5em; font-weight: 500; color: var(--faint); letter-spacing
 .sline { border-radius: 18px; padding: 6px 8px; margin: 0 -8px; transition: background .25s ease-out; }
 .sline.active { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .sline .rm { font-size: 14px; line-height: 1.4; color: var(--dim); }
+
+/* ---------- Station Sign (beta 4): navy night, white sign boards, line-colour bars, amber button with an arrow chip ---------- */
+.app { zoom: 1.08; }
+h1, h2, .t, .eyebrow { font-weight: 800; }
+.chip, .switch, .switch button { border-radius: 12px; }
+.chip { box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 25%, transparent); background: var(--glass); }
+.switch { box-shadow: 0 0 0 2px var(--text); padding: 0; gap: 0; overflow: hidden; }
+.switch button { height: 42px; border-radius: 0; }
+.switch button[aria-checked="true"] { background: #F4F5FA; color: #0C1124; font-weight: 800; }
+.btn { border-radius: 14px; height: 60px; justify-content: space-between; padding: 0 8px 0 20px; font-weight: 800; font-size: 18px; box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 55%, #000); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000); }
+.btn .i { width: 46px; height: 46px; padding: 11px; border-radius: 10px; background: var(--on-accent); color: var(--accent); stroke-width: 2.6; }
+.btn.ghost { box-shadow: inset 0 0 0 2px var(--line); background: transparent; }
+.btn.ghost .i { background: var(--surface-2); color: var(--text); }
+.lesson-card { border-radius: 16px; background: #F4F5FA; color: #0C1124; border-top: 12px solid var(--line-c); box-shadow: 0 16px 36px rgba(2, 4, 14, .5); }
+.lesson-card h2, .lesson-card .txt { color: #0C1124; }
+.lesson-card h2 { font-size: 24px; }
+.lesson-card .meta, .lesson-card .eyebrow { color: #4A5270; }
+.lesson-card .art { opacity: 1; }
+.row { border-radius: 14px; background: var(--bg-2); box-shadow: inset 0 0 0 2px var(--line); }
+.row.now { box-shadow: inset 0 0 0 2px var(--accent); }
+.row .ic { border-radius: 10px; }
+.tabfade { display: none; }
+.tabs { left: 0; right: 0; transform: none; bottom: 0; width: 100%; max-width: none; height: calc(78px + env(safe-area-inset-bottom)); padding: 8px 6px env(safe-area-inset-bottom); border-radius: 0; background: #070A16; border-top: 3px solid var(--line-c); box-shadow: none; align-items: flex-start; }
+:root[data-theme="light"] .tabs { background: #F4F5FA; }
+.tab { height: 60px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.tab[aria-current="page"] { background: transparent; color: var(--text); font-weight: 800; }
+.tab[aria-current="page"] .i { background: #F4F5FA; color: #0C1124; border-radius: 10px; width: 46px; height: 32px; padding: 4px 11px; }
+.eyebrow { font-variant-numeric: tabular-nums; }
+.stop, .tile { border-radius: 8px; }
+.brief { list-style: none; margin: 14px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.brief li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg-2); box-shadow: inset 0 0 0 2px var(--line); }
+.brief b { font-size: 20px; font-weight: 800; } .brief span { font-size: 14px; color: var(--dim); text-align: right; }
+.finish > .btn { position: static; margin-top: 8px; }
+.finish { justify-content: flex-start; padding-bottom: 24px; }
+.finish .brief { width: 100%; text-align: left; margin: 8px 0; }
+/* motion: steps rise in one after another, choices pop, the stamp bounces, the big button breathes (all off for reduced motion) */
+.step > * { animation: rise .38s cubic-bezier(.22, 1, .36, 1) both; }
+.step > *:nth-child(2) { animation-delay: .05s; } .step > *:nth-child(3) { animation-delay: .1s; } .step > *:nth-child(n+4) { animation-delay: .15s; }
+.brief li { animation: rise .4s cubic-bezier(.22, 1, .36, 1) both; }
+.brief li:nth-child(2) { animation-delay: .08s; } .brief li:nth-child(3) { animation-delay: .16s; } .brief li:nth-child(4) { animation-delay: .24s; }
+.choices button { animation: pop .3s cubic-bezier(.34, 1.56, .64, 1) both; }
+.choices button:nth-child(2) { animation-delay: .06s; } .choices button:nth-child(3) { animation-delay: .12s; } .choices button:nth-child(4) { animation-delay: .18s; }
+.stamp { animation: stampin .6s cubic-bezier(.34, 1.56, .64, 1) both; }
+.today .lesson-card .btn { animation: breathe 2.6s ease-in-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.94) translateY(8px); } }
+@keyframes stampin { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
+@keyframes breathe { 50% { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 55%, #000), 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .step > *, .brief li, .choices button, .stamp, .today .lesson-card .btn { animation: none; } }

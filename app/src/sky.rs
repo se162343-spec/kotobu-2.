@@ -403,6 +403,114 @@ fn train(p: &Pal) -> String {
     o
 }
 
+/// Details that give each city its character: poles and wires, pines on the ridge, string lanterns,
+/// birds, boats (Seoul), and a sakura branch with falling petals (Tokyo). Own dice, so adding or
+/// removing one never moves a building.
+fn extras(o: &mut String, seoul: bool, p: &Pal) {
+    let r = &mut R(Rng::seeded(4242));
+    // pines along the far ridge
+    let ridge = if seoul { 566.0 } else { 650.0 };
+    for _ in 0..34 {
+        let (x, h) = (r.f(20.0, W - 20.0), r.f(14.0, 30.0));
+        let y = ridge + r.f(-4.0, 40.0);
+        let _ = write!(o, r#"<path d="M{x:.0} {:.0}l{:.1} {h:.0}h-{:.1}z" fill="{}" opacity=".55"/>"#, y - h, h * 0.22, h * 0.44, p.hill);
+    }
+    // poles and sagging wires across the street, in front of the viaduct
+    let top = DECK + 40.0;
+    let mut wires = String::new();
+    let xs = [-20.0, 300.0, 620.0, 940.0, 1260.0];
+    for (k, &x) in xs.iter().enumerate() {
+        let _ = write!(
+            o,
+            r#"<path d="M{x:.0} {:.0}V{top:.0}M{:.0} {:.0}h{:.0}" stroke="{}" stroke-width="5"/>"#,
+            DECK + 150.0,
+            x - 20.0,
+            top + 12.0,
+            40.0,
+            p.roof
+        );
+        if let Some(&nx) = xs.get(k + 1) {
+            for dy in [0.0, 14.0, 26.0] {
+                let _ = write!(
+                    wires,
+                    "M{x:.0} {:.0}Q{:.0} {:.0} {nx:.0} {:.0}",
+                    top + 12.0 + dy,
+                    (x + nx) / 2.0,
+                    top + 54.0 + dy,
+                    top + 12.0 + dy
+                );
+            }
+        }
+    }
+    let _ = write!(o, r#"<path d="{wires}" stroke="{}" stroke-width="1.6" fill="none" opacity=".8"/>"#, p.roof);
+    // string lanterns over the front houses
+    if p.lit > 0.15 {
+        let mut x = 40.0;
+        while x < W - 60.0 {
+            let _ = write!(
+                o,
+                r##"<circle class="blink" cx="{x:.0}" cy="{:.0}" r="6" fill="#FFB05A" style="animation-delay:-{:.1}s"/><circle cx="{x:.0}" cy="{:.0}" r="16" fill="#FFB05A" opacity=".14"/>"##,
+                944.0 + 10.0 * ((x / 90.0).sin()),
+                r.f(0.0, 9.0),
+                944.0 + 10.0 * ((x / 90.0).sin())
+            );
+            x += 58.0;
+        }
+    }
+    if seoul {
+        // boats on the river, a lantern at each bow
+        for _ in 0..5 {
+            let (x, y) = (r.f(40.0, W - 120.0), r.f(742.0, 782.0));
+            let _ = write!(
+                o,
+                r#"<g class="boat" style="animation-delay:-{:.1}s"><path d="M{x:.0} {y:.0}h46l-8 9h-30z" fill="{}"/><path d="M{:.0} {y:.0}v-16" stroke="{}" stroke-width="2"/><circle cx="{:.0}" cy="{:.0}" r="3.5" fill="{LIT}" opacity="{}"/></g>"#,
+                r.f(0.0, 12.0),
+                p.roof,
+                x + 23.0,
+                p.roof,
+                x + 23.0,
+                y - 18.0,
+                if p.lit > 0.1 { 1.0 } else { 0.0 }
+            );
+        }
+    } else if !p.night {
+        // birds
+        for _ in 0..6 {
+            let (x, y) = (r.f(60.0, W - 60.0), r.f(140.0, 380.0));
+            let _ = write!(
+                o,
+                r#"<path class="bird" d="M{x:.0} {y:.0}q8 -9 16 0q8 -9 16 0" stroke="{}" stroke-width="2" fill="none" style="animation-delay:-{:.1}s"/>"#,
+                p.roof,
+                r.f(0.0, 30.0)
+            );
+        }
+    }
+}
+
+/// A sakura branch reaching in from the top corner, with petals that fall past the viaduct.
+fn sakura(o: &mut String, p: &Pal) {
+    let r = &mut R(Rng::seeded(5150));
+    let (wood, bloom, light) = if p.night { ("#1B1E3F", "#6A4A8C", "#8A6AB0") } else { ("#5B3A47", "#F1A9C2", "#FBD3E1") };
+    let _ = write!(
+        o,
+        r#"<path d="M-20 70C120 90 230 70 330 140M120 82C150 40 200 20 250 6M230 98C270 90 330 60 380 20" stroke="{wood}" stroke-width="9" stroke-linecap="round" fill="none"/>"#
+    );
+    for _ in 0..70 {
+        let t = r.f(0.0, 1.0);
+        let (x, y) = (t * 360.0 + r.f(-20.0, 20.0), 60.0 + t * 70.0 + r.f(-45.0, 45.0));
+        let c = if r.p(0.4) { light } else { bloom };
+        let _ = write!(o, r#"<circle cx="{x:.0}" cy="{y:.0}" r="{:.1}" fill="{c}" opacity="{:.2}"/>"#, r.f(6.0, 13.0), r.f(0.7, 1.0));
+    }
+    for i in 0..16 {
+        let (x, d) = (r.f(40.0, W - 40.0), r.f(9.0, 17.0));
+        let _ = write!(
+            o,
+            r#"<ellipse class="petal" cx="{x:.0}" cy="120" rx="5" ry="3" fill="{bloom}" style="animation-duration:{d:.0}s;animation-delay:-{:.1}s"/>"#,
+            d * (i as f64 / 16.0)
+        );
+    }
+}
+
 /// The whole picture as one SVG.
 pub fn svg(city: &str, tod: &str) -> String {
     let p = pal(tod);
@@ -562,6 +670,11 @@ pub fn svg(city: &str, tod: &str) -> String {
     while x < W {
         let _ = write!(o, r#"<rect x="{x:.0}" y="{:.0}" width="12" height="60" fill="{}"/>"#, DECK + 12.0, p.deck);
         x += 180.0;
+    }
+
+    extras(&mut o, seoul, &p);
+    if !seoul {
+        sakura(&mut o, &p);
     }
 
     // the street behind the houses, then two rows of old houses

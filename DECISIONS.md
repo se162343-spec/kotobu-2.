@@ -105,3 +105,10 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - Every phone tab shows its name under the icon.
 - 1.0's living streak flame, a card turn on flashcards, a fade between screens and a confetti burst on every finish screen.
 - Package version is 2.0.3 for beta 3 (shown as "2.0 beta 3"). The old test build was 2.0.0, and installers treat "2.0.0-beta.2" as older than that, so beta 2 did not replace it on David's PC. Beta numbers now only go up.
+
+## 2026-11-16 · Beta 4
+- Look: Station Sign (navy night, white sign boards with a line-colour bar, amber button with an arrow chip, flat tab bar with a line-colour top border). Fonts: Manrope, Zen Kaku Gothic New (Japanese), Gothic A1 (Korean), bundled offline. Everything is about 8% larger by default.
+- Lesson flow (David's pick): Briefing, Meet (all phrases), Prove (pick and build), Return (listening), Teach and prove (writing, fill the gap, say it), Scene, then the finish screen with an overview and the new phrases added to the flashcards.
+- More motion: steps and choices rise in, the finish stamp lands, the main button glows. All of it stops for "reduce motion".
+- Voices: all 71,820 Kotobu clips are being re-made with a neutral, calm narrator style on David's PC; they go into a later build once David has spot-checked them. Beta 4 still has the first set of clips.
+- Package version 2.0.4 for beta 4.

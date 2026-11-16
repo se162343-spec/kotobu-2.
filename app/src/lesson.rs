@@ -15,7 +15,9 @@ use crate::{Ctx, View};
 
 #[derive(Clone, Debug, PartialEq)]
 enum Step {
+    Brief,
     Meet(usize),
+    Gap(usize),
     Draw(String),
     Hear(usize),
     Beat(usize),
@@ -27,10 +29,14 @@ enum Step {
 /// The lesson's steps in order.
 fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Step> {
     let l = &f.lesson;
-    let mut steps = vec![];
+    // Briefing, Meet, Prove, Return, Teach and prove, Scene; the Finish screen is step 6
+    let mut steps = vec![Step::Brief];
     let mut drawn = HashSet::new();
-    for (i, p) in l.phrases.iter().enumerate() {
-        steps.push(Step::Meet(i));
+    let n = l.phrases.len();
+    steps.extend((0..n).map(Step::Meet));
+    steps.extend((0..n).map(Step::Turn));
+    steps.extend((0..n).map(Step::Hear));
+    for p in &l.phrases {
         // letters in a script lesson, new kanji in the others; each once, at most four per phrase
         let chars: Vec<String> = if l.kind == "script" { p.text.chars().map(String::from).collect() } else { p.new_kanji.clone() };
         for c in chars.into_iter().filter(|c| drawable(c)).take(4) {
@@ -38,14 +44,13 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Step> {
                 steps.push(Step::Draw(c));
             }
         }
-        steps.push(Step::Hear(i));
     }
+    steps.extend(l.phrases.iter().enumerate().filter(|(_, p)| p.gap.is_some()).map(|(i, _)| Step::Gap(i)));
+    steps.extend(l.phrases.iter().enumerate().filter(|(_, p)| p.say.is_some()).map(|(i, _)| Step::SayIt(i)));
     steps.extend((0..l.scene.beats.len()).map(Step::Beat));
     if f.branch.is_some() {
         steps.push(Step::Branch);
     }
-    steps.extend((0..l.phrases.len()).map(Step::Turn));
-    steps.extend(l.phrases.iter().enumerate().filter(|(_, p)| p.say.is_some()).map(|(i, _)| Step::SayIt(i)));
     steps
 }
 
@@ -118,6 +123,20 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
         let s = ctx.saved.get_untracked();
         let jl = s.lang.clone();
         let inner = match step {
+            Step::Brief => {
+                let items = l
+                    .phrases
+                    .iter()
+                    .map(|p| view! { <li><b class="jp" lang=jl.clone()>{p.text.clone()}</b><span>{p.meaning.clone()}</span></li> })
+                    .collect_view();
+                view! {
+                    <p class="eyebrow"><span class="dot"></span>{t("Briefing")}</p>
+                    <h2 class="t ask">{t("By the end you will be able to say")}</h2>
+                    <ul class="brief">{items}</ul>
+                    <button class="btn" on:click=move |_| next.run(true)>{t("Let's start")}{icon("arrow")}</button>
+                }
+                .into_any()
+            }
             Step::Meet(k) => {
                 let p = &l.phrases[k];
                 let ruby = if p.ruby.is_empty() { f.furi.get(&p.text).cloned().unwrap_or_default() } else { p.ruby.clone() };
@@ -175,7 +194,7 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
                 };
                 options.push(answer.clone());
                 view! {
-                    <p class="eyebrow"><span class="dot"></span>{t("Hear it")}</p>
+                    <p class="eyebrow"><span class="dot"></span>{t("Listen again")}</p>
                     <h2 class="t ask">{if script { t("Which one did you hear?") } else { t("What does it mean?") }}</h2>
                     <div class="hear"><Say text=p.text.clone() big=true auto=true/></div>
                     <Choice options=options answer=answer jp=script why=p.note.clone() on_done=next/>
@@ -186,19 +205,8 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
             Step::Branch => view! { <BranchStep f=f.clone() on_done=next/> }.into_any(),
             Step::Turn(k) => {
                 let p = l.phrases[k].clone();
-                let head = view! { <p class="eyebrow"><span class="dot"></span>{t("Your turn")}</p> };
-                if let Some(g) = p.gap.clone() {
-                    let mut options = g.wrong_choices.clone();
-                    options.push(g.answer.clone());
-                    view! {
-                        {head}
-                        <h2 class="t ask">{t("Fill the gap")}</h2>
-                        <p class="gap jp" lang=jl.clone()>{g.before.clone()}<span class="hole">"＿＿"</span>{g.after.clone()}</p>
-                        <p class="mn center">{p.meaning.clone()}</p>
-                        <Choice options=options answer=g.answer.clone() jp=true why=p.note.clone() on_done=next/>
-                    }
-                    .into_any()
-                } else if p.tiles.len() >= 2 {
+                let head = view! { <p class="eyebrow"><span class="dot"></span>{t("Prove it")}</p> };
+                if p.tiles.len() >= 2 {
                     view! { {head}<Tiles p=p on_done=next/> }.into_any()
                 } else {
                     let mut options = if p.wrong_choices.is_empty() { others(&l.phrases, k, |p| &p.text) } else { p.wrong_choices.clone() };
@@ -210,6 +218,20 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
                     }
                     .into_any()
                 }
+            }
+            Step::Gap(k) => {
+                let p = l.phrases[k].clone();
+                let Some(g) = p.gap.clone() else { return view! { <div class="step"></div> }.into_any() };
+                let mut options = g.wrong_choices.clone();
+                options.push(g.answer.clone());
+                view! {
+                    <p class="eyebrow"><span class="dot"></span>{t("Check yourself")}</p>
+                    <h2 class="t ask">{t("Fill the gap")}</h2>
+                    <p class="gap jp" lang=jl.clone()>{g.before.clone()}<span class="hole">"＿＿"</span>{g.after.clone()}</p>
+                    <p class="mn center">{p.meaning.clone()}</p>
+                    <Choice options=options answer=g.answer.clone() jp=true why=p.note.clone() on_done=next/>
+                }
+                .into_any()
             }
             Step::SayIt(k) => {
                 let p = &l.phrases[k];
@@ -401,6 +423,7 @@ fn Tiles(p: Phrase, on_done: Callback<bool>) -> impl IntoView {
 fn Finish(f: Arc<LessonFile>, wrong: u32) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let id = f.lesson.id.clone();
+    let lang = ctx.saved.with_untracked(|s| s.lang.clone());
     let before = ctx.saved.with_untracked(|s| (s.cards.len(), s.progress.xp.total, s.progress.streak.current(today())));
     ctx.saved.update(|s| s.finish(&id, &f.cards, today()));
     let after = ctx.saved.with_untracked(|s| (s.cards.len(), s.progress.xp.total, s.progress.streak.current(today())));
@@ -410,6 +433,7 @@ fn Finish(f: Arc<LessonFile>, wrong: u32) -> impl IntoView {
             <div class="stamp" aria-hidden="true">{icon("check")}</div>
             <h1 class="t">{t("Stop complete")}</h1>
             <p class="mn center">{f.lesson.title.clone()}</p>
+            <ul class="brief">{f.lesson.phrases.iter().map(|p| view! { <li><b class="jp" lang=lang.clone()>{p.text.clone()}</b><span>{p.meaning.clone()}</span></li> }).collect_view()}</ul>
             <ul class="gains">
                 {(cards > 0).then(|| view! { <li><b>{format!("+{cards}")}</b><span>{t("new cards for your reviews")}</span></li> })}
                 {(xp > 0).then(|| view! { <li><b>{format!("+{xp} XP")}</b><span>{t("today's journey is done")}</span></li> })}
@@ -428,7 +452,7 @@ mod tests {
     use crate::data::{Lesson, Said, Scene};
 
     #[test]
-    fn a_lesson_runs_meet_hear_scene_turn_say() {
+    fn a_lesson_runs_brief_meet_prove_return_teach_scene() {
         let ph = |text: &str, kanji: &[&str], say: bool| Phrase {
             text: text.into(),
             new_kanji: kanji.iter().map(|k| k.to_string()).collect(),
@@ -451,7 +475,7 @@ mod tests {
         // 日 is drawn once; 毎 has no stroke data here, so it is skipped
         assert_eq!(
             plan(&f, &|c| c != "毎"),
-            vec![Meet(0), d("明"), d("日"), Hear(0), Meet(1), Hear(1), Beat(0), Branch, Turn(0), Turn(1), SayIt(0)]
+            vec![Brief, Meet(0), Meet(1), Turn(0), Turn(1), Hear(0), Hear(1), d("明"), d("日"), SayIt(0), Beat(0), Branch]
         );
     }
 }
