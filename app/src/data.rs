@@ -1,0 +1,655 @@
+//! What the screens read: the course (static JSON made by `kotobu-content web`), the map art,
+//! and what the learner has done (kept in the browser's storage for now).
+use std::collections::{BTreeMap, HashMap};
+
+use chrono::{Local, NaiveDate, Timelike};
+use kotobu_core::dates::date_of;
+use kotobu_core::path::{DayEvents, Progress, Stops};
+use kotobu_core::queue::{self, DayStats};
+use kotobu_core::scheduler::{self, Card, Options, Srs};
+use kotobu_core::Rng;
+use serde::{de::DeserializeOwned, Deserialize, Serialize};
+use wasm_bindgen::JsCast;
+use wasm_bindgen_futures::JsFuture;
+
+// ---------------- the course ----------------
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Tr {
+    #[serde(default)]
+    pub en: String,
+    #[serde(default)]
+    pub es: String,
+    #[serde(default)]
+    pub pt: String,
+}
+
+impl Tr {
+    pub fn get(&self, ui: &str) -> String {
+        let s = match ui {
+            "es" => &self.es,
+            "pt" => &self.pt,
+            _ => &self.en,
+        };
+        if s.is_empty() {
+            self.en.clone()
+        } else {
+            s.clone()
+        }
+    }
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Level {
+    pub id: String,
+    pub units: Vec<Unit>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Unit {
+    pub title: Tr,
+    pub lessons: Vec<LessonRef>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct LessonRef {
+    pub id: String,
+    pub kind: String,
+    pub minutes: u32,
+    pub phrases: u32,
+    pub story: Option<String>,
+    pub title: Tr,
+}
+
+/// Where a lesson sits: level, unit, lesson (all indices).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct At {
+    pub level: usize,
+    pub unit: usize,
+    pub lesson: usize,
+}
+
+/// The first lesson on the line not yet done.
+pub fn next_stop(levels: &[Level], done: &BTreeMap<String, NaiveDate>) -> Option<At> {
+    levels.iter().enumerate().find_map(|(li, l)| {
+        l.units
+            .iter()
+            .enumerate()
+            .find_map(|(ui, u)| u.lessons.iter().position(|x| !done.contains_key(&x.id)).map(|k| At { level: li, unit: ui, lesson: k }))
+    })
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct LessonFile {
+    pub lesson: Lesson,
+    #[serde(default)]
+    pub furi: HashMap<String, String>,
+    pub branch: Option<Branch>,
+    #[serde(default)]
+    pub cards: Vec<String>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Branch {
+    #[serde(flatten)]
+    pub line: Line,
+    pub reply: Line,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Lesson {
+    pub id: String,
+    pub title: String,
+    pub kind: String,
+    pub phrases: Vec<Phrase>,
+    pub scene: Scene,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Phrase {
+    pub text: String,
+    pub meaning: String,
+    pub note: String,
+    pub situation: String,
+    pub ruby: String,
+    pub reading: String,
+    pub romanization: String,
+    pub gap: Option<Gap>,
+    pub wrong_choices: Vec<String>,
+    pub tiles: Vec<String>,
+    pub tiles_join_with_space: bool,
+    pub card: Option<CardFace>,
+    pub say: Option<Said>,
+    pub new_kanji: Vec<String>,
+    pub examples: Vec<Line>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Gap {
+    pub before: String,
+    pub after: String,
+    pub answer: String,
+    pub wrong_choices: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct CardFace {
+    pub front: String,
+    pub reading: String,
+    pub meaning: String,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Said {
+    pub text: String,
+    pub translation: String,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Line {
+    pub speaker: String,
+    pub text: String,
+    pub translation: String,
+    pub reading: String,
+    pub ruby: String,
+    pub romanization: String,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Scene {
+    pub title: String,
+    pub blurb: String,
+    pub beats: Vec<Beat>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Beat {
+    pub setting: String,
+    pub phrase: usize,
+    pub your_line: Option<Line>,
+    pub prompt: String,
+    pub wrong_choices: Vec<String>,
+    pub other: Option<Line>,
+    pub reply: Option<Line>,
+}
+
+/// A flashcard's text (assets/content/<lang>/cards.json).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CardInfo {
+    pub id: String,
+    pub home: String,
+    pub front: String,
+    pub reading: String,
+    pub meaning: Tr,
+    pub ex: String,
+    pub exm: Tr,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct StoryRef {
+    pub id: String,
+    pub lv: String,
+    pub tj: String,
+    pub te: Tr,
+    pub arc: Tr,
+    pub pic: Option<String>,
+    pub home: Option<String>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Story {
+    pub id: String,
+    pub tj: String,
+    pub te: Tr,
+    pub mode: String,
+    pub pages: Vec<Page>,
+    /// word number -> [word, reading, meaning, part of speech]
+    pub words: HashMap<String, (String, String, Tr, String)>,
+    pub q: Vec<Question>,
+    pub g: Vec<Grammar>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Page {
+    pub pic: Option<String>,
+    pub lines: Vec<StoryLine>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct StoryLine {
+    pub tr: Tr,
+    /// [shown, reading, furigana parts or 0, word number or -1, form or 0, kind: 0 word 1 particle 2 mark 3 name]
+    pub t: Vec<(String, String, serde_json::Value, i64, serde_json::Value, u8)>,
+}
+
+/// A question with its answers; the right one is first unless `ok` says otherwise.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Question {
+    pub q: Tr,
+    pub a: Vec<Tr>,
+    pub ok: usize,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Grammar {
+    pub page: usize,
+    pub line: usize,
+    pub t: String,
+    pub e: Tr,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Checkpoint {
+    pub id: String,
+    pub st: u32,
+    pub kind: String,
+    pub title: Tr,
+    pub intro: Tr,
+    pub lines: Vec<(String, Tr)>,
+    pub qs: Vec<Question>,
+}
+
+/// [kanji or "", word, meaning, part of speech]
+pub type DictEntry = (String, String, Tr, String);
+/// meaning, on reading, kun reading, level
+pub type KanjiInfo = (Tr, String, String, serde_json::Value);
+pub type Strokes = HashMap<String, Vec<Vec<(f64, f64)>>>;
+
+// ---------------- map art (copied from 1.0 by tools/map-art) ----------------
+
+#[derive(Deserialize)]
+pub struct Art {
+    pub ja: Vec<(String, u32, u32, String)>,
+    pub ko: Vec<(String, u32, u32, String)>,
+    pub lm: Landmarks,
+}
+
+#[derive(Deserialize)]
+pub struct Landmarks {
+    pub ja: Vec<String>,
+    pub ko: Vec<String>,
+}
+
+impl Art {
+    pub fn load() -> Art {
+        serde_json::from_str(include_str!("../assets/map-art.json")).expect("map-art.json is made by tools/map-art")
+    }
+    pub fn pieces(&self, lang: &str) -> &[(String, u32, u32, String)] {
+        if lang == "ko" {
+            &self.ko
+        } else {
+            &self.ja
+        }
+    }
+    /// One of the six district landmarks, as a whole <svg>.
+    pub fn landmark(&self, lang: &str, n: usize) -> String {
+        let l = if lang == "ko" { &self.lm.ko } else { &self.lm.ja };
+        format!(r#"<svg viewBox="0 0 132 96" aria-hidden="true">{}</svg>"#, l[n % l.len()])
+    }
+}
+
+// ---------------- what the learner has done ----------------
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Saved {
+    pub lang: String,
+    pub ui: String,
+    pub palette: String,
+    pub theme: String,
+    /// lesson id -> the day it was finished (ids never repeat across languages)
+    pub done: BTreeMap<String, NaiveDate>,
+    pub progress: Progress,
+    pub used_on: Option<NaiveDate>,
+    /// every card the learner has met (cards come only from finished lessons)
+    pub cards: Vec<Card>,
+    pub day_stats: Option<DayStats>,
+    pub warm_on: Option<NaiveDate>,
+    /// cards handed out by today's lessons: new cards wait until tomorrow, all others are due at once
+    pub fresh: (Option<NaiveDate>, Vec<String>),
+    /// cards missed in the last session: they come first next time
+    pub missed: Vec<String>,
+    /// story id -> the day it was read
+    pub read: BTreeMap<String, NaiveDate>,
+    /// checkpoint id -> the day it was passed
+    pub passed: BTreeMap<String, NaiveDate>,
+    /// "f" or "m"
+    pub voice: String,
+    /// "kotobu" (the clips, offline) or "google" (online); each is the other's backup
+    pub engine: String,
+    /// the sound effects (clicks, right and wrong, chimes)
+    pub sfx: bool,
+    /// flashcards: four answer buttons (Again, Hard, Good, Easy) instead of Don't remember and Remember
+    pub four: bool,
+    /// how loud they are, 10 to 100 (the first beta played at 100; 40 is the new default)
+    pub sfx_vol: u32,
+    /// 100, 115 or 130
+    pub text: u32,
+    pub easy_read: bool,
+    /// "auto" follows the clock; or morning, afternoon, evening, night
+    pub sky: String,
+    pub furigana: bool,
+    pub romaji: bool,
+    /// "HH:MM", or empty for no reminder
+    pub reminder: String,
+    pub reminder_asked: bool,
+    /// the Start screen is done
+    pub started: bool,
+    /// languages whose letters the learner said they can already read
+    pub reads: Vec<String>,
+    pub seen_version: String,
+    /// day -> (cards answered, remembered)
+    pub log: BTreeMap<NaiveDate, (u32, u32)>,
+    pub games: u32,
+    pub name: String,
+    /// one of `icons::AVATARS`; empty is the plain person
+    pub avatar: String,
+    /// words the learner added in the Library
+    pub custom: Vec<CardInfo>,
+    /// card schedules from a 1.0 backup, by the card's text, until their deck is opened
+    pub pending: Vec<(String, Srs)>,
+}
+
+impl Default for Saved {
+    fn default() -> Self {
+        Saved {
+            lang: "ja".into(),
+            ui: "en".into(),
+            palette: "night".into(),
+            theme: "dark".into(),
+            done: BTreeMap::new(),
+            progress: Progress::default(),
+            used_on: None,
+            cards: vec![],
+            day_stats: None,
+            warm_on: None,
+            fresh: (None, vec![]),
+            missed: vec![],
+            read: BTreeMap::new(),
+            passed: BTreeMap::new(),
+            voice: "f".into(),
+            engine: "kotobu".into(),
+            sfx: true,
+            four: false,
+            sfx_vol: 40,
+            text: 100,
+            easy_read: false,
+            sky: "auto".into(),
+            furigana: true,
+            romaji: true,
+            reminder: String::new(),
+            reminder_asked: false,
+            started: false,
+            reads: vec![],
+            seen_version: String::new(),
+            log: BTreeMap::new(),
+            games: 0,
+            name: String::new(),
+            avatar: String::new(),
+            custom: vec![],
+            pending: vec![],
+        }
+    }
+}
+
+// shortcut: beta 1 keeps progress in the browser's localStorage; move it to the shell's SQLite store with the 1.0 backup import.
+const KEY: &str = "kotobu-2";
+
+fn storage() -> Option<web_sys::Storage> {
+    web_sys::window()?.local_storage().ok()?
+}
+
+impl Saved {
+    pub fn load() -> Saved {
+        storage().and_then(|s| s.get_item(KEY).ok()?).and_then(|j| serde_json::from_str(&j).ok()).unwrap_or_default()
+    }
+
+    pub fn save(&self) {
+        if let (Some(s), Ok(j)) = (storage(), serde_json::to_string(self)) {
+            let _ = s.set_item(KEY, &j);
+        }
+    }
+
+    /// This language's cards (card ids start with the lesson id or "ja:" / "ko:").
+    pub fn mine(&self, lang: &str) -> Vec<usize> {
+        (0..self.cards.len()).filter(|&i| card_lang(&self.cards[i].id) == lang).collect()
+    }
+
+    /// Cards waiting today in this language, capped like the warm-up.
+    pub fn due(&self, lang: &str, now: i64) -> Vec<usize> {
+        let today = chrono::DateTime::from_timestamp_millis(now).map(|t| t.with_timezone(&Local).date_naive());
+        let fresh = |id: &String| self.fresh.0 == today && self.fresh.1.contains(id);
+        // a card met in a lesson (no schedule yet) is first asked the day after
+        let due = |c: &Card| queue::is_due(c, now) || (c.srs.is_none() && !fresh(&c.id));
+        let mut d: Vec<usize> = self.mine(lang).into_iter().filter(|&i| queue::is_active(&self.cards[i]) && due(&self.cards[i])).collect();
+        // yesterday's misses first, then the most overdue
+        d.sort_by_key(|&i| (!self.missed.contains(&self.cards[i].id), self.cards[i].srs.as_ref().and_then(|s| s.due)));
+        d
+    }
+
+    /// What the Review screen offers: the due cards, then today's lesson cards, so the
+    /// flashcards are there the moment a lesson ends (the warm-up still waits a day for them).
+    pub fn ready(&self, lang: &str, now: i64) -> Vec<usize> {
+        let mut d = self.due(lang, now);
+        let new =
+            self.mine(lang).into_iter().filter(|&i| self.cards[i].srs.is_none() && queue::is_active(&self.cards[i]) && !d.contains(&i));
+        let new: Vec<usize> = new.collect();
+        d.extend(new);
+        d
+    }
+
+    pub fn stops(&self, today: NaiveDate) -> Stops {
+        let warm = self.warm_on == Some(today) || self.due(&self.lang, now_ms()).is_empty();
+        Stops { warmup: warm, lesson: self.done.values().any(|d| *d == today), use_it: self.used_on == Some(today) }
+    }
+
+    pub fn check_day(&mut self) -> DayEvents {
+        let day = today();
+        let stops = self.stops(day);
+        self.progress.check_day(stops, day)
+    }
+
+    /// A lesson is finished: mark it and hand out its cards (new and due today).
+    pub fn finish(&mut self, id: &str, card_ids: &[String], today: NaiveDate) {
+        if self.done.insert(id.to_string(), today).is_none() {
+            if self.fresh.0 != Some(today) {
+                self.fresh = (Some(today), vec![]);
+            }
+            for c in card_ids {
+                self.fresh.1.push(c.clone());
+                if !self.cards.iter().any(|x| &x.id == c) {
+                    self.cards.push(Card { id: c.clone(), skip_check: true, ..Card::default() });
+                }
+            }
+        }
+        let stops = self.stops(today);
+        self.progress.check_day(stops, today);
+    }
+
+    /// Every finished lesson's cards are in the deck (after a restore or a skipped level they may not be yet).
+    /// Returns true if anything was added.
+    pub fn adopt(&mut self, deck: &[CardInfo]) -> bool {
+        let have: std::collections::HashSet<&str> = self.cards.iter().map(|c| c.id.as_str()).collect();
+        let new: Vec<Card> = deck
+            .iter()
+            .filter(|c| self.done.contains_key(&c.home) && !have.contains(c.id.as_str()))
+            .map(|c| Card {
+                id: c.id.clone(),
+                skip_check: true,
+                srs: self.pending.iter().find(|p| p.0 == c.front).map(|p| p.1.clone()),
+                ..Card::default()
+            })
+            .collect();
+        // saved schedules for this deck's words have had their chance
+        let fronts: std::collections::HashSet<&str> = deck.iter().map(|c| c.front.as_str()).collect();
+        self.pending.retain(|p| !fronts.contains(p.0.as_str()));
+        let any = !new.is_empty();
+        self.cards.extend(new);
+        any
+    }
+
+    /// One answer on a card (grade 1..4), scheduled by the engine.
+    pub fn answer(&mut self, i: usize, grade: u8, now: i64) {
+        let load = queue::due_load_of(&self.cards);
+        let mut rng = Rng::seeded(now as u32 ^ i as u32);
+        if let Ok((srs, _)) = scheduler::review(self.cards[i].srs.as_ref(), grade, now, &Options::default(), Some(&load), &mut rng) {
+            self.cards[i].srs = Some(srs);
+        }
+        let e = self.log.entry(date_of(now)).or_default();
+        e.0 += 1;
+        e.1 += (grade > 1) as u32;
+        let id = self.cards[i].id.clone();
+        self.missed.retain(|m| m != &id);
+        if grade == 1 {
+            self.missed.push(id);
+        }
+    }
+
+    pub fn used(&mut self) -> DayEvents {
+        self.used_on = Some(today());
+        self.check_day()
+    }
+}
+
+pub fn card_lang(id: &str) -> &'static str {
+    if id.starts_with("ko:") || id.starts_with("HANGUL") || (id.starts_with('K') && !id.starts_with("KANA")) {
+        "ko"
+    } else {
+        "ja"
+    }
+}
+
+pub fn now_ms() -> i64 {
+    Local::now().timestamp_millis()
+}
+
+// ---------------- time ----------------
+
+pub fn today() -> NaiveDate {
+    Local::now().date_naive()
+}
+
+/// The scenery's time of day, from the clock.
+pub fn time_of_day() -> &'static str {
+    clock_time_of_day()
+}
+
+/// The sky the learner chose, or the clock's.
+pub fn sky_of(s: &Saved) -> &'static str {
+    match s.sky.as_str() {
+        "morning" => "morning",
+        "afternoon" => "afternoon",
+        "evening" => "evening",
+        "night" => "night",
+        _ => clock_time_of_day(),
+    }
+}
+
+fn clock_time_of_day() -> &'static str {
+    match Local::now().hour() {
+        5..=10 => "morning",
+        11..=16 => "afternoon",
+        17..=19 => "evening",
+        _ => "night",
+    }
+}
+
+// ---------------- fetching ----------------
+
+pub async fn fetch_json<T: DeserializeOwned>(url: &str) -> Result<T, String> {
+    let w = web_sys::window().ok_or("no window")?;
+    let resp = JsFuture::from(w.fetch_with_str(url)).await.map_err(|e| format!("{url}: {e:?}"))?;
+    let resp: web_sys::Response = resp.dyn_into().map_err(|_| format!("{url}: not a response"))?;
+    if !resp.ok() {
+        return Err(format!("{url}: {}", resp.status()));
+    }
+    let text = JsFuture::from(resp.text().map_err(|e| format!("{e:?}"))?).await.map_err(|e| format!("{e:?}"))?;
+    serde_json::from_str(&text.as_string().unwrap_or_default()).map_err(|e| format!("{url}: {e}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn lesson(id: &str) -> LessonRef {
+        LessonRef { id: id.into(), kind: "phrases".into(), minutes: 10, phrases: 4, story: None, title: Tr::default() }
+    }
+
+    #[test]
+    fn next_stop_skips_what_is_done() {
+        let unit = |ids: &[&str]| Unit { title: Tr::default(), lessons: ids.iter().map(|i| lesson(i)).collect() };
+        let levels = vec![Level { id: "N5".into(), units: vec![unit(&["a", "b"]), unit(&["c", "d"])] }];
+        let mut done = BTreeMap::new();
+        assert_eq!(next_stop(&levels, &done), Some(At { level: 0, unit: 0, lesson: 0 }));
+        let d = NaiveDate::from_ymd_opt(2026, 11, 14).unwrap();
+        done.insert("a".to_string(), d);
+        done.insert("b".to_string(), d);
+        assert_eq!(next_stop(&levels, &done), Some(At { level: 0, unit: 1, lesson: 0 }));
+        done.insert("c".to_string(), d);
+        done.insert("d".to_string(), d);
+        assert_eq!(next_stop(&levels, &done), None);
+    }
+
+    #[test]
+    fn finishing_a_lesson_pays_the_day_once() {
+        let d = today();
+        let mut s = Saved::default();
+        s.finish("N5.0.0", &["N5.0.0#0".to_string()], d);
+        s.finish("N5.0.1", &[], d);
+        assert_eq!(s.cards.len(), 1);
+        assert_eq!(s.progress.streak.count, 1);
+        assert_eq!(s.progress.xp.total, kotobu_core::path::DAY_XP);
+    }
+}
+
+// ---------------- the app's own words, in the learner's language ----------------
+
+thread_local! {
+    static WORDS: std::cell::RefCell<HashMap<String, String>> = Default::default();
+}
+
+/// Spanish or Portuguese for the app's own text (assets/content/ui.<lang>.json); English is the key.
+pub fn set_words(m: HashMap<String, String>) {
+    WORDS.with(|w| *w.borrow_mut() = m);
+}
+
+pub fn t(en: &str) -> String {
+    WORDS.with(|w| w.borrow().get(en).cloned()).unwrap_or_else(|| en.to_string())
+}
+
+#[cfg(test)]
+mod lang_tests {
+    #[test]
+    fn kana_lessons_are_japanese() {
+        assert_eq!(super::card_lang("KANA.0.0"), "ja");
+        assert_eq!(super::card_lang("K1.0.1"), "ko");
+        assert_eq!(super::card_lang("HANGUL.0.0"), "ko");
+    }
+
+    #[test]
+    fn lesson_cards_come_back_the_next_day() {
+        let mut s = super::Saved::default();
+        let day = chrono::NaiveDate::from_ymd_opt(2026, 11, 15).unwrap();
+        s.finish("N5.0.0", &["N5.0.0#0".to_string()], day);
+        let at = |d: chrono::NaiveDate| d.and_hms_opt(12, 0, 0).unwrap().and_local_timezone(chrono::Local).unwrap().timestamp_millis();
+        assert!(s.due("ja", at(day)).is_empty());
+        assert_eq!(s.ready("ja", at(day)).len(), 1, "Review offers the lesson's cards the same day");
+        assert_eq!(s.due("ja", at(day.succ_opt().unwrap())).len(), 1);
+    }
+}

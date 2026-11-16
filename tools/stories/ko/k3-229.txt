@@ -1,0 +1,334 @@
+@ k3-229 K3.10.1 Weather text
+# 폭염 주의보 | The Heatwave Summer | El verano del calor | O verão do calorão
+? What did Sua buy for her grandmother? | ¿Qué le compró Sua a su abuela? | O que a Sua comprou para a avó?
+- A small fan | Un ventilador pequeño | Um ventilador pequeno
+- An air conditioner | Un aire acondicionado | Um ar-condicionado
+- A watermelon | Una sandía | Uma melancia
+? What is Grandma afraid of? | ¿A qué le tiene miedo la abuela? | Do que a avó tem medo?
+- Cold waves in winter and heatwaves in summer | Las olas de frío en invierno y el calor extremo en verano | Das ondas de frio no inverno e do calorão no verão
+- Snow | La nieve | Da neve
+- Living alone | Vivir sola | De morar sozinha
+g 1 2 eseo
+g 3 1 go
+g 4 1 myeon
+p sun
+올해 여름|은 전국|이 정말 더웠어요=덥다:pp. | This summer was really hot all over the country. | Este verano hizo muchísimo calor en todo el país. | Este verão fez muito calor no país inteiro.
+뉴스|에서 매일 폭염 주의보|가 나왔어요=나오다:pp. | There was a heatwave advisory on the news every day. | Cada día daban un aviso por calor extremo en las noticias. | Todo dia tinha alerta de calor extremo no jornal.
+@수아|는 에어컨|이 없는=없다:desc 할머니|가 걱정됐어요=걱정되다:pp. | Sua was worried about her grandmother, who has no air conditioner. | Sua estaba preocupada por su abuela, que no tiene aire acondicionado. | A Sua estava preocupada com a avó, que não tem ar-condicionado.
+p phone-call
+"할머니, 오늘 몇 시|쯤 집|에 계세요=계시다:pol?" | "Grandma, around what time will you be home today?" | "Abuela, ¿a qué hora más o menos estarás en casa hoy?" | "Vó, que horas mais ou menos a senhora vai estar em casa hoje?"
+"왜? 오후|에|는 계속 집|에 있어=있다:cas." | "Why? I'll be home all afternoon." | "¿Por qué? Toda la tarde estaré en casa." | "Por quê? Vou ficar em casa a tarde toda."
+@수아|는 작은 선풍기|를 사서=사다:aseo 할머니 댁|에 갔어요=가다:pp. | Sua bought a small fan and went to her grandmother's house. | Sua compró un ventilador pequeño y fue a casa de su abuela. | A Sua comprou um ventilador pequeno e foi para a casa da avó.
+p house
+할머니|는 "겨울|에|는 한파|가 무섭고=무섭다:go 여름|에|는 폭염|이 무서워=무섭다:cas" 하고 웃으셨어요=웃다:honp. | Grandma laughed and said, "In winter I'm scared of the cold waves, and in summer of the heatwaves." | La abuela se rio: "En invierno me dan miedo las olas de frío y en verano, el calor extremo." | A avó riu: "No inverno tenho medo das ondas de frio, e no verão, do calorão."
+@수아|는 할머니|께 물|을 자주 마시라고=마시다:told_to 말했어요=말하다:pp. | Sua told her grandmother to drink water often. | Sua le dijo a su abuela que bebiera agua a menudo. | A Sua disse para a avó beber água com frequência.
+두 사람|은 시원한=시원하다:desc 수박|을 같이 먹었어요=먹다:pp. | The two of them ate cool watermelon together. | Las dos comieron sandía fresquita juntas. | As duas comeram melancia geladinha juntas.
+p snowflake
+"할머니, 겨울|에 영하|로 떨어지면=떨어지다:if 저희 집|에 오세요=오다:req." | "Grandma, when it drops below zero in winter, come to our place." | "Abuela, cuando en invierno baje de cero, ven a nuestra casa." | "Vó, quando no inverno ficar abaixo de zero, venha para a nossa casa."
+"그래, 고마워=고맙다:cas. 너|는 정말 착하구나=착하다:exclamation." | "All right, thank you. You're such a sweet girl." | "Vale, gracias. Qué buena eres." | "Tá bom, obrigada. Você é muito boazinha."
+그날|부터 @수아|는 매일 할머니|께 전화했어요=전화하다:pp. | From that day on, Sua called her grandmother every day. | Desde aquel día, Sua llama a su abuela todos los días. | Desde aquele dia, a Sua liga para a avó todo dia.
+
+@ k3-230 K3.10.2 Money text
+# 반값 뮤지컬 | The Half-Price Musical | El musical a mitad de precio | O musical pela metade do preço
+? How did Mark get cheap musical tickets? | ¿Cómo consiguió Mark entradas baratas para el musical? | Como o Mark conseguiu ingressos baratos para o musical?
+- Hana's company sold them at half price | La empresa de Hana las vendía a mitad de precio | A empresa da Hana vendia pela metade do preço
+- He won them in a contest | Las ganó en un concurso | Ele ganhou num concurso
+- He bought them at the airport | Las compró en el aeropuerto | Ele comprou no aeroporto
+? What paid for Mark's trip? | ¿Con qué pagó Mark el viaje? | Com o que o Mark pagou a viagem?
+- The interest on his savings | Con los intereses de sus ahorros | Com os juros da poupança
+- Money he borrowed | Con dinero prestado | Com dinheiro emprestado
+- Hana paid for it | Lo pagó Hana | A Hana pagou
+g 1 2 ahseo
+g 3 1 giro
+g 4 3 nikka
+p m-airplane
+@마크|는 다음 달|에 한국|에 여행|을 가요=가다:pol. | Mark is travelling to Korea next month. | Mark viaja a Corea el mes que viene. | O Mark vai viajar para a Coreia no mês que vem.
+그런데 요즘 환율|이 많이 올라서=오르다:aseo 걱정|이에요=이다:pol. | But the exchange rate has gone up a lot lately, so he's worried. | Pero últimamente el tipo de cambio ha subido mucho y está preocupado. | Mas o câmbio subiu muito ultimamente, e ele está preocupado.
+한국|의 물가|도 작년|보다 비싸졌어요=비싸지다:pp. | Prices in Korea have also gone up since last year. | Los precios en Corea también han subido desde el año pasado. | Os preços na Coreia também subiram desde o ano passado.
+p wallet
+"뮤지컬 표|는 너무 비싸서=비싸다:aseo 부담|이 돼요=되다:pol." | "Musical tickets are so expensive that they're a burden." | "Las entradas del musical son tan caras que me pesan." | "Os ingressos do musical são tão caros que pesam no bolso."
+@하나|가 답장|을 보냈어요=보내다:pp. | Hana wrote back. | Hana le contestó. | A Hana respondeu.
+"우리 회사|에서 뮤지컬 표|를 반값|에 팔아요=팔다:pol. 같이 보러=보다:inorder 갈래=가다:casual_want?" | "My company sells musical tickets at half price. Want to go and see one together?" | "Mi empresa vende entradas de musical a mitad de precio. ¿Vamos juntos?" | "Minha empresa vende ingresso de musical pela metade do preço. Quer ir ver comigo?"
+p m-bank
+@마크|는 적금|의 이자|로 여행비|를 내기로=내다:giro 했어요=하다:pp. | Mark decided to pay for the trip with the interest on his savings. | Mark decidió pagar el viaje con los intereses de sus ahorros. | O Mark decidiu pagar a viagem com os juros da poupança.
+금리|가 올라서=오르다:aseo 이자|가 생각|보다 많았어요=많다:pp. | Interest rates had gone up, so the interest was more than he expected. | Como habían subido los tipos de interés, los intereses fueron más de lo que pensaba. | Como os juros subiram, o rendimento foi maior do que ele esperava.
+"환율|이 올라도=오르다:ado 괜찮아요=괜찮다:pol!" | "Even if the exchange rate goes up, I'll be fine!" | "¡Aunque suba el tipo de cambio, no pasa nada!" | "Mesmo se o câmbio subir, tudo bem!"
+p microphone-stage
+드디어 @마크|는 서울|에서 @하나|와 뮤지컬|을 봤어요=보다:pp. | At last, Mark saw a musical with Hana in Seoul. | Por fin, Mark vio un musical con Hana en Seúl. | Finalmente, o Mark viu um musical com a Hana em Seul.
+노래|도 배우|들|도 정말 멋있었어요=멋있다:pp. | The songs and the actors were wonderful. | Las canciones y los actores fueron estupendos. | As músicas e os atores foram incríveis.
+"부담|이 없으니까=없다:bc 더 즐거웠어요=즐겁다:pp!" | "Because it wasn't a burden, it was even more fun!" | "¡Como no me costó tanto, lo disfruté aún más!" | "Como não pesou no bolso, foi ainda mais divertido!"
+
+@ k3-231 K3.10.3 School text
+# 교실 토론 | The Classroom Debate | El debate en clase | O debate na sala de aula
+? What was the debate about? | ¿De qué trataba el debate? | Sobre o que era o debate?
+- The low birth rate | La baja natalidad | A baixa natalidade
+- Hiking trails | Los senderos de montaña | As trilhas
+- School lunches | La comida del colegio | A merenda escolar
+? What did Jiu say was needed? | ¿Qué dijo Jiu que hacía falta? | O que a Jiu disse que era necessário?
+- Better measures from the government | Mejores medidas del gobierno | Medidas melhores do governo
+- Cheaper houses only | Solo casas más baratas | Só casas mais baratas
+- More homework | Más deberes | Mais lição de casa
+g 1 3 ahseo
+g 2 2 aya
+g 3 2 l-su
+p chalkboard-teacher
+@지우|의 반|에서 토론 수업|이 있었어요=있다:pp. | Jiu's class had a debate lesson. | En la clase de Jiu hubo un debate. | Na turma da Jiu teve uma aula de debate.
+오늘|의 주제|는 저출산 문제|였어요=이다:pp. | Today's topic was the low birth rate. | El tema de hoy era la baja natalidad. | O tema de hoje era a baixa natalidade.
+학생|들|은 찬반|으로 나뉘어서=나뉘다:aseo 이야기했어요=이야기하다:pp. | The students split into for and against and talked it over. | Los alumnos se dividieron a favor y en contra y lo discutieron. | Os alunos se dividiram entre a favor e contra e discutiram.
+p m-forum
+한 학생|은 "집값|이 너무 비싸서=비싸다:aseo 결혼|을 못 해요=하다:pol" 하고 말했어요=말하다:pp. | One student said, "House prices are so high that people can't get married." | Un alumno dijo: "La vivienda está tan cara que la gente no puede casarse." | Um aluno disse: "Os imóveis estão tão caros que as pessoas não conseguem casar."
+다른=다르다:desc 학생|은 "회사|가 육아 휴직|을 더 줘야=주다:must 해요=하다:pol" 하고 말했어요=말하다:pp. | Another student said, "Companies need to give more parental leave." | Otro alumno dijo: "Las empresas tienen que dar más baja por cuidado de hijos." | Outro aluno disse: "As empresas precisam dar mais licença parental."
+@지우|는 "정부|의 대책|이 더 필요해요=필요하다:pol" 하고 말했어요=말하다:pp. | Jiu said, "We need better measures from the government." | Jiu dijo: "Hacen falta mejores medidas del gobierno." | A Jiu disse: "Precisamos de medidas melhores do governo."
+p park
+선생님|은 "이 문제|는 한 번|에 해결하기=해결하다:noun 어려워요=어렵다:pol" 하고 말씀하셨어요=말씀하다:honp. | The teacher said, "This problem is hard to solve in one go." | La profesora dijo: "Este problema es difícil de resolver de una vez." | A professora disse: "Esse problema é difícil de resolver de uma vez."
+"하지만 작은 것|부터 바꿀=바꾸다:fut 수 있어요=있다:pol." | "But we can change things, starting with small ones." | "Pero podemos cambiar cosas, empezando por las pequeñas." | "Mas podemos mudar as coisas, começando pelas pequenas."
+"예|를 들면=들다:if 동네|에 공원|이나 등산로|를 만들면=만들다:if 가족|이 살기=살다:noun 좋아요=좋다:pol." | "For example, if the neighbourhood gets parks or hiking trails, it's a better place for families to live." | "Por ejemplo, si el barrio tiene parques o senderos, es mejor para vivir en familia." | "Por exemplo, se o bairro tiver parques ou trilhas, fica melhor para as famílias morarem."
+p m-thumb-up
+토론|이 끝나고=끝나다:go 학생|들|은 박수|를 쳤어요=치다:pp. | When the debate ended, the students clapped. | Al terminar el debate, los alumnos aplaudieron. | Quando o debate acabou, os alunos bateram palmas.
+@지우|는 집|에 가서=가다:aseo 부모님|께 토론 이야기|를 했어요=하다:pp. | Jiu went home and told her parents about the debate. | Jiu fue a casa y les contó el debate a sus padres. | A Jiu foi para casa e contou do debate para os pais.
+아빠|는 "우리 때|보다 생각|이 깊구나=깊다:exclamation" 하고 웃으셨어요=웃다:honp. | Her dad smiled and said, "You think more deeply than we did at your age." | Su padre sonrió: "Pensáis más a fondo que nosotros a vuestra edad." | O pai sorriu: "Vocês pensam mais a fundo do que nós na idade de vocês."
+
+@ k3-232 K3.10.4 Writing text
+# 백 개의 댓글 | A Hundred Comments | Cien comentarios | Cem comentários
+? What was Sujin's post about? | ¿De qué trataba la entrada de Sujin? | Sobre o que era o texto da Sujin?
+- The earth's environment | El medio ambiente del planeta | O meio ambiente do planeta
+- Fake news | Las noticias falsas | Notícias falsas
+- Her school | Su colegio | A escola dela
+? What did the commenter do after checking the sources? | ¿Qué hizo el que comentó después de mirar las fuentes? | O que a pessoa do comentário fez depois de ver as fontes?
+- He apologised | Pidió perdón | Pediu desculpas
+- He wrote another bad comment | Escribió otro comentario malo | Escreveu outro comentário ruim
+- He deleted his account | Borró su cuenta | Apagou a conta
+g 2 2 neyo
+g 3 1 jiman
+g 4 3 go-itda
+p note-pencil
+@수진|은 글쓰기|를 좋아해요=좋아하다:pol. | Sujin loves writing. | A Sujin le encanta escribir. | A Sujin adora escrever.
+지난주|에 @수진|은 지구 환경|에 대한=대하다:desc 글|을 썼어요=쓰다:pp. | Last week, Sujin wrote a post about the earth's environment. | La semana pasada, Sujin escribió un texto sobre el medio ambiente del planeta. | Na semana passada, a Sujin escreveu um texto sobre o meio ambiente do planeta.
+글|에|는 자료|의 출처|도 꼼꼼히 적었어요=적다:pp. | She carefully wrote down the sources of her facts too. | En el texto también anotó con cuidado las fuentes de los datos. | No texto, ela também anotou com cuidado as fontes dos dados.
+p device-mobile
+다음 날 아침, 댓글|이 백 개|나 올라왔어요=올라오다:pp. | The next morning, there were a whole hundred comments. | A la mañana siguiente tenía nada menos que cien comentarios. | Na manhã seguinte, já tinha cem comentários.
+"와, 인터넷|이 난리|가 났네요=나다:neyo!" | "Wow, the internet has gone wild!" | "¡Vaya, internet está revolucionado!" | "Nossa, a internet ficou em polvorosa!"
+그런데 한 사람|이 "이 글|은 가짜|예요=이다:pol" 하고 댓글|을 달았어요=달다:pp. | But one person commented, "This post is fake." | Pero alguien comentó: "Este texto es falso." | Mas uma pessoa comentou: "Esse texto é falso."
+p m-head-question
+@수진|은 기분|이 나빴지만=나쁘다:pjiman 침착하게=침착하다:ge 답글|을 달았어요=달다:pp. | Sujin felt bad, but she calmly wrote a reply. | Sujin se sintió mal, pero respondió con calma. | A Sujin ficou chateada, mas respondeu com calma.
+"출처|를 확인해=확인하다:aux 보세요=보다:req." | "Please check the sources." | "Mire las fuentes, por favor." | "Confira as fontes, por favor."
+그 사람|은 출처|를 보고=보다:go 사과했어요=사과하다:pp. | That person looked at the sources and apologised. | Esa persona miró las fuentes y pidió perdón. | A pessoa olhou as fontes e pediu desculpas.
+p m-trophy
+선생님|은 @수진|의 글|을 학교 신문|에 실어=싣다:aux 주셨어요=주시다:pp. | Her teacher put Sujin's post in the school newspaper. | El profesor publicó el texto de Sujin en el periódico del colegio. | O professor publicou o texto da Sujin no jornal da escola.
+"좋은 글|은 사실|에서 시작해요=시작하다:pol." | "Good writing starts with facts." | "Un buen texto empieza por los hechos." | "Um bom texto começa pelos fatos."
+@수진|은 다음 글|도 벌써 쓰고=쓰다:go 있어요=있다:pol. | Sujin is already writing her next post. | Sujin ya está escribiendo el siguiente. | A Sujin já está escrevendo o próximo.
+
+@ k3-233 K3.10.5 Hobbies text
+# 자전거 동호회 | The Cycling Club | El club de ciclismo | O clube de ciclismo
+? What did Minsu join? | ¿A qué se apuntó Minsu? | Em que o Minsu entrou?
+- A cycling club | Un club de ciclismo | Um clube de ciclismo
+- A drama club | Un club de teatro | Um clube de teatro
+- A gym | Un gimnasio | Uma academia
+? What did Minsu do with his subscriptions? | ¿Qué hizo Minsu con sus suscripciones? | O que o Minsu fez com as assinaturas?
+- He cancelled two | Canceló dos | Cancelou duas
+- He added more | Añadió más | Assinou mais
+- He gave them to his mother | Se las dio a su madre | Deu para a mãe
+g 1 3 jiman
+g 3 2 go
+g 4 2 ji-anta
+p m-bike
+@민수|는 지난달|에 자전거 동호회|에 들어갔어요=들어가다:pp. | Last month, Minsu joined a cycling club. | El mes pasado, Minsu se apuntó a un club de ciclismo. | No mês passado, o Minsu entrou num clube de ciclismo.
+주말|마다 회원|들|과 한강|을 달려요=달리다:pol. | Every weekend he rides along the Han River with the members. | Cada fin de semana recorre el río Han con los socios. | Todo fim de semana ele pedala pelo rio Han com os membros.
+처음|에|는 힘들었지만=힘들다:pjiman 지금|은 아주 즐거워요=즐겁다:pol. | It was hard at first, but now he really enjoys it. | Al principio le costaba, pero ahora lo disfruta mucho. | No começo era difícil, mas agora ele se diverte muito.
+p m-television
+전|에|는 주말|에 드라마|를 정주행했어요=정주행하다:pp. | He used to binge-watch dramas at the weekend. | Antes se daba maratones de series los fines de semana. | Antes ele maratonava séries no fim de semana.
+영상 구독|도 세 개|나 했어요=하다:pp. | He even had three video subscriptions. | Tenía nada menos que tres suscripciones de vídeo. | Ele tinha nada menos que três assinaturas de vídeo.
+그때|는 하루 종일 소파|에|만 있었어요=있다:pp. | Back then he spent all day on the sofa. | Entonces se pasaba el día entero en el sofá. | Naquela época ele passava o dia todo no sofá.
+p m-account-group
+동호회|의 장점|은 많아요=많다:pol. | The club has many good points. | El club tiene muchas ventajas. | O clube tem muitas vantagens.
+새 친구|도 사귀고=사귀다:go 건강|도 좋아졌어요=좋아지다:pp. | He's made new friends, and his health has got better. | Ha hecho amigos nuevos y está más sano. | Ele fez amigos novos e a saúde melhorou.
+무엇보다 @민수|는 요즘 자주 웃어요=웃다:pol. | Above all, Minsu smiles a lot these days. | Sobre todo, Minsu sonríe mucho últimamente. | Acima de tudo, o Minsu anda sorrindo muito.
+p m-emoticon-happy
+엄마|가 "요즘 행복해=행복하다:aux 보여=보이다:cas" 하고 말씀하셨어요=말씀하다:honp. | His mum said, "You look happy these days." | Su madre le dijo: "Últimamente se te ve feliz." | A mãe disse: "Você parece feliz ultimamente."
+@민수|는 "행복|은 멀리 있지=있다:ji 않네요=않다:neyo" 하고 대답했어요=대답하다:pp. | Minsu answered, "Happiness isn't far away after all." | Minsu respondió: "La felicidad no está tan lejos." | O Minsu respondeu: "A felicidade não está tão longe."
+그리고 구독|을 두 개 취소했어요=취소하다:pp. | Then he cancelled two of his subscriptions. | Y canceló dos suscripciones. | E cancelou duas assinaturas.
+
+@ k3-234 K3.11.0 Film text
+# 짧은 영화 | Our Short Film | Nuestro cortometraje | Nosso curta-metragem
+? What genre was Junie's film? | ¿De qué género era la película de Juni? | Qual era o gênero do filme do Juni?
+- Horror | Terror | Terror
+- Comedy | Comedia | Comédia
+- Romance | Romántica | Romance
+? Who was the most scared? | ¿Quién pasó más miedo? | Quem ficou com mais medo?
+- The teacher | El profesor | O professor
+- Sua | Sua | A Sua
+- Junie | Juni | O Juni
+g 1 2 giro
+g 2 3 ado-dwaeyo
+g 3 3 myeon-an-dwaeyo
+g 4 1 jamaja
+p video-camera
+@준이|는 영화 감독|이 꿈|이에요=이다:pol. | Junie dreams of being a film director. | Juni sueña con ser director de cine. | O Juni sonha em ser diretor de cinema.
+이번 방학|에 친구|들|과 짧은=짧다:desc 영화|를 찍기로=찍다:giro 했어요=하다:pp. | These holidays, he decided to make a short film with his friends. | Estas vacaciones decidió rodar un corto con sus amigos. | Nestas férias, ele decidiu gravar um curta com os amigos.
+장르|는 공포 영화|예요=이다:pol. | The genre is horror. | El género es de terror. | O gênero é terror.
+p m-pencil
+@준이|가 줄거리|를 쓰고=쓰다:go @수아|가 주인공|을 맡았어요=맡다:pp. | Junie wrote the plot, and Sua played the main character. | Juni escribió el argumento y Sua hizo de protagonista. | O Juni escreveu o enredo e a Sua fez a protagonista.
+주인공|은 밤|에 학교|에 혼자 남은=남다:descp 학생|이에요=이다:pol. | The main character is a student left alone at school at night. | La protagonista es una alumna que se queda sola en el colegio de noche. | A protagonista é uma aluna que fica sozinha na escola à noite.
+"밤|에 학교|에서 찍어도=찍다:ado 돼요=되다:pol?" | "Can we film at school at night?" | "¿Podemos grabar en el colegio de noche?" | "A gente pode gravar na escola à noite?"
+p lock
+선생님|은 "안전|이 제일 중요해요=중요하다:pol" 하고 말씀하셨어요=말씀하다:honp. | The teacher said, "Safety comes first." | El profesor dijo: "La seguridad es lo más importante." | O professor disse: "A segurança vem em primeiro lugar."
+그래서 선생님|도 같이 오셨어요=오다:honp. | So the teacher came along too. | Así que el profesor también fue con ellos. | Então o professor também foi junto.
+"계단|에서|는 뛰면=뛰다:if 안 돼요=되다:pol." | "You mustn't run on the stairs." | "En las escaleras no se corre." | "Não pode correr na escada."
+p film
+영화|가 완성되자마자=완성되다:jamaja 친구|들|이 다 같이 봤어요=보다:pp. | As soon as the film was finished, the friends all watched it together. | En cuanto terminaron la película, la vieron todos juntos. | Assim que o filme ficou pronto, os amigos assistiram todos juntos.
+제일 무서워한=무서워하다:descp 사람|은 선생님|이었어요=이다:pp! | The one who was most scared was the teacher! | ¡El que más miedo pasó fue el profesor! | Quem ficou com mais medo foi o professor!
+@준이|는 영화 굿즈|로 스티커|도 만들었어요=만들다:pp. | Junie even made stickers as film merchandise. | Juni hasta hizo pegatinas como merchandising de la película. | O Juni até fez adesivos como produtos do filme.
+
+@ k3-235 K3.11.1 Neighbours text
+# 정전된 밤 | The Night of the Blackout | La noche del apagón | A noite do apagão
+? What did the neighbour tell Hana? | ¿Qué le dijo el vecino a Hana? | O que o vizinho disse para a Hana?
+- The water would be cut off tomorrow | Que mañana cortarían el agua | Que amanhã cortariam a água
+- There would be a party | Que habría una fiesta | Que ia ter uma festa
+- The lift was broken | Que el ascensor estaba roto | Que o elevador estava quebrado
+? What did Hana give the neighbour? | ¿Qué le dio Hana al vecino? | O que a Hana deu para o vizinho?
+- Bread | Pan | Pão
+- Candles | Velas | Velas
+- Water | Agua | Água
+g 2 2 go-itda
+g 4 2 ahseo
+g 4 3 aya
+p m-weather-night
+어젯밤 갑자기 우리 동네|에 정전|이 됐어요=되다:pp. | Last night there was a sudden blackout in our neighbourhood. | Anoche hubo un apagón de repente en nuestro barrio. | Ontem à noite teve um apagão de repente no nosso bairro.
+냉장고|도 텔레비전|도 다 꺼졌어요=꺼지다:pp. | The fridge and the TV both went off. | Se apagaron la nevera y la tele. | A geladeira e a TV desligaram.
+@하나|는 휴대폰 불빛|으로 초|를 찾았어요=찾다:pp. | Hana looked for candles by the light of her phone. | Hana buscó velas con la luz del móvil. | A Hana procurou velas com a luz do celular.
+p m-door
+옆집 아저씨|가 문|을 두드렸어요=두드리다:pp. | The man next door knocked on the door. | El vecino de al lado llamó a la puerta. | O vizinho do lado bateu na porta.
+"괜찮아요=괜찮다:pol? 지금 전기 점검|을 하고=하다:go 있대요=있다:quote." | "Are you all right? They say they're checking the power right now." | "¿Estás bien? Dicen que están revisando la luz ahora mismo." | "Tudo bem? Dizem que estão fazendo a manutenção da luz agora."
+"내일|은 단수|래요=이다:quote. 물|을 미리 받아=받다:aux 두세요=두다:req." | "And they say the water will be off tomorrow. Fill some water ahead of time." | "Y dicen que mañana cortan el agua. Guarda agua antes." | "E dizem que amanhã cortam a água. Deixe água guardada antes."
+p chat-text
+아침|에 엘리베이터 게시판|에 공지|가 붙었어요=붙다:pp. | In the morning, a notice went up on the lift notice board. | Por la mañana pusieron un aviso en el tablón del ascensor. | De manhã, colocaram um aviso no quadro do elevador.
+"주민 여러분|의 양해|를 부탁드립니다=부탁드리다:formal." | "We ask for all residents' understanding." | "Rogamos la comprensión de todos los vecinos." | "Pedimos a compreensão de todos os moradores."
+"단수|는 오전 열 시|까지|입니다=이다:formal." | "The water will be off until ten in the morning." | "El corte de agua será hasta las diez de la mañana." | "O corte de água vai até as dez da manhã."
+p m-hand-heart
+@하나|는 아저씨|께 빵|을 나눠=나누다:aux 드렸어요=드리다:pp. | Hana shared some bread with the man next door. | Hana le dio pan al vecino. | A Hana dividiu um pão com o vizinho.
+"어제 알려=알리다:aux 주셔서=주시다:aseo 감사해요=감사하다:pol." | "Thank you for letting me know yesterday." | "Gracias por avisarme ayer." | "Obrigada por me avisar ontem."
+아저씨|는 "이웃|끼리 돕고=돕다:go 살아야죠=살다:must" 하고 웃으셨어요=웃다:honp. | He smiled and said, "Neighbours should help each other." | Él sonrió: "Entre vecinos hay que ayudarse." | Ele sorriu: "Entre vizinhos, a gente tem que se ajudar."
+
+@ k3-236 K3.11.2 Hobbies text
+# 사진 대회 | The Photo Contest | El concurso de fotos | O concurso de fotos
+? How many people could enter the contest? | ¿Cuántas personas podían participar? | Quantas pessoas podiam participar?
+- The first hundred | Las cien primeras | As cem primeiras
+- Only ten | Solo diez | Só dez
+- Only children | Solo niños | Só crianças
+? What prize did they win? | ¿Qué premio ganaron? | Que prêmio eles ganharam?
+- Second place | El segundo puesto | O segundo lugar
+- First place | El primer puesto | O primeiro lugar
+- Nothing | Ninguno | Nenhum
+g 1 2 l-su
+g 2 3 giro
+g 4 3 neyo
+p m-camera
+구청|에서 사진 대회|를 열어요=열다:pol. | The district office is holding a photo contest. | El ayuntamiento del distrito organiza un concurso de fotos. | A subprefeitura vai fazer um concurso de fotos.
+"누구나 참가할=참가하다:fut 수 있어요=있다:pol. 선착순 백 명|이에요=이다:pol." | "Anyone can take part. It's the first hundred people." | "Puede participar cualquiera. Son las cien primeras personas." | "Qualquer pessoa pode participar. São as cem primeiras pessoas."
+@민호|는 바로 전화|로 문의했어요=문의하다:pp. | Minho called right away to ask about it. | Minho llamó enseguida para preguntar. | O Minho ligou na hora para perguntar.
+p phone-call
+"아직 자리|가 있어요=있다:pol?" | "Are there still places?" | "¿Todavía quedan plazas?" | "Ainda tem vaga?"
+"네, 지금 신청하시면=신청하다:hon_if 돼요=되다:pol." | "Yes, you can sign up now." | "Sí, puede apuntarse ahora." | "Sim, o senhor pode se inscrever agora."
+@민호|는 아내|와 같이 참여하기로=참여하다:giro 했어요=하다:pp. | Minho decided to take part together with his wife. | Minho decidió participar junto con su mujer. | O Minho decidiu participar junto com a esposa.
+p m-human-male-female
+주제|는 가족|의 하루|였어요=이다:pp. | The theme was a day in the life of a family. | El tema era un día en familia. | O tema era um dia em família.
+아내|는 사진|을 찍을=찍다:fut 때 자세|가 어색했어요=어색하다:pp. | When the photos were taken, his wife's pose was awkward. | Al hacer las fotos, la postura de su mujer era forzada. | Na hora da foto, a pose da esposa ficou sem graça.
+@민호|는 "연기하지=연기하다:ji 말고=말다:go 그냥 웃어=웃다:cas" 하고 말했어요=말하다:pp. | Minho said, "Don't act, just smile." | Minho le dijo: "No actúes, sonríe y ya." | O Minho disse: "Não atua, só sorri."
+p m-trophy
+아내|의 자연스러운=자연스럽다:desc 웃음|이 사진|에 담겼어요=담기다:pp. | His wife's natural smile was caught in the photo. | La foto captó la sonrisa natural de su mujer. | A foto pegou o sorriso natural da esposa.
+두 사람|의 사진|은 2|등|을 받았어요=받다:pp. | Their photo won second place. | Su foto quedó en segundo puesto. | A foto deles ficou em segundo lugar.
+"연기|보다 진짜 웃음|이 더 좋네요=좋다:neyo!" | "A real smile is better than acting!" | "¡Una sonrisa de verdad es mejor que actuar!" | "Um sorriso de verdade é melhor do que atuar!"
+
+@ k3-237 K3.11.3 Errands text
+# 기다리다가 본 스포일러 | The Spoiler in the Queue | El spoiler de la cola | O spoiler na fila
+? Why did Mark go to the community centre? | ¿Para qué fue Mark al centro vecinal? | Por que o Mark foi ao centro comunitário?
+- To get a document issued | Para que le expidieran un documento | Para tirar um documento
+- To pay a fine | Para pagar una multa | Para pagar uma multa
+- To meet a friend | Para ver a un amigo | Para encontrar um amigo
+? What happened while Mark was waiting? | ¿Qué pasó mientras Mark esperaba? | O que aconteceu enquanto o Mark esperava?
+- He read a spoiler | Leyó un spoiler | Ele leu um spoiler
+- He fell asleep | Se quedó dormido | Ele dormiu
+- He lost his ticket | Perdió su número | Ele perdeu a senha
+g 1 1 ryeogo
+g 2 2 myeonseo
+g 4 3 lgeyo
+p m-town-hall
+@마크|는 서류|를 발급|받으러=받다:inorder 주민센터|에 갔어요=가다:pp. | Mark went to the community centre to get a document issued. | Mark fue al centro vecinal para que le expidieran un documento. | O Mark foi ao centro comunitário para tirar um documento.
+번호표|를 뽑고=뽑다:go 3|번 창구|로 갔어요=가다:pp. | He took a number and went to window 3. | Sacó número y fue a la ventanilla 3. | Ele pegou a senha e foi ao guichê 3.
+"수수료|는 천 원|이에요=이다:pol." | "The fee is a thousand won." | "La tasa es de mil wones." | "A taxa é de mil wons."
+p m-clock
+직원|이 "삼십 분|쯤 걸려요=걸리다:pol" 하고 말했어요=말하다:pp. | The clerk said, "It'll take about thirty minutes." | El empleado dijo: "Tardará una media hora." | O atendente disse: "Vai levar uns trinta minutos."
+@마크|는 기다리면서=기다리다:while 휴대폰|으로 영화 리뷰|를 읽었어요=읽다:pp. | While he waited, Mark read film reviews on his phone. | Mientras esperaba, Mark leyó reseñas de cine en el móvil. | Enquanto esperava, o Mark leu críticas de filme no celular.
+그런데 리뷰|에 큰=크다:desc 스포일러|가 있었어요=있다:pp! | But there was a big spoiler in a review! | ¡Pero una reseña tenía un spoiler enorme! | Mas uma crítica tinha um spoiler enorme!
+p m-emoticon-cry
+"주인공|이 마지막|에 죽는다고=죽다:quote?" | "The main character dies at the end?" | "¿Que el protagonista muere al final?" | "O protagonista morre no final?"
+@마크|는 오늘 저녁|에 그 영화|를 관람할=관람하다:fut 계획|이었어요=이다:pp. | Mark had planned to see that film this evening. | Mark pensaba ver esa película esta noche. | O Mark tinha planejado assistir a esse filme hoje à noite.
+"이제 무슨 재미|로 봐요=보다:pol…" | "What's the fun in watching it now…" | "¿Y ahora qué gracia tiene verla…?" | "Agora qual é a graça de assistir…"
+p film
+그래도 @마크|는 저녁|에 영화관|에 갔어요=가다:pp. | Still, Mark went to the cinema in the evening. | Aun así, Mark fue al cine por la noche. | Mesmo assim, o Mark foi ao cinema à noite.
+영화|는 결말|을 알아도=알다:ado 정말 재미있었어요=재미있다:pp. | The film was really good even though he knew the ending. | La película fue muy buena aunque ya sabía el final. | O filme foi muito bom mesmo ele sabendo o final.
+"다음|부터|는 관람 전|에 리뷰|를 안 읽을게요=읽다:lgeyo." | "From now on, I won't read reviews before I see a film." | "A partir de ahora, no leeré reseñas antes de ver una película." | "Daqui para a frente, não vou ler crítica antes de ver o filme."
+
+@ k3-238 K3.11.4 Neighbours text
+# 주차 문제 | The Parking Problem | El problema del aparcamiento | O problema do estacionamento
+? Why couldn't Sujin go to work? | ¿Por qué no podía ir Sujin al trabajo? | Por que a Sujin não conseguia ir trabalhar?
+- A car had parked in front of hers | Había un coche aparcado delante del suyo | Um carro tinha parado na frente do dela
+- She was ill | Estaba enferma | Ela estava doente
+- The lift was broken | El ascensor estaba roto | O elevador estava quebrado
+? What did the man give Sujin? | ¿Qué le dio el hombre a Sujin? | O que o homem deu para a Sujin?
+- Theme park tickets | Entradas para un parque de atracciones | Ingressos para um parque de diversões
+- Money | Dinero | Dinheiro
+- A cake | Una tarta | Um bolo
+g 1 3 ahseo
+g 2 1 lgeyo
+g 4 3 myeonseo
+p m-car
+요즘 우리 아파트|에|는 주차할=주차하다:fut 곳|이 부족해요=부족하다:pol. | These days there isn't enough parking at our apartment block. | Últimamente en nuestro edificio no hay sitio para aparcar. | Ultimamente falta vaga no nosso prédio.
+어제 아침 누군가|가 @수진|의 차 앞|에 주차했어요=주차하다:pp. | Yesterday morning, someone parked in front of Sujin's car. | Ayer por la mañana, alguien aparcó delante del coche de Sujin. | Ontem de manhã, alguém estacionou na frente do carro da Sujin.
+@수진|은 출근|을 못 해서=하다:aseo 경비실|에 전화했어요=전화하다:pp. | Sujin couldn't get to work, so she called the security office. | Sujin no podía ir a trabajar, así que llamó a la garita del conserje. | A Sujin não conseguia ir trabalhar, então ligou para a portaria.
+p phone-call
+경비 아저씨|가 "차 주인|에게 연락할게요=연락하다:lgeyo" 하고 말씀하셨어요=말씀하다:honp. | The guard said, "I'll contact the car's owner." | El conserje dijo: "Voy a avisar al dueño del coche." | O porteiro disse: "Vou falar com o dono do carro."
+십 분 뒤|에 위층|에 사는=살다:desc 남자|가 뛰어=뛰다:aux 내려왔어요=내려오다:pp. | Ten minutes later, a man who lives upstairs came running down. | Diez minutos después, bajó corriendo un hombre que vive en el piso de arriba. | Dez minutos depois, um homem que mora no andar de cima desceu correndo.
+"정말 죄송해요=죄송하다:pol. 밤|에 늦게 와서=오다:aseo 자리|가 없었어요=없다:pp." | "I'm so sorry. I got back late last night, and there were no spaces." | "Lo siento mucho. Llegué tarde anoche y no había sitio." | "Desculpa mesmo. Cheguei tarde ontem à noite e não tinha vaga."
+p m-office-building
+그 남자|는 지난달|에 층간 소음|으로 싸운=싸우다:descp 이웃|이었어요=이다:pp. | He was the neighbour she had argued with last month about noise between floors. | Era el vecino con el que había discutido el mes pasado por el ruido entre pisos. | Ele era o vizinho com quem ela tinha brigado no mês passado por causa do barulho entre andares.
+@수진|은 관리실|에 가서=가다:aseo 주차 문제|를 이야기했어요=이야기하다:pp. | Sujin went to the management office and talked about the parking problem. | Sujin fue a la administración y habló del problema del aparcamiento. | A Sujin foi à administração e falou do problema do estacionamento.
+관리실|은 "주차장|을 더 잘 관리하겠습니다=관리하다:formal_will" 하고 약속했어요=약속하다:pp. | The office promised, "We'll manage the car park better." | La administración prometió: "Gestionaremos mejor el aparcamiento." | A administração prometeu: "Vamos cuidar melhor do estacionamento."
+p m-hand-heart
+주말|에 그 남자|가 @수진|에게 놀이공원 표|를 줬어요=주다:pp. | At the weekend, the man gave Sujin some theme park tickets. | El fin de semana, el hombre le dio a Sujin entradas para un parque de atracciones. | No fim de semana, o homem deu para a Sujin ingressos para um parque de diversões.
+"입장료|는 제가=저:subject 낼게요=내다:lgeyo. 지난번|에 정말 미안했어요=미안하다:pp." | "The entry fee is on me. I'm really sorry about last time." | "La entrada corre de mi cuenta. Siento mucho lo de la otra vez." | "A entrada é por minha conta. Desculpa mesmo pela outra vez."
+@수진|은 웃으면서=웃다:while "이제|부터 좋은 이웃|으로 지내요=지내다:lets" 하고 말했어요=말하다:pp. | Sujin smiled and said, "Let's be good neighbours from now on." | Sujin sonrió y dijo: "A partir de ahora, seamos buenos vecinos." | A Sujin sorriu e disse: "A partir de agora, vamos ser bons vizinhos."
++ 수박 | watermelon | noun | sandía | melancia
++ 환율 | exchange rate | noun | tipo de cambio | taxa de câmbio
++ 물가 | cost of living | noun | costo de vida | custo de vida
++ 부담 | burden, pressure | noun | carga, presión | peso, pressão
++ 금리 | interest rate | noun | tasa de interés | taxa de juros
++ 동호회 | club, hobby group | noun | club, grupo de pasatiempos | clube, grupo de hobby
++ 구독 | subscription | noun | suscripción | assinatura
++ 사귀다 | to date, to make friends | verb | salir con alguien, hacer amigos | namorar, fazer amizade
++ 양해 | understanding, pardon | noun | comprensión, perdón | compreensão, desculpas
++ 관람 | viewing (of a show) | noun | función (de un espectáculo) | exibição (de um espetáculo)
++ 주차하다 | to park | verb | estacionar | estacionar
++ 입장료 | admission fee | noun | tarifa de admisión | taxa de entrada
++ 비싸지다 | to get more expensive | verb | encarecerse | ficar mais caro
++ 뮤지컬 | musical | noun | musical | musical
++ 여행비 | travel costs | noun | gastos del viaje | custo da viagem
++ 배우 | actor | noun | actor | ator
++ 답글 | reply (to a comment) | noun | respuesta | resposta
++ 싣다 | to load, to publish | verb | cargar, publicar | carregar, publicar
++ 정주행하다 | to binge-watch | verb | ver de un tirón | maratonar
++ 무서워하다 | to be scared | verb | tener miedo | ter medo
++ 스티커 | sticker | noun | pegatina | adesivo
++ 불빛 | light, glow | noun | luz | luz
++ 문의하다 | to enquire | verb | consultar, preguntar | consultar, perguntar
++ 자연스럽다 | natural | adjective | natural | natural
++ 담기다 | to be captured, to be contained | verb | quedar reflejado | ficar registrado
++ 리뷰 | review | noun | reseña | crítica
++ 죽다 | to die | verb | morir | morrer
++ 재미 | fun | noun | gracia, diversión | graça, diversão
++ 주차 | parking | noun | aparcamiento | estacionamento
++ 초! | candle | noun | vela | vela
++ 반! | class (group of students) | noun | clase | turma
++ 치다! | to clap, to hit | verb | aplaudir, golpear | bater (palmas)
++ 달다! | to post (a comment) | verb | poner (un comentario) | postar (um comentário)
++ 들다! | to give (an example) | verb | poner (un ejemplo) | dar (um exemplo)

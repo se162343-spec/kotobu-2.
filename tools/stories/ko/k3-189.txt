@@ -1,0 +1,342 @@
+@ k3-189 K3.3.3 Icy road text
+# 미끄러운 길 | The Icy Pavement | La acera helada | A calçada escorregadia
+? What was unusual about the old woman? | ¿Qué tenía de especial la señora mayor? | O que a senhora tinha de diferente?
+- Her unusual red hat | Su original sombrero rojo | O chapéu vermelho diferente
+- Her big dog | Su perro enorme | O cachorro enorme
+- Her bicycle | Su bicicleta | A bicicleta
+? What did the old woman give Suah? | ¿Qué le regaló la señora a Suah? | O que a senhora deu para a Suah?
+- A red hat | Un sombrero rojo | Um chapéu vermelho
+- Some money | Dinero | Dinheiro
+- A cake | Una tarta | Um bolo
+g 0 1 daga
+g 1 0 ahseo
+g 3 1 boda
+p snowflake
+밤새 눈|이 와서=오다:aseo 아침|에 길|이 아주 미끄러웠어요=미끄럽다:pp. | It had snowed all night, so in the morning the pavements were very slippery. | Había nevado toda la noche y por la mañana las aceras resbalaban mucho. | Nevou a noite toda, e de manhã as calçadas estavam muito escorregadias.
+@수아|는 학교|에 가다가=가다:daga 할머니 한 분|을 봤어요=보다:pp. | On her way to school, Suah saw an old woman. | Camino del colegio, Suah vio a una señora mayor. | A caminho da escola, a Suah viu uma senhora.
+할머니|는 독특한=독특하다:desc 빨간=빨갛다:desc 모자|를 쓰고=쓰다:go 계셨어요=계시다:pp. | She was wearing an unusual red hat. | Llevaba un sombrero rojo muy original. | Ela usava um chapéu vermelho bem diferente.
+p m-human-cane
+그런데 할머니|가 갑자기 미끄러져서=미끄러지다:aseo 넘어지셨어요=넘어지다:honp. | Suddenly, the old woman slipped and fell. | De repente, la señora resbaló y se cayó. | De repente, a senhora escorregou e caiu.
+"큰일|났다=나다:plainpast!" @수아|는 달려갔어요=달려가다:pp. | "Oh no!" Suah ran over. | "¡Ay, no!" Suah fue corriendo. | "Ai, não!" A Suah correu até lá.
+"잠깐 기다리세요=기다리다:req. 움직이지=움직이다:ji 마세요=말다:req." | "Wait a moment. Don't move." | "Espere un momento. No se mueva." | "Espere um pouco. Não se mexa."
+p m-ambulance
+@수아|는 바로 119|에 전화했어요=전화하다:pp. | Suah immediately called 119. | Suah llamó enseguida al 119. | A Suah ligou na hora para o 119.
+구급차|가 올=오다:fut 때|까지 할머니|를 따뜻하게=따뜻하다:ge 해=하다:aux 드렸어요=드리다:pp. | Until the ambulance came, she kept the old woman warm. | Hasta que llegó la ambulancia, la mantuvo abrigada. | Até a ambulância chegar, ela manteve a senhora aquecida.
+자기 목도리|를 할머니|께 둘러=두르다:aux 드렸어요=드리다:pp. | She wrapped her own scarf around her. | Le puso su propia bufanda. | Ela enrolou o próprio cachecol na senhora.
+p m-hand-heart
+며칠 후 할머니|가 학교|에 찾아오셨어요=찾아오다:honp. | A few days later, the old woman came to the school. | Unos días después, la señora fue al colegio. | Alguns dias depois, a senhora foi até a escola.
+"그날 정말 고마웠어=고맙다:casp. 생각|보다 다치지=다치다:ji 않았어=않다:casp." | "Thank you so much for that day. I wasn't hurt as badly as I thought." | "Muchas gracias por aquel día. No me hice tanto daño como creía." | "Muito obrigada por aquele dia. Não me machuquei tanto quanto achei."
+할머니|는 @수아|에게 적당한=적당하다:desc 크기|의 빨간=빨갛다:desc 모자|를 선물하셨어요=선물하다:honp. | She gave Suah a red hat that was just the right size. | Le regaló a Suah un sombrero rojo de su talla. | Ela deu para a Suah um chapéu vermelho do tamanho certo.
+
+@ k3-190 K3.3.4 New job text
+# 새 직장 | The New Job | El nuevo trabajo | O emprego novo
+? What did Mark do by mistake at the team dinner? | ¿Qué hizo Mark sin querer en la cena de empresa? | O que o Mark fez sem querer no jantar da equipe?
+- He drank before his manager | Bebió antes que su jefe | Bebeu antes do chefe
+- He arrived late | Llegó tarde | Chegou atrasado
+- He broke a glass | Rompió un vaso | Quebrou um copo
+? Where had the manager worked when he was young? | ¿Dónde había trabajado el jefe de joven? | Onde o chefe tinha trabalhado quando era jovem?
+- In America | En Estados Unidos | Nos Estados Unidos
+- In Japan | En Japón | No Japão
+- In China | En China | Na China
+g 0 2 ahseo
+g 2 1 l-geoyeyo
+g 2 2 neunde
+p m-office-building
+@마크|는 한국 회사|에 처음 취직했어요=취직하다:pp. | Mark got a job at a Korean company for the first time. | Mark entró a trabajar por primera vez en una empresa coreana. | O Mark arrumou emprego numa empresa coreana pela primeira vez.
+모든 것|이 낯설었어요=낯설다:pp. | Everything felt unfamiliar. | Todo le resultaba extraño. | Tudo era estranho.
+특히 부장님|이 엄해서=엄하다:aseo 늘 긴장됐어요=긴장되다:pp. | His manager in particular was strict, so he was always on edge. | Sobre todo, el jefe era estricto y siempre estaba nervioso. | Principalmente, o chefe era rígido, então ele vivia tenso.
+p m-glass-cocktail
+금요일|에 첫 회식|이 있었어요=있다:pp. | On Friday, there was his first team dinner. | El viernes tuvo su primera cena de empresa. | Na sexta teve o primeiro jantar da equipe.
+@마크|는 실수|로 부장님|보다 먼저 술|을 마셨어요=마시다:pp. | By mistake, Mark started drinking before his manager. | Sin querer, Mark bebió antes que su jefe. | Sem querer, o Mark bebeu antes do chefe.
+"혹시 무례한=무례하다:desc 행동|이었나요=이다:pnayo?" @마크|가 옆 동료|에게 작게=작다:ge 물었어요=묻다:pp. | "Was that rude?" Mark quietly asked the colleague next to him. | "¿He sido maleducado?", le preguntó Mark en voz baja al compañero de al lado. | "Isso foi falta de educação?", perguntou o Mark baixinho para o colega do lado.
+p m-human-male
+그때 부장님|이 웃으셨어요=웃다:honp. | Just then, the manager laughed. | En ese momento, el jefe se rio. | Nessa hora, o chefe riu.
+"괜찮아요=괜찮다:pol. 천천히 익숙해질=익숙해지다:fut 거|예요=이다:pol." | "It's fine. You'll get used to things little by little." | "No pasa nada. Poco a poco te irás acostumbrando." | "Tudo bem. Aos poucos você vai se acostumar."
+"나|도 젊었을=젊다:pastfut 때 미국|에서 일했는데=일하다:pneunde 많이 힘들었어요=힘들다:pp." | "When I was young, I worked in America, and I found it really hard." | "De joven trabajé en Estados Unidos y lo pasé muy mal." | "Quando eu era jovem, trabalhei nos Estados Unidos e foi muito difícil."
+p sun
+그날|부터 부장님|은 @마크|에게 엄하지=엄하다:ji 않았어요=않다:pp. | From that day on, the manager wasn't strict with Mark. | Desde ese día, el jefe dejó de ser estricto con Mark. | Desde aquele dia, o chefe não foi mais rígido com o Mark.
+석 달 후 @마크|는 회사 생활|에 익숙해졌어요=익숙해지다:pp. | Three months later, Mark had got used to company life. | Tres meses después, Mark ya se había acostumbrado a la vida en la empresa. | Três meses depois, o Mark já tinha se acostumado com a vida na empresa.
+이제|는 점심시간|도 여유롭게=여유롭다:ge 즐겨요=즐기다:pol. | Now he enjoys a relaxed lunch break too. | Ahora disfruta tranquilamente hasta de la hora de comer. | Agora ele até aproveita o almoço com calma.
+
+@ k3-191 K3.3.5 Wallet text
+# 소중한 지갑 | The Precious Wallet | La cartera valiosa | A carteira preciosa
+? Why was the wallet precious to Minho? | ¿Por qué era tan valiosa la cartera para Minho? | Por que a carteira era preciosa para o Minho?
+- It had a photo of his late grandfather | Tenía una foto de su difunto abuelo | Tinha uma foto do falecido avô
+- It had a lot of money in it | Tenía mucho dinero | Tinha muito dinheiro
+- It was a gift from his girlfriend | Era un regalo de su novia | Era presente da namorada
+? Who found the wallet? | ¿Quién encontró la cartera? | Quem achou a carteira?
+- A primary school pupil | Un alumno de primaria | Uma criança do primário
+- The bus driver | El conductor del autobús | O motorista do ônibus
+- A police officer | Un policía | Um policial
+g 1 0 ahseo
+g 2 1 neunde
+g 2 2 geot-gatda
+p wallet
+@민호|는 버스|에서 지갑|을 잃어버렸어요=잃어버리다:pp. | Minho lost his wallet on the bus. | Minho perdió la cartera en el autobús. | O Minho perdeu a carteira no ônibus.
+지갑|에|는 돌아가신=돌아가다:hondescp 할아버지|의 사진|이 들어=들다:aux 있었어요=있다:pp. | Inside was a photo of his late grandfather. | Dentro había una foto de su difunto abuelo. | Dentro tinha uma foto do avô que já faleceu.
+그 사진|은 @민호|에게 너무 소중했어요=소중하다:pp. | That photo was very precious to Minho. | Esa foto era muy valiosa para Minho. | Aquela foto era muito preciosa para o Minho.
+p m-bus
+@민호|는 버스 회사|에 전화해서=전화하다:aseo 도움|을 요청했어요=요청하다:pp. | Minho phoned the bus company and asked for help. | Minho llamó a la compañía de autobuses y pidió ayuda. | O Minho ligou para a empresa de ônibus e pediu ajuda.
+하지만 아무도 지갑|을 못 찾았어요=찾다:pp. | But nobody had found the wallet. | Pero nadie había encontrado la cartera. | Mas ninguém tinha achado a carteira.
+@민호|는 밤새 잠|을 못 잤어요=자다:pp. | Minho couldn't sleep all night. | Minho no pegó ojo en toda la noche. | O Minho não dormiu a noite toda.
+p m-human-child
+다음 날 한 초등학생|이 지갑|을 들고=들다:go 경찰서|에 왔어요=오다:pp. | The next day, a primary school child brought the wallet to the police station. | Al día siguiente, un alumno de primaria llevó la cartera a la comisaría. | No dia seguinte, uma criança do primário levou a carteira à delegacia.
+아이|는 버스|에서 지갑|을 주웠는데=줍다:pneunde 무서웠지만=무섭다:pjiman 용감하게=용감하다:ge 경찰서|를 찾아갔어요=찾아가다:pp. | The child had picked it up on the bus, and though scared, bravely went to the police station. | El niño la había recogido en el autobús y, aunque tenía miedo, fue valiente hasta la comisaría. | A criança tinha achado no ônibus e, mesmo com medo, foi corajosa até a delegacia.
+"지갑|에 사진|이 있어서=있다:aseo 주인|이 꼭 찾을=찾다:fut 것 같았어요=같다:pp." | "There was a photo inside, so I thought the owner would really want it back." | "Había una foto dentro, así que pensé que el dueño la estaría buscando." | "Tinha uma foto dentro, então achei que o dono ia querer de volta."
+p m-gift
+@민호|는 아이|에게 고맙다고=고맙다:quote 몇 번|이나 말했어요=말하다:pp. | Minho thanked the child again and again. | Minho le dio las gracias al niño una y otra vez. | O Minho agradeceu à criança várias vezes.
+"네 덕분|에 할아버지 사진|을 찾았어=찾다:casp. 정말 현명한=현명하다:desc 행동|이었어=이다:casp." | "Thanks to you, I got Grandpa's photo back. That was really wise of you." | "Gracias a ti he recuperado la foto del abuelo. Has actuado con mucha sensatez." | "Graças a você, achei a foto do vovô. Você foi muito esperto."
+@민호|는 아이|에게 흥미로운=흥미롭다:desc 과학책|을 한 권 선물했어요=선물하다:pp. | Minho gave the child an interesting science book. | Minho le regaló al niño un libro de ciencia muy interesante. | O Minho deu para a criança um livro de ciências bem interessante.
+
+@ k3-192 K3.4.0 Baking text
+# 빵 만들기 수업 | The Baking Class | La clase de panadería | A aula de panificação
+? Why was Jiu late? | ¿Por qué llegó tarde Jiu? | Por que a Jiu se atrasou?
+- She had to change trains twice | Tuvo que hacer dos transbordos | Ela teve que fazer duas baldeações
+- She overslept | Se quedó dormida | Ela perdeu a hora
+- She got lost | Se perdió | Ela se perdeu
+? What happened to Jiu's baguette? | ¿Qué le pasó a la baguette de Jiu? | O que aconteceu com a baguete da Jiu?
+- It went flat | Se quedó plana | Ficou achatada
+- It burned | Se quemó | Queimou
+- It was perfect | Salió perfecta | Ficou perfeita
+g 0 1 ahseo
+g 1 2 giro
+g 2 2 jiman
+p bread
+@지우|는 주말|에 빵 만들기 수업|에 갔어요=가다:pp. | At the weekend, Jiu went to a baking class. | El fin de semana, Jiu fue a una clase de panadería. | No fim de semana, a Jiu foi a uma aula de panificação.
+지하철|에서 두 번|이나 환승|해서=하다:aseo 좀 늦었어요=늦다:pp. | She had to change trains twice on the subway, so she was a bit late. | Tuvo que hacer dos transbordos en el metro y llegó un poco tarde. | Ela teve que fazer duas baldeações no metrô e chegou um pouco atrasada.
+교실|은 아주 깔끔했어요=깔끔하다:pp. | The classroom was spotless. | El aula estaba impecable. | A sala estava impecável.
+p m-baguette
+선생님|이 반죽|으로 여러 모양|을 만드셨어요=만들다:honp. | The teacher made all sorts of shapes from the dough. | La profesora hizo varias formas con la masa. | A professora fez várias formas com a massa.
+동그란=동그랗다:desc 빵, 길쭉한=길쭉하다:desc 빵, 납작한=납작하다:desc 빵|이 있었어요=있다:pp. | There were round loaves, long ones and flat ones. | Había panes redondos, alargados y planos. | Tinha pães redondos, compridos e achatados.
+@지우|는 길쭉한=길쭉하다:desc 바게트|를 만들기로=만들다:giro 했어요=하다:pp. | Jiu decided to make a long baguette. | Jiu decidió hacer una baguette larga. | A Jiu decidiu fazer uma baguete comprida.
+p m-bowl-mix
+그런데 반죽|이 손|에 다 붙어서=붙다:aseo 책상|이 지저분해졌어요=지저분해지다:pp. | But the dough stuck all over her hands, and the table got messy. | Pero la masa se le pegaba a las manos y la mesa se puso perdida. | Mas a massa grudou toda na mão, e a mesa ficou uma sujeira.
+@지우|의 바게트|는 이상하게=이상하다:ge 납작해졌어요=납작해지다:pp. | Jiu's baguette went strangely flat. | La baguette de Jiu se quedó extrañamente plana. | A baguete da Jiu ficou estranhamente achatada.
+옆 사람|들|이 웃었지만=웃다:pjiman @지우|도 같이 웃었어요=웃다:pp. | The people next to her laughed, but Jiu laughed along with them. | Los de al lado se rieron, pero Jiu se rio con ellos. | O pessoal do lado riu, mas a Jiu riu junto.
+p m-home
+집|에 와서=오다:aseo 납작한=납작하다:desc 빵|을 가족|하고 먹었어요=먹다:pp. | When she got home, she ate the flat bread with her family. | Al llegar a casa, se comió el pan plano con su familia. | Em casa, ela comeu o pão achatado com a família.
+"모양|은 이상해도=이상하다:ado 맛|은 최고|야=이다:cas!" 동생|이 말했어요=말하다:pp. | "It looks funny, but it tastes amazing!" her little brother said. | "Tendrá una forma rara, ¡pero está buenísimo!", dijo su hermano pequeño. | "O formato é estranho, mas o gosto é ótimo!", disse o irmão mais novo.
+@지우|는 다음 달|에|도 수업|을 듣기로=듣다:giro 했어요=하다:pp. | Jiu decided to take the class again next month. | Jiu decidió apuntarse otra vez el mes siguiente. | A Jiu decidiu fazer a aula de novo no mês seguinte.
+
+@ k3-193 K3.4.1 Hedgehog text
+# 고슴도치 | The Hedgehog | El erizo | O ouriço
+? Why was the hedgehog scary to touch? | ¿Por qué daba miedo tocar al erizo? | Por que dava medo tocar no ouriço?
+- Its back was spiky | Tenía el lomo lleno de púas | As costas eram cheias de espinhos
+- It bit people | Mordía | Ele mordia
+- It was very big | Era muy grande | Era muito grande
+? What did the shop owner give them? | ¿Qué les dio el dueño de la tienda? | O que o dono da loja deu para eles?
+- Gloves | Guantes | Luvas
+- A cage | Una jaula | Uma gaiola
+- Some food | Comida | Comida
+g 1 1 ahseo
+g 2 2 jiman
+g 3 2 neyo
+p paw-print
+@수진|의 동생|이 고슴도치|를 키우고=키우다:go 싶어=싶다:aux 했어요=하다:pp. | Sujin's little brother wanted to keep a hedgehog. | El hermano pequeño de Sujin quería tener un erizo. | O irmão mais novo da Sujin queria ter um ouriço.
+"아파트|에서 키우는=키우다:desc 것|이 가능해=가능하다:cas?" | "Is it even possible to keep one in a flat?" | "¿Se puede tener uno en un piso?" | "Dá para criar um em apartamento?"
+"응, 작아서=작다:aseo 괜찮아=괜찮다:cas." 동생|이 분명히 말했어요=말하다:pp. | "Yes, they're small, so it's fine," her brother said firmly. | "Sí, son pequeños, no pasa nada", dijo su hermano muy seguro. | "Dá, eles são pequenos, tudo bem", disse o irmão, todo convicto.
+p m-store
+두 사람|은 동물 가게|에 갔어요=가다:pp. | The two of them went to a pet shop. | Los dos fueron a una tienda de animales. | Os dois foram a um pet shop.
+고슴도치|의 등|은 뾰족해서=뾰족하다:aseo 만지기=만지다:noun 무서웠어요=무섭다:pp. | The hedgehog's back was spiky, so it was scary to touch. | El lomo del erizo tenía púas y daba miedo tocarlo. | As costas do ouriço eram pontudas, e dava medo de tocar.
+하지만 배|는 부드럽고=부드럽다:go 코|는 촉촉했어요=촉촉하다:pp. | But its tummy was soft, and its nose was damp. | Pero la barriga era suave y el hocico estaba húmedo. | Mas a barriga era macia, e o focinho era úmido.
+p hand
+가게 주인|이 장갑|을 줬어요=주다:pp. | The shop owner gave them some gloves. | El dueño de la tienda les dio unos guantes. | O dono da loja deu umas luvas para eles.
+"처음|에|는 손|으로 만지는=만지다:desc 대신 장갑|을 끼세요=끼다:req." | "At first, wear gloves instead of touching it with your bare hands." | "Al principio, en vez de tocarlo con las manos, póngase guantes." | "No começo, use luvas em vez de pegar com a mão."
+장갑|은 좀 거칠었지만=거칠다:pjiman 고슴도치|는 편안해=편안하다:aux 보였어요=보이다:pp. | The gloves were a bit rough, but the hedgehog looked comfortable. | Los guantes eran algo ásperos, pero el erizo parecía a gusto. | As luvas eram meio ásperas, mas o ouriço parecia tranquilo.
+p house
+동생|은 고슴도치 이름|을 밤톨|이라고=이다:quote 지었어요=짓다:pp. | Her brother named the hedgehog Bamtol, "little chestnut". | Su hermano le puso al erizo el nombre de Bamtol, "castañita". | O irmão deu ao ouriço o nome de Bamtol, "castanhinha".
+밤톨|은 밤|에|만 움직이고=움직이다:go 낮|에|는 잠|만 자요=자다:pol. | Bamtol only moves around at night and sleeps all day. | Bamtol solo se mueve de noche y de día no hace más que dormir. | O Bamtol só se mexe à noite e de dia só dorme.
+"분명히 너|를 닮았네=닮다:neyo." @수진|이 동생|을 놀렸어요=놀리다:pp. | "He definitely takes after you," Sujin teased her brother. | "Se nota que se parece a ti", le dijo Sujin a su hermano para chincharlo. | "Com certeza puxou você", zoou a Sujin.
+
+@ k3-194 K3.4.2 Novel text
+# 첫 소설 | The First Novel | La primera novela | O primeiro romance
+? How much did Minsu write every day? | ¿Cuánto escribía Minsu cada día? | Quanto o Minsu escrevia por dia?
+- At least one page | Al menos una página | Pelo menos uma página
+- Ten pages | Diez páginas | Dez páginas
+- One sentence | Una frase | Uma frase
+? What did the publisher say? | ¿Qué dijo la editorial? | O que a editora disse?
+- They wanted to publish it | Que querían publicarla | Que queriam publicar
+- It was too long | Que era demasiado larga | Que era longo demais
+- It needed a new title | Que necesitaba otro título | Que precisava de outro título
+g 1 2 eseo
+g 2 1 neunde
+g 3 1 myeon
+p book-open-text
+@민수|는 삼 년 동안 꾸준히 소설|을 썼어요=쓰다:pp. | Minsu wrote a novel steadily for three years. | Minsu escribió una novela con constancia durante tres años. | O Minsu escreveu um romance com dedicação durante três anos.
+매일 적어도 한 페이지|는 썼어요=쓰다:pp. | Every day, he wrote at least one page. | Cada día escribía al menos una página. | Todo dia ele escrevia pelo menos uma página.
+마침내 소설|이 완성됐어요=완성되다:pp. | At last, the novel was finished. | Por fin terminó la novela. | Finalmente, o romance ficou pronto.
+p envelope
+@민수|는 원고|를 출판사|에 보냈어요=보내다:pp. | Minsu sent the manuscript to a publisher. | Minsu envió el manuscrito a una editorial. | O Minsu mandou o manuscrito para uma editora.
+"원고|를 검토하는=검토하다:desc 데 두 달|이 걸립니다=걸리다:formal." | "It takes two months to review a manuscript." | "Revisar un manuscrito lleva dos meses." | "A análise do manuscrito leva dois meses."
+기다리는=기다리다:desc 동안 @민수|는 너무 긴장됐어요=긴장되다:pp. | While he waited, Minsu was a bundle of nerves. | Mientras esperaba, Minsu estaba hecho un manojo de nervios. | Enquanto esperava, o Minsu ficou muito nervoso.
+p phone-call
+두 달 후 출판사|에서 전화|가 왔어요=오다:pp. | Two months later, the publisher phoned. | Dos meses después llamaron de la editorial. | Dois meses depois, a editora ligou.
+"원고|를 검토했는데=검토하다:pneunde 정말 재미있었어요=재미있다:pp. 책|으로 내고=내다:go 싶어요=싶다:pol." | "We've reviewed your manuscript, and we loved it. We'd like to publish it." | "Hemos revisado el manuscrito y nos ha encantado. Queremos publicarlo." | "Analisamos o manuscrito e adoramos. Queremos publicar."
+@민수|의 얼굴|에 저절로 웃음|이 나왔어요=나오다:pp. | A smile spread across Minsu's face all by itself. | A Minsu se le escapó una sonrisa sin querer. | Um sorriso apareceu sozinho no rosto do Minsu.
+p m-party-popper
+그날 밤 @민수|는 친구|들|하고 마음껏 축하했어요=축하하다:pp. | That night, Minsu celebrated with his friends to his heart's content. | Esa noche, Minsu lo celebró a lo grande con sus amigos. | Naquela noite, o Minsu comemorou à vontade com os amigos.
+"꾸준히 하면=하다:if 꿈|은 이루어져=이루어지다:cas." | "If you keep at it, dreams come true." | "Si eres constante, los sueños se cumplen." | "Com dedicação, os sonhos se realizam."
+@민수|는 벌써 두 번째 소설|을 생각하고=생각하다:go 있어요=있다:pol. | Minsu is already thinking about his second novel. | Minsu ya está pensando en su segunda novela. | O Minsu já está pensando no segundo romance.
+
+@ k3-195 K3.4.3 Second date text
+# 두 번째 만남 | The Second Date | La segunda cita | O segundo encontro
+? How did Juni and Hana first meet? | ¿Cómo se conocieron Juni y Hana? | Como o Juni e a Hana se conheceram?
+- On a blind date | En una cita a ciegas | Num encontro às cegas
+- At work | En el trabajo | No trabalho
+- At school | En el colegio | Na escola
+? How did Hana feel about the second date? | ¿Qué le pareció a Hana la segunda cita? | O que a Hana achou do segundo encontro?
+- It was much more fun | Mucho más divertida | Muito mais divertido
+- It was boring | Aburrida | Chato
+- It was awkward | Incómoda | Sem graça
+g 0 1 jiman
+g 1 2 ahseo
+g 3 0 boda
+p m-coffee
+@준이|는 지난달|에 친구|가 해=하다:aux 준=주다:descp 소개팅|에서 @하나|를 만났어요=만나다:pp. | Last month, Juni met Hana on a blind date set up by a friend. | El mes pasado, Juni conoció a Hana en una cita a ciegas que le organizó un amigo. | No mês passado, o Juni conheceu a Hana num encontro às cegas que um amigo arranjou.
+첫 만남|은 좀 어색했지만=어색하다:pjiman 여전히 @하나|가 생각났어요=생각나다:pp. | The first meeting was a bit awkward, but he still couldn't stop thinking about her. | El primer encuentro fue algo incómodo, pero seguía acordándose de Hana. | O primeiro encontro foi meio sem graça, mas ele continuava pensando na Hana.
+@준이|는 용기|를 내서=내다:aseo 다시 연락했어요=연락하다:pp. | Juni plucked up the courage and got in touch again. | Juni se armó de valor y volvió a escribirle. | O Juni criou coragem e entrou em contato de novo.
+p device-mobile
+"이번 주말|에 시간 있어요=있다:pol?" | "Are you free this weekend?" | "¿Tienes tiempo este fin de semana?" | "Você tem tempo neste fim de semana?"
+@하나|의 답장|이 바로 왔어요=오다:pp. "좋아요=좋다:pol! 당장 영화표|를 예매할게요=예매하다:lgeyo." | Hana's reply came straight back. "Great! I'll book cinema tickets right now." | La respuesta de Hana llegó enseguida: "¡Genial! Ahora mismo reservo las entradas del cine." | A resposta da Hana veio na hora: "Ótimo! Vou comprar os ingressos do cinema agora mesmo."
+@준이|는 너무 기뻐서=기쁘다:aseo 소리|를 질렀어요=지르다:pp. | Juni was so happy he shouted out loud. | Juni se alegró tanto que soltó un grito. | O Juni ficou tão feliz que gritou.
+p film
+토요일, @준이|는 늦을까=늦다:lkka 봐=보다:aux 얼른 집|을 나섰어요=나서다:pp. | On Saturday, worried he'd be late, Juni hurried out of the house. | El sábado, por miedo a llegar tarde, Juni salió de casa a toda prisa. | No sábado, com medo de se atrasar, o Juni saiu de casa correndo.
+두 사람|은 영화|를 보고=보다:go 저녁|을 먹었어요=먹다:pp. | They saw a film and had dinner. | Vieron una película y cenaron. | Os dois viram um filme e jantaram.
+이야기|를 할수록=하다:surok 점차 편해졌어요=편해지다:pp. | The more they talked, the more relaxed they gradually became. | Cuanto más hablaban, más cómodos se sentían. | Quanto mais conversavam, mais à vontade ficavam.
+p heart
+"첫 만남|보다 오늘|이 훨씬 더 즐거워요=즐겁다:pol." @하나|가 말했어요=말하다:pp. | "Today is so much more fun than our first meeting," Hana said. | "Hoy me lo estoy pasando mucho mejor que la primera vez", dijo Hana. | "Hoje está muito mais divertido que o primeiro encontro", disse a Hana.
+@준이|도 같은=같다:desc 생각|이었어요=이다:pp. | Juni felt the same. | Juni pensaba lo mismo. | O Juni pensava o mesmo.
+헤어질=헤어지다:fut 때 두 사람|은 다음 약속|을 잡았어요=잡다:pp. | When they said goodbye, they arranged to meet again. | Al despedirse, quedaron para otro día. | Na despedida, os dois marcaram o próximo encontro.
+
+@ k3-196 K3.4.4 Flat hunting text
+# 집 구하기 | Flat Hunting | Buscar piso | Procurando apartamento
+? What were Minsu's conditions? | ¿Qué condiciones tenía Minsu? | Quais eram as condições do Minsu?
+- Close to work, or cheap rent | Cerca del trabajo o un alquiler barato | Perto do trabalho ou aluguel barato
+- Big and bright | Grande y luminoso | Grande e claro
+- Near the sea | Cerca del mar | Perto do mar
+? Who mainly lives in the third building? | ¿Quién vive sobre todo en el tercer edificio? | Quem mora principalmente no terceiro prédio?
+- Students | Estudiantes | Estudantes
+- Families | Familias | Famílias
+- Elderly people | Personas mayores | Idosos
+g 0 2 aya
+g 1 1 jiman
+g 3 0 ahseo
+p house
+@민수|는 새 집|을 구하고=구하다:go 있어요=있다:pol. | Minsu is looking for a new flat. | Minsu está buscando piso. | O Minsu está procurando um apartamento novo.
+@민수|의 조건|은 두 가지|예요=이다:pol. | Minsu has two conditions. | Minsu tiene dos condiciones. | O Minsu tem duas condições.
+회사|에서 가깝거나=가깝다:geona 혹은 월세|가 싸야=싸다:must 해요=하다:pol. | It has to be close to work, or else the rent has to be cheap. | Tiene que estar cerca del trabajo o, si no, tener un alquiler barato. | Tem que ser perto do trabalho ou, então, ter aluguel barato.
+p m-map-marker
+부동산 직원|이 집 세 곳|을 보여=보이다:aux 줬어요=주다:pp. | The estate agent showed him three places. | El agente inmobiliario le enseñó tres pisos. | O corretor mostrou três apartamentos.
+첫 번째 집|은 깨끗했지만=깨끗하다:pjiman 회사|에서 너무 멀었어요=멀다:pp. | The first one was clean, but too far from work. | El primero estaba limpio, pero muy lejos del trabajo. | O primeiro era limpo, mas longe demais do trabalho.
+두 번째 집|은 가까웠지만=가깝다:pjiman 너무 어두웠어요=어둡다:pp. | The second was close, but too dark. | El segundo estaba cerca, pero era muy oscuro. | O segundo era perto, mas escuro demais.
+p file-text
+세 번째 집|에|는 이런 안내문|이 붙어=붙다:aux 있었어요=있다:pp. | In the third flat, there was a notice like this: | En el tercero había un aviso que decía: | No terceiro, tinha um aviso assim:
+"이 건물|에|는 주로 학생|들|이 삽니다=살다:formal. 따라서 밤|에|는 조용히 해=하다:aux 주십시오=주다:formalreq." | "This building is mainly home to students. Therefore, please keep quiet at night." | "En este edificio viven sobre todo estudiantes. Por lo tanto, se ruega silencio por la noche." | "Neste prédio moram principalmente estudantes. Portanto, pedimos silêncio à noite."
+@민수|는 웃었어요=웃다:pp. "그러므로 저|한테 딱|이네요=이다:neyo." | Minsu laughed. "Therefore, it's perfect for me." | Minsu se rio: "Por lo tanto, es perfecto para mí." | O Minsu riu: "Portanto, é perfeito para mim."
+p key
+월세|도 싸고=싸다:go 회사|에서|도 가까워서=가깝다:aseo @민수|는 바로 계약했어요=계약하다:pp. | The rent was cheap and it was close to work, so Minsu signed straight away. | El alquiler era barato y estaba cerca del trabajo, así que Minsu firmó enseguida. | O aluguel era barato e era perto do trabalho, então o Minsu fechou na hora.
+이사 날, 옆집 학생|이 떡|을 갖다줬어요=갖다주다:pp. | On moving day, the student next door brought round some rice cakes. | El día de la mudanza, el estudiante de al lado le llevó pasteles de arroz. | No dia da mudança, o estudante vizinho levou bolinhos de arroz.
+"조용한=조용하다:desc 이웃|이 생겨서=생기다:aseo 좋아요=좋다:pol!" | "It's great to have a quiet neighbour!" | "¡Qué bien tener un vecino tranquilo!" | "Que bom ter um vizinho quieto!"
+
+@ k3-197 K3.4.5 Ironing text
+# 다림질 | The Ironing | La plancha | O ferro de passar
+? Why did Jiu need to iron her shirt? | ¿Por qué tenía que planchar Jiu la camisa? | Por que a Jiu precisava passar a camisa?
+- She had an interview for a newspaper | Tenía una entrevista para un periódico | Ela tinha uma entrevista para um jornal
+- She had a wedding | Tenía una boda | Ela tinha um casamento
+- She had a date | Tenía una cita | Ela tinha um encontro
+? What happened to the shirt? | ¿Qué le pasó a la camisa? | O que aconteceu com a camisa?
+- It got a burn mark | Se quemó | Ficou com uma mancha de queimado
+- It shrank | Encogió | Encolheu
+- It tore | Se rompió | Rasgou
+g 0 1 ahseo
+g 0 2 giro
+g 2 2 lgeyo
+p t-shirt
+@지우|는 내일 중요한=중요하다:desc 인터뷰|가 있어요=있다:pol. | Jiu has an important interview tomorrow. | Jiu tiene una entrevista importante mañana. | A Jiu tem uma entrevista importante amanhã.
+신문 기사|에 나올=나오다:fut 인터뷰|라서=이다:aseo 더 긴장돼요=긴장되다:pol. | It's for a newspaper article, so she's even more nervous. | Es para un artículo de periódico, así que está aún más nerviosa. | É para uma reportagem de jornal, então ela está ainda mais nervosa.
+우선 셔츠|를 다리기로=다리다:giro 했어요=하다:pp. | First of all, she decided to iron her shirt. | Lo primero, decidió planchar la camisa. | Antes de tudo, ela decidiu passar a camisa.
+p coat-hanger
+@지우|는 다림질|을 아주 드물게 해요=하다:pol. | Jiu very rarely does any ironing. | Jiu casi nunca plancha. | A Jiu quase nunca passa roupa.
+그래서 다리미|를 너무 오래 셔츠 위|에 뒀어요=두다:pp. | So she left the iron on the shirt for far too long. | Así que dejó la plancha demasiado tiempo sobre la camisa. | Então deixou o ferro tempo demais em cima da camisa.
+셔츠|에 큰=크다:desc 갈색 자국|이 생겼어요=생기다:pp! | A big brown mark appeared on the shirt! | ¡Le quedó una gran mancha marrón! | Ficou uma mancha marrom enorme na camisa!
+p phone-call
+@지우|는 급하게=급하다:ge 언니|에게 전화했어요=전화하다:pp. | Jiu phoned her older sister in a panic. | Jiu llamó corriendo a su hermana mayor. | A Jiu ligou correndo para a irmã mais velha.
+"언니, 셔츠|를 태웠어=태우다:casp. 언제쯤 집|에 와=오다:cas?" | "I've burned my shirt. When will you be home?" | "He quemado la camisa. ¿A qué hora vuelves a casa?" | "Queimei a camisa. Que horas você chega em casa?"
+"한 시간 후|에 갈게=가다:will. 내 셔츠|를 빌려=빌리다:aux 줄게=주다:will." | "I'll be back in an hour. I'll lend you one of mine." | "Llego en una hora. Te presto una camisa mía." | "Chego em uma hora. Te empresto uma camisa minha."
+p newspaper
+다음 날 @지우|는 언니|의 셔츠|를 입고=입다:go 인터뷰|를 했어요=하다:pp. | The next day, Jiu wore her sister's shirt to the interview. | Al día siguiente, Jiu hizo la entrevista con la camisa de su hermana. | No dia seguinte, a Jiu deu a entrevista com a camisa da irmã.
+일주일 후 신문|에 @지우|의 사진|하고 기사|가 실렸어요=실리다:pp. | A week later, Jiu's photo and the article were in the paper. | Una semana después, salieron en el periódico su foto y el artículo. | Uma semana depois, a foto e a reportagem da Jiu saíram no jornal.
+"이 셔츠|가 오늘|의 주인공|이야=이다:cas." 언니|가 웃었어요=웃다:pp. | "This shirt is the real star today," her sister laughed. | "La verdadera estrella de hoy es esta camisa", se rio su hermana. | "A estrela de hoje é esta camisa", riu a irmã.
+
+@ k3-198 K3.5.0 Pottery text
+# 도자기 수업 | The Pottery Class | La clase de cerámica | A aula de cerâmica
+? What did the teacher say matters more than the result? | ¿Qué dijo la profesora que importa más que el resultado? | O que a professora disse que importa mais que o resultado?
+- The process | El proceso | O processo
+- The colour | El color | A cor
+- The price | El precio | O preço
+? What was Mark's first bowl like? | ¿Cómo era el primer cuenco de Mark? | Como era a primeira tigela do Mark?
+- A little lopsided | Un poco torcido | Meio torta
+- Perfectly round | Perfectamente redondo | Perfeitamente redonda
+- Broken | Roto | Quebrada
+g 0 1 go-sipda
+g 1 1 boda
+g 2 1 go
+p palette
+@마크|는 도자기 수업|을 듣기=듣다:noun 시작했어요=시작하다:pp. | Mark started taking a pottery class. | Mark empezó a ir a clases de cerámica. | O Mark começou a fazer aula de cerâmica.
+처음|에|는 무조건 예쁜=예쁘다:desc 그릇|을 만들고=만들다:go 싶었어요=싶다:pp. | At first, all he wanted was to make a pretty bowl, whatever it took. | Al principio, solo quería hacer un cuenco bonito como fuera. | No começo, ele só queria fazer uma tigela bonita de qualquer jeito.
+하지만 그릇|이 자꾸 무너졌어요=무너지다:pp. | But his bowls kept collapsing. | Pero los cuencos se le venían abajo una y otra vez. | Mas as tigelas viviam desmoronando.
+p smiley-meh
+"괜히 시작했나=시작하다:pna 봐=보다:aux." @마크|가 한숨|을 쉬었어요=쉬다:pp. | "Maybe I shouldn't have started," Mark sighed. | "Igual no debería haber empezado", suspiró Mark. | "Acho que nem devia ter começado", suspirou o Mark.
+선생님|이 말씀하셨어요=말씀하다:honp. "결과|보다 과정|이 중요해요=중요하다:pol." | The teacher said, "The process matters more than the result." | La profesora le dijo: "El proceso importa más que el resultado." | A professora disse: "O processo importa mais que o resultado."
+"흙|의 상태|를 먼저 느껴=느끼다:aux 보세요=보다:req." | "Try to feel what state the clay is in first." | "Primero intenta sentir cómo está la arcilla." | "Primeiro tente sentir como está o barro."
+p hand
+@마크|는 오직 흙|에|만 집중했어요=집중하다:pp. | Mark focused only on the clay. | Mark se concentró solo en la arcilla. | O Mark se concentrou só no barro.
+손|의 힘|을 빼고=빼다:go 천천히 돌렸어요=돌리다:pp. | He relaxed his hands and turned the wheel slowly. | Relajó las manos y giró el torno despacio. | Ele relaxou as mãos e girou devagar.
+그러자 그릇|이 조금씩 모양|을 갖추기=갖추다:noun 시작했어요=시작하다:pp. | Then, little by little, the bowl started to take shape. | Entonces, poco a poco, el cuenco empezó a tomar forma. | Aí, aos poucos, a tigela começou a ganhar forma.
+p m-bowl
+두 달 후 @마크|는 첫 그릇|을 완성했어요=완성하다:pp. | Two months later, Mark finished his first bowl. | Dos meses después, Mark terminó su primer cuenco. | Dois meses depois, o Mark terminou a primeira tigela.
+모양|은 단지 조금 삐뚤었지만=삐뚤다:pjiman 아주 마음|에 들었어요=들다:pp. | It was just a little lopsided, but he loved it. | Solo estaba un poco torcido, pero le encantó. | Era só um pouco torta, mas ele adorou.
+@마크|는 그 그릇|에 매일 아침 밥|을 먹어요=먹다:pol. | Mark eats his rice out of that bowl every morning. | Mark desayuna arroz en ese cuenco todas las mañanas. | O Mark come arroz nessa tigela toda manhã.
++ 독특하다 | to be unique, unusual | adjective | ser único, inusual | ser único, diferente
++ 환승 | transfer (transport) | noun | transbordo (transporte) | baldeação (transporte)
++ 깔끔하다 | to be neat, tidy | adjective | estar limpio, ordenado | ser arrumado, organizado
++ 동그랗다 | to be round | adjective | ser redondo | ser redondo
++ 길쭉하다 | to be long and thin | adjective | ser largo y delgado | ser comprido e fino
++ 납작하다 | to be flat | adjective | ser plano | ser plano, achatado
++ 가능하다 | to be possible | adjective | ser posible | ser possível
++ 뾰족하다 | to be pointed | adjective | ser puntiagudo | ser pontudo
++ 코 | nose | noun | nariz | nariz
++ 촉촉하다 | to be moist | adjective | estar húmedo | ser úmido, macio
++ 거칠다 | to be rough | adjective | ser áspero | ser áspero
++ 닮다 | to resemble | verb | parecerse | parecer-se
++ 헤어지다 | to break up, to part | verb | terminar, separarse | terminar, separar-se
++ 과정 | process | noun | proceso | processo
++ 오직 | only | adverb | solo | só, somente
++ 단지 | merely, just | adverb | simplemente, solo | só, apenas
++ 두르다 | to wrap around | verb | envolver, poner alrededor | enrolar
++ 요청하다 | to request | verb | solicitar, pedir | solicitar, pedir
++ 아무도 | nobody | adverb | nadie | ninguém
++ 초등학생 | primary school pupil | noun | alumno de primaria | aluno do primário
++ 과학책 | science book | noun | libro de ciencia | livro de ciências
++ 만들기 | making | noun | elaboración | fazer, preparo
++ 바게트 | baguette | noun | baguette | baguete
++ 지저분해지다 | to get messy | verb | ensuciarse | ficar sujo, bagunçado
++ 납작해지다 | to go flat | verb | aplastarse | ficar achatado
++ 고슴도치 | hedgehog | noun | erizo | ouriço
++ 밤톨 | chestnut (a single nut) | noun | castaña | castanha
++ 페이지 | page | noun | página | página
++ 완성되다 | to be completed | verb | completarse | ficar pronto
++ 원고 | manuscript | noun | manuscrito | manuscrito
++ 출판사 | publisher | noun | editorial | editora
++ 만남 | meeting, encounter | noun | encuentro | encontro
++ 영화표 | cinema ticket | noun | entrada de cine | ingresso de cinema
++ 예매하다 | to book (tickets) | verb | reservar (entradas) | comprar antecipado
++ 나서다 | to set out | verb | salir, ponerse en camino | sair, partir
++ 다림질 | ironing | noun | planchado | passar roupa
++ 실리다 | to be printed, to appear (in a paper) | verb | publicarse | ser publicado
++ 도자기 | pottery | noun | cerámica | cerâmica
++ 흙 | clay, soil | noun | arcilla, tierra | barro, terra
++ 그러자 | thereupon, then | adverb | entonces | então
++ 갖추다 | to take on, to have (properly) | verb | adquirir, tener | adquirir, ter
++ 완성하다 | to complete | verb | completar, terminar | completar, terminar
++ 삐뚤다 | crooked, lopsided | adjective | torcido | torto

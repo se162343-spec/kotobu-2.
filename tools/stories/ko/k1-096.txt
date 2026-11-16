@@ -1,0 +1,235 @@
+// K1 stories 96–105 (Nov 15 2026)
+
+@ k1-96 K1.2.3 Numbers and money swipe
+# 떡볶이 | Tteokbokki | Tteokbokki | Tteokbokki
+? How much did Minho pay? | ¿Cuánto pagó Minho? | Quanto o Minho pagou?
+- 7,000 won | 7000 wones | 7.000 wons
+- 4,000 won | 4000 wones | 4.000 wons
+- 3,000 won | 3000 wones | 3.000 wons
+g 0 0 eun
+g 2 0 eul
++ 분식집 | snack bar | noun | puesto de comida rápida | lanchonete
++ 사천 | a number | number | un número | um número
++ 떡볶이 | tteokbokki (spicy rice cakes) | noun | tteokbokki (pastelitos de arroz picantes) | tteokbokki (bolinhos de arroz picantes)
++ 어묵 | fish cake | noun | pastel de pescado | bolinho de peixe
++ 칠천 | a number | number | un número | um número
+p storefront
+@민호|는 학교 앞 분식집|에 갔어요=가다:pp. | Minho went to the snack bar in front of school. | Minho fue al puesto de comida frente a la escuela. | O Minho foi à lanchonete em frente à escola.
+p bowl-steam
+"떡볶이|는 얼마|예요=이다:pol?" "사천 원|이에요=이다:pol." | "How much is the tteokbokki?" "4,000 won." | "¿Cuánto cuesta el tteokbokki?" "4000 wones." | "Quanto custa o tteokbokki?" "4.000 wons."
+p fish-simple
+"어묵|도 주세요=주다:req. 얼마|예요=이다:pol?" | "Fish cake too, please. How much is that?" | "Pastel de pescado también, por favor. ¿Cuánto es?" | "Bolinho de peixe também, por favor. Quanto é?"
+p coins
+"어묵|은 삼천 원|이에요=이다:pol. 모두 칠천 원|이에요=이다:pol." | "The fish cake is 3,000 won. That's 7,000 won in all." | "El pastel de pescado son 3000 wones. En total, 7000 wones." | "O bolinho de peixe é 3.000 wons. Ao todo, 7.000 wons."
+p m-chili-hot
+떡볶이|가 아주 매웠어요=맵다:pp. | The tteokbokki was very spicy. | El tteokbokki picaba muchísimo. | O tteokbokki estava muito apimentado.
+p m-emoticon-happy
+그래도 @민호|는 다 먹었어요=먹다:pp. | Still, Minho ate it all. | Aun así, Minho se lo comió todo. | Mesmo assim, o Minho comeu tudo.
+
+@ k1-97 K1.3.0 At the café swipe
+# 주문할게요 | I'd Like to Order | Quiero pedir | Quero fazer o pedido
+? What did Ana order? | ¿Qué pidió Ana? | O que a Ana pediu?
+- A hot tea and a cookie | Un té caliente y una galleta | Um chá quente e um biscoito
+- An iced coffee | Un café con hielo | Um café gelado
+- A cake | Un pastel | Um bolo
+g 1 0 lgeyo
+g 4 0 do
++ 서 | at, in (short for 에서) | - | en (forma corta de 에서) | em (forma curta de 에서)
++ 쿠키 | cookie | noun | galleta | biscoito
+p coffee
+@아나|는 카페|에 들어갔어요=들어가다:pp. | Ana went into a café. | Ana entró en una cafetería. | A Ana entrou em uma cafeteria.
+p m-cash-register
+"어서 오세요=오다:req. 주문하시겠어요=주문하다:formal_(will,_humble)?" | "Welcome. Are you ready to order?" | "Bienvenida. ¿Qué va a pedir?" | "Bem-vinda. Vai pedir?"
+p m-tea
+"따뜻한=따뜻하다:desc 차 한 잔 주세요=주다:req." | "A hot tea, please." | "Un té caliente, por favor." | "Um chá quente, por favor."
+p m-head-question
+"여기|서 드세요=드시다:pol?" "네, 여기|서 먹을게요=먹다:will." | "For here?" "Yes, I'll have it here." | "¿Para tomar aquí?" "Sí, aquí." | "Para comer aqui?" "Sim, aqui mesmo."
+p cookie
+"쿠키|도 하나 주세요=주다:req." | "And a cookie too, please." | "Y una galleta también, por favor." | "E um biscoito também, por favor."
+p m-cup
+@아나|는 창가|에 앉아서=앉다:aseo 차|를 마셨어요=마시다:pp. | Ana sat by the window and drank her tea. | Ana se sentó junto a la ventana y se tomó el té. | A Ana sentou perto da janela e tomou o chá.
+
+@ k1-98 K1.5.3 Family swipe
+# 몇 살이에요? | How Old Are You? | ¿Cuántos años tienes? | Quantos anos você tem?
+? How old is Jiwoo's little brother? | ¿Cuántos años tiene el hermano pequeño de Jiwoo? | Quantos anos tem o irmão mais novo da Jiwoo?
+- Seven | Siete | Sete
+- Ten | Diez | Dez
+- Twenty | Veinte | Vinte
+g 0 0 iga
+g 4 0 jiman
++ 준이 | a name | - | un nombre | um nome
++ 남동생 | younger brother | noun | hermano menor | irmão mais novo
++ 아이 | child | noun | niño, niña | criança
++ 게임 | game, video game | noun | juego, videojuego | jogo, videogame
++ 일곱 | seven | number | siete | sete
+p m-human-male-boy
+@지우|의 집|에 아이|가 왔어요=오다:pp. | A child came to Jiwoo's house. | Un niño vino a casa de Jiwoo. | Uma criança veio à casa da Jiwoo.
+p m-human-child
+"이름|이 뭐|예요=이다:pol?" "@준이|예요=이다:pol." | "What's your name?" "Juni." | "¿Cómo te llamas?" "Juni." | "Qual é o seu nome?" "Juni."
+p m-numeric-1-box
+"몇 살|이에요=이다:pol?" "일곱 살|이에요=이다:pol." | "How old are you?" "I'm seven." | "¿Cuántos años tienes?" "Siete." | "Quantos anos você tem?" "Sete."
+p m-human-male-female-child
+@준이|는 @지우|의 남동생|이에요=이다:pol. | Juni is Jiwoo's little brother. | Juni es el hermano pequeño de Jiwoo. | O Juni é o irmão mais novo da Jiwoo.
+p m-emoticon-tongue
+@준이|는 작지만=작다:jiman 목소리|가 커요=크다:pol. | Juni is small, but he has a loud voice. | Juni es pequeño, pero tiene la voz muy fuerte. | O Juni é pequeno, mas tem a voz bem alta.
+p game-controller
+지금 @지우|와 같이 게임|을 해요=하다:pol. | Now he's playing a game with Jiwoo. | Ahora está jugando a un videojuego con Jiwoo. | Agora ele está jogando videogame com a Jiwoo.
+
+@ k1-99 K1.6.4 Daily life swipe
+# 토요일 | Saturday | El sábado | O sábado
+? What did Lina do in the afternoon? | ¿Qué hizo Lina por la tarde? | O que a Lina fez à tarde?
+- She went to the park with a friend | Fue al parque con una amiga | Foi ao parque com uma amiga
+- She worked | Trabajó | Trabalhou
+- She slept all day | Durmió todo el día | Dormiu o dia todo
+g 0 0 eun
+g 2 0 go
+p calendar-blank
+오늘|은 토요일|이에요=이다:pol. | Today is Saturday. | Hoy es sábado. | Hoje é sábado.
+p bed
+@리나|는 열 시|에 일어났어요=일어나다:pp. | Lina got up at ten. | Lina se levantó a las diez. | A Lina acordou às dez.
+p broom
+아침|을 먹고=먹다:go 방|을 청소했어요=청소하다:pp. | She had breakfast and cleaned her room. | Desayunó y limpió su habitación. | Tomou café da manhã e limpou o quarto.
+p park
+오후|에는 친구|와 공원|에 갔어요=가다:pp. | In the afternoon, she went to the park with a friend. | Por la tarde fue al parque con una amiga. | À tarde, foi ao parque com uma amiga.
+p bicycle
+공원|에서 자전거|를 탔어요=타다:pp. | They rode bikes in the park. | Montaron en bici en el parque. | Andaram de bicicleta no parque.
+p moon
+저녁|에는 집|에서 쉬었어요=쉬다:pp. | In the evening, she rested at home. | Por la noche descansó en casa. | À noite, descansou em casa.
+
+@ k1-100 K1.7.3 Food swipe
+# 냉면 | Cold Noodles | Fideos fríos | Macarrão gelado
+? Why did Sujin order naengmyeon? | ¿Por qué pidió Sujin naengmyeon? | Por que a Sujin pediu naengmyeon?
+- It was a hot day | Hacía mucho calor | Estava muito calor
+- It was cheap | Era barato | Era barato
+- Her friend chose it | Lo eligió su amigo | O amigo escolheu
+g 0 0 iga
+g 2 0 ahseo
++ 냉면 | naengmyeon (cold noodles) | noun | naengmyeon (fideos fríos) | naengmyeon (macarrão gelado)
++ 시원하다 | cool, refreshing | adjective | fresco, refrescante | fresquinho, refrescante
+p sun
+날씨|가 정말 더웠어요=덥다:pp. | It was really hot. | Hacía muchísimo calor. | Estava muito calor.
+p fork-knife
+@수진|은 친구|와 식당|에 갔어요=가다:pp. | Sujin went to a restaurant with a friend. | Sujin fue a un restaurante con un amigo. | A Sujin foi a um restaurante com um amigo.
+p m-noodles
+"더워서=덥다:aseo 냉면|을 먹고=먹다:want 싶어요=싶다:pol." | "It's so hot, I want cold noodles." | "Hace tanto calor que me apetecen unos fideos fríos." | "Está tão quente que eu quero macarrão gelado."
+p m-silverware-fork-knife
+"여기|요! 냉면 두 그릇 주세요=주다:req." | "Excuse me! Two bowls of cold noodles, please." | "¡Disculpe! Dos platos de fideos fríos, por favor." | "Com licença! Duas tigelas de macarrão gelado, por favor."
+p bowl-food
+냉면|이 아주 시원했어요=시원하다:pp. | The noodles were lovely and cold. | Los fideos estaban fresquísimos. | O macarrão estava bem fresquinho.
+p thumbs-up
+"정말 맛있다=맛있다:cas!" | "These are so good!" | "¡Qué ricos!" | "Que delícia!"
+
+@ k1-101 K1.8.4 Places in town swipe
+# 우체국이 어디예요? | Where's the Post Office? | ¿Dónde está la oficina de correos? | Onde fica o correio?
+? Where is the post office? | ¿Dónde está la oficina de correos? | Onde fica o correio?
+- Next to the bank | Al lado del banco | Do lado do banco
+- In front of the school | Delante de la escuela | Na frente da escola
+- Behind the hospital | Detrás del hospital | Atrás do hospital
+g 0 0 eul
+g 3 0 seyo
++ 소포 | parcel | noun | paquete | encomenda
++ 쭉 | straight (on) | adverb | todo recto | reto
+p package
+@마크|는 소포|를 보내고=보내다:want 싶었어요=싶다:pp. | Mark wanted to send a parcel. | Mark quería enviar un paquete. | O Mark queria mandar uma encomenda.
+p m-map-marker-question
+"실례합니다. 우체국|이 어디|예요=이다:pol?" | "Excuse me. Where's the post office?" | "Perdone. ¿Dónde está la oficina de correos?" | "Com licença. Onde fica o correio?"
+p m-human-female
+"이 길|로 쭉 가세요=가다:req." | "Go straight down this street." | "Siga todo recto por esta calle." | "Siga reto por esta rua."
+p m-traffic-light
+"그리고 왼쪽|으로 가세요=가다:req. 은행 옆|에 있어요=있다:pol." | "Then turn left. It's next to the bank." | "Luego gire a la izquierda. Está al lado del banco." | "Depois vire à esquerda. Fica do lado do banco."
+p handshake
+"감사합니다=감사하다:formal!" | "Thank you!" | "¡Gracias!" | "Obrigado!"
+p mailbox
+@마크|는 우체국|에서 소포|를 보냈어요=보내다:pp. | Mark sent the parcel at the post office. | Mark envió el paquete en la oficina de correos. | O Mark mandou a encomenda no correio.
+
+@ k1-102 K1.9.1 The subway swipe
+# 갈아타요 | Changing Trains | Hacer transbordo | Fazendo baldeação
+? Where did Ana change lines? | ¿Dónde hizo transbordo Ana? | Onde a Ana fez baldeação?
+- At Seoul Station | En la estación de Seúl | Na estação de Seul
+- At City Hall | En el Ayuntamiento | Na prefeitura
+- At Gangnam | En Gangnam | Em Gangnam
+g 0 0 eun
+g 3 0 eseo
++ 음악 | music | noun | música | música
++ 갈아타다 | to change (trains, buses) | verb | hacer transbordo | fazer baldeação
++ 호선 | (subway) line | counter | línea (de metro) | linha (de metrô)
++ 서울역 | Seoul Station | noun | estación de Seúl | estação de Seul
+p m-subway
+@아나|는 지하철|을 탔어요=타다:pp. | Ana got on the subway. | Ana subió al metro. | A Ana pegou o metrô.
+p m-train-car
+1호선=호선|이에요=이다:pol. 사람|이 많았어요=많다:pp. | It was Line 1. There were lots of people. | Era la línea 1. Había mucha gente. | Era a linha 1. Tinha muita gente.
+p m-map
+@아나|는 4호선=호선|으로 가야=가다:must 돼요=되다:pol. | Ana has to get to Line 4. | Ana tiene que ir a la línea 4. | A Ana precisa ir para a linha 4.
+p m-transfer
+그래서 서울역|에서 갈아탔어요=갈아타다:pp. | So she changed trains at Seoul Station. | Así que hizo transbordo en la estación de Seúl. | Então ela fez baldeação na estação de Seul.
+p m-seat
+4호선=호선|에는 자리|가 있었어요=있다:pp. | There was a free seat on Line 4. | En la línea 4 había un asiento libre. | Na linha 4 tinha um lugar livre.
+p smiley
+@아나|는 앉아서=앉다:aseo 음악|을 들었어요=듣다:pp. | Ana sat down and listened to music. | Ana se sentó y escuchó música. | A Ana sentou e ouviu música.
+
+@ k1-103 K1.10.5 Shopping swipe
+# 할인 | A Discount | Un descuento | Um desconto
+? How much did the bag cost in the end? | ¿Cuánto costó el bolso al final? | Quanto a bolsa custou no final?
+- 40,000 won | 40 000 wones | 40.000 wons
+- 50,000 won | 50 000 wones | 50.000 wons
+- 30,000 won | 30 000 wones | 30.000 wons
+g 1 0 iga
+g 4 0 do
++ 할인 | discount | noun | descuento | desconto
++ 깎다 | to lower (a price); to cut | verb | rebajar; cortar | abaixar (o preço); cortar
+p handbag
+@수진|은 시장|에서 가방|을 봤어요=보다:pp. | Sujin saw a bag at the market. | Sujin vio un bolso en el mercado. | A Sujin viu uma bolsa no mercado.
+p tag
+가방|이 예뻤지만=예쁘다:pjiman 오만 원|이었어요=이다:pp. | The bag was pretty, but it was 50,000 won. | El bolso era bonito, pero costaba 50 000 wones. | A bolsa era bonita, mas custava 50.000 wons.
+p m-head-question
+"너무 비싸요=비싸다:pol. 조금 깎아=깎다:aux 주세요=주다:req." | "That's too expensive. Could you knock a little off?" | "Es demasiado caro. ¿Me lo deja un poco más barato?" | "Está caro demais. Pode fazer um desconto?"
+p m-face-man
+"그럼 사만 원|에 드릴게요=드리다:will." | "All right, I'll give it to you for 40,000 won." | "Bueno, se lo dejo en 40 000 wones." | "Tá bom, eu faço por 40.000 wons."
+p m-emoticon-excited
+"정말|요? 감사합니다=감사하다:formal!" | "Really? Thank you!" | "¿De verdad? ¡Gracias!" | "Sério? Obrigada!"
+p shopping-bag
+@수진|은 기분|이 좋았어요=좋다:pp. | Sujin was in a good mood. | Sujin estaba muy contenta. | A Sujin ficou de bom humor.
+
+@ k1-104 K1.11.2 Weather swipe
+# 우산 | The Umbrella | El paraguas | O guarda-chuva
+? Who shared an umbrella with Minho? | ¿Quién compartió el paraguas con Minho? | Quem dividiu o guarda-chuva com o Minho?
+- A classmate | Una compañera de clase | Uma colega de classe
+- His mother | Su madre | A mãe dele
+- A teacher | Un profesor | Um professor
+g 0 0 iga
+g 4 0 lkkayo
+p cloud-sun
+아침|에는 날씨|가 맑았어요=맑다:pp. | The weather was clear in the morning. | Por la mañana hacía buen tiempo. | De manhã, o tempo estava limpo.
+p cloud-rain
+그런데 오후|에 비|가 왔어요=오다:pp. | But in the afternoon it rained. | Pero por la tarde llovió. | Mas à tarde choveu.
+p m-emoticon-confused
+@민호|는 우산|이 없었어요=없다:pp. | Minho didn't have an umbrella. | Minho no tenía paraguas. | O Minho não tinha guarda-chuva.
+p umbrella
+그때 같은=같다:desc 반 친구|가 왔어요=오다:pp. | Just then, a classmate came along. | En ese momento llegó una compañera de clase. | Nessa hora, uma colega de classe chegou.
+p m-umbrella
+"같이 쓸까요=쓰다:shall?" | "Shall we share?" | "¿Lo compartimos?" | "Vamos dividir?"
+p m-heart
+두 사람|은 우산 하나|로 같이 걸었어요=걷다:pp. | The two of them walked together under one umbrella. | Los dos caminaron juntos bajo un paraguas. | Os dois caminharam juntos com um guarda-chuva só.
+
+@ k1-105 K1.12.0 Hobbies swipe
+# 제 취미는 요리예요 | My Hobby Is Cooking | Mi afición es cocinar | Meu hobby é cozinhar
+? What did Mark make? | ¿Qué preparó Mark? | O que o Mark fez?
+- Kimchi fried rice | Arroz frito con kimchi | Arroz frito com kimchi
+- Bulgogi | Bulgogi | Bulgogi
+- Gimbap | Gimbap | Gimbap
+g 0 0 eun
+g 2 0 go
++ 요리 | cooking; dish | noun | cocina; plato | culinária; prato
++ 볶음밥 | fried rice | noun | arroz frito | arroz frito
+p m-chef-hat
+@마크|의 취미|는 요리|예요=이다:pol. | Mark's hobby is cooking. | La afición de Mark es cocinar. | O hobby do Mark é cozinhar.
+p cooking-pot
+주말|마다 한국 음식|을 만들어요=만들다:pol. | Every weekend he makes Korean food. | Todos los fines de semana prepara comida coreana. | Todo fim de semana ele faz comida coreana.
+p fl-bowl-chopsticks-24-filled
+오늘|은 김치|를 사고=사다:go 김치 볶음밥|을 만들었어요=만들다:pp. | Today he bought kimchi and made kimchi fried rice. | Hoy compró kimchi y preparó arroz frito con kimchi. | Hoje ele comprou kimchi e fez arroz frito com kimchi.
+p egg
+위|에 계란|도 올렸어요=올리다:pp. | He put an egg on top too. | También le puso un huevo encima. | Também colocou um ovo por cima.
+p users
+친구|들|이 와서=오다:aseo 같이 먹었어요=먹다:pp. | His friends came over and they ate together. | Vinieron sus amigos y comieron juntos. | Os amigos dele vieram e comeram juntos.
+p hands-clapping
+"@마크 씨, 요리|를 정말 잘해요=잘하다:pol!" | "Mark, you're a really good cook!" | "¡Mark, cocinas muy bien!" | "Mark, você cozinha muito bem!"

@@ -1,0 +1,3512 @@
+{
+ "id": "HANGUL",
+ "units": [
+  {
+   "id": "HANGUL.1",
+   "number": 1,
+   "title": "Hangul: as vogais",
+   "symbol": "아",
+   "lessons": [
+    {
+     "id": "HANGUL.0.0",
+     "number": 1,
+     "title": "Primeiras vogais",
+     "minutes": 8,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "아어이",
+       "romanization": "aeoi",
+       "meaning": "a eo i",
+       "note": "Toda vogal coreana é formada por uma linha longa e traços curtos. O traço curto à direita de ㅏ forma a, como em \"casa\". Vire-o para a esquerda, ㅓ, e você tem eo, um som aberto parecido com o \"ó\" de \"avó\", mas com os lábios relaxados. Uma única linha alta ㅣ é i, como em \"si\". O círculo ㅇ na frente aqui é mudo: uma sílaba sempre começa com um lugar de consoante, e o ㅇ ocupa esse lugar quando não há som.",
+       "situation": "Quais três são a, eo e i?",
+       "wrongChoices": [
+        "오우으",
+        "애에이"
+       ],
+       "tiles": [
+        "아",
+        "어",
+        "이"
+       ],
+       "examples": [
+        {
+         "text": "아",
+         "romanization": "a",
+         "translation": "a · ah! (surpresa)"
+        },
+        {
+         "text": "어?",
+         "romanization": "eo?",
+         "translation": "eo? · hein?"
+        }
+       ]
+      },
+      {
+       "text": "아이",
+       "romanization": "ai",
+       "meaning": "ai · criança",
+       "note": "Sua primeira palavra: a + i. Pronuncie as duas vogais com clareza, uma depois da outra.",
+       "situation": "Qual palavra diz ai (criança)?",
+       "wrongChoices": [
+        "이아",
+        "어이"
+       ],
+       "tiles": [
+        "아",
+        "이"
+       ],
+       "examples": [
+        {
+         "text": "아이",
+         "romanization": "ai",
+         "translation": "ai · criança"
+        },
+        {
+         "text": "아이 둘",
+         "romanization": "ai dul",
+         "translation": "ai dul · duas crianças"
+        }
+       ]
+      },
+      {
+       "text": "이",
+       "romanization": "i",
+       "meaning": "i · dois; dente",
+       "note": "Uma letra, uma sílaba, uma palavra. O mesmo som significa \"dois\" e \"dente\"; o contexto diferencia os dois.",
+       "situation": "Qual diz i (dois)?",
+       "wrongChoices": [
+        "어",
+        "아"
+       ],
+       "examples": [
+        {
+         "text": "이",
+         "romanization": "i",
+         "translation": "i · dois"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Seu primeiro hangul",
+      "blurb": "Sons curtos em uma placa e em um rótulo.",
+      "beats": [
+       {
+        "setting": "Um livro ilustrado",
+        "phrase": 1,
+        "yourLine": {
+         "text": "아이",
+         "romanization": "ai",
+         "translation": "ai · criança"
+        },
+        "prompt": "Qual palavra diz ai (criança)?",
+        "wrongChoices": [
+         "어이",
+         "이아"
+        ]
+       },
+       {
+        "setting": "Uma prateleira de loja",
+        "phrase": 2,
+        "yourLine": {
+         "text": "이",
+         "romanization": "i",
+         "translation": "i · dois"
+        },
+        "prompt": "Qual diz i (dois)?",
+        "wrongChoices": [
+         "아",
+         "어"
+        ]
+       },
+       {
+        "setting": "Uma história em quadrinhos",
+        "phrase": 0,
+        "yourLine": {
+         "text": "아",
+         "romanization": "a",
+         "translation": "a · ah!"
+        },
+        "prompt": "Alguém está surpreso. Qual diz a?",
+        "wrongChoices": [
+         "이",
+         "어"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.0.1",
+     "number": 2,
+     "title": "Vogais ㅗ, ㅜ e ㅡ",
+     "minutes": 8,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "오우으",
+       "romanization": "oueu",
+       "meaning": "o u eu",
+       "note": "Agora o traço curto vai para cima ou para baixo. Acima da linha, ㅗ é o, com os lábios arredondados como em \"bolo\". Abaixo da linha, ㅜ é u, como em \"lua\". Uma linha horizontal sozinha, ㅡ, é eu: diga \"u\" sem arredondar os lábios, quase sorrindo. Essas vogais ficam embaixo da consoante, não ao lado.",
+       "situation": "Quais três são o, u e eu?",
+       "wrongChoices": [
+        "아어이",
+        "우오으"
+       ],
+       "tiles": [
+        "오",
+        "우",
+        "으"
+       ],
+       "examples": [
+        {
+         "text": "오",
+         "romanization": "o",
+         "translation": "o · cinco"
+        },
+        {
+         "text": "우",
+         "romanization": "u",
+         "translation": "u · (grito de torcida) uhuu!"
+        }
+       ]
+      },
+      {
+       "text": "오이",
+       "romanization": "oi",
+       "meaning": "oi · pepino",
+       "note": "o + i, duas vogais separadas, não \"ói\". Uma palavra de comida bem coreana.",
+       "situation": "Qual palavra diz oi (pepino)?",
+       "wrongChoices": [
+        "우이",
+        "아이"
+       ],
+       "tiles": [
+        "오",
+        "이"
+       ],
+       "examples": [
+        {
+         "text": "오이",
+         "romanization": "oi",
+         "translation": "oi · pepino"
+        },
+        {
+         "text": "오이 김치",
+         "romanization": "oi gimchi",
+         "translation": "oi gimchi · kimchi de pepino"
+        }
+       ]
+      },
+      {
+       "text": "우아",
+       "romanization": "ua",
+       "meaning": "ua · elegante",
+       "note": "u + a. Você vai ouvir isso sobre bailarinos e vestidos.",
+       "situation": "Qual palavra diz ua (elegante)?",
+       "wrongChoices": [
+        "아우",
+        "우오"
+       ],
+       "tiles": [
+        "우",
+        "아"
+       ],
+       "examples": [
+        {
+         "text": "우아해요",
+         "romanization": "uahaeyo",
+         "translation": "uahaeyo · é elegante"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Lendo uma barraca de feira",
+      "blurb": "Pequenos rótulos em alimentos frescos.",
+      "beats": [
+       {
+        "setting": "A caixa de verduras",
+        "phrase": 1,
+        "yourLine": {
+         "text": "오이",
+         "romanization": "oi",
+         "translation": "oi · pepino"
+        },
+        "prompt": "Qual rótulo diz oi (pepino)?",
+        "wrongChoices": [
+         "우이",
+         "오아"
+        ]
+       },
+       {
+        "setting": "O quadro de preços",
+        "phrase": 0,
+        "yourLine": {
+         "text": "오",
+         "romanization": "o",
+         "translation": "o · cinco"
+        },
+        "prompt": "Qual diz o (cinco)?",
+        "wrongChoices": [
+         "우",
+         "으"
+        ]
+       },
+       {
+        "setting": "Um vestido na vitrine",
+        "phrase": 2,
+        "yourLine": {
+         "text": "우아",
+         "romanization": "ua",
+         "translation": "ua · elegante"
+        },
+        "prompt": "Qual palavra diz ua (elegante)?",
+        "wrongChoices": [
+         "아우",
+         "으아"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.0.2",
+     "number": 3,
+     "title": "Ae e e",
+     "minutes": 8,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "애에",
+       "romanization": "aee",
+       "meaning": "ae e",
+       "note": "Duas vogais com duas linhas cada. ㅐ (a com uma linha extra) é ae, e ㅔ (eo com uma linha extra) é e. Na fala do dia a dia em Seul, elas soam quase iguais, como o \"é\" de \"pé\"; é a ortografia que as diferencia.",
+       "situation": "Quais duas são ae e e?",
+       "wrongChoices": [
+        "아어",
+        "이으"
+       ],
+       "tiles": [
+        "애",
+        "에"
+       ],
+       "examples": [
+        {
+         "text": "애",
+         "romanization": "ae",
+         "translation": "ae · criança (informal)"
+        },
+        {
+         "text": "에",
+         "romanization": "e",
+         "translation": "e · em, para (uma partícula)"
+        }
+       ]
+      },
+      {
+       "text": "에어",
+       "romanization": "eeo",
+       "meaning": "eeo · ar",
+       "note": "Emprestada do inglês \"air\": e + eo. Você vai ver isso em todo 에어컨, o ar-condicionado.",
+       "situation": "Qual diz eeo (ar)?",
+       "wrongChoices": [
+        "애오",
+        "어에"
+       ],
+       "tiles": [
+        "에",
+        "어"
+       ],
+       "examples": [
+        {
+         "text": "에어컨",
+         "romanization": "eeokeon",
+         "translation": "eeokeon · ar-condicionado"
+        }
+       ]
+      },
+      {
+       "text": "에이",
+       "romanization": "ei",
+       "meaning": "ei · ah, qual é",
+       "note": "Um suspiro de reclamação leve, dito com tom descendente.",
+       "situation": "Seu amigo resmunga \"ei\". Qual é?",
+       "wrongChoices": [
+        "애오",
+        "이에"
+       ],
+       "tiles": [
+        "에",
+        "이"
+       ],
+       "examples": [
+        {
+         "text": "에이, 아니에요",
+         "romanization": "ei, anieyo",
+         "translation": "ei, anieyo · ah, qual é, não"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Um bilhete na geladeira",
+      "blurb": "Os bilhetes de uma família.",
+      "beats": [
+       {
+        "setting": "Um post-it",
+        "phrase": 0,
+        "yourLine": {
+         "text": "에",
+         "romanization": "e",
+         "translation": "e · para, em"
+        },
+        "prompt": "Qual diz e (para, em)?",
+        "wrongChoices": [
+         "애",
+         "이"
+        ]
+       },
+       {
+        "setting": "Um quarto quente no verão",
+        "phrase": 1,
+        "yourLine": {
+         "text": "에어",
+         "romanization": "eeo",
+         "translation": "eeo · ar"
+        },
+        "prompt": "Qual palavra diz eeo (ar)?",
+        "wrongChoices": [
+         "애오",
+         "어에"
+        ]
+       },
+       {
+        "setting": "Seu amigo provocando você",
+        "phrase": 2,
+        "yourLine": {
+         "text": "에이",
+         "romanization": "ei",
+         "translation": "ei · ah, qual é"
+        },
+        "prompt": "Qual diz ei (ah, qual é)?",
+        "wrongChoices": [
+         "애오",
+         "이에"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.0.3",
+     "number": 4,
+     "title": "Vogais com y",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "야여요유",
+       "romanization": "yayeoyoyu",
+       "meaning": "ya yeo yo yu",
+       "note": "Dobre o traço curto e um y entra na frente: ㅑ ya, ㅕ yeo, ㅛ yo, ㅠ yu. Um traço, vogal simples; dois traços, acrescente um y.",
+       "situation": "Quais quatro são ya, yeo, yo e yu?",
+       "wrongChoices": [
+        "아어오우",
+        "유요여야"
+       ],
+       "tiles": [
+        "야",
+        "여",
+        "요",
+        "유"
+       ],
+       "examples": [
+        {
+         "text": "야!",
+         "romanization": "ya!",
+         "translation": "ya! · ei! (para um amigo)"
+        },
+        {
+         "text": "여기",
+         "romanization": "yeogi",
+         "translation": "yeogi · aqui"
+        }
+       ]
+      },
+      {
+       "text": "우유",
+       "romanization": "uyu",
+       "meaning": "uyu · leite",
+       "note": "u + yu: uma palavra que você vai ver em toda loja de conveniência.",
+       "situation": "Qual palavra diz uyu (leite)?",
+       "wrongChoices": [
+        "유우",
+        "우요"
+       ],
+       "tiles": [
+        "우",
+        "유"
+       ],
+       "examples": [
+        {
+         "text": "우유 주세요",
+         "romanization": "uyu juseyo",
+         "translation": "uyu juseyo · leite, por favor"
+        }
+       ]
+      },
+      {
+       "text": "여우",
+       "romanization": "yeou",
+       "meaning": "yeou · raposa",
+       "note": "yeo + u. As raposas são espertas, às vezes espertas demais, nos contos populares coreanos.",
+       "situation": "Qual palavra diz yeou (raposa)?",
+       "wrongChoices": [
+        "여유",
+        "요우"
+       ],
+       "tiles": [
+        "여",
+        "우"
+       ],
+       "examples": [
+        {
+         "text": "여우",
+         "romanization": "yeou",
+         "translation": "yeou · raposa"
+        }
+       ]
+      },
+      {
+       "text": "이유",
+       "romanization": "iyu",
+       "meaning": "iyu · motivo",
+       "note": "i + yu. \"Qual é o motivo?\" é uma pergunta que você vai fazer muito.",
+       "situation": "Qual palavra diz iyu (motivo)?",
+       "wrongChoices": [
+        "이요",
+        "유이"
+       ],
+       "tiles": [
+        "이",
+        "유"
+       ],
+       "examples": [
+        {
+         "text": "이유가 뭐예요?",
+         "romanization": "iyuga mwoyeyo?",
+         "translation": "iyuga mwoyeyo? · qual é o motivo?"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Na loja de conveniência",
+      "blurb": "Rótulos na geladeira.",
+      "beats": [
+       {
+        "setting": "A porta da geladeira",
+        "phrase": 1,
+        "yourLine": {
+         "text": "우유",
+         "romanization": "uyu",
+         "translation": "uyu · leite"
+        },
+        "prompt": "Qual rótulo diz uyu (leite)?",
+        "wrongChoices": [
+         "유우",
+         "우요"
+        ]
+       },
+       {
+        "setting": "Um livro de histórias na prateleira",
+        "phrase": 2,
+        "yourLine": {
+         "text": "여우",
+         "romanization": "yeou",
+         "translation": "yeou · raposa"
+        },
+        "prompt": "Qual palavra diz yeou (raposa)?",
+        "wrongChoices": [
+         "여유",
+         "요우"
+        ]
+       },
+       {
+        "setting": "Sua amiga pergunta",
+        "phrase": 3,
+        "yourLine": {
+         "text": "이유",
+         "romanization": "iyu",
+         "translation": "iyu · motivo"
+        },
+        "prompt": "Qual palavra diz iyu (motivo)?",
+        "wrongChoices": [
+         "이요",
+         "유이"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.0.4",
+     "number": 5,
+     "title": "Ye, yae, wa e wo",
+     "minutes": 8,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "예얘",
+       "romanization": "yeyae",
+       "meaning": "ye yae",
+       "note": "Acrescente o traço do y a e e ae: ㅖ ye, ㅒ yae. 예 é um \"sim\" educado.",
+       "situation": "Quais duas são ye e yae?",
+       "wrongChoices": [
+        "에애",
+        "여야"
+       ],
+       "tiles": [
+        "예",
+        "얘"
+       ],
+       "examples": [
+        {
+         "text": "예",
+         "romanization": "ye",
+         "translation": "ye · sim (educado)"
+        },
+        {
+         "text": "얘",
+         "romanization": "yae",
+         "translation": "yae · esta criança"
+        }
+       ]
+      },
+      {
+       "text": "와워",
+       "romanization": "wawo",
+       "meaning": "wa wo",
+       "note": "Duas vogais podem se juntar em um único som rápido. ㅗ + ㅏ = ㅘ wa; ㅜ + ㅓ = ㅝ wo. Diga a primeira rápido e deslize para a segunda.",
+       "situation": "Quais duas são wa e wo?",
+       "wrongChoices": [
+        "오아",
+        "우어"
+       ],
+       "tiles": [
+        "와",
+        "워"
+       ],
+       "examples": [
+        {
+         "text": "와!",
+         "romanization": "wa!",
+         "translation": "wa! · uau!"
+        }
+       ]
+      },
+      {
+       "text": "와요",
+       "romanization": "wayo",
+       "meaning": "wayo · (ele) vem",
+       "note": "wa + yo. Uma terminação muito comum: 와요 significa \"vem\" ou \"venha!\" na fala educada.",
+       "situation": "Qual diz wayo (vem)?",
+       "wrongChoices": [
+        "워요",
+        "와여"
+       ],
+       "tiles": [
+        "와",
+        "요"
+       ],
+       "examples": [
+        {
+         "text": "친구가 와요",
+         "romanization": "chinguga wayo",
+         "translation": "chinguga wayo · meu amigo está vindo"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Dizendo sim",
+      "blurb": "Um professor, um amigo e uma surpresa.",
+      "beats": [
+       {
+        "setting": "O professor chama seu nome",
+        "phrase": 0,
+        "yourLine": {
+         "text": "예",
+         "romanization": "ye",
+         "translation": "ye · sim"
+        },
+        "prompt": "Responda educadamente: \"sim\".",
+        "wrongChoices": [
+         "얘",
+         "여"
+        ]
+       },
+       {
+        "setting": "Fogos de artifício sobre o rio",
+        "phrase": 1,
+        "yourLine": {
+         "text": "와",
+         "romanization": "wa",
+         "translation": "wa · uau"
+        },
+        "prompt": "Qual diz wa (uau)?",
+        "wrongChoices": [
+         "워",
+         "오"
+        ]
+       },
+       {
+        "setting": "Uma mensagem do seu amigo",
+        "phrase": 2,
+        "yourLine": {
+         "text": "와요",
+         "romanization": "wayo",
+         "translation": "wayo · vem"
+        },
+        "prompt": "Qual diz wayo (vem)?",
+        "wrongChoices": [
+         "워요",
+         "와여"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.0.5",
+     "number": 6,
+     "title": "Lendo palavras",
+     "minutes": 8,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "아이우유",
+       "romanization": "aiuyu",
+       "meaning": "aiuyu · leite infantil",
+       "note": "Leia sequências mais longas uma sílaba de cada vez: 아·이·우·유. Cada bloco é uma batida.",
+       "situation": "Qual rótulo diz aiuyu (leite para crianças)?",
+       "wrongChoices": [
+        "아이오유",
+        "어이우유"
+       ],
+       "tiles": [
+        "아",
+        "이",
+        "우",
+        "유"
+       ],
+       "examples": [
+        {
+         "text": "아이 우유",
+         "romanization": "ai uyu",
+         "translation": "ai uyu · leite para crianças"
+        }
+       ]
+      },
+      {
+       "text": "여유",
+       "romanization": "yeoyu",
+       "meaning": "yeoyu · tempo de sobra",
+       "note": "yeo + yu. Ter 여유 significa que você não está com pressa.",
+       "situation": "Qual palavra diz yeoyu (tempo de sobra)?",
+       "wrongChoices": [
+        "여우",
+        "요유"
+       ],
+       "tiles": [
+        "여",
+        "유"
+       ],
+       "examples": [
+        {
+         "text": "여유가 있어요",
+         "romanization": "yeoyuga isseoyo",
+         "translation": "yeoyuga isseoyo · tenho tempo de sobra"
+        }
+       ]
+      },
+      {
+       "text": "예의",
+       "romanization": "yeui",
+       "meaning": "yeui · boas maneiras",
+       "note": "ㅢ (eu + i) é ui. Depois de outra sílaba, muitas vezes soa como i, então 예의 soa \"ye-i\".",
+       "situation": "Qual palavra diz yeui (boas maneiras)?",
+       "wrongChoices": [
+        "예이",
+        "얘의"
+       ],
+       "tiles": [
+        "예",
+        "의"
+       ],
+       "examples": [
+        {
+         "text": "예의가 있어요",
+         "romanization": "yeuiga isseoyo",
+         "translation": "yeuiga isseoyo · tem boas maneiras"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Um cardápio de café",
+      "blurb": "Seu primeiro cardápio de verdade, todo em hangul.",
+      "beats": [
+       {
+        "setting": "O quadro do cardápio",
+        "phrase": 0,
+        "yourLine": {
+         "text": "우유",
+         "romanization": "uyu",
+         "translation": "uyu · leite"
+        },
+        "prompt": "Qual diz uyu (leite)?",
+        "wrongChoices": [
+         "유우",
+         "오유"
+        ]
+       },
+       {
+        "setting": "Uma placa perto da janela",
+        "phrase": 1,
+        "yourLine": {
+         "text": "여유",
+         "romanization": "yeoyu",
+         "translation": "yeoyu · tempo de sobra"
+        },
+        "prompt": "Qual palavra diz yeoyu (relaxa, sem pressa)?",
+        "wrongChoices": [
+         "여우",
+         "요유"
+        ]
+       },
+       {
+        "setting": "Um cartaz",
+        "phrase": 2,
+        "yourLine": {
+         "text": "예의",
+         "romanization": "yeui",
+         "translation": "yeui · boas maneiras"
+        },
+        "prompt": "Qual palavra diz yeui (boas maneiras)?",
+        "wrongChoices": [
+         "예이",
+         "얘의"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "HANGUL.2",
+   "number": 2,
+   "title": "Hangul: as consoantes",
+   "symbol": "ㄱ",
+   "lessons": [
+    {
+     "id": "HANGUL.1.0",
+     "number": 1,
+     "title": "G e N",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "가나",
+       "romanization": "gana",
+       "meaning": "ga na",
+       "note": "As consoantes ocupam o lugar onde ficava o ㅇ. ㄱ parece a parte de trás da língua subindo até o céu da boca: g, um som suave, a meio caminho do k. ㄴ parece a ponta da língua tocando atrás dos dentes: n. Coloque uma delas antes de uma vogal e você tem uma sílaba: 가 ga, 나 na.",
+       "situation": "Quais dois são ga e na?",
+       "wrongChoices": [
+        "나가",
+        "다라"
+       ],
+       "tiles": [
+        "가",
+        "나"
+       ],
+       "examples": [
+        {
+         "text": "가요",
+         "romanization": "gayo",
+         "translation": "gayo · estou indo"
+        },
+        {
+         "text": "나",
+         "romanization": "na",
+         "translation": "na · eu, mim (informal)"
+        }
+       ]
+      },
+      {
+       "text": "아기",
+       "romanization": "agi",
+       "meaning": "agi · bebê",
+       "note": "a + gi. Entre duas vogais, ㄱ soa claramente como g.",
+       "situation": "Qual palavra diz agi (bebê)?",
+       "wrongChoices": [
+        "아거",
+        "가이"
+       ],
+       "tiles": [
+        "아",
+        "기"
+       ],
+       "examples": [
+        {
+         "text": "아기",
+         "romanization": "agi",
+         "translation": "agi · bebê"
+        },
+        {
+         "text": "아기가 자요",
+         "romanization": "agiga jayo",
+         "translation": "agiga jayo · o bebê está dormindo"
+        }
+       ]
+      },
+      {
+       "text": "고기",
+       "romanization": "gogi",
+       "meaning": "gogi · carne",
+       "note": "Com ㅗ, a consoante fica em cima: 고 go. Dois juntos formam 고기, carne, e 불고기 é carne grelhada.",
+       "situation": "Qual palavra diz gogi (carne)?",
+       "wrongChoices": [
+        "거기",
+        "구기"
+       ],
+       "tiles": [
+        "고",
+        "기"
+       ],
+       "examples": [
+        {
+         "text": "고기",
+         "romanization": "gogi",
+         "translation": "gogi · carne"
+        },
+        {
+         "text": "고기 주세요",
+         "romanization": "gogi juseyo",
+         "translation": "gogi juseyo · carne, por favor"
+        }
+       ]
+      },
+      {
+       "text": "누구",
+       "romanization": "nugu",
+       "meaning": "nugu · quem",
+       "note": "nu + gu. Uma das palavras interrogativas mais úteis.",
+       "situation": "Qual palavra diz nugu (quem)?",
+       "wrongChoices": [
+        "너구",
+        "누고"
+       ],
+       "tiles": [
+        "누",
+        "구"
+       ],
+       "examples": [
+        {
+         "text": "누구예요?",
+         "romanization": "nuguyeyo?",
+         "translation": "nuguyeyo? · quem é?"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Toc, toc",
+      "blurb": "Palavrinhas na porta e na cozinha.",
+      "beats": [
+       {
+        "setting": "Alguém bate à porta",
+        "phrase": 3,
+        "yourLine": {
+         "text": "누구",
+         "romanization": "nugu",
+         "translation": "nugu · quem"
+        },
+        "prompt": "Pergunte \"quem é?\"",
+        "wrongChoices": [
+         "너구",
+         "누고"
+        ]
+       },
+       {
+        "setting": "Um berço perto da janela",
+        "phrase": 1,
+        "yourLine": {
+         "text": "아기",
+         "romanization": "agi",
+         "translation": "agi · bebê"
+        },
+        "prompt": "Qual palavra diz agi (bebê)?",
+        "wrongChoices": [
+         "아거",
+         "가이"
+        ]
+       },
+       {
+        "setting": "A placa do açougue",
+        "phrase": 2,
+        "yourLine": {
+         "text": "고기",
+         "romanization": "gogi",
+         "translation": "gogi · carne"
+        },
+        "prompt": "Qual palavra diz gogi (carne)?",
+        "wrongChoices": [
+         "거기",
+         "구기"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.1.1",
+     "number": 2,
+     "title": "D e R",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "다라",
+       "romanization": "dara",
+       "meaning": "da ra",
+       "note": "ㄷ é ㄴ com uma tampa: d, a ponta da língua toca e solta. ㄹ é um toque rápido da língua, entre r e l: ra. O coreano não tem r e l separados, e ㄹ cobre os dois.",
+       "situation": "Quais dois são da e ra?",
+       "wrongChoices": [
+        "나가",
+        "라다"
+       ],
+       "tiles": [
+        "다",
+        "라"
+       ],
+       "examples": [
+        {
+         "text": "다",
+         "romanization": "da",
+         "translation": "da · tudo"
+        }
+       ]
+      },
+      {
+       "text": "다리",
+       "romanization": "dari",
+       "meaning": "dari · perna; ponte",
+       "note": "da + ri. Uma palavra, dois significados: sua perna ou uma ponte sobre o rio.",
+       "situation": "Qual palavra diz dari (perna)?",
+       "wrongChoices": [
+        "디라",
+        "다라"
+       ],
+       "tiles": [
+        "다",
+        "리"
+       ],
+       "examples": [
+        {
+         "text": "다리가 아파요",
+         "romanization": "dariga apayo",
+         "translation": "dariga apayo · minha perna está doendo"
+        }
+       ]
+      },
+      {
+       "text": "노래",
+       "romanization": "norae",
+       "meaning": "norae · canção",
+       "note": "no + rae. Salas de karaokê são 노래방, \"salas de canção\".",
+       "situation": "Qual palavra diz norae (canção)?",
+       "wrongChoices": [
+        "너래",
+        "노레"
+       ],
+       "tiles": [
+        "노",
+        "래"
+       ],
+       "examples": [
+        {
+         "text": "노래해요",
+         "romanization": "noraehaeyo",
+         "translation": "noraehaeyo · estou cantando"
+        }
+       ]
+      },
+      {
+       "text": "어디",
+       "romanization": "eodi",
+       "meaning": "eodi · onde",
+       "note": "eo + di. Pergunte com a entonação subindo.",
+       "situation": "Qual palavra diz eodi (onde)?",
+       "wrongChoices": [
+        "어리",
+        "오디"
+       ],
+       "tiles": [
+        "어",
+        "디"
+       ],
+       "examples": [
+        {
+         "text": "어디예요?",
+         "romanization": "eodiyeyo?",
+         "translation": "eodiyeyo? · onde fica?"
+        },
+        {
+         "text": "우리 나라",
+         "romanization": "uri nara",
+         "translation": "uri nara · nosso país"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Perdido numa cidade nova",
+      "blurb": "Pedindo informações e cantarolando uma canção.",
+      "beats": [
+       {
+        "setting": "Um cruzamento",
+        "phrase": 3,
+        "yourLine": {
+         "text": "어디",
+         "romanization": "eodi",
+         "translation": "eodi · onde"
+        },
+        "prompt": "Pergunte \"onde?\"",
+        "wrongChoices": [
+         "어리",
+         "오디"
+        ]
+       },
+       {
+        "setting": "Um mapa com um rio",
+        "phrase": 1,
+        "yourLine": {
+         "text": "다리",
+         "romanization": "dari",
+         "translation": "dari · ponte"
+        },
+        "prompt": "Qual palavra diz dari (ponte)?",
+        "wrongChoices": [
+         "디라",
+         "다라"
+        ]
+       },
+       {
+        "setting": "Um cantor de rua",
+        "phrase": 2,
+        "yourLine": {
+         "text": "노래",
+         "romanization": "norae",
+         "translation": "norae · canção"
+        },
+        "prompt": "Qual palavra diz norae (canção)?",
+        "wrongChoices": [
+         "너래",
+         "노레"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.1.2",
+     "number": 3,
+     "title": "M e B",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "마바",
+       "romanization": "maba",
+       "meaning": "ma ba",
+       "note": "ㅁ é uma caixa fechada, como lábios fechados: m. ㅂ é uma caixa com duas orelhinhas, e é b: os lábios se abrem de repente. No começo de uma palavra, ㅂ é suave, a meio caminho do p.",
+       "situation": "Quais dois são ma e ba?",
+       "wrongChoices": [
+        "바마",
+        "나다"
+       ],
+       "tiles": [
+        "마",
+        "바"
+       ],
+       "examples": [
+        {
+         "text": "비",
+         "romanization": "bi",
+         "translation": "bi · chuva"
+        }
+       ]
+      },
+      {
+       "text": "바다",
+       "romanization": "bada",
+       "meaning": "bada · mar",
+       "note": "ba + da. Busan é famosa pelo seu 바다.",
+       "situation": "Qual palavra diz bada (mar)?",
+       "wrongChoices": [
+        "바라",
+        "마다"
+       ],
+       "tiles": [
+        "바",
+        "다"
+       ],
+       "examples": [
+        {
+         "text": "바다가 예뻐요",
+         "romanization": "badaga yeppeoyo",
+         "translation": "badaga yeppeoyo · o mar é lindo"
+        }
+       ]
+      },
+      {
+       "text": "어머니",
+       "romanization": "eomeoni",
+       "meaning": "eomeoni · mãe",
+       "note": "Três blocos, três batidas: eo·meo·ni. Uma palavra carinhosa e respeitosa para mãe.",
+       "situation": "Qual palavra diz eomeoni (mãe)?",
+       "wrongChoices": [
+        "어너미",
+        "오머니"
+       ],
+       "tiles": [
+        "어",
+        "머",
+        "니"
+       ],
+       "examples": [
+        {
+         "text": "어머니, 고마워요",
+         "romanization": "eomeoni, gomawoyo",
+         "translation": "eomeoni, gomawoyo · obrigado(a), mãe"
+        }
+       ]
+      },
+      {
+       "text": "바나나",
+       "romanization": "banana",
+       "meaning": "banana · banana",
+       "note": "Essa você já conhece: ba·na·na.",
+       "situation": "Qual palavra diz banana?",
+       "wrongChoices": [
+        "마나나",
+        "바다나"
+       ],
+       "tiles": [
+        "바",
+        "나",
+        "나"
+       ],
+       "examples": [
+        {
+         "text": "비가 와요",
+         "romanization": "biga wayo",
+         "translation": "biga wayo · está chovendo"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Um dia na praia",
+      "blurb": "Palavras no caminho para o mar.",
+      "beats": [
+       {
+        "setting": "A placa da estação",
+        "phrase": 1,
+        "yourLine": {
+         "text": "바다",
+         "romanization": "bada",
+         "translation": "bada · mar"
+        },
+        "prompt": "Qual palavra diz bada (mar)?",
+        "wrongChoices": [
+         "바라",
+         "마다"
+        ]
+       },
+       {
+        "setting": "Uma barraca de frutas",
+        "phrase": 3,
+        "yourLine": {
+         "text": "바나나",
+         "romanization": "banana",
+         "translation": "banana · banana"
+        },
+        "prompt": "Qual palavra diz banana?",
+        "wrongChoices": [
+         "마나나",
+         "바다나"
+        ]
+       },
+       {
+        "setting": "Um cartão-postal para casa",
+        "phrase": 2,
+        "yourLine": {
+         "text": "어머니",
+         "romanization": "eomeoni",
+         "translation": "eomeoni · mãe"
+        },
+        "prompt": "Qual palavra diz eomeoni (mãe)?",
+        "wrongChoices": [
+         "어너미",
+         "오머니"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.1.3",
+     "number": 4,
+     "title": "S e J",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "사자",
+       "romanization": "saja",
+       "meaning": "sa ja",
+       "note": "ㅅ parece uma barraquinha: s. Antes de ㅣ, ele suaviza para \"sh\", então 시 soa como \"shi\". ㅈ é ㅅ com um chapéu: j, como em \"jar\".",
+       "situation": "Quais dois são sa e ja?",
+       "wrongChoices": [
+        "자사",
+        "차카"
+       ],
+       "tiles": [
+        "사",
+        "자"
+       ],
+       "examples": [
+        {
+         "text": "사",
+         "romanization": "sa",
+         "translation": "sa · quatro"
+        },
+        {
+         "text": "시",
+         "romanization": "si",
+         "translation": "si · horas (em ponto)"
+        }
+       ]
+      },
+      {
+       "text": "버스",
+       "romanization": "beoseu",
+       "meaning": "beoseu · ônibus",
+       "note": "Palavras do inglês ganham a vogal ㅡ para preencher as lacunas: bus vira beo·seu.",
+       "situation": "Qual palavra diz beoseu (ônibus)?",
+       "wrongChoices": [
+        "버소",
+        "바스"
+       ],
+       "tiles": [
+        "버",
+        "스"
+       ],
+       "examples": [
+        {
+         "text": "버스가 와요",
+         "romanization": "beoseuga wayo",
+         "translation": "beoseuga wayo · o ônibus está vindo"
+        }
+       ]
+      },
+      {
+       "text": "주스",
+       "romanization": "juseu",
+       "meaning": "juseu · suco",
+       "note": "ju + seu. O mesmo truque: juice vira ju·seu.",
+       "situation": "Qual palavra diz juseu (suco)?",
+       "wrongChoices": [
+        "조스",
+        "주사"
+       ],
+       "tiles": [
+        "주",
+        "스"
+       ],
+       "examples": [
+        {
+         "text": "주스 주세요",
+         "romanization": "juseu juseyo",
+         "translation": "juseu juseyo · um suco, por favor"
+        }
+       ]
+      },
+      {
+       "text": "가수",
+       "romanization": "gasu",
+       "meaning": "gasu · cantor",
+       "note": "ga + su. Os ídolos do K-pop também são 가수.",
+       "situation": "Qual palavra diz gasu (cantor)?",
+       "wrongChoices": [
+        "가사",
+        "거수"
+       ],
+       "tiles": [
+        "가",
+        "수"
+       ],
+       "examples": [
+        {
+         "text": "가수예요",
+         "romanization": "gasuyeyo",
+         "translation": "gasuyeyo · é cantor(a)"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "O ponto de ônibus",
+      "blurb": "Uma família espera o ônibus com uma bebida.",
+      "beats": [
+       {
+        "setting": "A placa do ponto de ônibus",
+        "phrase": 1,
+        "yourLine": {
+         "text": "버스",
+         "romanization": "beoseu",
+         "translation": "beoseu · ônibus"
+        },
+        "prompt": "Qual palavra diz beoseu (ônibus)?",
+        "wrongChoices": [
+         "버소",
+         "바스"
+        ]
+       },
+       {
+        "setting": "Uma máquina de bebidas",
+        "phrase": 2,
+        "yourLine": {
+         "text": "주스",
+         "romanization": "juseu",
+         "translation": "juseu · suco"
+        },
+        "prompt": "Qual palavra diz juseu (suco)?",
+        "wrongChoices": [
+         "조스",
+         "주사"
+        ]
+       },
+       {
+        "setting": "Um cartaz no abrigo do ponto",
+        "phrase": 3,
+        "yourLine": {
+         "text": "가수",
+         "romanization": "gasu",
+         "translation": "gasu · cantor"
+        },
+        "prompt": "Qual palavra diz gasu (cantor)?",
+        "wrongChoices": [
+         "가사",
+         "거수"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.1.4",
+     "number": 5,
+     "title": "H e o som ng",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "하허호",
+       "romanization": "haheoho",
+       "meaning": "ha heo ho",
+       "note": "ㅎ é uma pessoinha de chapéu: h, um sopro suave.",
+       "situation": "Quais três são ha, heo e ho?",
+       "wrongChoices": [
+        "아어오",
+        "호하허"
+       ],
+       "tiles": [
+        "하",
+        "허",
+        "호"
+       ],
+       "examples": [
+        {
+         "text": "하나",
+         "romanization": "hana",
+         "translation": "hana · um"
+        }
+       ]
+      },
+      {
+       "text": "오후",
+       "romanization": "ohu",
+       "meaning": "ohu · tarde",
+       "note": "o + hu. Entre vogais, ㅎ é bem leve, quase mudo.",
+       "situation": "Qual palavra diz ohu (tarde)?",
+       "wrongChoices": [
+        "오우",
+        "우호"
+       ],
+       "tiles": [
+        "오",
+        "후"
+       ],
+       "examples": [
+        {
+         "text": "오후 두 시",
+         "romanization": "ohu du si",
+         "translation": "ohu du si · 2 da tarde"
+        }
+       ]
+      },
+      {
+       "text": "가방",
+       "romanization": "gabang",
+       "meaning": "gabang · bolsa",
+       "note": "Uma primeira olhada nas consoantes finais: uma letra pode ficar embaixo da vogal. ㅇ embaixo não é mudo. É ng, como em \"sing\". 바 ba mais ㅇ embaixo é 방 bang.",
+       "situation": "Qual palavra diz gabang (bolsa)?",
+       "wrongChoices": [
+        "가바",
+        "가반"
+       ],
+       "tiles": [
+        "가",
+        "방"
+       ],
+       "examples": [
+        {
+         "text": "가방이 어디예요?",
+         "romanization": "gabangi eodiyeyo?",
+         "translation": "gabangi eodiyeyo? · cadê a bolsa?"
+        }
+       ]
+      },
+      {
+       "text": "사랑",
+       "romanization": "sarang",
+       "meaning": "sarang · amor",
+       "note": "sa + rang. Você vai ouvir em toda música de K-pop.",
+       "situation": "Qual palavra diz sarang (amor)?",
+       "wrongChoices": [
+        "사라",
+        "서랑"
+       ],
+       "tiles": [
+        "사",
+        "랑"
+       ],
+       "examples": [
+        {
+         "text": "사랑해요",
+         "romanization": "saranghaeyo",
+         "translation": "saranghaeyo · eu te amo"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Uma loja de presentes",
+      "blurb": "Escolhendo um presente à tarde.",
+      "beats": [
+       {
+        "setting": "Um relógio na parede",
+        "phrase": 1,
+        "yourLine": {
+         "text": "오후",
+         "romanization": "ohu",
+         "translation": "ohu · tarde"
+        },
+        "prompt": "Qual palavra diz ohu (tarde)?",
+        "wrongChoices": [
+         "오우",
+         "우호"
+        ]
+       },
+       {
+        "setting": "A prateleira de bolsas",
+        "phrase": 2,
+        "yourLine": {
+         "text": "가방",
+         "romanization": "gabang",
+         "translation": "gabang · bolsa"
+        },
+        "prompt": "Qual palavra diz gabang (bolsa)?",
+        "wrongChoices": [
+         "가바",
+         "가반"
+        ]
+       },
+       {
+        "setting": "Um cartão perto do caixa",
+        "phrase": 3,
+        "yourLine": {
+         "text": "사랑",
+         "romanization": "sarang",
+         "translation": "sarang · amor"
+        },
+        "prompt": "Qual palavra diz sarang (amor)?",
+        "wrongChoices": [
+         "사라",
+         "서랑"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.1.5",
+     "number": 6,
+     "title": "Lendo palavras",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "고구마",
+       "romanization": "goguma",
+       "meaning": "goguma · batata-doce",
+       "note": "go·gu·ma. A 고구마 assada é um lanche de rua típico do inverno.",
+       "situation": "Qual palavra diz goguma (batata-doce)?",
+       "wrongChoices": [
+        "고고마",
+        "구고마"
+       ],
+       "tiles": [
+        "고",
+        "구",
+        "마"
+       ],
+       "examples": [
+        {
+         "text": "고구마",
+         "romanization": "goguma",
+         "translation": "goguma · batata-doce"
+        }
+       ]
+      },
+      {
+       "text": "두부",
+       "romanization": "dubu",
+       "meaning": "dubu · tofu",
+       "note": "du + bu. Entre vogais, ㅂ é um b claro.",
+       "situation": "Qual palavra diz dubu (tofu)?",
+       "wrongChoices": [
+        "도부",
+        "두보"
+       ],
+       "tiles": [
+        "두",
+        "부"
+       ],
+       "examples": [
+        {
+         "text": "두부 주세요",
+         "romanization": "dubu juseyo",
+         "translation": "dubu juseyo · tofu, por favor"
+        }
+       ]
+      },
+      {
+       "text": "소주",
+       "romanization": "soju",
+       "meaning": "soju · soju",
+       "note": "so + ju. A famosa bebida transparente da Coreia.",
+       "situation": "Qual palavra diz soju?",
+       "wrongChoices": [
+        "서주",
+        "소자"
+       ],
+       "tiles": [
+        "소",
+        "주"
+       ],
+       "examples": [
+        {
+         "text": "소주 하나",
+         "romanization": "soju hana",
+         "translation": "soju hana · um soju"
+        }
+       ]
+      },
+      {
+       "text": "사이다",
+       "romanization": "saida",
+       "meaning": "saida · refrigerante de limão",
+       "note": "sa·i·da, um refrigerante, não sidra.",
+       "situation": "Qual palavra diz saida (refrigerante)?",
+       "wrongChoices": [
+        "사이더",
+        "서이다"
+       ],
+       "tiles": [
+        "사",
+        "이",
+        "다"
+       ],
+       "examples": [
+        {
+         "text": "사이다 주세요",
+         "romanization": "saida juseyo",
+         "translation": "saida juseyo · um refrigerante, por favor"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Uma lanchonete",
+      "blurb": "Seu primeiro pedido, lido direto do quadro.",
+      "beats": [
+       {
+        "setting": "O quadro do cardápio",
+        "phrase": 1,
+        "yourLine": {
+         "text": "두부",
+         "romanization": "dubu",
+         "translation": "dubu · tofu"
+        },
+        "prompt": "Qual diz dubu (tofu)?",
+        "wrongChoices": [
+         "도부",
+         "두보"
+        ]
+       },
+       {
+        "setting": "A geladeira de bebidas",
+        "phrase": 3,
+        "yourLine": {
+         "text": "사이다",
+         "romanization": "saida",
+         "translation": "saida · refrigerante"
+        },
+        "prompt": "Qual diz saida (refrigerante)?",
+        "wrongChoices": [
+         "사이더",
+         "서이다"
+        ]
+       },
+       {
+        "setting": "Um carrinho na rua",
+        "phrase": 0,
+        "yourLine": {
+         "text": "고구마",
+         "romanization": "goguma",
+         "translation": "goguma · batata-doce"
+        },
+        "prompt": "Qual diz goguma (batata-doce)?",
+        "wrongChoices": [
+         "고고마",
+         "구고마"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "HANGUL.3",
+   "number": 3,
+   "title": "Hangul: sons fortes",
+   "symbol": "ㄲ",
+   "lessons": [
+    {
+     "id": "HANGUL.2.0",
+     "number": 1,
+     "title": "K e T aspirados",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "카타",
+       "romanization": "kata",
+       "meaning": "ka ta",
+       "note": "Acrescente um traço e o som ganha um sopro de ar. ㅋ é ㄱ com uma linha a mais: um k forte. ㅌ é ㄷ com uma linha a mais: um t forte. Coloque a mão na frente da boca e você vai sentir o ar.",
+       "situation": "Quais dois são ka e ta?",
+       "wrongChoices": [
+        "가다",
+        "타카"
+       ],
+       "tiles": [
+        "카",
+        "타"
+       ],
+       "examples": [
+        {
+         "text": "코",
+         "romanization": "ko",
+         "translation": "ko · nariz"
+        },
+        {
+         "text": "키",
+         "romanization": "ki",
+         "translation": "ki · altura"
+        }
+       ]
+      },
+      {
+       "text": "카드",
+       "romanization": "kadeu",
+       "meaning": "kadeu · cartão",
+       "note": "ka + deu, do inglês \"card\".",
+       "situation": "Qual palavra diz kadeu (cartão)?",
+       "wrongChoices": [
+        "가드",
+        "카두"
+       ],
+       "tiles": [
+        "카",
+        "드"
+       ],
+       "examples": [
+        {
+         "text": "카드 돼요?",
+         "romanization": "kadeu dwaeyo?",
+         "translation": "kadeu dwaeyo? · posso pagar com cartão?"
+        }
+       ]
+      },
+      {
+       "text": "토마토",
+       "romanization": "tomato",
+       "meaning": "tomato · tomate",
+       "note": "to·ma·to, essa é fácil.",
+       "situation": "Qual palavra diz tomato (tomate)?",
+       "wrongChoices": [
+        "도마도",
+        "토마타"
+       ],
+       "tiles": [
+        "토",
+        "마",
+        "토"
+       ],
+       "examples": [
+        {
+         "text": "토마토 주스",
+         "romanization": "tomato juseu",
+         "translation": "tomato juseu · suco de tomate"
+        }
+       ]
+      },
+      {
+       "text": "기타",
+       "romanization": "gita",
+       "meaning": "gita · violão",
+       "note": "gi + ta. Compare o ㄱ suave com o ㅌ aspirado.",
+       "situation": "Qual palavra diz gita (violão)?",
+       "wrongChoices": [
+        "기다",
+        "키타"
+       ],
+       "tiles": [
+        "기",
+        "타"
+       ],
+       "examples": [
+        {
+         "text": "버스 타요",
+         "romanization": "beoseu tayo",
+         "translation": "beoseu tayo · eu pego o ônibus"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Uma loja de instrumentos musicais",
+      "blurb": "Pagando um violão novo.",
+      "beats": [
+       {
+        "setting": "Um violão na parede",
+        "phrase": 3,
+        "yourLine": {
+         "text": "기타",
+         "romanization": "gita",
+         "translation": "gita · violão"
+        },
+        "prompt": "Qual palavra diz gita (violão)?",
+        "wrongChoices": [
+         "기다",
+         "키타"
+        ]
+       },
+       {
+        "setting": "No caixa",
+        "phrase": 1,
+        "yourLine": {
+         "text": "카드",
+         "romanization": "kadeu",
+         "translation": "kadeu · cartão"
+        },
+        "prompt": "Qual palavra diz kadeu (cartão)?",
+        "wrongChoices": [
+         "가드",
+         "카두"
+        ]
+       },
+       {
+        "setting": "Um café ao lado",
+        "phrase": 2,
+        "yourLine": {
+         "text": "토마토",
+         "romanization": "tomato",
+         "translation": "tomato · tomate"
+        },
+        "prompt": "Qual diz tomato?",
+        "wrongChoices": [
+         "도마도",
+         "토마타"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.2.1",
+     "number": 2,
+     "title": "P e CH aspirados",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "파차",
+       "romanization": "pacha",
+       "meaning": "pa cha",
+       "note": "Mais duas letras aspiradas. ㅍ é um p forte, com um sopro. ㅊ é ㅈ com um tracinho em cima: ch, como em \"church\".",
+       "situation": "Quais dois são pa e cha?",
+       "wrongChoices": [
+        "바자",
+        "차파"
+       ],
+       "tiles": [
+        "파",
+        "차"
+       ],
+       "examples": [
+        {
+         "text": "차",
+         "romanization": "cha",
+         "translation": "cha · chá; carro"
+        }
+       ]
+      },
+      {
+       "text": "커피",
+       "romanization": "keopi",
+       "meaning": "keopi · café",
+       "note": "keo + pi, a bebida favorita da Coreia. Não existe f, então coffee ganha ㅍ.",
+       "situation": "Qual palavra diz keopi (café)?",
+       "wrongChoices": [
+        "코피",
+        "거피"
+       ],
+       "tiles": [
+        "커",
+        "피"
+       ],
+       "examples": [
+        {
+         "text": "커피 주세요",
+         "romanization": "keopi juseyo",
+         "translation": "keopi juseyo · um café, por favor"
+        }
+       ]
+      },
+      {
+       "text": "기차",
+       "romanization": "gicha",
+       "meaning": "gicha · trem",
+       "note": "gi + cha. ㄱ suave, depois ㅊ aspirado.",
+       "situation": "Qual palavra diz gicha (trem)?",
+       "wrongChoices": [
+        "기자",
+        "키차"
+       ],
+       "tiles": [
+        "기",
+        "차"
+       ],
+       "examples": [
+        {
+         "text": "기차가 와요",
+         "romanization": "gichaga wayo",
+         "translation": "gichaga wayo · o trem está vindo"
+        }
+       ]
+      },
+      {
+       "text": "포도",
+       "romanization": "podo",
+       "meaning": "podo · uvas",
+       "note": "po + do.",
+       "situation": "Qual palavra diz podo (uvas)?",
+       "wrongChoices": [
+        "보도",
+        "포토"
+       ],
+       "tiles": [
+        "포",
+        "도"
+       ],
+       "examples": [
+        {
+         "text": "아파요",
+         "romanization": "apayo",
+         "translation": "apayo · dói"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Uma manhã na plataforma",
+      "blurb": "Um café antes do trem.",
+      "beats": [
+       {
+        "setting": "Uma barraca de café",
+        "phrase": 1,
+        "yourLine": {
+         "text": "커피",
+         "romanization": "keopi",
+         "translation": "keopi · café"
+        },
+        "prompt": "Qual palavra diz keopi (café)?",
+        "wrongChoices": [
+         "코피",
+         "거피"
+        ]
+       },
+       {
+        "setting": "O painel de partidas",
+        "phrase": 2,
+        "yourLine": {
+         "text": "기차",
+         "romanization": "gicha",
+         "translation": "gicha · trem"
+        },
+        "prompt": "Qual palavra diz gicha (trem)?",
+        "wrongChoices": [
+         "기자",
+         "키차"
+        ]
+       },
+       {
+        "setting": "Uma caixa de lanches",
+        "phrase": 3,
+        "yourLine": {
+         "text": "포도",
+         "romanization": "podo",
+         "translation": "podo · uvas"
+        },
+        "prompt": "Qual palavra diz podo (uvas)?",
+        "wrongChoices": [
+         "보도",
+         "포토"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.2.2",
+     "number": 3,
+     "title": "KK, TT e PP tensos",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "까따빠",
+       "romanization": "kkattappa",
+       "meaning": "kka tta ppa",
+       "note": "Dobre uma letra e ela fica tensa: contraia a garganta e diga sem nenhum ar. ㄲ kk, ㄸ tt, ㅃ pp. Diga 가, 카, 까: suave, aspirado, tenso.",
+       "situation": "Quais três são kka, tta e ppa?",
+       "wrongChoices": [
+        "가다바",
+        "카타파"
+       ],
+       "tiles": [
+        "까",
+        "따",
+        "빠"
+       ],
+       "examples": [
+        {
+         "text": "또",
+         "romanization": "tto",
+         "translation": "tto · de novo"
+        }
+       ]
+      },
+      {
+       "text": "아빠",
+       "romanization": "appa",
+       "meaning": "appa · pai",
+       "note": "a + ppa, como as crianças chamam o pai. Segure o pp por um instante.",
+       "situation": "Qual palavra diz appa (pai)?",
+       "wrongChoices": [
+        "아바",
+        "아파"
+       ],
+       "tiles": [
+        "아",
+        "빠"
+       ],
+       "examples": [
+        {
+         "text": "아빠, 어디 가요?",
+         "romanization": "appa, eodi gayo?",
+         "translation": "appa, eodi gayo? · pai, aonde você vai?"
+        }
+       ]
+      },
+      {
+       "text": "토끼",
+       "romanization": "tokki",
+       "meaning": "tokki · coelho",
+       "note": "to + kki. Primeiro o t aspirado, depois o kk tenso.",
+       "situation": "Qual palavra diz tokki (coelho)?",
+       "wrongChoices": [
+        "토기",
+        "도끼"
+       ],
+       "tiles": [
+        "토",
+        "끼"
+       ],
+       "examples": [
+        {
+         "text": "토끼가 귀여워요",
+         "romanization": "tokkiga gwiyeowoyo",
+         "translation": "tokkiga gwiyeowoyo · o coelho é fofo"
+        }
+       ]
+      },
+      {
+       "text": "바빠요",
+       "romanization": "bappayo",
+       "meaning": "bappayo · estou ocupado(a)",
+       "note": "ba·ppa·yo. b suave, depois pp tenso.",
+       "situation": "Qual diz bappayo (estou ocupado(a))?",
+       "wrongChoices": [
+        "바바요",
+        "아파요"
+       ],
+       "tiles": [
+        "바",
+        "빠",
+        "요"
+       ],
+       "examples": [
+        {
+         "text": "오빠",
+         "romanization": "oppa",
+         "translation": "oppa · irmão mais velho (dito por uma mulher)"
+        },
+        {
+         "text": "예뻐요",
+         "romanization": "yeppeoyo",
+         "translation": "yeppeoyo · é bonito"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Uma manhã corrida em família",
+      "blurb": "Todo mundo está atrasado.",
+      "beats": [
+       {
+        "setting": "O pai pega a bolsa",
+        "phrase": 1,
+        "yourLine": {
+         "text": "아빠",
+         "romanization": "appa",
+         "translation": "appa · pai"
+        },
+        "prompt": "Qual palavra diz appa (pai)?",
+        "wrongChoices": [
+         "아바",
+         "아파"
+        ]
+       },
+       {
+        "setting": "Uma mensagem do seu amigo",
+        "phrase": 3,
+        "yourLine": {
+         "text": "바빠요",
+         "romanization": "bappayo",
+         "translation": "bappayo · estou ocupado(a)"
+        },
+        "prompt": "Qual diz bappayo (estou ocupado(a))?",
+        "wrongChoices": [
+         "바바요",
+         "아파요"
+        ]
+       },
+       {
+        "setting": "O bichinho no jardim",
+        "phrase": 2,
+        "yourLine": {
+         "text": "토끼",
+         "romanization": "tokki",
+         "translation": "tokki · coelho"
+        },
+        "prompt": "Qual palavra diz tokki (coelho)?",
+        "wrongChoices": [
+         "토기",
+         "도끼"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.2.3",
+     "number": 4,
+     "title": "SS e JJ tensos",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "싸짜",
+       "romanization": "ssajja",
+       "meaning": "ssa jja",
+       "note": "Mais duas letras tensas: ㅆ ss, um chiado agudo, e ㅉ jj, um j tenso, sem ar.",
+       "situation": "Quais dois são ssa e jja?",
+       "wrongChoices": [
+        "사자",
+        "차짜"
+       ],
+       "tiles": [
+        "싸",
+        "짜"
+       ],
+       "examples": [
+        {
+         "text": "싸요",
+         "romanization": "ssayo",
+         "translation": "ssayo · é barato"
+        },
+        {
+         "text": "짜요",
+         "romanization": "jjayo",
+         "translation": "jjayo · está salgado"
+        }
+       ]
+      },
+      {
+       "text": "비싸요",
+       "romanization": "bissayo",
+       "meaning": "bissayo · é caro",
+       "note": "bi·ssa·yo. O ss tenso faz soar ainda mais caro.",
+       "situation": "Qual diz bissayo (caro)?",
+       "wrongChoices": [
+        "비사요",
+        "비짜요"
+       ],
+       "tiles": [
+        "비",
+        "싸",
+        "요"
+       ],
+       "examples": [
+        {
+         "text": "너무 비싸요",
+         "romanization": "neomu bissayo",
+         "translation": "neomu bissayo · é caro demais"
+        }
+       ]
+      },
+      {
+       "text": "찌개",
+       "romanization": "jjigae",
+       "meaning": "jjigae · ensopado",
+       "note": "jji + gae. 김치찌개, ensopado de kimchi, está em todo cardápio.",
+       "situation": "Qual palavra diz jjigae (ensopado)?",
+       "wrongChoices": [
+        "지개",
+        "치개"
+       ],
+       "tiles": [
+        "찌",
+        "개"
+       ],
+       "examples": [
+        {
+         "text": "찌개",
+         "romanization": "jjigae",
+         "translation": "jjigae · ensopado"
+        }
+       ]
+      },
+      {
+       "text": "아저씨",
+       "romanization": "ajeossi",
+       "meaning": "ajeossi · senhor",
+       "note": "a·jeo·ssi, para um homem de meia-idade, como um comerciante.",
+       "situation": "Qual palavra diz ajeossi (senhor)?",
+       "wrongChoices": [
+        "아저시",
+        "아자씨"
+       ],
+       "tiles": [
+        "아",
+        "저",
+        "씨"
+       ],
+       "examples": [
+        {
+         "text": "아저씨, 이거 얼마예요?",
+         "romanization": "ajeossi, igeo eolmayeyo?",
+         "translation": "ajeossi, igeo eolmayeyo? · com licença, quanto custa isto?"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Uma banca de feira",
+      "blurb": "Pechinchando por uma panela de ensopado.",
+      "beats": [
+       {
+        "setting": "O dono da banca",
+        "phrase": 3,
+        "yourLine": {
+         "text": "아저씨",
+         "romanization": "ajeossi",
+         "translation": "ajeossi · senhor"
+        },
+        "prompt": "Chame-o de \"senhor\".",
+        "wrongChoices": [
+         "아저시",
+         "아자씨"
+        ]
+       },
+       {
+        "setting": "Uma etiqueta de preço",
+        "phrase": 1,
+        "yourLine": {
+         "text": "비싸요",
+         "romanization": "bissayo",
+         "translation": "bissayo · é caro"
+        },
+        "prompt": "Qual diz bissayo (caro)?",
+        "wrongChoices": [
+         "비사요",
+         "비짜요"
+        ]
+       },
+       {
+        "setting": "Uma barraca de comida ali perto",
+        "phrase": 2,
+        "yourLine": {
+         "text": "찌개",
+         "romanization": "jjigae",
+         "translation": "jjigae · ensopado"
+        },
+        "prompt": "Qual palavra diz jjigae (ensopado)?",
+        "wrongChoices": [
+         "지개",
+         "치개"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.2.4",
+     "number": 5,
+     "title": "Wi, oe e ui",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "위외의",
+       "romanization": "wioeui",
+       "meaning": "wi oe ui",
+       "note": "Mais três vogais combinadas. ㅜ + ㅣ = ㅟ wi. ㅗ + ㅣ = ㅚ oe, que hoje soa como \"we\". ㅡ + ㅣ = ㅢ ui. Duas primas soam quase como ㅚ: ㅙ wae (ㅗ + ㅐ) e ㅞ we (ㅜ + ㅔ), como em 왜, por quê.",
+       "situation": "Quais três são wi, oe e ui?",
+       "wrongChoices": [
+        "우오으",
+        "의위외"
+       ],
+       "tiles": [
+        "위",
+        "외",
+        "의"
+       ],
+       "examples": [
+        {
+         "text": "위",
+         "romanization": "wi",
+         "translation": "wi · em cima, sobre"
+        },
+        {
+         "text": "귀",
+         "romanization": "gwi",
+         "translation": "gwi · orelha"
+        },
+        {
+         "text": "왜요?",
+         "romanization": "waeyo?",
+         "translation": "waeyo? · por quê?"
+        }
+       ]
+      },
+      {
+       "text": "가위",
+       "romanization": "gawi",
+       "meaning": "gawi · tesoura",
+       "note": "ga + wi. É com tesoura que os coreanos também cortam a carne grelhada na mesa.",
+       "situation": "Qual palavra diz gawi (tesoura)?",
+       "wrongChoices": [
+        "가외",
+        "거위"
+       ],
+       "tiles": [
+        "가",
+        "위"
+       ],
+       "examples": [
+        {
+         "text": "가위 주세요",
+         "romanization": "gawi juseyo",
+         "translation": "gawi juseyo · uma tesoura, por favor"
+        }
+       ]
+      },
+      {
+       "text": "회사",
+       "romanization": "hoesa",
+       "meaning": "hoesa · empresa, escritório",
+       "note": "hoe + sa. Soa como \"hwe-sa\".",
+       "situation": "Qual palavra diz hoesa (empresa)?",
+       "wrongChoices": [
+        "화사",
+        "휘사"
+       ],
+       "tiles": [
+        "회",
+        "사"
+       ],
+       "examples": [
+        {
+         "text": "회사에 가요",
+         "romanization": "hoesae gayo",
+         "translation": "hoesae gayo · estou indo para o escritório"
+        }
+       ]
+      },
+      {
+       "text": "의사",
+       "romanization": "uisa",
+       "meaning": "uisa · médico",
+       "note": "ui + sa. No começo de uma palavra, ㅢ mantém o som completo.",
+       "situation": "Qual palavra diz uisa (médico)?",
+       "wrongChoices": [
+        "이사",
+        "으사"
+       ],
+       "tiles": [
+        "의",
+        "사"
+       ],
+       "examples": [
+        {
+         "text": "의사예요",
+         "romanization": "uisayeyo",
+         "translation": "uisayeyo · é médico(a)"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Um prédio comercial",
+      "blurb": "Placas do saguão até o último andar.",
+      "beats": [
+       {
+        "setting": "O quadro do saguão",
+        "phrase": 2,
+        "yourLine": {
+         "text": "회사",
+         "romanization": "hoesa",
+         "translation": "hoesa · empresa"
+        },
+        "prompt": "Qual palavra diz hoesa (empresa)?",
+        "wrongChoices": [
+         "화사",
+         "휘사"
+        ]
+       },
+       {
+        "setting": "O consultório no 3º andar",
+        "phrase": 3,
+        "yourLine": {
+         "text": "의사",
+         "romanization": "uisa",
+         "translation": "uisa · médico"
+        },
+        "prompt": "Qual palavra diz uisa (médico)?",
+        "wrongChoices": [
+         "이사",
+         "으사"
+        ]
+       },
+       {
+        "setting": "Uma mesa de almoço",
+        "phrase": 1,
+        "yourLine": {
+         "text": "가위",
+         "romanization": "gawi",
+         "translation": "gawi · tesoura"
+        },
+        "prompt": "Qual palavra diz gawi (tesoura)?",
+        "wrongChoices": [
+         "가외",
+         "거위"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.2.5",
+     "number": 6,
+     "title": "Lendo um cardápio",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "카페",
+       "romanization": "kape",
+       "meaning": "kape · café",
+       "note": "ka + pe. A Coreia tem mais cafés do que quase qualquer lugar.",
+       "situation": "Qual palavra diz kape (café)?",
+       "wrongChoices": [
+        "가페",
+        "카피"
+       ],
+       "tiles": [
+        "카",
+        "페"
+       ],
+       "examples": [
+        {
+         "text": "카페",
+         "romanization": "kape",
+         "translation": "kape · café"
+        }
+       ]
+      },
+      {
+       "text": "라떼",
+       "romanization": "ratte",
+       "meaning": "ratte · latte",
+       "note": "ra + tte. O tt tenso é como os coreanos ouvem o t de latte.",
+       "situation": "Qual palavra diz ratte (latte)?",
+       "wrongChoices": [
+        "라테",
+        "리떼"
+       ],
+       "tiles": [
+        "라",
+        "떼"
+       ],
+       "examples": [
+        {
+         "text": "라떼 주세요",
+         "romanization": "ratte juseyo",
+         "translation": "ratte juseyo · um latte, por favor"
+        }
+       ]
+      },
+      {
+       "text": "쿠키",
+       "romanization": "kuki",
+       "meaning": "kuki · biscoito",
+       "note": "ku + ki, dois k aspirados.",
+       "situation": "Qual palavra diz kuki (biscoito)?",
+       "wrongChoices": [
+        "구기",
+        "코키"
+       ],
+       "tiles": [
+        "쿠",
+        "키"
+       ],
+       "examples": [
+        {
+         "text": "쿠키 하나",
+         "romanization": "kuki hana",
+         "translation": "kuki hana · um biscoito"
+        }
+       ]
+      },
+      {
+       "text": "두부찌개",
+       "romanization": "dubujjigae",
+       "meaning": "dubujjigae · ensopado de tofu",
+       "note": "du·bu·jji·gae: quatro batidas, um prato.",
+       "situation": "Qual diz dubujjigae (ensopado de tofu)?",
+       "wrongChoices": [
+        "도부찌개",
+        "두부지개"
+       ],
+       "tiles": [
+        "두",
+        "부",
+        "찌",
+        "개"
+       ],
+       "examples": [
+        {
+         "text": "두부찌개 주세요",
+         "romanization": "dubujjigae juseyo",
+         "translation": "dubujjigae juseyo · ensopado de tofu, por favor"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Almoço e café",
+      "blurb": "Um cardápio ao meio-dia, um café depois.",
+      "beats": [
+       {
+        "setting": "O cardápio do almoço",
+        "phrase": 3,
+        "yourLine": {
+         "text": "두부찌개",
+         "romanization": "dubujjigae",
+         "translation": "dubujjigae · ensopado de tofu"
+        },
+        "prompt": "Qual diz dubujjigae (ensopado de tofu)?",
+        "wrongChoices": [
+         "도부찌개",
+         "두부지개"
+        ]
+       },
+       {
+        "setting": "A placa do café",
+        "phrase": 0,
+        "yourLine": {
+         "text": "카페",
+         "romanization": "kape",
+         "translation": "kape · café"
+        },
+        "prompt": "Qual palavra diz kape (café)?",
+        "wrongChoices": [
+         "가페",
+         "카피"
+        ]
+       },
+       {
+        "setting": "O quadro de cafés",
+        "phrase": 1,
+        "yourLine": {
+         "text": "라떼",
+         "romanization": "ratte",
+         "translation": "ratte · latte"
+        },
+        "prompt": "Qual palavra diz ratte (latte)?",
+        "wrongChoices": [
+         "라테",
+         "리떼"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "HANGUL.4",
+   "number": 4,
+   "title": "Hangul: consoantes finais",
+   "symbol": "받",
+   "lessons": [
+    {
+     "id": "HANGUL.3.0",
+     "number": 1,
+     "title": "Finais n, m e ng",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "안암앙",
+       "romanization": "anamang",
+       "meaning": "an am ang",
+       "note": "Uma consoante embaixo da vogal fecha a sílaba. Essa letra de baixo é o 받침, o \"apoio\". ㄴ embaixo é n, ㅁ embaixo é m (os lábios se fecham) e ㅇ embaixo é ng.",
+       "situation": "Quais três são an, am e ang?",
+       "wrongChoices": [
+        "아마나",
+        "앙안암"
+       ],
+       "tiles": [
+        "안",
+        "암",
+        "앙"
+       ],
+       "examples": [
+        {
+         "text": "산",
+         "romanization": "san",
+         "translation": "san · montanha"
+        },
+        {
+         "text": "눈",
+         "romanization": "nun",
+         "translation": "nun · olho; neve"
+        }
+       ]
+      },
+      {
+       "text": "김치",
+       "romanization": "gimchi",
+       "meaning": "gimchi · kimchi",
+       "note": "gim + chi. Em português se escreve kimchi, mas o ㄱ no começo é suave, então é gimchi.",
+       "situation": "Qual palavra diz gimchi (kimchi)?",
+       "wrongChoices": [
+        "기치",
+        "김지"
+       ],
+       "tiles": [
+        "김",
+        "치"
+       ],
+       "examples": [
+        {
+         "text": "김치",
+         "romanization": "gimchi",
+         "translation": "gimchi · kimchi"
+        }
+       ]
+      },
+      {
+       "text": "안녕",
+       "romanization": "annyeong",
+       "meaning": "annyeong · oi",
+       "note": "an + nyeong. O \"oi\" e o \"tchau\" entre amigos.",
+       "situation": "Qual palavra diz annyeong (oi)?",
+       "wrongChoices": [
+        "아녕",
+        "안넝"
+       ],
+       "tiles": [
+        "안",
+        "녕"
+       ],
+       "examples": [
+        {
+         "text": "안녕!",
+         "romanization": "annyeong!",
+         "translation": "annyeong! · oi! tchau! (informal)"
+        }
+       ]
+      },
+      {
+       "text": "공항",
+       "romanization": "gonghang",
+       "meaning": "gonghang · aeroporto",
+       "note": "gong + hang, dois finais ng.",
+       "situation": "Qual palavra diz gonghang (aeroporto)?",
+       "wrongChoices": [
+        "고항",
+        "곤항"
+       ],
+       "tiles": [
+        "공",
+        "항"
+       ],
+       "examples": [
+        {
+         "text": "공항에 가요",
+         "romanization": "gonghange gayo",
+         "translation": "gonghange gayo · estou indo para o aeroporto"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Chegando à Coreia",
+      "blurb": "Do avião à sua primeira refeição.",
+      "beats": [
+       {
+        "setting": "O saguão de desembarque",
+        "phrase": 3,
+        "yourLine": {
+         "text": "공항",
+         "romanization": "gonghang",
+         "translation": "gonghang · aeroporto"
+        },
+        "prompt": "Qual palavra diz gonghang (aeroporto)?",
+        "wrongChoices": [
+         "고항",
+         "곤항"
+        ]
+       },
+       {
+        "setting": "Seu amigo acena",
+        "phrase": 2,
+        "yourLine": {
+         "text": "안녕",
+         "romanization": "annyeong",
+         "translation": "annyeong · oi"
+        },
+        "prompt": "Diga \"oi\" para seu amigo.",
+        "wrongChoices": [
+         "아녕",
+         "안넝"
+        ]
+       },
+       {
+        "setting": "Seu primeiro jantar",
+        "phrase": 1,
+        "yourLine": {
+         "text": "김치",
+         "romanization": "gimchi",
+         "translation": "gimchi · kimchi"
+        },
+        "prompt": "Qual palavra diz gimchi (kimchi)?",
+        "wrongChoices": [
+         "기치",
+         "김지"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.3.1",
+     "number": 2,
+     "title": "L final",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "알얼일",
+       "romanization": "areoril",
+       "meaning": "al eol il",
+       "note": "ㄹ embaixo é l: a língua fica para cima, atrás dos dentes. No começo de uma sílaba, ela toca rápido; no final, ela fica parada.",
+       "situation": "Quais três são al, eol e il?",
+       "wrongChoices": [
+        "아어이",
+        "일알얼"
+       ],
+       "tiles": [
+        "알",
+        "얼",
+        "일"
+       ],
+       "examples": [
+        {
+         "text": "물",
+         "romanization": "mul",
+         "translation": "mul · água"
+        },
+        {
+         "text": "일",
+         "romanization": "il",
+         "translation": "il · um; trabalho"
+        }
+       ]
+      },
+      {
+       "text": "서울",
+       "romanization": "seoul",
+       "meaning": "seoul · Seul",
+       "note": "seo + ul: Seul tem duas batidas, não uma.",
+       "situation": "Qual palavra diz seoul (Seul)?",
+       "wrongChoices": [
+        "소울",
+        "서우"
+       ],
+       "tiles": [
+        "서",
+        "울"
+       ],
+       "examples": [
+        {
+         "text": "서울에 살아요",
+         "romanization": "seoure sarayo",
+         "translation": "seoure sarayo · eu moro em Seul"
+        }
+       ]
+      },
+      {
+       "text": "얼굴",
+       "romanization": "eolgul",
+       "meaning": "eolgul · rosto",
+       "note": "eol + gul, dois finais l.",
+       "situation": "Qual palavra diz eolgul (rosto)?",
+       "wrongChoices": [
+        "어구",
+        "얼골"
+       ],
+       "tiles": [
+        "얼",
+        "굴"
+       ],
+       "examples": [
+        {
+         "text": "얼굴이 예뻐요",
+         "romanization": "eolguri yeppeoyo",
+         "translation": "eolguri yeppeoyo · tem um rosto bonito"
+        }
+       ]
+      },
+      {
+       "text": "빨리",
+       "romanization": "ppalli",
+       "meaning": "ppalli · rápido",
+       "note": "ppal + li. Dois ㄹ seguidos formam um l longo: ll. Os coreanos dizem 빨리 빨리 quando estão com pressa.",
+       "situation": "Qual palavra diz ppalli (rápido)?",
+       "wrongChoices": [
+        "빠리",
+        "발리"
+       ],
+       "tiles": [
+        "빨",
+        "리"
+       ],
+       "examples": [
+        {
+         "text": "빨리 와요!",
+         "romanization": "ppalli wayo!",
+         "translation": "ppalli wayo! · venha rápido!"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Uma viagem a Seul",
+      "blurb": "Trens rápidos e cidades grandes.",
+      "beats": [
+       {
+        "setting": "O bilhete de trem",
+        "phrase": 1,
+        "yourLine": {
+         "text": "서울",
+         "romanization": "seoul",
+         "translation": "seoul · Seul"
+        },
+        "prompt": "Qual palavra diz seoul (Seul)?",
+        "wrongChoices": [
+         "소울",
+         "서우"
+        ]
+       },
+       {
+        "setting": "Uma garrafa de água",
+        "phrase": 0,
+        "yourLine": {
+         "text": "물",
+         "romanization": "mul",
+         "translation": "mul · água"
+        },
+        "prompt": "Qual diz mul (água)?",
+        "wrongChoices": [
+         "말",
+         "몰"
+        ]
+       },
+       {
+        "setting": "Seu amigo está atrasado",
+        "phrase": 3,
+        "yourLine": {
+         "text": "빨리",
+         "romanization": "ppalli",
+         "translation": "ppalli · rápido"
+        },
+        "prompt": "Diga: \"rápido!\"",
+        "wrongChoices": [
+         "빠리",
+         "발리"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.3.2",
+     "number": 3,
+     "title": "Finais k, t e p",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "악앋압",
+       "romanization": "agadap",
+       "meaning": "ak at ap",
+       "note": "Embaixo, ㄱ, ㄷ e ㅂ param de repente: k, t, p, sem sopro de ar depois. A boca se prepara para o som e fica ali.",
+       "situation": "Quais três são ak, at e ap?",
+       "wrongChoices": [
+        "안암앙",
+        "압악앋"
+       ],
+       "tiles": [
+        "악",
+        "앋",
+        "압"
+       ],
+       "examples": [
+        {
+         "text": "밥",
+         "romanization": "bap",
+         "translation": "bap · arroz, refeição"
+        }
+       ]
+      },
+      {
+       "text": "책",
+       "romanization": "chaek",
+       "meaning": "chaek · livro",
+       "note": "ch + ae + k, um só bloco. O k do final é cortado.",
+       "situation": "Qual palavra diz chaek (livro)?",
+       "wrongChoices": [
+        "채",
+        "첵"
+       ],
+       "examples": [
+        {
+         "text": "책이 있어요",
+         "romanization": "chaegi isseoyo",
+         "translation": "chaegi isseoyo · eu tenho um livro"
+        }
+       ]
+      },
+      {
+       "text": "집",
+       "romanization": "jip",
+       "meaning": "jip · casa, lar",
+       "note": "j + i + p. Os lábios se fecham no final e ficam fechados.",
+       "situation": "Qual palavra diz jip (casa)?",
+       "wrongChoices": [
+        "지",
+        "짐"
+       ],
+       "examples": [
+        {
+         "text": "집에 가요",
+         "romanization": "jibe gayo",
+         "translation": "jibe gayo · estou indo para casa"
+        }
+       ]
+      },
+      {
+       "text": "한국",
+       "romanization": "hanguk",
+       "meaning": "hanguk · Coreia",
+       "note": "han + guk. O país é 한국, e o coreano é 한국어.",
+       "situation": "Qual palavra diz hanguk (Coreia)?",
+       "wrongChoices": [
+        "한구",
+        "항국"
+       ],
+       "tiles": [
+        "한",
+        "국"
+       ],
+       "examples": [
+        {
+         "text": "한국 사람이에요",
+         "romanization": "hanguk saramieyo",
+         "translation": "hanguk saramieyo · sou coreano(a)"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Voltando para casa",
+      "blurb": "O fim de um longo dia.",
+      "beats": [
+       {
+        "setting": "A livraria",
+        "phrase": 1,
+        "yourLine": {
+         "text": "책",
+         "romanization": "chaek",
+         "translation": "chaek · livro"
+        },
+        "prompt": "Qual palavra diz chaek (livro)?",
+        "wrongChoices": [
+         "채",
+         "첵"
+        ]
+       },
+       {
+        "setting": "O caminho de volta",
+        "phrase": 2,
+        "yourLine": {
+         "text": "집",
+         "romanization": "jip",
+         "translation": "jip · casa"
+        },
+        "prompt": "Qual palavra diz jip (casa)?",
+        "wrongChoices": [
+         "지",
+         "짐"
+        ]
+       },
+       {
+        "setting": "O jantar na mesa",
+        "phrase": 0,
+        "yourLine": {
+         "text": "밥",
+         "romanization": "bap",
+         "translation": "bap · arroz"
+        },
+        "prompt": "Qual palavra diz bap (arroz)?",
+        "wrongChoices": [
+         "방",
+         "바"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.3.3",
+     "number": 4,
+     "title": "Muitas letras, um som",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "옷꽃앞",
+       "romanization": "otkkochap",
+       "meaning": "ot kkot ap",
+       "note": "Embaixo, muitas letras compartilham um mesmo som. ㅅ, ㅆ, ㅈ, ㅊ, ㅌ e ㅎ terminam todas como t. ㅋ e ㄲ terminam como k, e ㅍ termina como p. Então 옷 é ot e 꽃 é kkot.",
+       "situation": "Quais três são ot, kkot e ap?",
+       "wrongChoices": [
+        "오꼬아",
+        "앞옷꽃"
+       ],
+       "tiles": [
+        "옷",
+        "꽃",
+        "앞"
+       ],
+       "examples": [
+        {
+         "text": "옷",
+         "romanization": "ot",
+         "translation": "ot · roupa"
+        }
+       ]
+      },
+      {
+       "text": "꽃",
+       "romanization": "kkot",
+       "meaning": "kkot · flor",
+       "note": "kk + o + ch embaixo, mas ㅊ embaixo é um t.",
+       "situation": "Qual palavra diz kkot (flor)?",
+       "wrongChoices": [
+        "꼬",
+        "꼭"
+       ],
+       "examples": [
+        {
+         "text": "꽃이 예뻐요",
+         "romanization": "kkochi yeppeoyo",
+         "translation": "kkochi yeppeoyo · as flores são lindas"
+        }
+       ]
+      },
+      {
+       "text": "밖",
+       "romanization": "bak",
+       "meaning": "bak · lado de fora",
+       "note": "ㄲ embaixo é só k.",
+       "situation": "Qual palavra diz bak (lado de fora)?",
+       "wrongChoices": [
+        "바",
+        "박"
+       ],
+       "examples": [
+        {
+         "text": "밖에 비가 와요",
+         "romanization": "bakke biga wayo",
+         "translation": "bakke biga wayo · está chovendo lá fora"
+        }
+       ]
+      },
+      {
+       "text": "부엌",
+       "romanization": "bueok",
+       "meaning": "bueok · cozinha",
+       "note": "bu + eok. ㅋ embaixo é um k.",
+       "situation": "Qual palavra diz bueok (cozinha)?",
+       "wrongChoices": [
+        "부어",
+        "보엌"
+       ],
+       "tiles": [
+        "부",
+        "엌"
+       ],
+       "examples": [
+        {
+         "text": "앞",
+         "romanization": "ap",
+         "translation": "ap · frente"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Faxina de primavera",
+      "blurb": "Arrumando a casa antes de as visitas chegarem.",
+      "beats": [
+       {
+        "setting": "O guarda-roupa",
+        "phrase": 0,
+        "yourLine": {
+         "text": "옷",
+         "romanization": "ot",
+         "translation": "ot · roupa"
+        },
+        "prompt": "Qual palavra diz ot (roupa)?",
+        "wrongChoices": [
+         "오",
+         "온"
+        ]
+       },
+       {
+        "setting": "A porta da cozinha",
+        "phrase": 3,
+        "yourLine": {
+         "text": "부엌",
+         "romanization": "bueok",
+         "translation": "bueok · cozinha"
+        },
+        "prompt": "Qual palavra diz bueok (cozinha)?",
+        "wrongChoices": [
+         "부어",
+         "보엌"
+        ]
+       },
+       {
+        "setting": "Um vaso na mesa",
+        "phrase": 1,
+        "yourLine": {
+         "text": "꽃",
+         "romanization": "kkot",
+         "translation": "kkot · flor"
+        },
+        "prompt": "Qual palavra diz kkot (flor)?",
+        "wrongChoices": [
+         "꼬",
+         "꼭"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.3.4",
+     "number": 5,
+     "title": "Sons que se ligam",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "한국어",
+       "romanization": "hangugeo",
+       "meaning": "hangugeo · coreano (idioma)",
+       "note": "Quando uma consoante final encontra um bloco que começa com o ㅇ mudo, ela passa para o outro lado: 한국어 se pronuncia han·gu·geo. A escrita mantém os blocos, a fala os une.",
+       "situation": "Qual palavra diz hangugeo (coreano)?",
+       "wrongChoices": [
+        "한구어",
+        "항국어"
+       ],
+       "tiles": [
+        "한",
+        "국",
+        "어"
+       ],
+       "examples": [
+        {
+         "text": "한국어를 배워요",
+         "romanization": "hangugeoreul baewoyo",
+         "translation": "hangugeoreul baewoyo · estou aprendendo coreano"
+        }
+       ]
+      },
+      {
+       "text": "음악",
+       "romanization": "eumak",
+       "meaning": "eumak · música",
+       "note": "eum + ak, pronunciado eu·mak.",
+       "situation": "Qual palavra diz eumak (música)?",
+       "wrongChoices": [
+        "음아",
+        "응악"
+       ],
+       "tiles": [
+        "음",
+        "악"
+       ],
+       "examples": [
+        {
+         "text": "음악을 들어요",
+         "romanization": "eumageul deureoyo",
+         "translation": "eumageul deureoyo · estou ouvindo música"
+        }
+       ]
+      },
+      {
+       "text": "있어요",
+       "romanization": "isseoyo",
+       "meaning": "isseoyo · tem, há, eu tenho",
+       "note": "it + eo + yo, mas o ㅆ passa para o outro lado: i·sseo·yo. Uma das palavras mais comuns do coreano.",
+       "situation": "Qual diz isseoyo (tem)?",
+       "wrongChoices": [
+        "이어요",
+        "있아요"
+       ],
+       "tiles": [
+        "있",
+        "어",
+        "요"
+       ],
+       "examples": [
+        {
+         "text": "시간 있어요?",
+         "romanization": "sigan isseoyo?",
+         "translation": "sigan isseoyo? · você tem tempo?"
+        }
+       ]
+      },
+      {
+       "text": "맛있어요",
+       "romanization": "masisseoyo",
+       "meaning": "masisseoyo · está delicioso",
+       "note": "Duas ligações seguidas: mat + it + eo + yo vira ma·si·sseo·yo.",
+       "situation": "Qual diz masisseoyo (delicioso)?",
+       "wrongChoices": [
+        "마이어요",
+        "맛이어요"
+       ],
+       "tiles": [
+        "맛",
+        "있",
+        "어",
+        "요"
+       ],
+       "examples": [
+        {
+         "text": "정말 맛있어요!",
+         "romanization": "jeongmal masisseoyo!",
+         "translation": "jeongmal masisseoyo! · está muito delicioso!"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Jantar com música",
+      "blurb": "Um restaurante pequeno com o rádio ligado.",
+      "beats": [
+       {
+        "setting": "O dono pergunta se você está gostando",
+        "phrase": 3,
+        "yourLine": {
+         "text": "맛있어요",
+         "romanization": "masisseoyo",
+         "translation": "masisseoyo · delicioso"
+        },
+        "prompt": "Diga \"está delicioso\".",
+        "wrongChoices": [
+         "마이어요",
+         "맛이어요"
+        ]
+       },
+       {
+        "setting": "Começa a tocar uma música",
+        "phrase": 1,
+        "yourLine": {
+         "text": "음악",
+         "romanization": "eumak",
+         "translation": "eumak · música"
+        },
+        "prompt": "Qual palavra diz eumak (música)?",
+        "wrongChoices": [
+         "음아",
+         "응악"
+        ]
+       },
+       {
+        "setting": "Um cartaz de uma aula",
+        "phrase": 0,
+        "yourLine": {
+         "text": "한국어",
+         "romanization": "hangugeo",
+         "translation": "hangugeo · coreano"
+        },
+        "prompt": "Qual palavra diz hangugeo (coreano)?",
+        "wrongChoices": [
+         "한구어",
+         "항국어"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "HANGUL.3.5",
+     "number": 6,
+     "title": "Lendo placas de verdade",
+     "minutes": 9,
+     "kind": "script",
+     "phrases": [
+      {
+       "text": "출구",
+       "romanization": "chulgu",
+       "meaning": "chulgu · saída",
+       "note": "chul + gu. Toda estação de metrô tem saídas numeradas: 1번 출구, saída 1.",
+       "situation": "Qual placa diz chulgu (saída)?",
+       "wrongChoices": [
+        "입구",
+        "추구"
+       ],
+       "tiles": [
+        "출",
+        "구"
+       ],
+       "examples": [
+        {
+         "text": "출구",
+         "romanization": "chulgu",
+         "translation": "chulgu · saída"
+        }
+       ]
+      },
+      {
+       "text": "화장실",
+       "romanization": "hwajangsil",
+       "meaning": "hwajangsil · banheiro",
+       "note": "hwa·jang·sil. Procure por ele em toda estação.",
+       "situation": "Qual placa diz hwajangsil (banheiro)?",
+       "wrongChoices": [
+        "화자실",
+        "하장실"
+       ],
+       "tiles": [
+        "화",
+        "장",
+        "실"
+       ],
+       "examples": [
+        {
+         "text": "화장실이 어디예요?",
+         "romanization": "hwajangsiri eodiyeyo?",
+         "translation": "hwajangsiri eodiyeyo? · onde fica o banheiro?"
+        }
+       ]
+      },
+      {
+       "text": "편의점",
+       "romanization": "pyeonuijeom",
+       "meaning": "pyeonuijeom · loja de conveniência",
+       "note": "pyeon·ui·jeom. Na fala, o ㅢ do meio soa como i: pyeo·ni·jeom.",
+       "situation": "Qual placa diz pyeonuijeom (loja de conveniência)?",
+       "wrongChoices": [
+        "편이점",
+        "펀의점"
+       ],
+       "tiles": [
+        "편",
+        "의",
+        "점"
+       ],
+       "examples": [
+        {
+         "text": "편의점에 가요",
+         "romanization": "pyeonuijeome gayo",
+         "translation": "pyeonuijeome gayo · estou indo à loja de conveniência"
+        }
+       ]
+      },
+      {
+       "text": "약국",
+       "romanization": "yakguk",
+       "meaning": "yakguk · farmácia",
+       "note": "yak + guk. Depois de um k cortado, o ㄱ seguinte sai tenso: você vai ouvir yak·kkuk.",
+       "situation": "Qual placa diz yakguk (farmácia)?",
+       "wrongChoices": [
+        "야국",
+        "악국"
+       ],
+       "tiles": [
+        "약",
+        "국"
+       ],
+       "examples": [
+        {
+         "text": "약국",
+         "romanization": "yakguk",
+         "translation": "yakguk · farmácia"
+        }
+       ]
+      }
+     ],
+     "scene": {
+      "title": "Uma estação de metrô",
+      "blurb": "Placas que você vai encontrar logo no primeiro dia.",
+      "beats": [
+       {
+        "setting": "Você desce do trem",
+        "phrase": 0,
+        "yourLine": {
+         "text": "출구",
+         "romanization": "chulgu",
+         "translation": "chulgu · saída"
+        },
+        "prompt": "Qual placa diz chulgu (saída)?",
+        "wrongChoices": [
+         "입구",
+         "추구"
+        ]
+       },
+       {
+        "setting": "Pelo corredor",
+        "phrase": 1,
+        "yourLine": {
+         "text": "화장실",
+         "romanization": "hwajangsil",
+         "translation": "hwajangsil · banheiro"
+        },
+        "prompt": "Qual placa diz hwajangsil (banheiro)?",
+        "wrongChoices": [
+         "화자실",
+         "하장실"
+        ]
+       },
+       {
+        "setting": "Lá em cima, na rua",
+        "phrase": 2,
+        "yourLine": {
+         "text": "편의점",
+         "romanization": "pyeonuijeom",
+         "translation": "pyeonuijeom · loja de conveniência"
+        },
+        "prompt": "Qual placa diz pyeonuijeom (loja de conveniência)?",
+        "wrongChoices": [
+         "편이점",
+         "펀의점"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "furi": {}
+}

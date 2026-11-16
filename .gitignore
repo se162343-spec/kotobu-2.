@@ -3,3 +3,5 @@ target/
 *.keystore
 /build/
 .DS_Store
+/app/dist/
+/app/assets/content/

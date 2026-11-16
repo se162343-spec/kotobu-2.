@@ -1,0 +1,606 @@
+// K2 stories 32–46 (Nov 15 2026), plus the first K2 grammar notes
+= myeon | (으)면 | "If" or "when": 비가 오면 집에 있어요, if it rains I stay home. | "Si" o "cuando": 비가 오면 집에 있어요, si llueve me quedo en casa. | "Se" ou "quando": 비가 오면 집에 있어요, se chover, eu fico em casa.
+= neunde | 는데 / (으)ㄴ데 | Sets the scene before the main point: "and", "but" or "so". 배고픈데 밥 먹을까요? I'm hungry, so shall we eat? | Presenta el contexto antes de lo principal: "y", "pero" o "así que". 배고픈데 밥 먹을까요? Tengo hambre, ¿comemos? | Apresenta o contexto antes do principal: "e", "mas" ou "então". 배고픈데 밥 먹을까요? Estou com fome, vamos comer?
+= aya | 아야 / 어야 하다 | "Have to, must": 내일 일찍 일어나야 해요, I have to get up early tomorrow. | "Tener que": 내일 일찍 일어나야 해요, mañana tengo que levantarme temprano. | "Ter que": 내일 일찍 일어나야 해요, amanhã eu tenho que acordar cedo.
+= ado-dwaeyo | 아도 / 어도 돼요 | Asking or giving permission, "may": 여기 앉아도 돼요? May I sit here? | Pedir o dar permiso, "poder": 여기 앉아도 돼요? ¿Puedo sentarme aquí? | Pedir ou dar permissão, "poder": 여기 앉아도 돼요? Posso sentar aqui?
+= myeon-an-dwaeyo | (으)면 안 돼요 | "Must not": 여기에서 사진을 찍으면 안 돼요, you must not take photos here. | "No se puede": 여기에서 사진을 찍으면 안 돼요, aquí no se pueden sacar fotos. | "Não pode": 여기에서 사진을 찍으면 안 돼요, aqui não pode tirar foto.
+= n-jeogi | (으)ㄴ 적이 있다 | Talking about experience, "have ever": 제주도에 간 적이 있어요, I've been to Jeju. | Hablar de experiencias, "haber ... alguna vez": 제주도에 간 적이 있어요, he estado en Jeju. | Falar de experiências, "já ter feito": 제주도에 간 적이 있어요, eu já fui a Jeju.
+= l-su | (으)ㄹ 수 있다 / 없다 | "Can" and "can't": 수영할 수 있어요, I can swim. | "Poder" y "no poder": 수영할 수 있어요, sé nadar. | "Poder" e "não poder": 수영할 수 있어요, eu sei nadar.
+= go-sipda | 고 싶다 | "Want to": 한국에 가고 싶어요, I want to go to Korea. | "Querer": 한국에 가고 싶어요, quiero ir a Corea. | "Querer": 한국에 가고 싶어요, eu quero ir para a Coreia.
+= a-boda | 아 / 어 보다 | "Try doing": 이거 먹어 보세요, try this. 입어 봤어요, I tried it on. | "Probar a hacer": 이거 먹어 보세요, prueba esto. 입어 봤어요, me lo probé. | "Experimentar fazer": 이거 먹어 보세요, prove isto. 입어 봤어요, eu experimentei.
+= boda | 보다 (더) | "Than" in comparisons: 버스보다 지하철이 빨라요, the subway is faster than the bus. | "Que" en comparaciones: 버스보다 지하철이 빨라요, el metro es más rápido que el autobús. | "Do que" em comparações: 버스보다 지하철이 빨라요, o metrô é mais rápido do que o ônibus.
+= nikka | (으)니까 | "Because, since", often before a request or suggestion: 추우니까 문을 닫아 주세요, it's cold, so please close the door. | "Como, ya que", a menudo antes de una petición: 추우니까 문을 닫아 주세요, hace frío, así que cierra la puerta. | "Como, já que", muitas vezes antes de um pedido: 추우니까 문을 닫아 주세요, está frio, então feche a porta.
+= neyo | 네요 | Surprise or a new discovery, "oh, ...!": 정말 맛있네요! Oh, this is really good! | Sorpresa o algo que acabas de notar: 정말 맛있네요! ¡Uy, qué rico! | Surpresa ou algo que você acabou de notar: 정말 맛있네요! Nossa, que gostoso!
+= l-geoyeyo | (으)ㄹ 거예요 | Future plans, "will, going to": 내일 친구를 만날 거예요, I'm going to meet a friend tomorrow. | Planes futuros, "ir a": 내일 친구를 만날 거예요, mañana voy a quedar con un amigo. | Planos futuros, "ir": 내일 친구를 만날 거예요, amanhã eu vou encontrar um amigo.
+= go-itda | 고 있다 | Something going on right now, "-ing": 지금 밥을 먹고 있어요, I'm eating now. | Algo que está pasando ahora: 지금 밥을 먹고 있어요, ahora estoy comiendo. | Algo acontecendo agora: 지금 밥을 먹고 있어요, agora estou comendo.
+= ryeogo | (으)려고 | "In order to, planning to": 한국어를 배우려고 한국에 왔어요, I came to Korea to learn Korean. | "Para, con la intención de": 한국어를 배우려고 한국에 왔어요, vine a Corea para aprender coreano. | "Para, com a intenção de": 한국어를 배우려고 한국에 왔어요, vim para a Coreia para aprender coreano.
+= giro | 기로 하다 | "Decide to": 운동을 하기로 했어요, I decided to exercise. | "Decidir": 운동을 하기로 했어요, decidí hacer ejercicio. | "Decidir": 운동을 하기로 했어요, decidi fazer exercício.
+= ji-anta | 지 않다 / 안 | Saying "not": 맵지 않아요 = 안 매워요, it isn't spicy. | Para decir "no": 맵지 않아요 = 안 매워요, no pica. | Para dizer "não": 맵지 않아요 = 안 매워요, não é apimentado.
+= mot | 못 | "Can't" (unable): 수영을 못 해요, I can't swim. | "No poder" (no ser capaz): 수영을 못 해요, no sé nadar. | "Não conseguir": 수영을 못 해요, eu não sei nadar.
++ 연락 | contact, getting in touch | noun | contacto | contato
++ 연락하다 | to get in touch | verb | ponerse en contacto | entrar em contato
++ 단톡방 | group chat | noun | chat de grupo | grupo (de mensagens)
++ 고등학교 | high school | noun | instituto | ensino médio
++ 졸업하다 | to graduate | verb | graduarse | se formar
++ 바쁘다 | busy | adjective | ocupado | ocupado
++ 오랜만에 | after a long time | adverb | después de mucho tiempo | depois de muito tempo
++ 반갑다 | glad (to see) | adjective | encantado, contento de ver | feliz em ver
++ 추천하다 | to recommend | verb | recomendar | recomendar
++ 추천 | recommendation | noun | recomendación | recomendação
++ 근처 | nearby | noun | cerca, alrededores | perto, arredores
++ 칼국수 | kalguksu (knife-cut noodles) | noun | kalguksu (fideos cortados a cuchillo) | kalguksu (macarrão cortado à faca)
++ 국물 | broth | noun | caldo | caldo
++ 진하다 | rich, strong | adjective | intenso, sustancioso | encorpado, forte
++ 줄 | line, queue | noun | cola, fila | fila
++ 서다 | to stand | verb | estar de pie | ficar em pé
++ 기다리다 | to wait | verb | esperar | esperar
++ 보람 | reward | noun | satisfacción | recompensa
++ 새로운 | new | determiner | nuevo | novo
++ 도전하다 | to take on a challenge | verb | atreverse, intentar | encarar um desafio
++ 산낙지 | live octopus | noun | pulpo vivo | polvo vivo
++ 움직이다 | to move | verb | moverse | se mexer
++ 용기 | courage | noun | valor | coragem
++ 내다 | to put out; to pay | verb | sacar; pagar | tirar; pagar
++ 쌍둥이 | twins | noun | gemelos | gêmeos
++ 똑같다 | exactly the same | adjective | idéntico | idêntico
++ 다르다 | different | adjective | diferente | diferente
++ 언니 | older sister (said by a woman) | noun | hermana mayor (dicho por una mujer) | irmã mais velha (dita por uma mulher)
++ 동생 | younger sibling | noun | hermano menor | irmão mais novo
++ 성격 | personality | noun | carácter | personalidade
++ 반대 | the opposite | noun | lo contrario | o contrário
++ 지하철 | subway | noun | metro | metrô
++ 빠르다 | fast | adjective | rápido | rápido
++ 막히다 | to be blocked, jammed | verb | atascarse | ficar congestionado
++ 출퇴근 | commute | noun | ir y volver del trabajo | trajeto casa-trabalho
++ 편하다 | comfortable, convenient | adjective | cómodo | confortável, prático
++ 고민하다 | to think hard, agonise | verb | dudar, darle vueltas | ficar na dúvida
++ 결정하다 | to decide | verb | decidir | decidir
++ 가볍다 | light | adjective | ligero | leve
++ 노트북 | laptop | noun | portátil | notebook
++ 화면 | screen | noun | pantalla | tela
++ 그래서 | so, that's why | conjunction | por eso | por isso
++ 늦잠 | oversleeping | noun | quedarse dormido | perder a hora
++ 알람 | alarm | noun | alarma | despertador
++ 핑계 | excuse | noun | excusa | desculpa
++ 사실은 | actually, the truth is | adverb | en realidad | na verdade
++ 약속 시간 | appointment time | noun | hora de la cita | horário marcado
++ 기차 | train | noun | tren | trem
++ 놓치다 | to miss (a train) | verb | perder (un tren) | perder (um trem)
++ 수영 | swimming | noun | natación | natação
++ 수영장 | swimming pool | noun | piscina | piscina
++ 무섭다 | scary, afraid | adjective | dar miedo | dar medo
++ 자전거 | bicycle | noun | bicicleta | bicicleta
++ 넘어지다 | to fall over | verb | caerse | cair
++ 기타 | guitar | noun | guitarra | violão
++ 손가락 | finger | noun | dedo | dedo
++ 매일 | every day | adverb | todos los días | todo dia
++ 연습 | practice | noun | práctica | prática
++ 노래 | song | noun | canción | música
++ 발음 | pronunciation | noun | pronunciación | pronúncia
++ 칭찬하다 | to praise | verb | elogiar | elogiar
++ 칭찬 | praise | noun | elogio | elogio
++ 실수 | mistake | noun | error | erro
++ 김치 | kimchi | noun | kimchi | kimchi
++ 담그다 | to make (kimchi), pickle | verb | preparar (kimchi), encurtir | fazer (kimchi), conservar
++ 비법 | secret recipe | noun | receta secreta | receita secreta
++ 배추 | napa cabbage | noun | col china | acelga chinesa
++ 소금 | salt | noun | sal | sal
++ 양념 | seasoning | noun | aliño | tempero
++ 젓갈 | salted seafood | noun | marisco salado | frutos do mar salgados
+
+@ k2-32 K2.0.4 Getting to know people scroll
+# 오랜만에 연락했어요 | Getting Back in Touch | Volver a hablar | Voltando a falar
+? How long had it been since they met? | ¿Cuánto tiempo hacía que no se veían? | Quanto tempo fazia que eles não se viam?
+- Three years | Tres años | Três anos
+- One month | Un mes | Um mês
+- Ten years | Diez años | Dez anos
+? How did they get back in touch? | ¿Cómo volvieron a contactar? | Como eles voltaram a se falar?
+- Through a group chat | Por un chat de grupo | Por um grupo de mensagens
+- By letter | Por carta | Por carta
+- At a wedding | En una boda | Em um casamento
+g 0 0 asseoyo
+g 2 0 neunde
+g 5 0 go-sipda
+p m-school
+저|는 고등학교|를 졸업하고=졸업하다:go 서울|로 왔어요=오다:pp. | After high school, I came to Seoul. | Después del instituto me vine a Seúl. | Depois do ensino médio, eu vim para Seul.
+p calendar
+대학교|에 다니고=다니다:go 아르바이트|도 해서=하다:aseo 늘 바빴어요=바쁘다:pp. | I was always busy with university and a part-time job. | Siempre estaba ocupada con la universidad y un trabajo. | Eu vivia ocupada com a faculdade e um bico.
+p chats
+그런데 어제 고등학교 친구|들 단톡방|이 생겼어요=생기다:pp. | Then yesterday, a group chat for my high school friends appeared. | Pero ayer se creó un chat de grupo de mis amigos del instituto. | Mas ontem criaram um grupo dos meus amigos do ensino médio.
+p m-message-text
+"다들 잘 지내=지내다:cas? 우리 삼 년 동안 못 만났네=만나다:neyo!" | "How's everyone doing? We haven't met in three years!" | "¿Qué tal estáis todos? ¡Hace tres años que no nos vemos!" | "Como vocês estão? Faz três anos que a gente não se vê!"
+p m-emoticon-excited
+오랜만에 친구|들|의 소식|을 들어서=듣다:aseo 정말 반가웠어요=반갑다:pp. | It was so nice to hear from my friends after so long. | Me alegró mucho saber de mis amigos después de tanto tiempo. | Foi muito bom ter notícias dos amigos depois de tanto tempo.
+p calendar-check
+우리|는 다음 달|에 만나기로=만나다:giro 했어요=하다:pp. | We decided to meet up next month. | Quedamos en vernos el mes que viene. | A gente combinou de se encontrar no mês que vem.
+p m-heart
+앞으로|는 자주 연락하고=연락하다:go 싶어요=싶다:pol. | From now on, I want to keep in touch more often. | De ahora en adelante quiero que hablemos más a menudo. | Daqui para a frente, quero manter mais contato.
+
+@ k2-33 K2.1.3 Experiences scroll
+# 이 집 추천해요 | I Recommend This Place | Te recomiendo este sitio | Recomendo este lugar
+? What is the restaurant famous for? | ¿Por qué es famoso el restaurante? | Pelo que o restaurante é famoso?
+- Kalguksu with rich broth | Kalguksu con un caldo sabroso | Kalguksu com caldo encorpado
+- Fried chicken | Pollo frito | Frango frito
+- Cheap coffee | Café barato | Café barato
+? How long did they wait? | ¿Cuánto tiempo esperaron? | Quanto tempo eles esperaram?
+- Thirty minutes | Media hora | Meia hora
+- Two hours | Dos horas | Duas horas
+- They didn't wait | No esperaron | Não esperaram
+g 0 0 n-jeogi
+g 3 0 a-boda
+g 5 0 neyo
+p m-face-woman
+@수진 씨, 혹시 이 근처 칼국수 집|에 가 본=보다:descp 적|이 있어요=있다:pol? | Sujin, have you ever been to the kalguksu place near here? | Sujin, ¿has ido alguna vez al sitio de kalguksu de aquí al lado? | Sujin, você já foi ao restaurante de kalguksu aqui perto?
+p bowl-steam
+저|는 지난주|에 처음 가 봤는데=보다:neunde 정말 맛있었어요=맛있다:pp. | I went for the first time last week, and it was really good. | Fui por primera vez la semana pasada y estaba buenísimo. | Eu fui pela primeira vez na semana passada, e estava uma delícia.
+p m-human-queue
+가게 앞|에 사람|들|이 줄|을 서 있었어요=있다:pp. | There was a line of people in front of the restaurant. | Delante del restaurante había gente haciendo cola. | Tinha uma fila de pessoas na frente do restaurante.
+p m-noodles
+삼십 분|을 기다렸지만=기다리다:pjiman 국물|을 먹어=먹다:aux 보고=보다:go 깜짝 놀랐어요=놀라다:pp. | We waited thirty minutes, but when I tasted the broth, I was amazed. | Esperamos media hora, pero al probar el caldo me quedé asombrada. | A gente esperou meia hora, mas quando provei o caldo, fiquei impressionada.
+p m-soy-sauce
+국물|이 아주 진하고=진하다:go 면|도 부드러웠어요=부드럽다:pp. | The broth was very rich and the noodles were soft. | El caldo era muy sabroso y los fideos, suaves. | O caldo era bem encorpado e o macarrão, macio.
+p m-thumb-up
+"와, 진짜 맛있네요=맛있다:neyo!" 친구|도 좋아했어요=좋아하다:pp. | "Wow, this is so good!" My friend loved it too. | "¡Uau, qué rico!" A mi amiga también le encantó. | "Nossa, que gostoso!" Minha amiga também adorou.
+p m-map-marker
+꼭 한번 가 보세요=보다:req. 강력 추천해요=추천하다:pol! | You should definitely try it. Highly recommended! | Tienes que ir. ¡Muy recomendable! | Vá lá sem falta. Recomendo muito!
+
+@ k2-34 K2.1.4 Experiences scroll
+# 산낙지 도전 | The Live Octopus Challenge | El reto del pulpo vivo | O desafio do polvo vivo
+? Why was Mark scared? | ¿Por qué tenía miedo Mark? | Por que o Mark estava com medo?
+- The octopus was still moving | El pulpo todavía se movía | O polvo ainda se mexia
+- It was very spicy | Picaba mucho | Era muito apimentado
+- It was very expensive | Era muy caro | Era muito caro
+? What did Mark think in the end? | ¿Qué pensó Mark al final? | O que o Mark achou no final?
+- It was better than he expected | Estaba mejor de lo que esperaba | Era melhor do que ele esperava
+- He never wants to eat it again | No quiere volver a comerlo | Ele nunca mais quer comer
+- It had no taste | No sabía a nada | Não tinha gosto
+g 0 0 ryeogo
+g 2 0 neunde
+g 6 0 boda
+p fish
+@마크|는 새로운 음식|에 도전하려고=도전하다:ryeogo 수산 시장|에 갔어요=가다:pp. | Mark went to the fish market to try a new food. | Mark fue al mercado de pescado para probar una comida nueva. | O Mark foi ao mercado de peixes para experimentar uma comida nova.
+p m-fish
+친구|가 산낙지|를 추천했어요=추천하다:pp. | His friend recommended live octopus. | Su amigo le recomendó pulpo vivo. | O amigo dele recomendou polvo vivo.
+p m-emoticon-confused
+접시|에 나온=나오다:descp 낙지|가 아직|도 움직이고=움직이다:go 있었는데=있다:neunde 너무 무서웠어요=무섭다:pp. | The octopus on the plate was still moving, and he was terrified. | El pulpo del plato todavía se movía y le daba muchísimo miedo. | O polvo no prato ainda estava se mexendo, e ele ficou morrendo de medo.
+p m-head-question
+"이거 정말 먹어도=먹다:ado 돼=되다:cas?" "응, 참기름|에 찍어서=찍다:aseo 먹어=먹다:aux 봐=보다:cas." | "Is it really OK to eat this?" "Yeah, dip it in sesame oil and try it." | "¿De verdad se puede comer esto?" "Sí, mójalo en aceite de sésamo y pruébalo." | "Dá mesmo para comer isso?" "Dá, molha no óleo de gergelim e prova."
+p m-arm-flex
+@마크|는 용기|를 내서=내다:aseo 한 입 먹었어요=먹다:pp. | Mark plucked up his courage and took a bite. | Mark se armó de valor y le dio un bocado. | O Mark criou coragem e deu uma mordida.
+p m-emoticon-excited
+쫄깃쫄깃하고=쫄깃쫄깃하다:go 고소했어요=고소하다:pp. | It was chewy and nutty. | Estaba correoso y sabía a frutos secos. | Era borrachudo e tinha um gosto de castanha.
+p m-thumb-up
+"생각|보다 맛있어=맛있다:cas!" @마크|는 하나 더 먹었어요=먹다:pp. | "It's better than I thought!" Mark ate another piece. | "¡Está más rico de lo que pensaba!" Mark se comió otro trozo. | "É mais gostoso do que eu pensava!" O Mark comeu mais um pedaço.
+
+@ k2-35 K2.2.2 Comparing scroll
+# 쌍둥이 | Twins | Gemelas | Gêmeas
+? How are the twins different? | ¿En qué se diferencian las gemelas? | Em que as gêmeas são diferentes?
+- Their personalities | En la personalidad | Na personalidade
+- Their faces | En la cara | No rosto
+- Their height | En la estatura | Na altura
+? What does Suji like? | ¿Qué le gusta a Suji? | Do que a Suji gosta?
+- Reading at home | Leer en casa | Ler em casa
+- Parties | Las fiestas | Festas
+- Sports | El deporte | Esportes
+g 0 0 iga
+g 2 0 jiman
+g 5 0 neunde
++ 수지 | a name | - | un nombre | um nome
++ 수아 | a name | - | un nombre | um nome
+p m-human-female-dance
+제 친구 @수지|와 @수아|는 쌍둥이|예요=이다:pol. | My friends Suji and Sua are twins. | Mis amigas Suji y Sua son gemelas. | Minhas amigas Suji e Sua são gêmeas.
+p m-face-woman
+두 사람|은 얼굴|이 똑같아서=똑같다:aseo 처음|에|는 구별|을 못 했어요=하다:pp. | Their faces are exactly the same, so at first I couldn't tell them apart. | Tienen la cara idéntica, así que al principio no las distinguía. | O rosto delas é idêntico, então no começo eu não conseguia diferenciar.
+p m-account-multiple
+얼굴|은 같지만=같다:jiman 성격|은 완전히 달라요=다르다:pol. | They look the same, but their personalities are totally different. | Son iguales de cara, pero tienen caracteres completamente distintos. | Elas são iguais no rosto, mas a personalidade é totalmente diferente.
+p m-party-popper
+@수아|는 활발하고=활발하다:go 친구|가 많아요=많다:pol. 파티|를 좋아해요=좋아하다:pol. | Sua is outgoing and has lots of friends. She loves parties. | Sua es extrovertida y tiene muchos amigos. Le encantan las fiestas. | A Sua é extrovertida e tem muitos amigos. Ela adora festas.
+p book-open
+@수지|는 조용하고=조용하다:go 집|에서 책|을 읽는=읽다:desc 걸 좋아해요=좋아하다:pol. | Suji is quiet and likes reading at home. | Suji es tranquila y le gusta leer en casa. | A Suji é quieta e gosta de ler em casa.
+p m-human-male-female
+성격|은 반대|인데=이다:neunde 두 사람|은 사이|가 아주 좋아요=좋다:pol. | They're opposites, but they get along really well. | Son opuestas, pero se llevan muy bien. | Elas são opostas, mas se dão muito bem.
+p m-heart
+"우리|는 서로 달라서=다르다:aseo 더 재미있어=재미있다:cas!" | "We have more fun because we're different!" | "¡Nos divertimos más porque somos distintas!" | "A gente se diverte mais porque somos diferentes!"
+
+@ k2-36 K2.2.4 Comparing scroll
+# 버스보다 지하철 | The Subway Beats the Bus | Mejor el metro que el autobús | Melhor o metrô que o ônibus
+? Why did Minsu start taking the subway? | ¿Por qué empezó Minsu a ir en metro? | Por que o Minsu começou a pegar o metrô?
+- The bus was always stuck in traffic | El autobús siempre se atascaba | O ônibus vivia preso no trânsito
+- The bus stop closed | Cerraron la parada | O ponto fechou
+- The subway was free | El metro era gratis | O metrô era de graça
+? What's the downside of the subway? | ¿Qué tiene de malo el metro? | Qual é o lado ruim do metrô?
+- It's crowded | Va lleno | É lotado
+- It's slow | Es lento | É lento
+- It's expensive | Es caro | É caro
+g 1 0 neunde
+g 3 0 boda
+g 5 0 jiman
++ 길 | road, way | noun | calle, camino | rua, caminho
++ 정류장 | (bus) stop | noun | parada | ponto (de ônibus)
++ 사람 | person | noun | persona | pessoa
++ 시간 | time; hour | noun | tiempo; hora | tempo; hora
++ 퇴근 시간 | rush hour (evening) | noun | hora punta | horário de pico
+p m-bus
+@민수|는 매일 버스|로 출근했어요=출근하다:pp. | Minsu used to take the bus to work every day. | Minsu iba al trabajo en autobús todos los días. | O Minsu ia trabalhar de ônibus todo dia.
+p m-car-multiple
+그런데 아침|에|는 길|이 너무 막혀서=막히다:aseo 자주 늦었어요=늦다:pp. | But in the morning the roads were so jammed that he was often late. | Pero por la mañana había tanto atasco que llegaba tarde a menudo. | Mas de manhã o trânsito era tão ruim que ele vivia se atrasando.
+p m-subway
+그래서 지난달|부터 지하철|을 타기=타다:noun 시작했어요=시작하다:pp. | So last month he started taking the subway. | Así que el mes pasado empezó a ir en metro. | Então, no mês passado, ele começou a pegar o metrô.
+p m-clock
+지하철|은 버스|보다 훨씬 빨라요=빠르다:pol. 이십 분|이면=이다:if 회사|에 도착해요=도착하다:pol. | The subway is much faster than the bus. He gets to work in twenty minutes. | El metro es mucho más rápido que el autobús. Llega al trabajo en veinte minutos. | O metrô é muito mais rápido que o ônibus. Ele chega ao trabalho em vinte minutos.
+p m-crowd
+하지만 출근 시간|에|는 사람|이 정말 많아요=많다:pol. | But at rush hour there are so many people. | Pero en hora punta hay muchísima gente. | Mas no horário de pico tem gente demais.
+p m-human-queue
+가끔 서서=서다:aseo 가야=가다:must 해서=하다:aseo 다리|가 아프지만=아프다:jiman 늦지=늦다:ji 않아서=않다:aseo 좋아요=좋다:pol. | Sometimes he has to stand and his legs hurt, but he's glad he isn't late. | A veces tiene que ir de pie y le duelen las piernas, pero le gusta no llegar tarde. | Às vezes ele precisa ir em pé e as pernas doem, mas é bom não se atrasar.
+p m-thumb-up
+"역시 지하철|이 최고|야=이다:cas!" | "The subway really is the best!" | "¡El metro es lo mejor!" | "O metrô é o melhor mesmo!"
+
+@ k2-37 K2.2.5 Comparing scroll
+# 어떤 노트북을 살까? | Which Laptop Should I Buy? | ¿Qué portátil compro? | Qual notebook eu compro?
+? Which laptop did Jiwoo choose? | ¿Qué portátil eligió Jiwoo? | Qual notebook a Jiwoo escolheu?
+- The light one | El ligero | O leve
+- The one with the big screen | El de pantalla grande | O de tela grande
+- The cheapest one | El más barato | O mais barato
+? Why did she choose it? | ¿Por qué lo eligió? | Por que ela escolheu esse?
+- She carries it to school every day | Lo lleva a clase todos los días | Ela leva para a faculdade todo dia
+- Her friend has the same one | Su amiga tiene el mismo | A amiga tem um igual
+- It was on sale | Estaba de oferta | Estava em promoção
+g 2 0 boda
+g 4 0 neunde
+g 5 0 giro
++ 전자 제품 | electronics | noun | electrónica | eletrônicos
++ 가게 | shop | noun | tienda | loja
++ 무게 | weight | noun | peso | peso
++ 들고 다니다 | to carry around | expression | llevar encima | carregar por aí
++ 매장 | store | noun | tienda | loja
++ 직원 | staff member | noun | empleado | funcionário
+p laptop
+@지우|는 새 노트북|이 필요했어요=필요하다:pp. | Jiwoo needed a new laptop. | Jiwoo necesitaba un portátil nuevo. | A Jiwoo precisava de um notebook novo.
+p storefront
+전자 제품 매장|에 가서=가다:aseo 두 개|를 비교해=비교하다:aux 봤어요=보다:pp. | She went to an electronics store and compared two. | Fue a una tienda de electrónica y comparó dos. | Ela foi a uma loja de eletrônicos e comparou dois.
+p m-scale-balance
+첫 번째|는 화면|이 크지만=크다:jiman 무거웠어요=무겁다:pp. 두 번째|는 첫 번째|보다 화면|이 작지만=작다:jiman 아주 가벼웠어요=가볍다:pp. | The first had a big screen but was heavy. The second had a smaller screen, but it was very light. | El primero tenía la pantalla grande, pero pesaba. El segundo tenía la pantalla más pequeña, pero era muy ligero. | O primeiro tinha tela grande, mas era pesado. O segundo tinha tela menor, mas era bem leve.
+p m-head-cog
+@지우|는 오래 고민했어요=고민하다:pp. | Jiwoo thought about it for a long time. | Jiwoo le dio muchas vueltas. | A Jiwoo ficou muito tempo na dúvida.
+p backpack
+"저|는 매일 학교|에 들고=들다:go 가는데=가다:neunde 어떤 게 좋아요=좋다:pol?" "그럼 가벼운=가볍다:desc 게 좋아요=좋다:pol." | "I carry it to school every day. Which one's better?" "Then the light one." | "Lo llevo a clase todos los días. ¿Cuál me conviene?" "Entonces, el ligero." | "Eu levo para a faculdade todo dia. Qual é melhor?" "Então o leve."
+p check-circle
+그래서 @지우|는 가벼운=가볍다:desc 노트북|을 사기로=사다:giro 했어요=하다:pp. | So Jiwoo decided to buy the light laptop. | Así que Jiwoo decidió comprar el portátil ligero. | Então a Jiwoo decidiu comprar o notebook leve.
+p m-emoticon-happy
+가방|이 가벼워서=가볍다:aseo 어깨|가 안 아파요=아프다:pol. | Her bag is light, so her shoulders don't hurt. | Ahora su mochila pesa poco y no le duelen los hombros. | A mochila ficou leve, e os ombros não doem mais.
+
+@ k2-38 K2.3.2 Reasons scroll
+# 그래서 늦었어요 | That's Why I Was Late | Por eso llegué tarde | Por isso me atrasei
+? Why did Minho's alarm not ring? | ¿Por qué no sonó la alarma de Minho? | Por que o despertador do Minho não tocou?
+- His phone battery died | Se le acabó la batería del móvil | A bateria do celular acabou
+- He turned it off | La apagó | Ele desligou
+- He set the wrong time | Puso la hora mal | Ele colocou a hora errada
+? What did the team leader say? | ¿Qué dijo el jefe? | O que o chefe disse?
+- Charge your phone before bed | Carga el móvil antes de dormir | Carregue o celular antes de dormir
+- You're fired | Estás despedido | Você está demitido
+- Take the day off | Tómate el día libre | Tire o dia de folga
+g 1 0 neunde
+g 3 0 aya
+g 6 0 nikka
++ 배터리 | battery | noun | batería | bateria
++ 충전하다 | to charge | verb | cargar | carregar
++ 꺼지다 | to go off, die | verb | apagarse | desligar, apagar
++ 깨다 | to wake up | verb | despertarse | acordar
++ 뛰다 | to run | verb | correr | correr
+p m-sleep
+어제 밤늦게|까지 드라마|를 봤어요=보다:pp. | Last night I watched dramas until late. | Anoche estuve viendo series hasta tarde. | Ontem à noite eu fiquei vendo série até tarde.
+p battery-low
+그런데 핸드폰|을 충전하지=충전하다:ji 않고=않다:go 잤는데=자다:neunde 배터리|가 꺼졌어요=꺼지다:pp. | I went to sleep without charging my phone, and the battery died. | Me dormí sin cargar el móvil y se quedó sin batería. | Eu dormi sem carregar o celular, e a bateria acabou.
+p alarm
+그래서 알람|이 안 울렸어요=울리다:pp. | So the alarm didn't go off. | Así que la alarma no sonó. | Então o despertador não tocou.
+p clock
+일어나=일어나다:aux 보니까=보다:nikka 아홉 시|였어요=이다:pp! 아홉 시|까지 회사|에 가야=가다:must 했어요=하다:pp. | When I woke up, it was nine! I had to be at work by nine. | ¡Cuando me desperté eran las nueve! Tenía que estar en el trabajo a las nueve. | Quando acordei, eram nove horas! Eu tinha que estar no trabalho às nove.
+p person-simple-run
+세수|도 못 하고=하다:go 회사|까지 뛰어갔어요=뛰어가다:pp. | I couldn't even wash my face, and I ran all the way to work. | Ni me lavé la cara y fui corriendo al trabajo. | Nem lavei o rosto e fui correndo para o trabalho.
+p m-account-tie
+"팀장님, 죄송합니다=죄송하다:formal. 핸드폰 배터리|가 꺼져서=꺼지다:aseo 늦었습니다=늦다:formalp." | "I'm so sorry. My phone battery died, so I was late." | "Lo siento mucho, jefe. Se me acabó la batería del móvil y llegué tarde." | "Desculpe, chefe. A bateria do celular acabou, por isso me atrasei."
+p battery-charging
+"다음|부터|는 자기 전|에 꼭 충전하세요=충전하다:req. 늦으면=늦다:if 안 되니까=되다:nikka|요." | "From now on, make sure you charge it before bed. You can't be late." | "A partir de ahora, cárgalo siempre antes de dormir. No puedes llegar tarde." | "Daqui para a frente, carregue sem falta antes de dormir. Não pode se atrasar."
+
+@ k2-39 K2.3.3 Reasons scroll
+# 핑계 | Excuses | Excusas | Desculpas
+? What was the real reason Juni didn't do his homework? | ¿Cuál era la verdadera razón por la que Juni no hizo los deberes? | Qual era o verdadeiro motivo de o Juni não ter feito a lição?
+- He played games | Estuvo jugando a videojuegos | Ele ficou jogando videogame
+- His dog ate it | Se lo comió el perro | O cachorro comeu
+- He was sick | Estaba enfermo | Ele estava doente
+? What did the teacher tell him to do? | ¿Qué le dijo la profesora que hiciera? | O que a professora mandou ele fazer?
+- Bring it tomorrow | Traerlos mañana | Trazer amanhã
+- Write a letter | Escribir una carta | Escrever uma carta
+- Call his mother | Llamar a su madre | Ligar para a mãe
+g 1 0 neunde
+g 4 0 ji-anta
+g 6 0 aya
++ 강아지 | puppy, dog | noun | perrito | cachorrinho
++ 거짓말 | lie | noun | mentira | mentira
++ 솔직히 | honestly | adverb | sinceramente | sinceramente
++ 가져오다 | to bring | verb | traer | trazer
+p chalkboard-teacher
+"@준이|야, 숙제|는?" 선생님|이 물었어요=묻다:pp. | "Juni, where's your homework?" the teacher asked. | "Juni, ¿y los deberes?", preguntó la profesora. | "Juni, cadê a lição?", perguntou a professora.
+p dog
+"선생님, 숙제|를 했는데=하다:neunde 강아지|가 먹었어요=먹다:pp." | "Miss, I did it, but my dog ate it." | "Profe, los hice, pero se los comió el perro." | "Professora, eu fiz, mas o cachorro comeu."
+p m-human-female
+"@준이|네 집|에 강아지|가 있어=있다:cas?" | "You have a dog at your house, Juni?" | "¿Tienes perro en casa, Juni?" | "Você tem cachorro em casa, Juni?"
+p m-emoticon-confused
+"아... 아니|요. 없어요=없다:pol." @준이|의 얼굴|이 빨개졌어요=빨개지다:pp. | "Um... no. I don't." Juni went red in the face. | "Eh... no. No tengo." Juni se puso rojo. | "Ah... não. Não tenho." O Juni ficou vermelho.
+p game-controller
+"솔직히 말하면=말하다:if 게임|을 해서=하다:aseo 숙제|를 하지=하다:ji 않았어요=않다:pp." | "To be honest, I played games, so I didn't do my homework." | "La verdad es que estuve jugando a videojuegos y no hice los deberes." | "Para falar a verdade, eu fiquei jogando e não fiz a lição."
+p m-hand-okay
+"솔직하게=솔직하다:ge 말해서=말하다:aseo 고마워=고맙다:cas. 거짓말|은 하면=하다:if 안 돼=되다:cas." | "Thank you for being honest. You mustn't lie." | "Gracias por ser sincero. No se miente." | "Obrigada por ser sincero. Não pode mentir."
+p m-book-check
+"그럼 내일|은 꼭 가져와야=가져오다:must 해=하다:cas." "네!" | "Then make sure you bring it tomorrow." "Yes, Miss!" | "Pues mañana tienes que traerlos sin falta." "¡Sí!" | "Então amanhã você tem que trazer sem falta." "Sim!"
+
+@ k2-40 K2.3.4 Reasons scroll
+# 미안해요, 기차를 놓쳐서 | Sorry, I Missed the Train | Perdona, perdí el tren | Desculpa, perdi o trem
+? Why was Ana late? | ¿Por qué llegó tarde Ana? | Por que a Ana se atrasou?
+- She missed the train | Perdió el tren | Ela perdeu o trem
+- She got lost | Se perdió | Ela se perdeu
+- She overslept | Se quedó dormida | Ela perdeu a hora
+? What did Ana do to say sorry? | ¿Qué hizo Ana para pedir perdón? | O que a Ana fez para pedir desculpas?
+- She bought coffee | Invitó al café | Pagou o café
+- She sang a song | Cantó una canción | Cantou uma música
+- She gave a present | Hizo un regalo | Deu um presente
+g 1 0 ahseo
+g 3 0 neunde
+g 5 0 lgeyo
++ 대전 | Daejeon (a city) | noun | Daejeon (una ciudad) | Daejeon (uma cidade)
++ 역 | station | noun | estación | estação
++ 출발하다 | to depart | verb | salir, partir | partir
++ 늦게 | late | adverb | tarde | tarde
+p train-regional
+@아나|는 대전|에 사는=살다:desc 친구|를 만나러=만나다:inorder 가요=가다:pol. | Ana is going to see a friend who lives in Daejeon. | Ana va a ver a una amiga que vive en Daejeon. | A Ana vai visitar uma amiga que mora em Daejeon.
+p clock
+그런데 역|에 늦게 도착해서=도착하다:aseo 기차|를 놓쳤어요=놓치다:pp. | But she got to the station late and missed the train. | Pero llegó tarde a la estación y perdió el tren. | Mas ela chegou atrasada na estação e perdeu o trem.
+p ticket
+다음 기차|는 한 시간 후|에 출발했어요=출발하다:pp. | The next train left an hour later. | El siguiente tren salía una hora después. | O próximo trem saía uma hora depois.
+p phone-call
+"미안해=미안하다:cas. 기차|를 놓쳤는데=놓치다:neunde 한 시간 늦게 도착할=도착하다:fut 것 같아=같다:cas." | "Sorry. I missed the train, so I think I'll be an hour late." | "Lo siento. He perdido el tren y creo que llegaré una hora tarde." | "Desculpa. Perdi o trem e acho que vou chegar uma hora atrasada."
+p m-face-woman
+"괜찮아=괜찮다:cas! 천천히 와=오다:cas. 역 앞 카페|에서 기다릴게=기다리다:I'll_(casual)." | "No problem! Take your time. I'll wait at the café in front of the station." | "¡No pasa nada! Ven tranquila. Te espero en la cafetería de delante de la estación." | "Tudo bem! Venha com calma. Eu espero na cafeteria em frente à estação."
+p coffee
+"늦어서=늦다:aseo 미안해=미안하다:cas. 커피|는 내|가 살게=사다:I'll_(casual)!" | "Sorry I'm late. The coffee's on me!" | "Perdona el retraso. ¡El café lo pago yo!" | "Desculpa o atraso. O café é por minha conta!"
+p m-human-female-dance
+두 사람|은 웃으면서=웃다:while 커피|를 마셨어요=마시다:pp. | They laughed and drank coffee together. | Las dos se tomaron un café entre risas. | As duas tomaram café rindo.
+
+@ k2-41 K2.4.0 Abilities scroll
+# 수영할 수 있어요? | Can You Swim? | ¿Sabes nadar? | Você sabe nadar?
+? Why couldn't Jiwoo swim? | ¿Por qué no sabía nadar Jiwoo? | Por que a Jiwoo não sabia nadar?
+- She was scared of water as a child | De pequeña le daba miedo el agua | Ela tinha medo de água quando criança
+- She never had time | Nunca tenía tiempo | Ela nunca teve tempo
+- There was no pool nearby | No había piscina cerca | Não tinha piscina perto
+? What will Jiwoo do this summer? | ¿Qué hará Jiwoo este verano? | O que a Jiwoo vai fazer neste verão?
+- Learn to swim | Aprender a nadar | Aprender a nadar
+- Go to Japan | Ir a Japón | Ir ao Japão
+- Work | Trabajar | Trabalhar
+g 0 0 l-su
+g 2 0 neunde
+g 6 0 l-geoyeyo
++ 물 | water | noun | agua | água
++ 어릴 때 | as a child | expression | de pequeño | quando criança
++ 빠지다 | to fall into (water) | verb | caerse (al agua) | cair (na água)
++ 이번 | this (time) | determiner | este | este
+p m-swim
+"@리나|야, 너 수영할=수영하다:fut 수 있어=있다:cas?" | "Lina, can you swim?" | "Lina, ¿tú sabes nadar?" | "Lina, você sabe nadar?"
+p person-simple-swim
+"응, 할=하다:fut 수 있어=있다:cas. 왜?" "다음 달|에 바다|에 가는데=가다:neunde 나|는 수영|을 못 해=하다:cas." | "Yes, I can. Why?" "We're going to the sea next month, but I can't swim." | "Sí. ¿Por qué?" "El mes que viene vamos al mar y yo no sé nadar." | "Sei. Por quê?" "No mês que vem a gente vai para a praia, e eu não sei nadar."
+p waves
+"어릴=어리다:fut 때 바다|에 빠진=빠지다:descp 적|이 있는데=있다:neunde 그때|부터 물|이 무서워=무섭다:cas." | "I fell into the sea as a child, and I've been scared of water ever since." | "De pequeña me caí al mar y desde entonces me da miedo el agua." | "Quando eu era pequena, caí no mar, e desde então tenho medo de água."
+p m-hand-heart
+"그랬구나=그렇다:past,_you_see. 괜찮아=괜찮다:cas. 내|가 가르쳐=가르치다:aux 줄게=주다:I'll_(casual)." | "Oh, I see. It's OK. I'll teach you." | "Ah, ya veo. No pasa nada. Yo te enseño." | "Ah, entendi. Tudo bem. Eu te ensino."
+p m-swim
+두 사람|은 주말|마다 수영장|에 갔어요=가다:pp. | Every weekend the two of them went to the pool. | Los fines de semana las dos iban a la piscina. | Todo fim de semana, as duas iam à piscina.
+p m-emoticon-cool
+한 달 후|에 @지우|는 조금 수영할=수영하다:fut 수 있게=있다:ge 됐어요=되다:pp. | A month later, Jiwoo could swim a little. | Un mes después, Jiwoo ya sabía nadar un poco. | Um mês depois, a Jiwoo já sabia nadar um pouco.
+p m-palm-tree
+"이번 여름|에|는 바다|에서 수영할=수영하다:fut 거|예요=이다:pol!" | "This summer I'm going to swim in the sea!" | "¡Este verano voy a nadar en el mar!" | "Neste verão eu vou nadar no mar!"
+
+@ k2-42 K2.4.1 Abilities scroll
+# 자전거를 못 타요 | I Can't Ride a Bike | No sé montar en bici | Não sei andar de bicicleta
+? Who taught Minsu to ride a bike? | ¿Quién le enseñó a Minsu a montar en bici? | Quem ensinou o Minsu a andar de bicicleta?
+- His little nephew | Su sobrino pequeño | O sobrinho pequeno
+- His father | Su padre | O pai
+- A teacher | Un profesor | Um professor
+? How many times did Minsu fall? | ¿Cuántas veces se cayó Minsu? | Quantas vezes o Minsu caiu?
+- Many times | Muchas veces | Muitas vezes
+- Never | Ninguna | Nenhuma
+- Once | Una vez | Uma vez
+g 0 0 mot
+g 2 0 neunde
+g 5 0 l-su
++ 조카 | nephew, niece | noun | sobrino, sobrina | sobrinho, sobrinha
++ 부끄럽다 | embarrassed | adjective | avergonzado | envergonhado
++ 뒤 | back, behind | noun | detrás | atrás
++ 잡다 | to hold, catch | verb | sujetar, agarrar | segurar, pegar
+p bicycle
+@민수|는 서른 살|인데=이다:neunde 자전거|를 못 타요=타다:pol. | Minsu is thirty, but he can't ride a bike. | Minsu tiene treinta años, pero no sabe montar en bici. | O Minsu tem trinta anos, mas não sabe andar de bicicleta.
+p m-emoticon-confused
+어릴=어리다:fut 때 배울=배우다:fut 기회|가 없었어요=없다:pp. 조금 부끄러웠어요=부끄럽다:pp. | He never had the chance to learn as a child. He was a little embarrassed. | De pequeño nunca tuvo ocasión de aprender. Le daba un poco de vergüenza. | Quando criança, ele nunca teve chance de aprender. Ficava um pouco envergonhado.
+p m-human-child
+그런데 일곱 살 조카|가 "삼촌, 내|가 가르쳐=가르치다:aux 줄게=주다:I'll_(casual)!" 말했어요=말하다:pp. | Then his seven-year-old nephew said, "Uncle, I'll teach you!" | Entonces su sobrino de siete años le dijo: "¡Tío, yo te enseño!". | Então o sobrinho de sete anos disse: "Tio, eu te ensino!".
+p park
+공원|에서 조카|가 자전거 뒤|를 잡아=잡다:aux 줬어요=주다:pp. | At the park, his nephew held the back of the bike. | En el parque, su sobrino le sujetaba la bici por detrás. | No parque, o sobrinho segurou a bicicleta por trás.
+p m-account-injury
+@민수|는 여러 번 넘어졌어요=넘어지다:pp. | Minsu fell over many times. | Minsu se cayó muchas veces. | O Minsu caiu muitas vezes.
+p m-bike-fast
+그래도 저녁|에|는 혼자 탈=타다:fut 수 있었어요=있다:pp! | But by the evening, he could ride on his own! | ¡Pero por la tarde ya montaba solo! | Mas à noite ele já conseguia andar sozinho!
+p m-emoticon-excited
+"삼촌, 잘했어=잘하다:casp!" "네 덕분|이야=이다:cas!" | "Well done, Uncle!" "It's all thanks to you!" | "¡Muy bien, tío!" "¡Gracias a ti!" | "Muito bem, tio!" "Graças a você!"
+
+@ k2-43 K2.4.2 Abilities scroll
+# 기타를 배우기 시작했어요 | I Started Learning Guitar | Empecé a aprender guitarra | Comecei a aprender violão
+? Why did Mark's fingers hurt? | ¿Por qué le dolían los dedos a Mark? | Por que os dedos do Mark doíam?
+- From pressing the strings | Por apretar las cuerdas | De apertar as cordas
+- He cut them cooking | Se cortó cocinando | Ele cortou cozinhando
+- From typing | Por escribir en el ordenador | De digitar
+? What song does Mark want to play? | ¿Qué canción quiere tocar Mark? | Que música o Mark quer tocar?
+- A K-pop song | Una canción de K-pop | Uma música de K-pop
+- A Christmas song | Un villancico | Uma música de Natal
+- A song he wrote | Una canción suya | Uma música que ele compôs
+g 0 0 asseoyo
+g 3 0 aya
+g 6 0 go-sipda
++ 줄 | string; line | noun | cuerda; fila | corda; fila
++ 굳은살 | callus | noun | callo | calo
+p guitar
+@마크|는 지난달|부터 기타|를 배우기=배우다:noun 시작했어요=시작하다:pp. | Mark started learning guitar last month. | Mark empezó a aprender guitarra el mes pasado. | O Mark começou a aprender violão no mês passado.
+p m-human-male-board
+일주일|에 한 번 선생님|한테 레슨|을 받아요=받다:pol. | He has a lesson with a teacher once a week. | Tiene clase con un profesor una vez a la semana. | Ele tem aula com um professor uma vez por semana.
+p hand
+처음|에|는 손가락|이 너무 아팠어요=아프다:pp. 줄|을 세게=세다:ge 눌러야=누르다:must 해서=하다:aseo|요. | At first his fingers hurt a lot, because you have to press the strings hard. | Al principio le dolían mucho los dedos, porque hay que apretar fuerte las cuerdas. | No começo, os dedos doíam muito, porque é preciso apertar as cordas com força.
+p m-chef-hat
+선생님|이 "매일 연습해야=연습하다:must 해요=하다:pol. 그러면 굳은살|이 생겨요=생기다:pol." 말했어요=말하다:pp. | The teacher said, "You have to practise every day. Then you'll get calluses." | El profesor le dijo: "Tienes que practicar todos los días. Así te saldrán callos". | O professor disse: "Você tem que praticar todo dia. Aí vai criar calo".
+p calendar-check
+그래서 @마크|는 매일 삼십 분|씩 연습해요=연습하다:pol. | So Mark practises for thirty minutes every day. | Así que Mark practica media hora todos los días. | Então o Mark pratica trinta minutos todo dia.
+p music-notes
+이제 손가락|이 안 아프고=아프다:go 간단한=간단하다:desc 노래|를 칠=치다:fut 수 있어요=있다:pol. | Now his fingers don't hurt, and he can play simple songs. | Ya no le duelen los dedos y puede tocar canciones sencillas. | Agora os dedos não doem, e ele consegue tocar músicas simples.
+p m-music
+"언젠가 좋아하는=좋아하다:desc 케이팝 노래|를 치고=치다:go 싶어요=싶다:pol!" | "Someday I want to play my favourite K-pop song!" | "¡Algún día quiero tocar mi canción de K-pop favorita!" | "Um dia eu quero tocar minha música de K-pop favorita!"
+
+@ k2-44 K2.4.3 Abilities scroll
+# 매일 연습해요 | Practising Every Day | Practicar todos los días | Praticando todo dia
+? What is Ana practising? | ¿Qué está practicando Ana? | O que a Ana está praticando?
+- Korean pronunciation | La pronunciación coreana | A pronúncia coreana
+- Dancing | El baile | Dança
+- Cooking | La cocina | Culinária
+? How does she practise? | ¿Cómo practica? | Como ela pratica?
+- She records herself reading aloud | Se graba leyendo en voz alta | Ela se grava lendo em voz alta
+- She takes private classes | Va a clases particulares | Ela faz aula particular
+- She watches the news | Ve las noticias | Ela vê o jornal
+g 1 0 neunde
+g 3 0 go-itda
+g 5 0 a-boda
++ 녹음하다 | to record (audio) | verb | grabar | gravar
++ 소리 | sound | noun | sonido | som
++ 크게 | loudly, out loud | adverb | en voz alta | em voz alta
++ 따라 하다 | to repeat after | expression | repetir | repetir
++ 따라 | following, after | adverb | siguiendo | seguindo
+p m-microphone
+@아나|는 요즘 한국어 발음|을 연습해요=연습하다:pol. | Ana is practising her Korean pronunciation these days. | Ana está practicando la pronunciación coreana estos días. | A Ana está praticando a pronúncia coreana ultimamente.
+p m-emoticon-confused
+ㅓ|하고 ㅗ|가 비슷한데=비슷하다:neunde 구별하기=구별하다:noun|가 어려워요=어렵다:pol. | 'ㅓ' and 'ㅗ' sound similar, and it's hard to tell them apart. | 'ㅓ' y 'ㅗ' se parecen y le cuesta distinguirlas. | 'ㅓ' e 'ㅗ' são parecidos, e é difícil diferenciar.
+p book-open-text
+그래서 매일 아침 책|을 크게 읽어요=읽다:pol. | So every morning she reads a book out loud. | Así que todas las mañanas lee un libro en voz alta. | Então, toda manhã, ela lê um livro em voz alta.
+p device-mobile
+그리고 핸드폰|으로 자기 목소리|를 녹음하고=녹음하다:go 있어요=있다:pol. | And she's recording her own voice on her phone. | Y se graba la voz con el móvil. | E ela está gravando a própria voz no celular.
+p headphones
+녹음|을 들으면=듣다:if 틀린=틀리다:descp 소리|를 알=알다:fut 수 있어요=있다:pol. | When she listens to the recording, she can hear the sounds she got wrong. | Al escuchar la grabación, se da cuenta de los sonidos que pronuncia mal. | Quando ela ouve a gravação, percebe os sons que errou.
+p m-human-female
+드라마 대사|도 따라 해 봐요=보다:pol. 재미있어요=재미있다:pol. | She also tries repeating lines from dramas. It's fun. | También prueba a repetir frases de series. Es divertido. | Ela também tenta repetir falas de novela. É divertido.
+p m-thumb-up
+어제 선생님|이 "발음|이 많이 좋아졌어요=좋아지다:pp!" 칭찬했어요=칭찬하다:pp. | Yesterday her teacher praised her: "Your pronunciation has got much better!" | Ayer la profesora la felicitó: "¡Tu pronunciación ha mejorado mucho!". | Ontem a professora elogiou: "Sua pronúncia melhorou muito!".
+
+@ k2-45 K2.4.4 Abilities scroll
+# 점점 늘어요 | Getting Better Little by Little | Mejorando poco a poco | Melhorando aos poucos
+? What does Sujin's grandmother do well? | ¿Qué hace bien la abuela de Sujin? | O que a avó da Sujin faz bem?
+- Make kimchi | Hacer kimchi | Fazer kimchi
+- Sing | Cantar | Cantar
+- Paint | Pintar | Pintar
+? How did Sujin's kimchi turn out the third time? | ¿Cómo le salió el kimchi a Sujin la tercera vez? | Como ficou o kimchi da Sujin na terceira vez?
+- Almost like Grandma's | Casi como el de la abuela | Quase igual ao da avó
+- Too salty | Demasiado salado | Salgado demais
+- Too spicy | Demasiado picante | Apimentado demais
+g 0 0 neunde
+g 3 0 boda
+g 6 0 neyo
++ 점점 | gradually | adverb | poco a poco | aos poucos
++ 짜다 | salty | adjective | salado | salgado
++ 싱겁다 | bland | adjective | soso | sem sal
++ 맛 | taste | noun | sabor | sabor
++ 번 | time(s) | counter | vez | vez
+p m-human-cane
+@수진|의 할머니|는 김치|를 정말 잘 담그시는데=담그다:neunde 그 맛|이 최고|예요=이다:pol. | Sujin's grandma makes wonderful kimchi, and it tastes the best. | La abuela de Sujin hace un kimchi buenísimo; no hay otro igual. | A avó da Sujin faz um kimchi maravilhoso, o melhor de todos.
+p jar
+올해|는 @수진|도 김치 담그기=담그다:noun|를 배워=배우다:aux 보기로=보다:giro 했어요=하다:pp. | This year, Sujin decided to learn to make kimchi too. | Este año, Sujin también decidió aprender a hacer kimchi. | Neste ano, a Sujin também decidiu aprender a fazer kimchi.
+p m-emoticon-sick
+첫 번째 김치|는 너무 짰어요=짜다:pp. | Her first kimchi was too salty. | Su primer kimchi salió demasiado salado. | O primeiro kimchi ficou salgado demais.
+p m-bowl
+두 번째|는 첫 번째|보다 나았지만=낫다:pjiman 좀 싱거웠어요=싱겁다:pp. | The second was better than the first, but a bit bland. | El segundo salió mejor que el primero, pero un poco soso. | O segundo ficou melhor que o primeiro, mas um pouco sem sal.
+p m-human-cane
+할머니|가 웃으셨어요=웃다:honp. "괜찮아=괜찮다:cas. 할수록=하다:the_more_you 늘어=늘다:cas." | Grandma laughed. "It's fine. You get better the more you do it." | La abuela se rió. "No pasa nada. Cuanto más lo hagas, mejor te saldrá". | A avó riu. "Tudo bem. Quanto mais você faz, melhor fica."
+p jar
+세 번째|는 할머니 김치|하고 맛|이 거의 똑같았어요=똑같다:pp. | The third time, it tasted almost exactly like Grandma's. | La tercera vez sabía casi igual que el de la abuela. | Na terceira vez, o sabor ficou quase igual ao da avó.
+p m-heart
+"와, 우리 손녀 정말 잘하네=잘하다:neyo!" | "Wow, my granddaughter's really good at this!" | "¡Uy, qué bien lo hace mi nieta!" | "Nossa, minha neta é boa mesmo!"
+
+@ k2-46 K2.4.5 Abilities scroll
+# 비법이 뭐예요? | What's Your Secret? | ¿Cuál es tu secreto? | Qual é o seu segredo?
+? What was the secret to Minho's mother's kimchi stew? | ¿Cuál era el secreto del guiso de kimchi de la madre de Minho? | Qual era o segredo do ensopado de kimchi da mãe do Minho?
+- Old, well-ripened kimchi | Kimchi viejo y bien fermentado | Kimchi velho e bem fermentado
+- A lot of sugar | Mucho azúcar | Muito açúcar
+- Fresh fish | Pescado fresco | Peixe fresco
+? What else did his mother tell him? | ¿Qué más le dijo su madre? | O que mais a mãe disse?
+- Boil it for a long time | Que lo cociera mucho tiempo | Ferver por bastante tempo
+- Add cheese | Que le pusiera queso | Colocar queijo
+- Eat it cold | Que lo comiera frío | Comer frio
+g 1 0 neunde
+g 3 0 nikka
+g 5 0 aya
++ 끓이다 | to boil, cook (soup) | verb | hervir, cocer | ferver, cozinhar
++ 익다 | to ripen, be cooked | verb | madurar, fermentar | amadurecer, fermentar
++ 시다 | sour | adjective | ácido | azedo
++ 오래 | for a long time | adverb | mucho tiempo | por muito tempo
+p cooking-pot
+@민호|는 혼자 살아요=살다:pol. 요리|를 잘 못해요=못하다:pol. | Minho lives alone. He's not a very good cook. | Minho vive solo. No cocina muy bien. | O Minho mora sozinho. Ele não cozinha muito bem.
+p m-pot
+김치찌개|를 끓였는데=끓이다:neunde 엄마|가 만든=만들다:descp 맛|이 안 났어요=나다:pp. | He made kimchi stew, but it didn't taste like his mum's. | Hizo guiso de kimchi, pero no sabía como el de su madre. | Ele fez ensopado de kimchi, mas não ficou com o gosto do da mãe.
+p phone-call
+"엄마, 김치찌개 비법|이 뭐|예요=이다:pol?" | "Mum, what's your secret for kimchi stew?" | "Mamá, ¿cuál es tu secreto para el guiso de kimchi?" | "Mãe, qual é o segredo do ensopado de kimchi?"
+p jar
+"오래된=오래되다:descp 김치|를 써야=쓰다:must 해=하다:cas. 시고=시다:go 잘 익은=익다:descp 김치|가 맛있으니까=맛있다:nikka." | "You have to use old kimchi. Sour, well-ripened kimchi tastes better." | "Tienes que usar kimchi viejo. El kimchi ácido y bien fermentado está más rico." | "Tem que usar kimchi velho. Kimchi azedo e bem fermentado é mais gostoso."
+p m-clock
+"그리고 오래 끓여야=끓이다:must 해=하다:cas. 이십 분|은 끓여=끓이다:cas." | "And you have to boil it for a long time. Give it twenty minutes." | "Y tienes que cocerlo mucho rato. Por lo menos veinte minutos." | "E tem que ferver bastante. Uns vinte minutos."
+p bowl-steam
+@민호|는 엄마 말|대로 다시 끓여=끓이다:aux 봤어요=보다:pp. | Minho tried making it again just as his mother said. | Minho volvió a prepararlo tal como le dijo su madre. | O Minho fez de novo do jeito que a mãe falou.
+p m-emoticon-happy
+"와, 엄마 맛|이다=이다:cas!" | "Wow, it tastes just like Mum's!" | "¡Uau, sabe igual que el de mamá!" | "Nossa, ficou com o gosto da mamãe!"
+
++ 다들 | everyone, all of you | pronoun | todos | todo mundo
++ 면 | noodles | noun | fideos | macarrão
++ 부드럽다 | soft, smooth | adjective | suave, tierno | macio
++ 강력 | strongly, highly | noun | fuerte | forte
++ 수산 | seafood, fisheries | noun | pesca, marisco | pescados
++ 전자 | electronics | noun | electrónica | eletrônicos
++ 참기름 | sesame oil | noun | aceite de sésamo | óleo de gergelim
++ 입 | mouth; a bite | noun | boca; bocado | boca; mordida
++ 쫄깃쫄깃하다 | chewy | adjective | correoso, elástico | borrachudo, elástico
++ 고소하다 | nutty, savoury | adjective | con sabor a frutos secos | com sabor de castanha
++ 구별 | telling apart | noun | distinción | distinção
++ 구별하다 | to tell apart | verb | distinguir | distinguir
++ 완전히 | completely | adverb | completamente | completamente
++ 서로 | each other | adverb | mutuamente | um ao outro
++ 출근 | going to work | noun | ir al trabajo | ir ao trabalho
++ 역시 | as expected, really | adverb | como era de esperar | como esperado
++ 필요하다 | to need, be needed | adjective | necesitar | precisar
++ 비교하다 | to compare | verb | comparar | comparar
++ 어깨 | shoulder | noun | hombro | ombro
++ 일어나다 | to get up, wake up | verb | levantarse | levantar-se
++ 세수 | washing one's face | noun | lavarse la cara | lavar o rosto
++ 뛰어가다 | to run (somewhere) | verb | ir corriendo | ir correndo
++ 빨개지다 | to turn red | verb | ponerse rojo | ficar vermelho
++ 솔직하다 | honest, frank | adjective | sincero | sincero
++ 도착하다 | to arrive | verb | llegar | chegar
++ 가르치다 | to teach | verb | enseñar | ensinar
++ 마다 | every, each | - | cada | cada
++ 서른 | thirty | number | treinta | trinta
++ 기회 | chance | noun | oportunidad | oportunidade
++ 레슨 | lesson | noun | clase | aula
++ 세다 | strong | adjective | fuerte | forte
++ 누르다 | to press | verb | presionar | apertar
++ 연습하다 | to practise | verb | practicar | praticar
++ 그러면 | then, if so | conjunction | entonces | então
++ 간단하다 | simple | adjective | sencillo | simples
++ 비슷하다 | similar | adjective | parecido | parecido
++ 녹음 | recording | noun | grabación | gravação
++ 대사 | lines (in a script) | noun | diálogo | fala
++ 좋아지다 | to get better | verb | mejorar | melhorar
++ 거의 | almost | adverb | casi | quase
++ 못하다 | to be bad at | verb | no saber hacer bien | não ser bom em
++ 늘다 | to improve, increase | verb | mejorar, aumentar | melhorar, aumentar
++ 제품 | product | noun | producto | produto
++ 들다 | to carry, hold | verb | llevar | carregar
++ ㅓ | the vowel ㅓ (eo) | noun | la vocal ㅓ (eo) | a vogal ㅓ (eo)
++ ㅗ | the vowel ㅗ (o) | noun | la vocal ㅗ (o) | a vogal ㅗ (o)

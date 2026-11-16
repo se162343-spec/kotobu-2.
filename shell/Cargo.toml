@@ -1,0 +1,28 @@
+[package]
+name = "kotobu-shell"
+description = "Kotobu 2.0's app shell: a Tauri 2 window around the app's screens, for Windows and Android."
+version = "2.0.6"
+edition = "2021"
+publish = false
+
+# Its own workspace: Tauri needs system libraries the rest of the code never does.
+[workspace]
+
+[lib]
+name = "kotobu_shell_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-notification = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

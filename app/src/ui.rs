@@ -1,0 +1,150 @@
+//! Small pieces every screen shares.
+use std::sync::Arc;
+
+use kotobu_core::lang::{japanese, korean};
+use kotobu_core::Rng;
+use leptos::prelude::*;
+use serde::de::DeserializeOwned;
+
+use crate::audio;
+use crate::data::{fetch_json, now_ms, t, Saved};
+use crate::icons::icon;
+use crate::Ctx;
+
+pub fn rng() -> Rng {
+    // the clock, not std's (there is none in a browser)
+    Rng::seeded(now_ms() as u32 ^ (js_sys::Math::random() * 4e9) as u32)
+}
+
+pub fn shuffled<T>(mut v: Vec<T>) -> Vec<T> {
+    rng().shuffle(&mut v);
+    v
+}
+
+/// Fetch a content file once; `None` while it loads.
+pub fn load<T: DeserializeOwned + Send + Sync + 'static>(url: String) -> RwSignal<Option<Result<Arc<T>, String>>> {
+    let sig = RwSignal::new(None);
+    leptos::task::spawn_local(async move { sig.set(Some(fetch_json::<T>(&url).await.map(Arc::new))) });
+    sig
+}
+
+pub fn loading() -> AnyView {
+    view! { <div class="loading" role="status">{t("Getting the line ready…")}</div> }.into_any()
+}
+
+pub fn failed(e: &str) -> AnyView {
+    // always a way out: some screens hide the tabs
+    let ctx = expect_context::<crate::Ctx>();
+    view! {
+        <div class="step finish">
+            <p class="note" role="alert">{t("This didn't load. Please try again.")}<br/><small>{e.to_string()}</small></p>
+            <button class="btn" on:click=move |_| ctx.view.set(crate::View::Today)>{t("Back to Today")}</button>
+        </div>
+    }
+    .into_any()
+}
+
+/// A line as HTML: with furigana when there is some and the learner wants it.
+pub fn line_html(s: &Saved, text: &str, ruby: &str) -> String {
+    if s.furigana && !ruby.is_empty() {
+        japanese::sanitize_ruby(ruby)
+    } else {
+        japanese::escape_html(text)
+    }
+}
+
+/// How a line sounds, in Latin letters (empty when the learner turned that off).
+pub fn sound_of(s: &Saved, text: &str, reading: &str, romanization: &str) -> String {
+    if !s.romaji {
+        String::new()
+    } else if s.lang == "ko" {
+        if romanization.is_empty() {
+            korean::romanize(text)
+        } else {
+            romanization.to_string()
+        }
+    } else {
+        japanese::kana_to_romaji(if reading.is_empty() { text } else { reading })
+    }
+}
+
+/// A round button that says a line.
+#[component]
+pub fn Say(text: String, #[prop(optional)] big: bool, #[prop(optional)] auto: bool) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let go = {
+        let text = text.clone();
+        move || ctx.saved.with_untracked(|s| audio::speak(s, &text))
+    };
+    if auto {
+        go();
+    }
+    view! { <button class=if big { "say big" } else { "say" } aria-label=t("Listen") on:click=move |_| go()>{icon("sound")}</button> }
+}
+
+/// Pick one of a few answers. Shows what was right, then moves on with `on_done(right?)`.
+#[component]
+pub fn Choice(
+    options: Vec<String>,
+    /// the right answer's text
+    answer: String,
+    #[prop(optional)] jp: bool,
+    #[prop(optional)] why: String,
+    on_done: Callback<bool>,
+) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let picked = RwSignal::new(None::<String>);
+    let lang = ctx.saved.with_untracked(|s| s.lang.clone());
+    let opts = StoredValue::new(shuffled(options));
+    let answer = StoredValue::new(answer);
+    let buttons = move || {
+        opts.get_value()
+            .into_iter()
+            .map(|o| {
+                let right = answer.with_value(|a| a == &o);
+                let o2 = o.clone();
+                let o3 = o.clone();
+                let state = move || match picked.get() {
+                    Some(_) if right => "opt right",
+                    Some(p) if p == o2 => "opt wrong",
+                    Some(_) => "opt off",
+                    None => "opt",
+                };
+                view! {
+                    <button class=state class:jp=jp lang=jp.then(|| lang.clone()) disabled=move || picked.get().is_some()
+                        on:click=move |_| {
+                            if jp { ctx.saved.with_untracked(|s| audio::speak(s, &o3)); }
+                            picked.set(Some(o3.clone()))
+                        }>{o.clone()}</button>
+                }
+            })
+            .collect_view()
+    };
+    let after = move || {
+        picked.get().map(|p| {
+            let right = answer.with_value(|a| a == &p);
+            let why = (!right && !why.is_empty()).then(|| why.clone());
+            view! {
+                <div class=if right { "verdict right" } else { "verdict wrong" } role="status">
+                    <b>{if right { t("That's right") } else { t("Not quite") }}</b>
+                    {(!right).then(|| view! { <p>{t("The answer:")}" "<span class:jp=jp>{answer.get_value()}</span></p> })}
+                    {why.map(|w| view! { <p class="why">{w}</p> })}
+                    <button class="btn" autofocus on:click=move |_| on_done.run(right)>{t("Continue")}{icon("arrow")}</button>
+                </div>
+            }
+        })
+    };
+    view! { <div class="choices">{buttons}</div>{after} }
+}
+
+/// The bar at the top of a lesson, story or game: close, and how far along.
+#[component]
+pub fn TopBar(done: Signal<usize>, #[prop(into)] total: Signal<usize>, on_close: Callback<()>) -> impl IntoView {
+    let pct = move || (done.get() * 100 / total.get().max(1)).min(100);
+    view! {
+        <div class="topbar">
+            <button class="chip round" aria-label=t("Close") on:click=move |_| on_close.run(())>{icon("close")}</button>
+            <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=pct><div style=move || format!("width: {}%", pct())></div></div>
+        </div>
+    }
+}

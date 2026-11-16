@@ -59,7 +59,7 @@ Part 1 is everything up to Kotobu 1.0.3 (Nov 1 to Nov 11, 2026), copied from the
 - Supertonic 3 for BOTH Japanese and Korean (Nov 8). David listened to VOICEVOX, AivisSpeech (several voices; "too childish") and Supertonic and chose Supertonic.
 - Voices picked: F3 (female) and M1 (male).
 - The app says the voices are AI-generated, and Kotobu's terms include the OpenRAIL-M banned-use list.
-- A missing clip falls back to the device voice.
+- A missing clip falls back to the device voice. (2.0 drops device voices, see Nov 15 in Part 2.)
 
 ### Signing and installs
 
@@ -91,3 +91,38 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - Nov 14 2026: Voices: replace Supertonic. Online voices are fine for the beta so no new clips are needed. David chose Azure neural voices (VOICEVOX has no Korean). The exact voices get picked by ear on a listening page. **This replaces the Nov 8 decision "Supertonic 3, voices F3 and M1".**
 - Nov 14 2026: First beta plan: about 4 weeks (around Dec 12), installs next to 1.0.3 so nothing is lost. Plan: https://claude.ai/artifact/31psFWLekz1r2cogZDxtjg
 - Nov 14 2026: Move fast, but at top quality.
+- Nov 15 2026: David approved the rebuilt Learn map ("You nailed it! remember that design"): one illustrated neighbourhood with textured ground, streets with trees and lamps, planted parks, a river with shores and a bridge, a track with rails and sleepers lit gold where travelled, platform rings and a pulse on the next stop, and a top-down train in the line's colour. Screenshots: `/mnt/project-files/beta1-previews/map-v3-*.png`. Keep it.
+- Nov 15 2026: Voices: Qwen3-TTS (open source, Apache 2.0), generated on David's PC (RTX 5060 Ti) and shipped as clips, replacing the Azure plan. David picked by ear on the listening page: female Ono Anna (Japanese) and Sohee (Korean), male Ryan (both languages). Every line is made in both a female and a male voice so Settings' voice choice keeps working. Slow lines play at 85% speed.
+- Nov 15 2026: Only two voices in 2.0: the Kotobu voices (the Qwen clips) and Google TTS online, each the quiet backup for the other, never an error on screen. No device voices. Supertonic clips, code and credits are gone from 2.0, and the 1.0 translations of the device-voice and Supertonic wording were removed from `content/i18n`.
+- Nov 15 2026: The Kotobu voice clips ship inside the app and play offline, first choice for every line. Google TTS is the online backup (and covers text with no clip). This replaces the earlier idea of hosting the clips online.
+- Nov 15 2026: Beta 2 is the full beta: every screen (lessons with drawing and branching scenes, reviews and the daily warm-up, 602 + 602 stories, dictionary, six games, profile, streak, rewards, library, settings) in English, Spanish and Portuguese, for Windows and Android. The app's own screen text is translated by hand in `content/i18n/app.tsv`, and the build refuses any screen text without Spanish and Portuguese.
+- Nov 15 2026: The voice clips ship as about 1,000 bucket files (`tools/voices/pack.py`, read by `shell/src/lib.rs`) instead of 70,000+ loose files, so Android gets every clip (1.0.3 had to drop the slow clips because of the APK file limit). The packs live on their own `voices` branch, which the Apps build copies in, so the code's history stays small.
+- Nov 15 2026: Words met in a lesson come back in the next day's warm-up (not the same day).
+- Nov 15 2026: The daily reminder is Android only for now; Windows hides the setting because Tauri has no scheduled notifications on desktop yet.
+
+## 2026-11-16 · Beta 3
+- Today's landscapes are drawn in code (app/src/sky.rs) like the Learn map, so they stay sharp at any size, and they move: the train crosses the viaduct, clouds drift, the sun's rays turn, stars, windows and tower beacons twinkle. All motion stops under "reduce motion".
+- Every phone tab shows its name under the icon.
+- 1.0's living streak flame, a card turn on flashcards, a fade between screens and a confetti burst on every finish screen.
+- Package version is 2.0.3 for beta 3 (shown as "2.0 beta 3"). The old test build was 2.0.0, and installers treat "2.0.0-beta.2" as older than that, so beta 2 did not replace it on David's PC. Beta numbers now only go up.
+
+## 2026-11-16 · Beta 4
+- Look: Station Sign (navy night, white sign boards with a line-colour bar, amber button with an arrow chip, flat tab bar with a line-colour top border). Fonts: Manrope, Zen Kaku Gothic New (Japanese), Gothic A1 (Korean), bundled offline. Everything is about 8% larger by default.
+- Lesson flow (David's pick): Briefing, Meet (all phrases), Prove (pick and build), Return (listening), Teach and prove (writing, fill the gap, say it), Scene, then the finish screen with an overview and the new phrases added to the flashcards.
+- More motion: steps and choices rise in, the finish stamp lands, the main button glows. All of it stops for "reduce motion".
+- Voices: all 71,820 Kotobu clips are being re-made with a neutral, calm narrator style on David's PC; they go into a later build once David has spot-checked them. Beta 4 still has the first set of clips.
+- Package version 2.0.4 for beta 4.
+
+## 2026-11-16 · Beta 4b (package 2.0.5)
+- Every lesson step shows a seven-stage strip (Briefing, Meet, Prove, Return, Teach and prove, Scene, Completed) with "n / 7 · name", so the structure David chose is visible.
+- Sign boards and the active tab are dark (no white boards). The 1.0.3 icon set (Phosphor fill) is back in the tabs and buttons, with Kotobu's line icons only where 1.0.3 had none.
+- Review has a Library row near the top. The sakura branch is redrawn: tapered limb, twigs, five-petal blossoms and buds.
+- GitHub builds run only on request and keep files 3 days (the free quota ran out). Installers are built on David's PC.
+- Beta 4b lessons really run the seven stages: Prove = a pick question for every phrase, then a build-the-line exercise for every phrase that can be built (lesson tiles, the words of a spaced line, or pieces of a short line); Return = listening, alternating "what does it mean" and "which did you hear"; Teach and prove = writing, then read each phrase back for its meaning, fill the gap and say it where the lesson has them; Scene; Completed with an overview and the flashcards added.
+- Installers are named Kotobu-Beta-4b-Windows-setup.exe and Kotobu-Beta-4b-Android.apk.
+
+## 2026-11-16 · Beta 5 (code ready, waiting for the neutral voices)
+- Landscapes go back to the 1.0.3 pictures (back, front, train); everything that moves is drawn on top in code: shaded clouds in two speeds, mist, twinkling stars and windows (positions found in the pictures, `app/assets/landscape/lights.tsv`), tower and moon glow, river glints, sakura with sway and petals, birds that flap. The code-drawn skyline from beta 3 to 4b is gone.
+- Profile like 1.0.3 (picture banner, ringed avatar, three numbers) with 13 profile pictures; statistics gain a weekly bar chart and all-time totals; the streak shop has its own page, reached from Play and Settings; Settings is a list of rows with a page each.
+- Flashcards like 1.0.3: a card that turns (0.6 s with a small lift), picture on the back, two answer buttons by default (four in Settings), Romaji / Furigana / Reverse toggles, keys: Space or Enter flips, 1 and 2/Enter answer, 3 and 4 in four-button mode, P says the word, Esc ends.
+- New voices go in as soon as they are approved by ear; the build is 2.0.6 ("2.0 beta 5").

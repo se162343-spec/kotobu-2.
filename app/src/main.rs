@@ -1,0 +1,233 @@
+//! Kotobu 2.0's screens. The same build runs in the Tauri shell and in a plain browser.
+mod audio;
+mod data;
+mod draw;
+mod icons;
+mod lesson;
+mod map;
+mod play;
+mod profile;
+mod read;
+mod review;
+mod screens;
+mod sfx;
+mod sky;
+mod ui;
+
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use leptos::prelude::*;
+
+use data::{fetch_json, t, Art, Level, Saved};
+use icons::icon;
+use screens::{Checkpoint, LangSwitch, Learn, Today};
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum View {
+    Today,
+    Learn,
+    Review,
+    Read,
+    Play,
+    Lesson(String),
+    /// a review session; true for Today's warm-up
+    Session(bool),
+    Story(String),
+    Dictionary,
+    Game(String),
+    Checkpoint(String),
+    Profile,
+    Progress,
+    Streak,
+    Rewards,
+    Shop,
+    Library,
+    Settings,
+}
+
+impl View {
+    /// Lessons, reviews, stories and games fill the screen: no tabs, no profile button.
+    fn focused(&self) -> bool {
+        matches!(self, View::Lesson(_) | View::Session(_) | View::Story(_) | View::Game(_) | View::Checkpoint(_))
+    }
+}
+
+#[derive(Clone, Copy)]
+pub struct Ctx {
+    pub saved: RwSignal<Saved>,
+    pub view: RwSignal<View>,
+    pub levels: RwSignal<Option<Arc<Vec<Level>>>>,
+    /// the window's width, for the phone and PC layouts
+    pub vw: RwSignal<f64>,
+}
+
+const TABS: [(View, &str, &str); 5] = [
+    (View::Today, "today", "Today"),
+    (View::Learn, "learn", "Learn"),
+    (View::Review, "review", "Review"),
+    (View::Read, "read", "Read"),
+    (View::Play, "play", "Play"),
+];
+
+fn width() -> f64 {
+    window().inner_width().ok().and_then(|v| v.as_f64()).unwrap_or(390.0)
+}
+
+#[component]
+fn App() -> impl IntoView {
+    let ctx = Ctx {
+        saved: RwSignal::new(Saved::load()),
+        view: RwSignal::new(View::Today),
+        levels: RwSignal::new(None),
+        vw: RwSignal::new(width()),
+    };
+    provide_context(ctx);
+    provide_context(StoredValue::new(Art::load()));
+    let _ = window_event_listener(leptos::ev::resize, move |_| ctx.vw.set(width()));
+
+    // save, and let the page's tokens follow the learner's choices
+    Effect::new(move |_| {
+        ctx.saved.with(|s| {
+            s.save();
+            if let Some(el) = document().document_element() {
+                for (k, v) in [
+                    ("data-palette", s.palette.as_str()),
+                    ("data-theme", &s.theme),
+                    ("data-lang", &s.lang),
+                    ("data-text", &s.text.to_string()),
+                    ("data-easy", if s.easy_read { "on" } else { "off" }),
+                    ("lang", &s.ui),
+                ] {
+                    let _ = el.set_attribute(k, v);
+                }
+            }
+        })
+    });
+
+    sfx::start();
+    Effect::new(move |_| sfx::set_on(ctx.saved.with(|s| s.sfx)));
+    Effect::new(move |_| sfx::set_volume(ctx.saved.with(|s| s.sfx_vol) as f64 / 100.0));
+
+    let lang = Memo::new(move |_| ctx.saved.with(|s| s.lang.clone()));
+    Effect::new(move |_| {
+        let l = lang.get();
+        ctx.levels.set(None);
+        leptos::task::spawn_local(async move {
+            match fetch_json::<Vec<Level>>(&format!("assets/content/{l}/levels.json")).await {
+                Ok(v) if lang.get_untracked() == l => ctx.levels.set(Some(Arc::new(v))),
+                Ok(_) => {}
+                Err(e) => leptos::logging::error!("{e}"),
+            }
+        });
+    });
+
+    // the app's own words in the chosen language; the whole app is drawn again when they arrive
+    let ui = Memo::new(move |_| ctx.saved.with(|s| s.ui.clone()));
+    let words = RwSignal::new(None::<String>);
+    Effect::new(move |_| {
+        let u = ui.get();
+        leptos::task::spawn_local(async move {
+            let m = if u == "en" {
+                HashMap::new()
+            } else {
+                fetch_json::<HashMap<String, String>>(&format!("assets/content/ui.{u}.json")).await.unwrap_or_default()
+            };
+            data::set_words(m);
+            words.set(Some(u));
+        });
+    });
+
+    Effect::new(move |_| {
+        ctx.view.track();
+        window().scroll_to_with_x_and_y(0.0, 0.0);
+    });
+    // Esc (and the phone's back key, which the shell sends as Esc) leaves a page the way its close button does
+    let _ = window_event_listener(leptos::ev::keydown, move |e| {
+        if e.key() == "Escape" {
+            let back = match ctx.view.get_untracked() {
+                View::Lesson(_) | View::Checkpoint(_) => View::Learn,
+                View::Session(true) => View::Today,
+                View::Session(false) => View::Review,
+                View::Story(_) | View::Dictionary => View::Read,
+                View::Game(_) => View::Play,
+                View::Progress | View::Streak | View::Rewards | View::Library | View::Settings => View::Profile,
+                View::Shop => View::Play,
+                _ => View::Today,
+            };
+            ctx.view.set(back);
+        }
+    });
+
+    let started = Memo::new(move |_| ctx.saved.with(|s| s.started));
+    let focused = Memo::new(move |_| ctx.view.with(View::focused) || !started.get());
+    let screen = move || {
+        if !started.get() {
+            return view! { <profile::Start/> }.into_any();
+        }
+        // each screen fades up as it opens (the wrapper is only rebuilt when the screen changes)
+        let inner = match ctx.view.get() {
+            View::Today => view! { <Today/> }.into_any(),
+            View::Learn => view! { <Learn/> }.into_any(),
+            View::Review => view! { <review::Review/> }.into_any(),
+            View::Read => view! { <read::Read/> }.into_any(),
+            View::Play => view! { <play::Play/> }.into_any(),
+            View::Lesson(id) => view! { <lesson::LessonPlayer id=id/> }.into_any(),
+            View::Session(warmup) => view! { <review::Session warmup=warmup/> }.into_any(),
+            View::Story(id) => view! { <read::Reader id=id/> }.into_any(),
+            View::Dictionary => view! { <read::Dictionary/> }.into_any(),
+            View::Game(kind) => view! { <play::Game kind=kind/> }.into_any(),
+            View::Checkpoint(id) => view! { <Checkpoint id=id/> }.into_any(),
+            View::Profile => view! { <profile::Profile/> }.into_any(),
+            View::Progress => view! { <profile::Progress/> }.into_any(),
+            View::Streak => view! { <profile::StreakPage/> }.into_any(),
+            View::Rewards => view! { <profile::Rewards/> }.into_any(),
+            View::Shop => view! { <profile::Shop/> }.into_any(),
+            View::Library => view! { <profile::Library/> }.into_any(),
+            View::Settings => view! { <profile::Settings/> }.into_any(),
+        };
+        view! { <div class="screen">{inner}</div> }.into_any()
+    };
+
+    move || {
+        if words.get().is_none() {
+            return ().into_any();
+        }
+        let go = move |v: View| move |_| ctx.view.set(v.clone());
+        let current = move |v: &View| {
+            let v = v.clone();
+            move || (ctx.view.get() == v).then_some("page")
+        };
+        view! {
+            <div class="shell" class:focused=move || focused.get()>
+                <aside class="side">
+                    <p class="brand t">"Kotobu"</p>
+                    <LangSwitch/>
+                    <nav aria-label=t("Tabs")>
+                        {TABS.iter().map(|(v, ic, label)| view! {
+                            <button class="nav" aria-current=current(v) on:click=go(v.clone())>{icon(ic)}{t(label)}</button>
+                        }).collect_view()}
+                    </nav>
+                    <div class="grow"></div>
+                    <div class="foot">
+                        <button class="nav" on:click=go(View::Streak)>{move || icons::flame(ctx.saved.with(|s| s.progress.streak.last_date == Some(data::today())), false)}<span><strong>{move || ctx.saved.with(|s| s.progress.streak.current(data::today()))}</strong>" "{t("day streak")}</span></button>
+                        <button class="nav" aria-current=current(&View::Profile) on:click=go(View::Profile)>{icon("user")}{t("Profile")}</button>
+                    </div>
+                </aside>
+                <main class="app">{screen}</main>
+            </div>
+            <div class="tabfade" aria-hidden="true" class:hide=move || focused.get()></div>
+            <nav class="tabs" aria-label=t("Tabs") class:hide=move || focused.get()>
+                {TABS.iter().map(|(v, ic, label)| view! {
+                    <button class="tab" aria-current=current(v) aria-label=t(label) on:click=go(v.clone())>{icon(ic)}<span class="lbl">{t(label)}</span></button>
+                }).collect_view()}
+            </nav>
+        }
+        .into_any()
+    }
+}
+
+fn main() {
+    console_error_panic_hook::set_once();
+    mount_to_body(App);
+}

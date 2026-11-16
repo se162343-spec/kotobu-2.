@@ -1,0 +1,367 @@
+@ k3-139 K3.23.0 Last train text
+# 막차 | The Last Train | El último tren | O último trem
+? Why did Mark miss the last train? | ¿Por qué perdió Mark el último tren? | Por que o Mark perdeu o último trem?
+- He took a train in the wrong direction | Tomó un tren en la dirección contraria | Ele pegou o trem no sentido contrário
+- He fell asleep on a bench | Se quedó dormido en un banco | Ele dormiu num banco
+- The ticket office was closed | La taquilla estaba cerrada | A bilheteria estava fechada
+? How did Mark get home in the end? | ¿Cómo volvió Mark a casa al final? | Como o Mark voltou para casa no fim?
+- By taxi | En taxi | De táxi
+- On foot | A pie | A pé
+- By bus | En autobús | De ônibus
+g 0 2 myeonseo
+g 1 1 ahseo
+g 3 2 l-geoyeyo
+p m-music
+콘서트|가 늦게=늦다:ge 끝나서=끝나다:aseo @마크|는 서둘러서=서두르다:aseo 역|으로 갔어요=가다:pp. | The concert finished late, so Mark hurried to the station. | El concierto terminó tarde, así que Mark se fue corriendo a la estación. | O show terminou tarde, então o Mark correu para a estação.
+막차|가 열한 시 반|이었어요=이다:pp. | The last train was at half past eleven. | El último tren salía a las once y media. | O último trem era às onze e meia.
+@마크|는 휴대폰 내비게이션|을 보면서=보다:myeonseo 빠르게=빠르다:ge 걸었어요=걷다:pp. | Mark walked fast, following the navigation on his phone. | Mark caminaba rápido siguiendo el navegador del móvil. | O Mark andava rápido seguindo o GPS do celular.
+p m-sign-direction
+역|에|는 표지판|이 너무 많아서=많다:aseo 헷갈렸어요=헷갈리다:pp. | There were so many signs in the station that he got confused. | En la estación había tantos carteles que se lio. | Tinha tantas placas na estação que ele ficou confuso.
+그래서 매표소|에 가서=가다:aseo 직원|에게 물어봤어요=물어보다:pp. | So he went to the ticket office and asked a member of staff. | Así que fue a la taquilla y le preguntó a un empleado. | Então ele foi à bilheteria e perguntou para um funcionário.
+"시청 가는=가다:desc 승강장|은 어디|예요=이다:pol?" "저쪽 계단|으로 내려가세요=내려가다:req." | "Where's the platform for City Hall?" "Go down those stairs over there." | "¿Dónde está el andén para el Ayuntamiento?" "Baje por esas escaleras de allí." | "Onde fica a plataforma para a Prefeitura?" "Desça aquela escada ali."
+p m-subway
+@마크|는 열차|에 탄=타다:descp 다음|에 노선|을 다시 확인했어요=확인하다:pp. | After getting on the train, Mark checked the line again. | Después de subir al tren, Mark volvió a mirar la línea. | Depois de entrar no trem, o Mark conferiu a linha de novo.
+그런데 반대 방향|이었어요=이다:pp! 다음 역|에서 바로 내렸어요=내리다:pp. | It was going the opposite way! He got off straight away at the next station. | ¡Iba en la dirección contraria! Se bajó enseguida en la siguiente estación. | Era o sentido contrário! Ele desceu logo na estação seguinte.
+하지만 반대쪽 막차|는 벌써 떠났어요=떠나다:pp. | But the last train the other way had already left. | Pero el último tren en la otra dirección ya se había ido. | Mas o último trem do outro sentido já tinha partido.
+p m-taxi
+결국 @마크|는 택시|를 탔어요=타다:pp. | In the end, Mark took a taxi. | Al final, Mark cogió un taxi. | No fim, o Mark pegou um táxi.
+기사님|이 웃었어요=웃다:pp. "외국 분|이세요=이다:hon? 한국어|를 잘하시네요=잘하다:honneyo." | The driver laughed. "Are you from abroad? Your Korean is very good." | El taxista se rio: "¿Es usted extranjero? Habla muy bien coreano." | O motorista riu: "O senhor é estrangeiro? Fala coreano muito bem."
+"다음|에|는 노선|을 꼭 두 번 확인할=확인하다:fut 거|예요=이다:pol." @마크|가 말했어요=말하다:pp. | "Next time I'll definitely check the line twice," Mark said. | "La próxima vez miraré la línea dos veces sin falta", dijo Mark. | "Da próxima vez vou conferir a linha duas vezes sem falta", disse o Mark.
+
+@ k3-140 K3.23.1 Presentation text
+# 첫차 | The First Train | El primer tren | O primeiro trem
+? Why did Jiu get up so early? | ¿Por qué se levantó Jiu tan temprano? | Por que a Jiu acordou tão cedo?
+- She had an important presentation | Tenía una presentación importante | Ela tinha uma apresentação importante
+- She wanted to go jogging | Quería salir a correr | Ela queria correr
+- She had a flight to catch | Tenía que coger un avión | Ela tinha um voo
+? What did the manager ask Jiu? | ¿Qué le preguntó el jefe a Jiu? | O que o chefe perguntou para a Jiu?
+- What the main point was | Cuál era la idea principal | Qual era o ponto principal
+- Why she was late | Por qué llegaba tarde | Por que ela estava atrasada
+- Where the train was | Dónde estaba el tren | Onde estava o trem
+g 0 1 ryeogo
+g 1 1 neunde
+g 2 1 myeon
+p m-alarm
+@지우|는 중요한=중요하다:desc 발표|가 있어서=있다:aseo 새벽 다섯 시|에 일어났어요=일어나다:pp. | Jiu had an important presentation, so she got up at five in the morning. | Jiu tenía una presentación importante, así que se levantó a las cinco de la mañana. | A Jiu tinha uma apresentação importante, então acordou às cinco da manhã.
+첫차|를 타려고=타다:ryeogo 역|까지 뛰어갔어요=뛰어가다:pp. | She ran to the station to catch the first train. | Fue corriendo a la estación para coger el primer tren. | Ela correu até a estação para pegar o primeiro trem.
+다행히 급행|이라서=이다:aseo 회사|에 일찍 도착했어요=도착하다:pp. | Luckily it was an express, so she got to the office early. | Por suerte era un exprés, así que llegó pronto a la oficina. | Por sorte era um expresso, então ela chegou cedo ao escritório.
+p m-human-male-board
+발표 전|에 부장님|이 자료|를 보셨어요=보다:honp. | Before the presentation, the manager looked over her materials. | Antes de la presentación, el jefe revisó sus materiales. | Antes da apresentação, o chefe olhou o material dela.
+"내용|은 좋은데=좋다:neunde 너무 길어요=길다:pol. 요점|이 뭐|예요=이다:pol?" | "The content is good, but it's too long. What's the main point?" | "El contenido está bien, pero es demasiado largo. ¿Cuál es la idea principal?" | "O conteúdo é bom, mas está longo demais. Qual é o ponto principal?"
+@지우|는 당황했지만=당황하다:pjiman 핵심|만 다시 정리했어요=정리하다:pp. | Jiu was flustered, but she cut it back to just the key points. | Jiu se puso nerviosa, pero lo reorganizó dejando solo lo esencial. | A Jiu ficou sem graça, mas reorganizou tudo só com o essencial.
+p m-forum
+회의|에서 한 동료|가 다른=다르다:desc 견해|를 말했어요=말하다:pp. | In the meeting, a colleague offered a different view. | En la reunión, un compañero dio otra opinión. | Na reunião, um colega deu uma opinião diferente.
+"고객|의 관점|에서 보면=보다:if 이 계획|은 좀 비싸요=비싸다:pol." | "From the customer's point of view, this plan is a bit expensive." | "Desde el punto de vista del cliente, este plan es un poco caro." | "Do ponto de vista do cliente, esse plano é meio caro."
+@지우|는 그 의견|도 좋다고=좋다:quote 생각했어요=생각하다:pp. | Jiu thought that was a good point too. | A Jiu le pareció una buena idea también. | A Jiu achou essa opinião boa também.
+p m-thumb-up
+두 사람|은 함께 계획|을 고쳤어요=고치다:pp. | The two of them reworked the plan together. | Los dos corrigieron el plan juntos. | Os dois corrigiram o plano juntos.
+부장님|이 "짧고=짧다:go 분명해서=분명하다:aseo 좋아요=좋다:pol" 하고 칭찬하셨어요=칭찬하다:honp. | The manager praised it: "Short and clear. Good." | El jefe la felicitó: "Breve y claro. Muy bien." | O chefe elogiou: "Curto e claro. Muito bom."
+그날 저녁 @지우|는 아홉 시|에 잠들었어요=잠들다:pp. | That evening, Jiu was asleep by nine. | Esa noche, Jiu se durmió a las nueve. | Naquela noite, a Jiu dormiu às nove.
+
+@ k3-141 K3.23.2 Argument text
+# 설거지 논쟁 | The Washing-Up Argument | La discusión de los platos | A briga da louça
+? What did Juni and Minho argue about? | ¿Por qué discutían Juni y Minho? | Sobre o que o Juni e o Minho brigavam?
+- The washing-up | Los platos | A louça
+- Money | El dinero | Dinheiro
+- A noisy neighbour | Un vecino ruidoso | Um vizinho barulhento
+? Why was Minho always tired? | ¿Por qué estaba Minho siempre cansado? | Por que o Minho estava sempre cansado?
+- He worked a part-time job every night | Trabajaba a media jornada todas las noches | Ele trabalhava meio período toda noite
+- He played games all night | Jugaba a videojuegos toda la noche | Ele jogava videogame a noite toda
+- He was ill | Estaba enfermo | Ele estava doente
+g 0 2 ahseo
+g 1 0 jiman
+g 2 1 a-boda
+p m-silverware-clean
+@준이|와 @민호|는 같이 사는=살다:desc 친구|예요=이다:pol. | Juni and Minho are friends who live together. | Juni y Minho son amigos que viven juntos. | O Juni e o Minho são amigos que moram juntos.
+요즘 설거지 때문|에 자주 말다툼|을 해요=하다:pol. | Lately they often bicker about the washing-up. | Últimamente discuten a menudo por los platos. | Ultimamente eles vivem brigando por causa da louça.
+"오늘|은 너무 피곤해서=피곤하다:aseo 못 하겠어=하다:will." @민호|가 또 핑계|를 댔어요=대다:pp. | "I'm too tired today, I can't." Minho made an excuse again. | "Hoy estoy demasiado cansado, no puedo." Minho volvió a poner una excusa. | "Hoje estou cansado demais, não dá." O Minho deu uma desculpa de novo.
+p smiley-angry
+@준이|는 잔소리|를 하기=하다:noun 싫었지만=싫다:pjiman 참을=참다:fut 수 없었어요=없다:pp. | Juni didn't want to nag, but he couldn't hold it in. | Juni no quería echarle la bronca, pero no pudo aguantarse. | O Juni não queria dar sermão, mas não aguentou.
+"매일 같은=같다:desc 핑계|야=이다:cas!" | "It's the same excuse every day!" | "¡Todos los días la misma excusa!" | "Todo dia a mesma desculpa!"
+작은=작다:desc 말다툼|이 큰=크다:desc 논쟁|이 됐어요=되다:pp. | A small squabble turned into a big argument. | Una pequeña discusión se convirtió en una gran pelea. | Uma briguinha virou uma grande discussão.
+p m-head-question
+그날 밤 @준이|는 혼자 생각했어요=생각하다:pp. | That night, Juni thought it over by himself. | Esa noche, Juni se puso a pensar a solas. | Naquela noite, o Juni ficou pensando sozinho.
+"@민호|의 상황|을 상상해=상상하다:aux 보자=보다:lets." | "Let me try to imagine Minho's situation." | "Voy a intentar ponerme en el lugar de Minho." | "Vou tentar imaginar a situação do Minho."
+@민호|는 요즘 밤|마다 아르바이트|를 하고=하다:go 있었어요=있다:pp. | These days, Minho was working a part-time job every night. | Últimamente, Minho trabajaba a media jornada todas las noches. | Ultimamente, o Minho fazia um bico toda noite.
+p handshake
+다음 날 두 사람|은 규칙|을 정했어요=정하다:pp. | The next day, the two of them made a rule. | Al día siguiente, los dos pusieron una norma. | No dia seguinte, os dois criaram uma regra.
+"평일|에|는 내|가 하고=하다:go 주말|에|는 네|가 해=하다:cas." | "I'll do it on weekdays, and you do it at weekends." | "Entre semana los friego yo y los fines de semana tú." | "Nos dias de semana eu lavo, e nos fins de semana você lava."
+그 후|로 잔소리|도 핑계|도 없어졌어요=없어지다:pp. | After that, there was no more nagging and no more excuses. | Desde entonces, se acabaron las broncas y las excusas. | Depois disso, acabaram os sermões e as desculpas.
+
+@ k3-142 K3.23.3 Diploma text
+# 할머니의 졸업장 | Grandma's Diploma | El diploma de la abuela | O diploma da vovó
+? Why couldn't Grandma go to university when she was young? | ¿Por qué no pudo ir la abuela a la universidad de joven? | Por que a vovó não pôde fazer faculdade quando era jovem?
+- Her family was poor | Su familia era pobre | A família dela era pobre
+- She didn't like studying | No le gustaba estudiar | Ela não gostava de estudar
+- She lived abroad | Vivía en el extranjero | Ela morava no exterior
+? What did Grandma do when she got her diploma? | ¿Qué hizo la abuela al recibir su diploma? | O que a vovó fez quando recebeu o diploma?
+- She held it tight and cried | Lo abrazó fuerte y lloró | Abraçou o diploma e chorou
+- She threw her hat in the air | Lanzó el birrete al aire | Jogou o chapéu para o alto
+- She went home early | Se fue pronto a casa | Foi para casa cedo
+g 0 1 ahseo
+g 0 2 l-su
+g 3 2 geot-gatda
+p m-human-cane
+@수아|의 할머니|는 일흔 살|이세요=이다:hon. | Suah's grandmother is seventy. | La abuela de Suah tiene setenta años. | A avó da Suah tem setenta anos.
+젊었을=젊다:pastfut 때 집|이 가난해서=가난하다:aseo 대학|에 못 가셨어요=가다:honp. | When she was young her family was poor, so she couldn't go to university. | De joven su familia era pobre, así que no pudo ir a la universidad. | Quando era jovem, a família era pobre, então ela não pôde fazer faculdade.
+"나이|는 변명|이 될=되다:fut 수 없어=없다:cas." 할머니|가 말씀하셨어요=말씀하다:honp. | "Age can't be an excuse," Grandma said. | "La edad no puede ser una excusa", decía la abuela. | "A idade não pode ser desculpa", dizia a vovó.
+p m-book-education
+그래서 오 년 전|에 할머니|는 대학|에 들어가셨어요=들어가다:honp. | So five years ago, Grandma started university. | Así que hace cinco años, la abuela empezó la universidad. | Então, cinco anos atrás, a vovó entrou na faculdade.
+할머니|에게 학문|은 새로운=새롭다:desc 세상|이었어요=이다:pp. | For Grandma, academic study was a whole new world. | Para la abuela, el estudio era un mundo nuevo. | Para a vovó, os estudos eram um mundo novo.
+매일 도서관|에서 젊은=젊다:desc 학생|들|하고 같이 공부하셨어요=공부하다:honp. | Every day she studied in the library alongside young students. | Todos los días estudiaba en la biblioteca con estudiantes jóvenes. | Todo dia ela estudava na biblioteca junto com alunos jovens.
+p graduation-cap
+드디어 졸업식 날|이 왔어요=오다:pp. | At last, graduation day came. | Por fin llegó el día de la graduación. | Finalmente chegou o dia da formatura.
+할머니|가 학위|를 받는=받다:desc 순간 가족|들|이 모두 박수|를 쳤어요=치다:pp. | The moment Grandma received her degree, the whole family applauded. | En el momento en que la abuela recibió su título, toda la familia aplaudió. | No momento em que a vovó recebeu o diploma, a família toda aplaudiu.
+할머니|는 졸업장|을 꼭 안고=안다:go 우셨어요=울다:honp. | Grandma held her diploma tight and cried. | La abuela abrazó fuerte su diploma y lloró. | A vovó abraçou o diploma bem forte e chorou.
+p m-hand-heart
+"할머니, 꿈|을 이루셨네요=이루다:honneyo!" @수아|가 말했어요=말하다:pp. | "Grandma, you made your dream come true!" Suah said. | "¡Abuela, has cumplido tu sueño!", dijo Suah. | "Vovó, a senhora realizou seu sonho!", disse a Suah.
+"이제 너|도 하고=하다:go 싶은=싶다:desc 것|을 해=하다:cas. 늦은=늦다:desc 때|는 없어=없다:cas." | "Now you go and do what you want to do too. It's never too late." | "Ahora haz tú también lo que quieras. Nunca es tarde." | "Agora vá fazer o que você quer também. Nunca é tarde."
+@수아|는 그 말|을 평생 잊지=잊다:ji 못할=못하다:fut 것 같아요=같다:pol. | Suah thinks she'll never forget those words. | Suah cree que nunca olvidará esas palabras. | A Suah acha que nunca vai esquecer essas palavras.
+
+@ k3-143 K3.23.4 Class signup text
+# 수강신청 | Signing Up for Classes | La matrícula | A matrícula
+? Why couldn't Minsu get into the popular class? | ¿Por qué Minsu no consiguió plaza en la clase popular? | Por que o Minsu não conseguiu vaga na aula concorrida?
+- It filled up in one minute | Se llenó en un minuto | Ela lotou em um minuto
+- He woke up late | Se despertó tarde | Ele acordou tarde
+- The professor said no | El profesor le dijo que no | O professor recusou
+? Why were Minsu's grades low? | ¿Por qué sacó Minsu notas bajas? | Por que as notas do Minsu foram baixas?
+- He missed the last page of the exam | No vio la última hoja del examen | Ele não viu a última folha da prova
+- He skipped every class | Faltó a todas las clases | Ele faltou a todas as aulas
+- He lost his grade report | Perdió su boletín de notas | Ele perdeu o boletim
+g 1 2 boda
+g 2 2 geodeunyo
+g 3 2 l-geoyeyo
+p laptop
+@민수|는 아침 열 시|에 컴퓨터 앞|에 앉았어요=앉다:pp. | At ten in the morning, Minsu sat down in front of his computer. | A las diez de la mañana, Minsu se sentó delante del ordenador. | Às dez da manhã, o Minsu sentou na frente do computador.
+오늘|은 수강신청|을 하는=하다:desc 날|이에요=이다:pol. | Today was the day to sign up for classes. | Hoy era el día de la matrícula. | Hoje era o dia da matrícula.
+인기|가 많은=많다:desc 교수|의 수업|은 일 분 만|에 다 찼어요=차다:pp. | The popular professor's class filled up in one minute. | La clase del profesor más popular se llenó en un minuto. | A aula do professor mais popular lotou em um minuto.
+p m-emoticon-cry
+@민수|는 결국 그 수업|을 못 들었어요=듣다:pp. | In the end, Minsu couldn't get into that class. | Al final, Minsu no consiguió entrar en esa clase. | No fim, o Minsu não conseguiu entrar naquela aula.
+옆|에서 @수진|이 말했어요=말하다:pp. "저|도 실패했어요=실패하다:pp." | Next to him, Sujin said, "I didn't get in either." | A su lado, Sujin dijo: "Yo tampoco lo conseguí." | Do lado, a Sujin disse: "Eu também não consegui."
+"수강신청|이 시험|보다 더 어려워요=어렵다:pol." "그러게요." | "Signing up is harder than exams." "Tell me about it." | "La matrícula es más difícil que los exámenes." "Y que lo digas." | "A matrícula é mais difícil que as provas." "Nem me fale."
+p file-text
+학기|가 끝나고=끝나다:go 성적표|가 나왔어요=나오다:pp. | The semester ended, and the grade reports came out. | Terminó el semestre y salieron los boletines de notas. | O semestre terminou e saíram os boletins.
+@민수|는 기말 시험|에서 마지막 장|을 못 봤어요=보다:pp. | In the final exam, Minsu had missed the last page. | En el examen final, Minsu no había visto la última hoja. | Na prova final, o Minsu não tinha visto a última folha.
+시험지|가 두 장|인=이다:desc 줄 몰랐거든요=모르다:geodeunyo. | He hadn't known the exam paper had two sheets. | No sabía que el examen tenía dos hojas. | Ele não sabia que a prova tinha duas folhas.
+p m-book-check
+그래서 이번 학기 학점|이 좀 낮았어요=낮다:pp. | So his grades this semester were a bit low. | Por eso, este semestre sacó notas un poco bajas. | Por isso, as notas dele neste semestre foram meio baixas.
+교수님|이 "다음|에|는 시험지|를 끝까지 보세요=보다:req" 하고 웃으셨어요=웃다:honp. | The professor laughed: "Next time, look at the whole exam paper." | El profesor se rio: "La próxima vez, mire el examen hasta el final." | O professor riu: "Da próxima vez, olhe a prova até o fim."
+@민수|는 다음 학기|에|는 꼭 잘할=잘하다:fut 거|예요=이다:pol. | Minsu is definitely going to do well next semester. | El próximo semestre, Minsu lo hará bien sin falta. | No próximo semestre, o Minsu vai se sair bem com certeza.
+
+@ k3-144 K3.23.5 Lecture text
+# 출석 체크 | Taking the Register | Pasar lista | A chamada
+? Why did Hana leave the lecture early? | ¿Por qué se fue Hana antes de la clase? | Por que a Hana saiu mais cedo da aula?
+- She had a bad headache | Le dolía mucho la cabeza | Ela estava com muita dor de cabeça
+- She had a job interview | Tenía una entrevista de trabajo | Ela tinha uma entrevista de emprego
+- She was bored | Se aburría | Ela estava entediada
+? What did her classmate send her? | ¿Qué le envió su compañera? | O que a colega mandou para ela?
+- The lecture notes | Los apuntes de la clase | As anotações da aula
+- Some medicine | Medicinas | Remédio
+- A cake | Una tarta | Um bolo
+g 0 1 neunde
+g 1 1 n-ji
+g 3 1 neyo
+p m-clock-alert
+@하나|는 늦게=늦다:ge 일어나서=일어나다:aseo 아침 강의|에 지각|을 했어요=하다:pp. | Hana got up late and was late for her morning lecture. | Hana se levantó tarde y llegó tarde a la clase de la mañana. | A Hana acordou tarde e chegou atrasada na aula da manhã.
+강의실 문|을 조용히 열었는데=열다:neunde 교수님|이 출석|을 부르고=부르다:go 계셨어요=계시다:pp. | She quietly opened the lecture-room door, and the professor was taking the register. | Abrió despacio la puerta del aula y el profesor estaba pasando lista. | Ela abriu a porta da sala devagar e o professor estava fazendo a chamada.
+교수님|이 @하나|의 이름|을 불렀을=부르다:pastfut 때 @하나|는 겨우 대답했어요=대답하다:pp. | When the professor called Hana's name, she only just managed to answer. | Cuando el profesor dijo su nombre, Hana contestó por los pelos. | Quando o professor chamou o nome dela, a Hana respondeu por pouco.
+p m-emoticon-sick
+그런데 수업 중|에 머리|가 너무 아팠어요=아프다:pp. | But during class, she got a terrible headache. | Pero durante la clase le empezó a doler mucho la cabeza. | Mas durante a aula, ela ficou com muita dor de cabeça.
+@하나|는 교수님|께 조퇴|를 해도=하다:ado 되는지=되다:nji 물어봤어요=물어보다:pp. | Hana asked the professor if she could leave early. | Hana le preguntó al profesor si podía irse antes. | A Hana perguntou ao professor se podia sair mais cedo.
+"괜찮아요=괜찮다:pol. 오늘|은 결석|이 아니라=아니다:aseo 조퇴|로 할게요=하다:lgeyo." | "That's fine. I'll count today as leaving early, not as an absence." | "No pasa nada. Hoy lo contaré como salida anticipada, no como falta." | "Tudo bem. Hoje vou contar como saída antecipada, não como falta."
+p m-bed
+@하나|는 집|에 가서=가다:aseo 약|을 먹고=먹다:go 푹 잤어요=자다:pp. | Hana went home, took some medicine and slept soundly. | Hana se fue a casa, se tomó una medicina y durmió profundamente. | A Hana foi para casa, tomou remédio e dormiu bem.
+저녁|에 같은=같다:desc 반 친구|가 강의 노트|를 보내=보내다:aux 줬어요=주다:pp. | In the evening, a classmate sent her the lecture notes. | Por la noche, una compañera de clase le mandó los apuntes. | À noite, uma colega de turma mandou as anotações da aula.
+"오늘 강의 진짜 재미있었어=재미있다:casp. 빨리 나아=낫다:cas!" | "Today's lecture was really fun. Get well soon!" | "La clase de hoy fue muy divertida. ¡Mejórate pronto!" | "A aula de hoje foi muito legal. Melhoras!"
+p m-thumb-up
+다음 날 @하나|는 제일 먼저 강의실|에 도착했어요=도착하다:pp. | The next day, Hana was the first to arrive in the lecture room. | Al día siguiente, Hana fue la primera en llegar al aula. | No dia seguinte, a Hana foi a primeira a chegar na sala.
+교수님|이 웃으셨어요=웃다:honp. "오늘|은 지각|이 아니네요=아니다:neyo." | The professor smiled. "Not late today, I see." | El profesor sonrió: "Hoy no llega tarde, ¿eh?" | O professor sorriu: "Hoje não chegou atrasada, hein."
+@하나|는 이번 학기|에 더 이상 결석|을 안 할=하다:fut 거|예요=이다:pol. | Hana isn't going to miss another class this semester. | Hana no va a faltar ni una vez más este semestre. | A Hana não vai faltar mais nenhuma vez neste semestre.
+
+@ k3-145 K3.24.0 Study text
+# 열람실 | The Reading Room | La sala de estudio | A sala de estudos
+? Why was Juni's concentration so poor? | ¿Por qué Juni no se concentraba? | Por que o Juni não conseguia se concentrar?
+- He kept looking at his phone | Miraba el móvil todo el rato | Ele ficava olhando o celular
+- The room was noisy | La sala era ruidosa | A sala era barulhenta
+- He was hungry | Tenía hambre | Ele estava com fome
+? What did Sujin tell him to do before class? | ¿Qué le dijo Sujin que hiciera antes de clase? | O que a Sujin mandou ele fazer antes da aula?
+- Preview the lesson | Preparar la lección | Estudar a lição antes
+- Drink coffee | Tomar café | Tomar café
+- Sleep | Dormir | Dormir
+g 0 1 ahseo
+g 1 2 a-boda
+g 3 1 l-su
+p m-library
+@준이|는 시험|을 앞두고=앞두다:go 매일 도서관 열람실|에 가요=가다:pol. | With exams coming up, Juni goes to the library reading room every day. | Con los exámenes a la vuelta de la esquina, Juni va cada día a la sala de estudio de la biblioteca. | Com as provas chegando, o Juni vai todo dia à sala de estudos da biblioteca.
+그런데 휴대폰|을 자꾸 봐서=보다:aseo 집중력|이 떨어졌어요=떨어지다:pp. | But he kept looking at his phone, so his concentration dropped. | Pero miraba el móvil a cada rato y perdía la concentración. | Mas ele ficava olhando o celular e perdia a concentração.
+한 시간 동안 단어 열 개|밖에 못 외웠어요=외우다:pp. | In a whole hour, he only memorized ten words. | En una hora solo memorizó diez palabras. | Em uma hora ele só decorou dez palavras.
+p m-face-woman
+옆자리|의 @수진|이 쪽지|를 줬어요=주다:pp. | Sujin, in the next seat, passed him a note. | Sujin, que estaba sentada a su lado, le pasó una nota. | A Sujin, sentada ao lado, passou um bilhete para ele.
+"휴대폰|은 사물함|에 넣고=넣다:go 와=오다:cas." | "Put your phone in the locker and come back." | "Deja el móvil en la taquilla y vuelve." | "Coloca o celular no armário e volta."
+"그리고 무조건 암기|하지=하다:ji 말고=말다:go 먼저 이해해=이해하다:aux 봐=보다:cas." | "And don't just memorize blindly; try to understand it first." | "Y no memorices a lo loco; primero intenta entenderlo." | "E não decora no automático; tenta entender primeiro."
+p m-book-open-variant
+@수진|은 예습|하고 복습|을 꼭 해요=하다:pol. | Sujin always previews and reviews. | Sujin siempre prepara las clases y repasa. | A Sujin sempre estuda antes e revisa depois.
+"수업 전|에 예습|을 하면=하다:if 이해력|이 좋아져=좋아지다:cas." | "If you preview before class, you understand much better." | "Si preparas la lección antes de clase, la entiendes mucho mejor." | "Se você estuda antes da aula, entende muito melhor."
+"그리고 자기=자다:noun 전|에 십 분|만 복습|해=하다:cas." | "And review for just ten minutes before bed." | "Y repasa solo diez minutos antes de dormir." | "E revisa só dez minutos antes de dormir."
+p trophy
+@준이|는 그 방법|대로 해=하다:aux 봤어요=보다:pp. | Juni tried doing it her way. | Juni probó a hacerlo así. | O Juni tentou fazer desse jeito.
+일주일 후|에|는 하루|에 단어 백 개|를 외울=외우다:fut 수 있었어요=있다:pp. | A week later, he could memorize a hundred words a day. | Una semana después, ya podía memorizar cien palabras al día. | Uma semana depois, ele conseguia decorar cem palavras por dia.
+시험|이 끝나고=끝나다:go @준이|는 @수진|에게 커피|를 샀어요=사다:pp. | When exams were over, Juni bought Sujin a coffee. | Al terminar los exámenes, Juni invitó a Sujin a un café. | Quando as provas acabaram, o Juni pagou um café para a Sujin.
+
+@ k3-146 K3.24.1 Spelling text
+# 받침 | Final Consonants | Las consonantes finales | As consoantes finais
+? What does Mark find hard? | ¿Qué le resulta difícil a Mark? | O que o Mark acha difícil?
+- Spelling and spacing | La ortografía y los espacios | Ortografia e espaçamento
+- Speaking | Hablar | Falar
+- Vocabulary | El vocabulario | Vocabulário
+? How many questions did Mark get right? | ¿Cuántas preguntas acertó Mark? | Quantas questões o Mark acertou?
+- Eighteen | Dieciocho | Dezoito
+- Twenty | Veinte | Vinte
+- Ten | Diez | Dez
+g 0 1 jiman
+g 2 2 myeonseo
+g 3 2 ji-anta
+p m-pencil
+@마크|는 한국어 쓰기=쓰다:noun 시험|을 준비하고=준비하다:go 있어요=있다:pol. | Mark is preparing for a Korean writing test. | Mark se está preparando para un examen de escritura en coreano. | O Mark está se preparando para uma prova de escrita em coreano.
+어휘|는 많이 알지만=알다:jiman 맞춤법|이 늘 어려워요=어렵다:pol. | He knows lots of vocabulary, but spelling is always hard. | Sabe mucho vocabulario, pero la ortografía siempre le cuesta. | Ele sabe muito vocabulário, mas a ortografia é sempre difícil.
+특히 받침|하고 띄어쓰기|를 자주 틀려요=틀리다:pol. | He especially gets final consonants and spacing wrong. | Sobre todo se equivoca con las consonantes finales y los espacios. | Ele erra principalmente as consoantes finais e o espaçamento.
+p note-pencil
+@하나|가 연습 문제|를 만들어=만들다:aux 줬어요=주다:pp. | Hana made him some practice questions. | Hana le preparó unos ejercicios. | A Hana fez uns exercícios para ele.
+첫 문제|부터 @마크|는 받침|을 하나 빼먹었어요=빼먹다:pp. | On the very first question, Mark left out a final consonant. | Ya en la primera pregunta, a Mark se le olvidó una consonante final. | Logo na primeira questão, o Mark esqueceu uma consoante final.
+"오답|이에요=이다:pol! 다시 써=쓰다:aux 보세요=보다:req." @하나|가 웃었어요=웃다:pp. | "Wrong answer! Try writing it again," Hana laughed. | "¡Respuesta incorrecta! Vuelve a escribirlo", se rio Hana. | "Resposta errada! Escreve de novo", riu a Hana.
+p m-book-check
+@하나|는 오답 노트|를 만들어=만들다:aux 보라고=보다:quote 했어요=하다:pp. | Hana told him to try keeping a notebook of wrong answers. | Hana le dijo que probara a hacer un cuaderno de errores. | A Hana disse para ele fazer um caderno de erros.
+@마크|는 틀린=틀리다:descp 단어|를 매일 다섯 번|씩 다시 썼어요=쓰다:pp. | Every day, Mark rewrote each word he'd got wrong five times. | Cada día, Mark volvía a escribir cinco veces cada palabra que había fallado. | Todo dia, o Mark reescrevia cinco vezes cada palavra que tinha errado.
+띄어쓰기|는 한국어 책|을 소리 내서=내다:aseo 읽으면서=읽다:myeonseo 연습했어요=연습하다:pp. | He practised spacing by reading Korean books aloud. | Practicaba los espacios leyendo libros en coreano en voz alta. | Ele treinava o espaçamento lendo livros em coreano em voz alta.
+p m-check-decagram
+시험 날, @마크|는 천천히 답|을 썼어요=쓰다:pp. | On test day, Mark wrote his answers slowly. | El día del examen, Mark escribió sus respuestas con calma. | No dia da prova, o Mark escreveu as respostas com calma.
+결과|는 스무 문제 중|에 열여덟 개|가 정답|이었어요=이다:pp! | Out of twenty questions, eighteen were right! | ¡De veinte preguntas, acertó dieciocho! | De vinte questões, dezoito estavam certas!
+"받침|이 이제 무섭지=무섭다:ji 않아요=않다:pol." @마크|가 말했어요=말하다:pp. | "Final consonants don't scare me anymore," Mark said. | "Las consonantes finales ya no me dan miedo", dijo Mark. | "As consoantes finais não me assustam mais", disse o Mark.
+
+@ k3-147 K3.24.2 New job text
+# 첫 방송 | The First Broadcast | La primera emisión | A primeira transmissão
+? Where did Suah start working? | ¿Dónde empezó a trabajar Suah? | Onde a Suah começou a trabalhar?
+- At a broadcasting company | En una cadena de televisión | Numa emissora
+- At a bookshop | En una librería | Numa livraria
+- At a school | En un colegio | Numa escola
+? What did Suah find just before the broadcast? | ¿Qué encontró Suah justo antes de la emisión? | O que a Suah encontrou logo antes da transmissão?
+- A wrong date | Una fecha equivocada | Uma data errada
+- A lost phone | Un móvil perdido | Um celular perdido
+- A new colleague | Un compañero nuevo | Um colega novo
+g 2 1 l-su
+g 2 2 neyo
+g 3 2 go-sipda
+p m-television
+@수아|는 어릴=어리다:fut 때|부터 언론|에 관심|이 많았어요=많다:pp. | Ever since she was little, Suah had been very interested in the media. | Desde pequeña, a Suah le interesaban mucho los medios de comunicación. | Desde pequena, a Suah se interessava muito pela imprensa.
+올해 드디어 방송국|에 입사했어요=입사하다:pp. | This year, she finally joined a broadcasting company. | Este año, por fin entró a trabajar en una cadena de televisión. | Este ano, ela finalmente entrou numa emissora.
+같이 입사한=입사하다:descp 동기|는 모두 열 명|이었어요=이다:pp. | Ten people joined at the same time as her. | Entraron diez personas a la vez que ella. | Dez pessoas entraram junto com ela.
+p m-file-document-multiple
+@수아|의 첫 일|은 뉴스 자료|를 확인하는=확인하다:desc 거|였어요=이다:pp. | Suah's first job was checking material for the news. | Su primer trabajo era revisar el material para las noticias. | O primeiro trabalho da Suah era conferir o material do jornal.
+선배|가 말했어요=말하다:pp. "방송|은 작은=작다:desc 실수|도 큰=크다:desc 문제|가 돼=되다:cas." | A senior colleague said, "In broadcasting, even a small mistake becomes a big problem." | Una compañera veterana le dijo: "En la tele, hasta un pequeño error se convierte en un gran problema." | Uma colega veterana disse: "Na TV, até um errinho vira um problemão."
+그래서 @수아|는 모든 숫자|를 꼼꼼하게=꼼꼼하다:ge 두 번|씩 확인했어요=확인하다:pp. | So Suah carefully checked every number twice. | Así que Suah revisaba cada número dos veces con cuidado. | Então a Suah conferia cada número duas vezes, com cuidado.
+p m-alert-octagon
+어느 날 @수아|가 자료|에서 틀린=틀리다:descp 날짜|를 찾았어요=찾다:pp. | One day, Suah found a wrong date in the material. | Un día, Suah encontró una fecha equivocada en el material. | Um dia, a Suah encontrou uma data errada no material.
+방송 오 분 전|이었는데=이다:neunde 겨우 고칠=고치다:fut 수 있었어요=있다:pp. | It was five minutes before the broadcast, and she only just managed to fix it. | Faltaban cinco minutos para la emisión y lo pudo corregir por los pelos. | Faltavam cinco minutos para a transmissão, e ela conseguiu corrigir por pouco.
+선배|가 놀라서=놀라다:aseo 말했어요=말하다:pp. "정말 꼼꼼하네=꼼꼼하다:neyo!" | Her senior said in surprise, "You're really thorough!" | La veterana le dijo sorprendida: "¡Qué meticulosa eres!" | A veterana disse surpresa: "Você é muito caprichosa!"
+p users-three
+그날 저녁 동기|들|이 @수아|에게 박수|를 쳐=치다:aux 줬어요=주다:pp. | That evening, the others who'd joined with her gave her a round of applause. | Esa noche, los compañeros que entraron con ella le aplaudieron. | Naquela noite, os colegas que entraram com ela aplaudiram a Suah.
+@수아|는 이 일|에 더 큰=크다:desc 책임감|을 느꼈어요=느끼다:pp. | Suah felt an even greater sense of responsibility for her work. | Suah sintió una responsabilidad aún mayor por su trabajo. | A Suah sentiu uma responsabilidade ainda maior pelo trabalho.
+"좋은=좋다:desc 기자|가 되고=되다:go 싶어요=싶다:pol." | "I want to become a good journalist." | "Quiero ser una buena periodista." | "Quero ser uma boa jornalista."
+
+@ k3-148 K3.24.3 Wedding thief text
+# 축의금 도둑 | The Wedding-Gift Thief | El ladrón de la boda | O ladrão do casamento
+? What did the thief steal? | ¿Qué robó el ladrón? | O que o ladrão roubou?
+- A bag of wedding gift money | Una bolsa con el dinero de los regalos | Uma bolsa com o dinheiro dos presentes
+- A wedding ring | Un anillo de boda | Uma aliança
+- A camera | Una cámara | Uma câmera
+? Who did the reporter interview? | ¿A quién entrevistó el periodista? | Quem o repórter entrevistou?
+- The victims | A las víctimas | As vítimas
+- The thief | Al ladrón | O ladrão
+- The police chief | Al jefe de policía | O chefe de polícia
+g 0 1 eseo
+g 3 1 ahseo
+g 3 2 myeonseo
+p cake
+지난 토요일|에 @민호|의 사촌 형|이 결혼했어요=결혼하다:pp. | Last Saturday, Minho's cousin got married. | El sábado pasado se casó el primo de Minho. | No sábado passado, o primo do Minho se casou.
+손님|들|은 입구|에서 축의금|을 냈어요=내다:pp. | The guests handed in their wedding gift money at the entrance. | Los invitados dejaban el dinero de regalo en la entrada. | Os convidados entregavam o dinheiro de presente na entrada.
+@민호|는 축의금 봉투|를 받는=받다:desc 일|을 도왔어요=돕다:pp. | Minho helped collect the money envelopes. | Minho ayudaba a recoger los sobres. | O Minho ajudava a receber os envelopes.
+p m-police-badge
+그런데 잠깐 화장실|에 다녀온=다녀오다:descp 사이|에 가방|이 없어졌어요=없어지다:pp! | But while he popped to the toilet, the bag disappeared! | ¡Pero mientras fue un momento al baño, la bolsa desapareció! | Mas enquanto ele foi rapidinho ao banheiro, a bolsa sumiu!
+정장|을 입은=입다:descp 남자|가 가방|을 들고=들다:go 나가는=나가다:desc 모습|이 카메라|에 찍혔어요=찍히다:pp. | A camera caught a man in a suit walking out with the bag. | Una cámara grabó a un hombre de traje saliendo con la bolsa. | Uma câmera filmou um homem de terno saindo com a bolsa.
+그 남자|는 손님|인=이다:desc 척하는=척하다:desc 도둑|이었어요=이다:pp. | The man was a thief pretending to be a guest. | Aquel hombre era un ladrón que se hacía pasar por invitado. | O homem era um ladrão fingindo ser convidado.
+p newspaper
+경찰|은 이틀 만|에 도둑|을 잡았어요=잡다:pp. | The police caught the thief within two days. | La policía atrapó al ladrón en dos días. | A polícia pegou o ladrão em dois dias.
+뉴스|에|도 이 사건|에 대한=대하다:desc 보도|가 나왔어요=나오다:pp. | There was a report on the case on the news, too. | En las noticias también salió un reportaje sobre el caso. | O caso também apareceu numa reportagem do jornal.
+알고=알다:go 보니=보다:nikka 그 도둑|은 다른=다르다:desc 결혼식|에서|도 같은=같다:desc 일|을 했어요=하다:pp. | It turned out the thief had done the same thing at other weddings. | Resulta que el ladrón había hecho lo mismo en otras bodas. | Descobriram que o ladrão tinha feito o mesmo em outros casamentos.
+p microphone-stage
+기자|가 피해자|들|과 인터뷰|를 했어요=하다:pp. | A reporter interviewed the victims. | Un periodista entrevistó a las víctimas. | Um repórter entrevistou as vítimas.
+@민호|도 인터뷰|에서 말했어요=말하다:pp. "돈|을 찾아서=찾다:aseo 정말 다행|이에요=이다:pol." | Minho said in the interview too, "We got the money back, which is such a relief." | Minho también dijo en la entrevista: "Menos mal que recuperamos el dinero." | O Minho também disse na entrevista: "Que alívio que achamos o dinheiro."
+사촌 형|은 웃으면서=웃다:myeonseo "평생 잊지=잊다:ji 못할=못하다:fut 결혼식|이야=이다:cas" 하고 말했어요=말하다:pp. | His cousin laughed and said, "It's a wedding I'll never forget." | Su primo se rio y dijo: "Es una boda que no olvidaré nunca." | O primo riu e disse: "É um casamento que eu nunca vou esquecer."
++ 서두르다 | to hurry | verb | apurarse | apressar-se
++ 표지판 | signpost | noun | señal, letrero | placa de sinalização
++ 매표소 | ticket office | noun | taquilla | bilheteria
++ 승강장 | platform | noun | andén | plataforma
++ 노선 | route, line | noun | ruta, línea | rota, linha
++ 첫차 | first train, first bus | noun | primer tren, primer autobús | primeiro trem, primeiro ônibus
++ 급행 | express | noun | expreso (tren) | expresso (trem)
++ 요점 | main point | noun | punto clave | ponto principal
++ 핵심 | core, key | noun | núcleo, clave | essência, ponto-chave
++ 견해 | opinion, view (formal) | noun | opinión, punto de vista (formal) | opinião, parecer (formal)
++ 관점 | point of view | noun | punto de vista | ponto de vista
++ 말다툼 | quarrel | noun | pelea | briga, discussão
++ 싫다 | to dislike | adjective | no gustar | não gostar
++ 논쟁 | dispute, controversy | noun | disputa, controversia | disputa, polêmica
++ 상상하다 | to imagine | verb | imaginar | imaginar
++ 변명 | excuse, justification | noun | excusa, justificación | desculpa, justificativa
++ 학문 | scholarship, academic field | noun | estudios, campo académico | estudos acadêmicos, área acadêmica
++ 학위 | degree | noun | grado | grau
++ 수강신청 | course registration | noun | inscripción de materias | matrícula nas disciplinas
++ 교수 | professor | noun | profesor | professor (universitário)
++ 그러게요 | I know, right | expression | Lo sé, ¿verdad? | Pois é
++ 성적표 | report card | noun | boleta de calificaciones | boletim
++ 시험지 | exam paper | noun | hoja de examen | prova (folha de exame)
++ 학점 | credit, grade (university) | noun | créditos, calificación (universidad) | créditos, nota (universidade)
++ 강의 | lecture | noun | conferencia | palestra
++ 지각 | being late | noun | llegar tarde | atraso
++ 강의실 | lecture room | noun | salón de clases | sala de aula
++ 출석 | attendance | noun | asistencia | presença
++ 조퇴 | leaving early | noun | salida anticipada | saída antecipada
++ 결석 | absence | noun | ausencia | falta, ausência
++ 열람실 | reading room | noun | sala de lectura | sala de leitura
++ 집중력 | concentration | noun | concentración | concentração
++ 무조건 | unconditionally, no matter what | adverb | incondicionalmente, pase lo que pase | de qualquer jeito, aconteça o que acontecer
++ 암기 | memorisation | noun | memorización | memorização
++ 예습 | preparing ahead | noun | preparación previa | estudo prévio
++ 복습 | review (of lessons) | noun | repaso (de lecciones) | revisão (das aulas)
++ 이해력 | comprehension | noun | comprensión | compreensão
++ 어휘 | vocabulary | noun | vocabulario | vocabulário
++ 맞춤법 | spelling | noun | ortografía | ortografia
++ 받침 | final consonant | noun | consonante final | consoante final
++ 띄어쓰기 | word spacing | noun | espaciado de palabras | espaçamento entre palavras
++ 오답 | wrong answer | noun | respuesta incorrecta | resposta errada
++ 정답 | correct answer | noun | respuesta correcta | resposta correta
++ 언론 | the press | noun | la prensa | a imprensa
++ 입사하다 | to join a company | verb | unirse a una empresa | entrar numa empresa
++ 기자 | reporter | noun | periodista | repórter, jornalista
++ 도둑 | thief | noun | ladrón | ladrão
++ 사건 | incident, case | noun | incidente, caso | incidente, caso
++ 보도 | news report | noun | cobertura de prensa | cobertura jornalística
++ 피해자 | victim | noun | víctima | vítima
++ 인터뷰 | interview | noun | entrevista | entrevista
++ 열차 | train | noun | tren | trem
++ 반대쪽 | the other side, opposite way | noun | el otro lado | o outro lado
++ 졸업식 | graduation ceremony | noun | ceremonia de graduación | formatura
++ 졸업장 | diploma | noun | diploma | diploma
++ 차다! | to be full, to fill up | verb | llenarse | lotar, encher
++ 기말 | end of term | noun | final de semestre | fim de semestre
++ 앞두다 | to have ahead, to be just before | verb | tener por delante | estar às vésperas de
++ 쪽지 | note (slip of paper) | noun | nota, notita | bilhete
++ 사물함 | locker | noun | taquilla | armário
++ 쓰기 | writing | noun | escritura | escrita
++ 빼먹다 | to leave out, to skip | verb | saltarse, olvidar | pular, esquecer
++ 열여덟 | eighteen | noun | dieciocho | dezoito
++ 방송국 | broadcasting company | noun | cadena de televisión | emissora
++ 정장 | suit | noun | traje | terno
++ 카메라 | camera | noun | cámara | câmera
++ 찍히다 | to be filmed, to be photographed | verb | ser grabado, ser fotografiado | ser filmado, ser fotografado
++ 척하다 | to pretend | verb | fingir | fingir

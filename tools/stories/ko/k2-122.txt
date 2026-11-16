@@ -1,0 +1,487 @@
+// K2 stories 122–136 (Nov 15 2026)
+
+@ k2-122 K2.20.3 Plans scroll
+# 와이파이가 멈췄어요 | The Wi-Fi Stopped | Se cayó el wifi | O wi-fi caiu
+? What was Mark doing when the Wi-Fi stopped? | ¿Qué hacía Mark cuando se cayó el wifi? | O que o Mark estava fazendo quando o wi-fi caiu?
+- Choosing a holiday | Elegir unas vacaciones | Escolhendo uma viagem
+- Watching a film | Ver una película | Assistindo a um filme
+- Working | Trabajar | Trabalhando
+? Where did Mark decide to go? | ¿Adónde decidió ir Mark? | Para onde o Mark decidiu ir?
+- Jeju Island | La isla de Jeju | A ilha de Jeju
+- Busan | Busan | Busan
+- Japan | Japón | Japão
+g 0 0 go-itda
+g 2 0 neunde
+g 6 0 giro
+p laptop
+@마크|는 여름 휴가|를 정하려고=정하다:ryeogo 인터넷|을 보고=보다:go 있었어요=있다:pp. | Mark was looking online to decide on his summer holiday. | Mark estaba mirando en internet para decidir sus vacaciones de verano. | O Mark estava olhando na internet para decidir as férias de verão.
+p m-island
+"제주도|도 좋고=좋다:go 부산|도 좋은데=좋다:neunde..." 결정하기=결정하다:noun|가 어려웠어요=어렵다:pp. | "Jeju is nice, and Busan's nice too..." It was hard to decide. | "Jeju está bien, y Busan también..." Le costaba decidirse. | "Jeju é legal, Busan também..." Era difícil decidir.
+p cell-signal-full
+그런데 갑자기 와이파이|가 멈췄어요=멈추다:pp. | But suddenly the Wi-Fi stopped working. | Pero de repente se cayó el wifi. | Mas de repente o wi-fi caiu.
+p m-run
+@마크|는 뛰어서=뛰다:aseo 카페|에 갔어요=가다:pp. 카페 와이파이|는 잘 됐어요=되다:pp. | Mark dashed to a café. The café's Wi-Fi worked fine. | Mark se fue corriendo a una cafetería. Allí el wifi funcionaba bien. | O Mark correu para um café. O wi-fi de lá funcionava bem.
+p m-coffee
+옆자리 손님|이 말했어요=말하다:pp. "제주도|는 지금 정말 예뻐요=예쁘다:pol." | The customer at the next table said, "Jeju is really pretty right now." | El cliente de la mesa de al lado le dijo: "Jeju ahora está preciosa." | O cliente da mesa ao lado disse: "Jeju está linda agora."
+p m-palm-tree
+"정말|요=이다:pol? 바다|를 보고=보다:go 싶었는데=싶다:neunde 잘됐네요=잘되다:neyo." | "Really? I wanted to see the sea, so that's perfect." | "¿En serio? Quería ver el mar, así que genial." | "É mesmo? Eu queria ver o mar, então que ótimo."
+p airplane-takeoff
+@마크|는 제주도|에 가기로=가다:giro 결정했어요=결정하다:pp. 와이파이 덕분|이에요=이다:pol! | Mark decided to go to Jeju. All thanks to the Wi-Fi! | Mark decidió ir a Jeju. ¡Gracias al wifi! | O Mark decidiu ir para Jeju. Graças ao wi-fi!
+
+@ k2-123 K2.20.4 Plans scroll
+# 비자 날짜 | The Visa Date | La fecha del visado | A data do visto
+? What did Sua forget? | ¿De qué se olvidó Sua? | Do que a Sua esqueceu?
+- When her visa ran out | Cuándo se le caducaba el visado | Quando o visto vencia
+- Her friend's name | El nombre de su amiga | O nome da amiga
+- Her passport | El pasaporte | O passaporte
+? What did Sua choose in the end? | ¿Qué eligió Sua al final? | O que a Sua escolheu no final?
+- A one-year visa | Un visado de un año | Um visto de um ano
+- To go home | Volver a casa | Voltar para casa
+- A tourist visa | Un visado de turista | Um visto de turista
+g 0 0 neunde
+g 2 0 aya
+g 5 0 boda
+p m-passport
+@수아|는 한국|에서 일하는데=일하다:neunde 비자 날짜|를 잊어버렸어요=잊어버리다:pp. | Sua works in Korea, but she forgot when her visa ran out. | Sua trabaja en Corea, pero se le olvidó la fecha del visado. | A Sua trabalha na Coreia, mas esqueceu a data do visto.
+p m-calendar
+어느 날 갑자기 기억났어요=기억나다:pp. "다음 주|까지|예요=이다:pol!" | One day it suddenly came back to her. "It's until next week!" | Un día de repente se acordó. "¡Es hasta la semana que viene!" | Um dia ela lembrou de repente. "É até a semana que vem!"
+p m-office-building
+그래서 바로 출입국 사무소|에 가야=가다:must 했어요=하다:pp. | So she had to go to the immigration office straight away. | Así que tuvo que ir enseguida a la oficina de inmigración. | Então ela teve que ir logo ao escritório de imigração.
+p list-checks
+직원|이 말했어요=말하다:pp. "일 년|하고 이 년 중|에서 선택할=선택하다:fut 수 있어요=있다:pol." | The clerk said, "You can choose between one year and two years." | El funcionario le dijo: "Puede elegir entre uno y dos años." | O atendente disse: "Você pode escolher entre um e dois anos."
+p scales
+@수아|는 두 가지|를 비교했어요=비교하다:pp. | Sua compared the two options. | Sua comparó las dos opciones. | A Sua comparou as duas opções.
+p coins
+이 년|이 일 년|보다 훨씬 비쌌어요=비싸다:pp. "일 년|으로 할게요=하다:will." | Two years was much more expensive than one. "I'll go with one year." | Dos años era mucho más caro que uno. "Me quedo con uno." | Dois anos era muito mais caro do que um. "Vou ficar com um ano."
+p m-check-decagram
+"이번|에|는 언제나 기억할=기억하다:fut 수 있게=있다:ge 달력|에 써=쓰다:aux 놨어요=놓다:pp." | "This time I've written it on the calendar so I'll always remember." | "Esta vez lo he apuntado en el calendario para no olvidarlo nunca." | "Desta vez anotei no calendário para nunca esquecer."
+
+@ k2-124 K2.21.0 Holidays scroll
+# 추석에 고향에 가요 | Going Home for Chuseok | A casa por Chuseok | Indo para a cidade natal no Chuseok
+? Where is Minho's hometown? | ¿De dónde es Minho? | De onde é o Minho?
+- A small town in the countryside | Un pueblo pequeño en el campo | Uma cidadezinha no interior
+- Seoul | Seúl | Seul
+- Busan | Busan | Busan
+? What broke? | ¿Qué se rompió? | O que quebrou?
+- A plate | Un plato | Um prato
+- A window | Una ventana | Uma janela
+- A chair | Una silla | Uma cadeira
+g 0 0 neunde
+g 3 0 go
+g 6 0 neyo
+p m-train
+추석|인데=이다:neunde @민호|는 기차|를 타고=타다:go 시골 고향|에 갔어요=가다:pp. | It was Chuseok, so Minho took the train to his hometown in the countryside. | Era Chuseok, así que Minho cogió el tren a su pueblo. | Era Chuseok, então o Minho pegou o trem para a cidade natal no interior.
+p m-human-male-female-child
+온 가족|이 모였어요=모이다:pp. 모두 송편|을 만들었어요=만들다:pp. | The whole family got together. Everyone made songpyeon rice cakes. | Se juntó toda la familia. Todos hicieron pasteles de arroz songpyeon. | A família toda se reuniu. Todo mundo fez bolinhos de arroz songpyeon.
+p m-rice
+삼촌|은 큰=크다:desc 송편|이 좋다고=좋다:quote 했지만=하다:pjiman 할머니|는 반대하셨어요=반대하다:honp. | His uncle said big songpyeon were better, but Grandma disagreed. | Su tío decía que los songpyeon grandes eran mejores, pero la abuela no estaba de acuerdo. | O tio disse que songpyeon grande era melhor, mas a avó discordou.
+p m-bowl
+"작게=작다:ge 만들어야=만들다:must 예뻐=예쁘다:cas." 모두|가 할머니|에게 찬성했어요=찬성하다:pp. | "They have to be small to look pretty." Everyone agreed with Grandma. | "Hay que hacerlos pequeños para que queden bonitos." Todos le dieron la razón a la abuela. | "Tem que fazer pequeno para ficar bonito." Todo mundo concordou com a avó.
+p m-alert-octagon
+그때 @민호|가 실수|로 접시|를 깨뜨렸어요=깨뜨리다:pp. | Just then Minho broke a plate by accident. | En ese momento Minho rompió un plato sin querer. | Nessa hora o Minho quebrou um prato sem querer.
+p m-human-cane
+"괜찮아=괜찮다:cas. 접시|는 또 사면=사다:if 돼=되다:cas." 할머니|가 웃으셨어요=웃다:honp. | "It's fine. We can just buy another plate." Grandma smiled. | "No pasa nada. Se compra otro plato." La abuela sonrió. | "Tudo bem. É só comprar outro prato." A avó sorriu.
+p moon
+밤|에|는 다 같이 보름달|을 봤어요=보다:pp. "정말 밝네요=밝다:neyo!" | At night they all looked at the full moon together. "It's so bright!" | Por la noche miraron todos juntos la luna llena. "¡Qué brillante!" | À noite todos olharam juntos a lua cheia. "Que brilhante!"
+
+@ k2-125 K2.21.1 Holidays scroll
+# 새해 복 많이 받으세요 | Happy New Year | Feliz Año Nuevo | Feliz Ano-Novo
+? What did the children do on New Year's Day? | ¿Qué hicieron los niños el día de Año Nuevo? | O que as crianças fizeram no Ano-Novo?
+- They bowed to their grandparents | Hicieron una reverencia a sus abuelos | Fizeram reverência aos avós
+- They went skiing | Fueron a esquiar | Foram esquiar
+- They watched TV all day | Vieron la tele todo el día | Viram TV o dia todo
+? What did Juni do wrong? | ¿Qué hizo mal Juni? | O que o Juni fez de errado?
+- He bowed the wrong way | Hizo la reverencia mal | Ele fez a reverência do jeito errado
+- He broke a bowl | Rompió un cuenco | Ele quebrou uma tigela
+- He ate too much | Comió demasiado | Ele comeu demais
+g 0 0 eseo
+g 2 0 neunde
+g 6 0 seyo
+p m-firework
+설날 아침|에 아이|들|이 한복|을 입고=입다:go 할머니 집|에서 모였어요=모이다:pp. | On New Year's morning, the children put on hanbok and gathered at Grandma's house. | La mañana de Año Nuevo, los niños se pusieron el hanbok y se reunieron en casa de la abuela. | Na manhã do Ano-Novo, as crianças vestiram hanbok e se reuniram na casa da avó.
+p m-bowl
+떡국|을 한 그릇|씩 먹었어요=먹다:pp. | Each of them had a bowl of rice cake soup. | Cada uno se tomó un cuenco de sopa de pasteles de arroz. | Cada um comeu uma tigela de sopa de bolinho de arroz.
+p m-hands-pray
+그 다음|에 할아버지|하고 할머니|께 세배|를 했는데=하다:neunde @준이|가 틀렸어요=틀리다:pp. | Next they bowed to their grandparents, but Juni got it wrong. | Después hicieron la reverencia de Año Nuevo a los abuelos, pero Juni se equivocó. | Depois fizeram a reverência de Ano-Novo para os avós, mas o Juni errou.
+p m-human-child
+남자|는 오른손|이 위|로 가야=가다:must 하는데=하다:neunde 왼손|을 위|로 했어요=하다:pp. | Boys should put the right hand on top, but he put his left hand on top. | Los chicos tienen que poner la mano derecha encima, pero él puso la izquierda. | Os meninos devem colocar a mão direita por cima, mas ele colocou a esquerda.
+p m-emoticon-tongue
+"아이고, 우리 @준이!" 모두|가 웃었어요=웃다:pp. | "Oh dear, our Juni!" Everyone laughed. | "¡Ay, nuestro Juni!" Todos se rieron. | "Ai, o nosso Juni!" Todo mundo riu.
+p m-human-cane
+할아버지|가 @준이|를 다시 불러서=부르다:aseo 친절하게=친절하다:ge 가르쳐=가르치다:aux 주셨어요=주시다:pp. | Grandpa called Juni back and kindly showed him how. | El abuelo volvió a llamar a Juni y le enseñó con cariño. | O avô chamou o Juni de volta e ensinou com carinho.
+p envelope
+"새해 복 많이 받으세요=받다:req!" 이번|에|는 잘했어요=잘하다:pp. 할아버지|가 용돈|을 주셨어요=주시다:pp. | "Happy New Year!" This time he did it right. Grandpa gave him some pocket money. | "¡Feliz Año Nuevo!" Esta vez lo hizo bien. El abuelo le dio una propina. | "Feliz Ano-Novo!" Desta vez ele acertou. O avô deu um dinheirinho para ele.
+
+@ k2-126 K2.21.2 Family scroll
+# 훌륭한 조카 | My Wonderful Nephew | Mi sobrino maravilloso | Meu sobrinho incrível
+? What did Jiwoo's nephew want to be? | ¿Qué quería ser el sobrino de Jiwoo? | O que o sobrinho da Jiwoo queria ser?
+- A scientist | Científico | Cientista
+- A singer | Cantante | Cantor
+- A football player | Futbolista | Jogador de futebol
+? What did the nephew do at the park? | ¿Qué hizo el sobrino en el parque? | O que o sobrinho fez no parque?
+- He helped a younger child | Ayudó a un niño más pequeño | Ele ajudou uma criança menor
+- He climbed a tree | Se subió a un árbol | Ele subiu em uma árvore
+- He cried | Lloró | Ele chorou
+g 0 0 eun
+g 2 0 go-sipda
+g 5 0 neyo
+p m-human-child
+제 조카|는 여덟 살|이에요=이다:pol. 키|는 낮지만=낮다:jiman 꿈|은 높아요=높다:pol. | My nephew is eight. He's not very tall, but his dreams are big. | Mi sobrino tiene ocho años. Es bajito, pero tiene grandes sueños. | Meu sobrinho tem oito anos. É baixinho, mas tem sonhos grandes.
+p m-rocket
+"이모, 나|는 과학자|가 되고=되다:go 싶어=싶다:cas." | "Auntie, I want to be a scientist." | "Tía, quiero ser científico." | "Tia, eu quero ser cientista."
+p m-human-female-boy
+어린이 날|에 조카|하고 공원|에 갔어요=가다:pp. | On Children's Day I went to the park with my nephew. | El Día del Niño fui al parque con mi sobrino. | No Dia das Crianças fui ao parque com meu sobrinho.
+p m-waves
+작은=작다:desc 아이|가 깊은=깊다:desc 물 옆|에서 울고=울다:go 있었어요=있다:pp. | A small child was crying next to some deep water. | Un niño pequeño estaba llorando junto a un agua profunda. | Uma criança pequena estava chorando perto de uma água funda.
+p m-hand-heart
+조카|가 바로 달려가서=달려가다:aseo 아이|의 손|을 잡아=잡다:aux 줬어요=주다:pp. | My nephew ran over straight away and held the child's hand. | Mi sobrino fue corriendo enseguida y le dio la mano al niño. | Meu sobrinho correu na hora e segurou a mão da criança.
+p m-human-female
+아이 엄마|가 고마워했어요=고마워하다:pp. "정말 훌륭한=훌륭하다:desc 아이|네요=이다:neyo!" | The child's mum was grateful. "What a wonderful boy!" | La madre del niño se lo agradeció. "¡Qué niño tan maravilloso!" | A mãe da criança agradeceu. "Que menino incrível!"
+p m-heart
+평범한=평범하다:desc 하루|였지만=이다:pjiman 저|는 조카|가 정말 자랑스러웠어요=자랑스럽다:pp. | It was an ordinary day, but I was so proud of my nephew. | Fue un día normal, pero estaba muy orgullosa de mi sobrino. | Foi um dia comum, mas eu fiquei muito orgulhosa do meu sobrinho.
+
+@ k2-127 K2.21.4 Holidays scroll
+# 연휴 기차표 | Train Tickets for the Long Weekend | Billetes para el puente | Passagens para o feriadão
+? Why was it hard to buy tickets? | ¿Por qué era difícil comprar billetes? | Por que era difícil comprar passagens?
+- It was a long holiday weekend | Era un puente largo | Era um feriadão
+- The station was closed | La estación estaba cerrada | A estação estava fechada
+- The tickets were very expensive | Los billetes eran muy caros | As passagens eram muito caras
+? How did Minsu travel in the end? | ¿Cómo viajó Minsu al final? | Como o Minsu viajou no final?
+- On a slow train | En un tren lento | Em um trem lento
+- By plane | En avión | De avião
+- By car | En coche | De carro
+g 0 0 neunde
+g 2 0 boda
+g 6 0 l-geoyeyo
+p ticket
+연휴|인데=이다:neunde 기차표|가 다 팔렸어요=팔리다:pp. | It was a long weekend, and the train tickets were all sold out. | Era puente y los billetes de tren estaban agotados. | Era feriadão e as passagens de trem estavam esgotadas.
+p m-clock-alert
+빠른=빠르다:desc 기차|는 흔한데=흔하다:neunde 오늘|은 하나|도 없었어요=없다:pp. | Fast trains are usually common, but today there wasn't a single one. | Normalmente hay muchos trenes rápidos, pero hoy no quedaba ninguno. | Trem rápido costuma ter bastante, mas hoje não tinha nenhum.
+p m-train
+느린=느리다:desc 기차|는 빠른=빠르다:desc 기차|보다 두 시간|이나 더 걸려요=걸리다:pol. | The slow train takes a whole two hours longer than the fast one. | El tren lento tarda nada menos que dos horas más que el rápido. | O trem lento demora duas horas a mais do que o rápido.
+p m-seat
+@민수|는 느린=느리다:desc 기차|를 탔어요=타다:pp. 자리|도 딱딱했어요=딱딱하다:pp. | Minsu took the slow train. The seat was hard, too. | Minsu cogió el tren lento. Además, el asiento era duro. | O Minsu pegou o trem lento. E o assento era duro.
+p m-terrain
+그런데 창밖|으로 아름다운=아름답다:desc 경치|가 계속 보였어요=보이다:pp. | But beautiful scenery kept passing by the window. | Pero por la ventana no dejaban de pasar paisajes preciosos. | Mas pela janela passava uma paisagem linda o tempo todo.
+p m-human-male-male
+옆자리 할아버지|하고 이야기|도 많이 했어요=하다:pp. | He chatted a lot with the old man in the next seat too. | También charló mucho con el señor mayor de al lado. | Ele também conversou bastante com o senhor do lado.
+p m-emoticon-happy
+"느린=느리다:desc 기차|도 좋네요=좋다:neyo. 다음|에|도 탈=타다:fut 거|예요=이다:pol." | "Slow trains are nice too. I'll take one again." | "Los trenes lentos también están bien. Volveré a cogerlo." | "Trem lento também é bom. Vou pegar de novo."
+
+@ k2-128 K2.21.5 Holidays scroll
+# 무료 한복 체험 | Free Hanbok Day | Día de hanbok gratis | Dia de hanbok grátis
+? Why was the palace free? | ¿Por qué era gratis el palacio? | Por que o palácio estava de graça?
+- They were wearing hanbok | Llevaban hanbok | Elas estavam de hanbok
+- It was Monday | Era lunes | Era segunda-feira
+- They were students | Eran estudiantes | Elas eram estudantes
+? How was the palace? | ¿Cómo estaba el palacio? | Como estava o palácio?
+- Full of people in hanbok | Lleno de gente con hanbok | Cheio de gente de hanbok
+- Empty | Vacío | Vazio
+- Closed | Cerrado | Fechado
+g 0 0 myeon
+g 2 0 neunde
+g 6 0 neyo
+p m-temple-buddhist
+한복|을 입으면=입다:if 궁|에 무료|로 들어갈=들어가다:fut 수 있어요=있다:pol. | If you wear hanbok, you can get into the palace for free. | Si llevas hanbok, puedes entrar gratis al palacio. | Quem estiver de hanbok pode entrar de graça no palácio.
+p dress
+@수진|하고 @수아|는 한복 가게|에서 전통 한복|을 빌렸어요=빌리다:pp. | Sujin and Sua rented traditional hanbok from a hanbok shop. | Sujin y Sua alquilaron hanbok tradicionales en una tienda. | A Sujin e a Sua alugaram hanbok tradicionais em uma loja.
+p m-palette
+@수아|는 분홍색|을 골랐는데=고르다:neunde @수진|은 드문=드물다:desc 보라색|을 골랐어요=고르다:pp. | Sua picked pink, and Sujin picked an unusual purple. | Sua eligió uno rosa y Sujin, uno de un morado poco común. | A Sua escolheu rosa, e a Sujin escolheu um roxo diferente.
+p castle-turret
+궁|은 한복|을 입은=입다:descp 사람|들|로 가득했어요=가득하다:pp. | The palace was full of people wearing hanbok. | El palacio estaba lleno de gente con hanbok. | O palácio estava cheio de gente de hanbok.
+p m-camera
+두 사람|은 궁|에서 사진|을 많이 찍었어요=찍다:pp. | The two of them took lots of photos at the palace. | Se sacaron muchísimas fotos en el palacio. | As duas tiraram muitas fotos no palácio.
+p m-weather-sunny
+오후|가 되자=되다:as_soon_as 사람|들|이 떠나서=떠나다:aseo 궁|이 조금 비었어요=비다:pp. | By the afternoon people had left, and the palace was a little emptier. | Por la tarde la gente se fue y el palacio se quedó un poco vacío. | À tarde as pessoas foram embora e o palácio ficou mais vazio.
+p m-heart
+"한복|을 입으니까=입다:nikka 옛날 사람|이 된=되다:descp 것 같네요=같다:neyo!" | "Wearing hanbok, I feel like someone from the old days!" | "¡Con el hanbok me siento como una persona de antes!" | "De hanbok, parece que virei uma pessoa de antigamente!"
+
+@ k2-129 K2.22.1 Clothes and style scroll
+# 파란 하늘, 보라색 우산 | Blue Sky, Purple Umbrella | Cielo azul, paraguas morado | Céu azul, guarda-chuva roxo
+? Why did Jiwoo buy an umbrella? | ¿Por qué se compró Jiwoo un paraguas? | Por que a Jiwoo comprou um guarda-chuva?
+- She liked the colour | Le gustó el color | Ela gostou da cor
+- It was raining | Llovía | Estava chovendo
+- Hers was broken | El suyo estaba roto | O dela estava quebrado
+? What colour is Jiwoo's favourite? | ¿Cuál es el color favorito de Jiwoo? | Qual é a cor favorita da Jiwoo?
+- Purple | El morado | Roxo
+- Brown | El marrón | Marrom
+- Pink | El rosa | Rosa
+g 0 0 neunde
+g 3 0 jiman
+g 6 0 l-geoyeyo
+p m-weather-sunny
+오늘|은 하늘|이 파란데=파랗다:neunde @지우|는 우산|을 하나 샀어요=사다:pp. | The sky was blue today, but Jiwoo bought an umbrella. | Hoy el cielo estaba azul, pero Jiwoo se compró un paraguas. | Hoje o céu estava azul, mas a Jiwoo comprou um guarda-chuva.
+p umbrella
+보라색 우산|이었어요=이다:pp. @지우|는 특히 보라색|을 좋아해요=좋아하다:pol. | It was a purple umbrella. Jiwoo especially loves purple. | Era un paraguas morado. A Jiwoo le encanta sobre todo el morado. | Era um guarda-chuva roxo. A Jiwoo gosta principalmente de roxo.
+p m-tshirt-crew
+옷|도 보라색|이 많고=많다:go 가방|도 보라색|이에요=이다:pol. | She has lots of purple clothes, and her bag is purple too. | Tiene mucha ropa morada y su bolso también es morado. | Ela tem muita roupa roxa, e a bolsa também é roxa.
+p m-face-woman
+친구|가 물었어요=묻다:pp. "갈색|이나 분홍색|도 예쁘지만=예쁘다:jiman 왜 보라색|이야=이다:cas?" | Her friend asked, "Brown and pink are nice too, so why purple?" | Su amiga le preguntó: "El marrón y el rosa también son bonitos, ¿por qué el morado?" | A amiga perguntou: "Marrom e rosa também são bonitos, por que roxo?"
+p m-human-cane
+"할머니|가 보라색|을 정말로 좋아하셨어요=좋아하다:honp. 그래서|요." | "My grandma really loved purple. That's why." | "A mi abuela le encantaba el morado. Por eso." | "Minha avó adorava roxo. Por isso."
+p cloud-rain
+그날 오후|에 아마 비|가 올=오다:fut 거|라고 했어요=하다:pp. | That afternoon the forecast said it would probably rain. | Esa tarde dijeron que probablemente llovería. | Naquela tarde disseram que provavelmente ia chover.
+p m-umbrella
+"그럼 내일 이 우산|을 쓸=쓰다:fut 거|예요=이다:pol!" @지우|는 웃었어요=웃다:pp. | "Then I'll use this umbrella tomorrow!" Jiwoo smiled. | "¡Pues mañana estreno el paraguas!", sonrió Jiwoo. | "Então amanhã vou usar este guarda-chuva!", sorriu a Jiwoo.
+
+@ k2-130 K2.22.2 Relationships scroll
+# 처음 뵙겠습니다 | Meeting Her Parents | Conociendo a sus padres | Conhecendo os pais dela
+? Who did Mark meet for the first time? | ¿A quién conoció Mark por primera vez? | Quem o Mark conheceu pela primeira vez?
+- His girlfriend's parents | A los padres de su novia | Os pais da namorada
+- His new boss | A su nuevo jefe | O chefe novo
+- A famous singer | A un cantante famoso | Um cantor famoso
+? What was in the box? | ¿Qué había en la caja? | O que tinha na caixa?
+- Fruit | Fruta | Frutas
+- Shoes | Zapatos | Sapatos
+- A book | Un libro | Um livro
+g 0 0 neunde
+g 2 0 ji-anta
+g 6 0 neyo
+p m-home-heart
+오늘 @마크|는 여자친구|의 부모님|을 처음 만나는데=만나다:neunde 너무너무 떨렸어요=떨리다:pp. | Today Mark was meeting his girlfriend's parents for the first time, and he was really, really nervous. | Hoy Mark conocía a los padres de su novia y estaba nerviosísimo. | Hoje o Mark ia conhecer os pais da namorada, e estava muito, muito nervoso.
+p m-gift
+과일 상자|를 들고=들다:go 집|에 갔어요=가다:pp. | He went to their house carrying a box of fruit. | Fue a su casa con una caja de fruta. | Ele foi à casa deles levando uma caixa de frutas.
+p m-human-greeting
+"처음 뵙겠습니다=뵙다:formal. 저|는 @마크|라고 합니다=하다:formal." 전혀 실수|하지=하다:ji 않았어요=않다:pp. | "Pleased to meet you. My name is Mark." He didn't make a single mistake. | "Encantado de conocerles. Me llamo Mark." No cometió ni un solo error. | "Muito prazer. Meu nome é Mark." Ele não errou nada.
+p m-human-male-female
+아버님|이 웃으셨어요=웃다:honp. "한국말|을 정말 잘하네=잘하다:neyo!" | Her father smiled. "Your Korean is really good!" | El padre sonrió. "¡Qué bien hablas coreano!" | O pai sorriu. "Seu coreano é muito bom!"
+p m-silverware-fork-knife
+어머님|이 맛있는=맛있다:desc 음식|을 많이 만들어=만들다:aux 주셨어요=주시다:pp. | Her mother made lots of delicious food. | La madre preparó muchísima comida rica. | A mãe fez muita comida gostosa.
+p broom
+식사 후|에 @마크|는 그릇|을 깨끗이 씻었어요=씻다:pp. | After the meal, Mark washed the dishes thoroughly. | Después de comer, Mark fregó los platos a conciencia. | Depois da refeição, o Mark lavou a louça direitinho.
+p m-heart
+"절대 긴장하지=긴장하다:ji 마=말다:cas. 너|를 더욱 좋아하게=좋아하다:ge 됐어=되다:casp!" 여자친구|가 속삭였어요=속삭이다:pp. | "Don't be nervous at all. They like you even more now!" his girlfriend whispered. | "No te pongas nervioso. ¡Ahora les caes todavía mejor!", le susurró su novia. | "Não fique nervoso. Eles gostaram ainda mais de você!", sussurrou a namorada.
+
+@ k2-131 K2.22.3 Relationships scroll
+# 약속해요 | It's a Promise | Te lo prometo | É uma promessa
+? What did the two friends promise? | ¿Qué se prometieron las dos amigas? | O que as duas amigas prometeram?
+- To travel together every year | Viajar juntas cada año | Viajar juntas todo ano
+- To call every day | Llamarse cada día | Ligar todo dia
+- To live together | Vivir juntas | Morar juntas
+? Why didn't they travel last year? | ¿Por qué no viajaron el año pasado? | Por que elas não viajaram no ano passado?
+- They were both too busy | Las dos estaban demasiado ocupadas | As duas estavam ocupadas demais
+- They had a fight | Se pelearon | Elas brigaram
+- They had no money | No tenían dinero | Elas não tinham dinheiro
+g 0 0 neunde
+g 3 0 giro
+g 6 0 l-geoyeyo
+p handshake
+@수진|하고 @지우|는 대학교 때|부터 친한데=친하다:neunde 서로 약속했어요=약속하다:pp. | Sujin and Jiwoo have been close since university, and they made each other a promise. | Sujin y Jiwoo son íntimas desde la universidad y se hicieron una promesa. | A Sujin e a Jiwoo são amigas desde a faculdade e fizeram uma promessa uma para a outra.
+p suitcase-rolling
+"매년 함께 여행|을 가자=가다:lets!" | "Let's go travelling together every year!" | "¡Vamos a viajar juntas todos los años!" | "Vamos viajar juntas todo ano!"
+p m-briefcase-clock
+그런데 작년|에|는 둘 다 일|이 꽤 바빠서=바쁘다:aseo 못 갔어요=가다:pp. | But last year they were both quite busy with work, so they couldn't go. | Pero el año pasado las dos tenían bastante trabajo y no pudieron ir. | Mas no ano passado as duas estavam bem ocupadas e não conseguiram ir.
+p calendar-check
+올해|는 꼭 가기로=가다:giro 했어요=하다:pp. 대부분|의 일정|을 미리 정했어요=정하다:pp. | This year they decided they would definitely go. They planned most of the trip in advance. | Este año decidieron ir sin falta. Organizaron casi todo el viaje con antelación. | Este ano elas decidiram ir sem falta. Planejaram quase tudo com antecedência.
+p m-palm-tree
+두 사람|은 바닷가|에서 푹 쉬었어요=쉬다:pp. | The two of them had a good rest by the sea. | Las dos descansaron a gusto junto al mar. | As duas descansaram bastante na praia.
+p m-camera
+사진|도 전부 같이 찍고=찍다:go 밤|에|는 늦게|까지 이야기했어요=이야기하다:pp. | They took every photo together and talked until late at night. | Se hicieron todas las fotos juntas y hablaron hasta tarde. | Tiraram todas as fotos juntas e conversaram até tarde.
+p m-heart
+"내년|에|도 꼭 같이 올=오다:fut 거|야=이다:cas. 약속|해=하다:cas!" | "We're definitely coming together next year too. Promise!" | "El año que viene también venimos juntas. ¡Prometido!" | "Ano que vem a gente vem junta de novo. Promete!"
+
+@ k2-132 K2.22.5 Work scroll
+# 출장 날짜가 바뀌었어요 | The Business Trip Moved | Cambió la fecha del viaje de trabajo | A viagem de trabalho mudou
+? Why did the business trip change? | ¿Por qué cambió el viaje de trabajo? | Por que a viagem de trabalho mudou?
+- The client changed the date | El cliente cambió la fecha | O cliente mudou a data
+- There was a typhoon | Hubo un tifón | Teve um tufão
+- Minho was ill | Minho estaba enfermo | O Minho estava doente
+? What was the problem with the new date? | ¿Qué problema tenía la nueva fecha? | Qual era o problema da nova data?
+- It was his sister's wedding | Era la boda de su hermana | Era o casamento da irmã dele
+- It was a holiday | Era festivo | Era feriado
+- He had a test | Tenía un examen | Ele tinha uma prova
+g 0 0 neunde
+g 2 0 jiman
+g 6 0 nikka
+p airplane
+@민호|는 다음 주|에 일본|으로 출장|을 가는데=가다:neunde 날짜|가 바뀌었어요=바뀌다:pp. | Minho was going on a business trip to Japan next week, but the date changed. | Minho tenía que ir a Japón por trabajo la semana siguiente, pero cambió la fecha. | O Minho ia viajar a trabalho para o Japão na semana seguinte, mas a data mudou.
+p m-calendar-clock
+고객|이 날짜|를 토요일|로 바꿨어요=바꾸다:pp. 게다가 하루 더 길어졌어요=길어지다:pp. | The client moved it to Saturday. On top of that, it got a day longer. | El cliente lo cambió al sábado. Además, se alargó un día más. | O cliente mudou para sábado. Além disso, ficou um dia mais longo.
+p m-party-popper
+그런데 토요일|은 여동생 결혼식|이었어요=이다:pp. | But Saturday was his younger sister's wedding. | Pero el sábado era la boda de su hermana pequeña. | Mas sábado era o casamento da irmã mais nova dele.
+p m-account-tie
+@민호|는 팀장님|에게 말했어요=말하다:pp. "가고=가다:go 싶지만=싶다:jiman 그날|은 어려워요=어렵다:pol." | Minho told his team leader, "I'd like to go, but that day is difficult." | Minho se lo dijo a su jefa: "Me gustaría ir, pero ese día no puedo." | O Minho falou com a chefe: "Eu queria ir, mas nesse dia é difícil."
+p m-forum
+"그렇지만 고객|이 @민호 씨|를 기다리는데=기다리다:neunde..." 팀장님|도 고민했어요=고민하다:pp. | "But the client is expecting you..." His team leader thought it over too. | "Pero el cliente te está esperando..." La jefa también se lo pensó. | "Mas o cliente está esperando você..." A chefe também ficou pensando.
+p m-human-male-male
+그러다가 옆|에 있던=있다:past_modifier 동료|가 말했어요=말하다:pp. "그럼 제|가 갈까요=가다:shall?" | Then the colleague next to them said, "Shall I go instead?" | Entonces el compañero que estaba al lado dijo: "¿Y si voy yo?" | Aí o colega que estava do lado disse: "Então eu vou?"
+p m-hand-okay
+"정말|요=이다:pol? 고마워요=고맙다:pol! 다음 출장|은 제|가 갈게요=가다:will. 걱정 마세요=말다:req." | "Really? Thank you! I'll go on the next trip, so don't worry." | "¿De verdad? ¡Gracias! El próximo viaje lo hago yo, no te preocupes." | "Sério? Obrigado! A próxima viagem eu vou, pode ficar tranquilo."
+
+@ k2-133 K2.23.0 Getting to know people scroll
+# 잘 지냈어요? | How Have You Been? | ¿Qué tal te ha ido? | Como você tem passado?
+? Where did Sua go for a few days? | ¿Adónde fue Sua unos días? | Para onde a Sua foi por alguns dias?
+- To Gangneung, with her sister | A Gangneung, con su hermana | Para Gangneung, com a irmã
+- To Japan, alone | A Japón, sola | Para o Japão, sozinha
+- To her grandmother's | A casa de su abuela | Para a casa da avó
+? What did Mark say at the end? | ¿Qué dijo Mark al final? | O que o Mark disse no final?
+- Sleep well | Que durmiera bien | Durma bem
+- See you tomorrow | Hasta mañana | Até amanhã
+- Happy birthday | Feliz cumpleaños | Feliz aniversário
+g 0 0 eun
+g 3 0 ayo
+g 6 0 seyo
+p m-human-greeting
+"@수아 씨, 잘 지냈어요=지내다:pp? 며칠 동안 안 보였어요=보이다:pp." | "Sua, how have you been? I haven't seen you for a few days." | "Sua, ¿qué tal? Hace unos días que no te veo." | "Sua, como você tem passado? Faz uns dias que não te vejo."
+p m-train
+"네, 강릉|에 다녀왔어요=다녀오다:pp." "어디로 갔어요=가다:pp? 누구|랑 갔어요=가다:pp?" | "Yes, I went to Gangneung." "Where did you go? Who with?" | "Sí, he estado en Gangneung." "¿Adónde fuiste? ¿Con quién?" | "Sim, fui para Gangneung." "Para onde você foi? Com quem?"
+p m-human-female
+"언니|랑 갔어요=가다:pp. 사흘 동안 바다|를 봤어요=보다:pp." | "I went with my older sister. We looked at the sea for three days." | "Fui con mi hermana mayor. Estuvimos tres días viendo el mar." | "Fui com a minha irmã mais velha. Ficamos três dias vendo o mar."
+p m-coffee
+"얼마 동안 있었어요=있다:pp?" "삼 일|이요. 커피 거리|도 갔어요=가다:pp." | "How long were you there?" "Three days. We went to the coffee street too." | "¿Cuánto tiempo estuviste?" "Tres días. También fuimos a la calle de las cafeterías." | "Quanto tempo você ficou?" "Três dias. Fomos à rua dos cafés também."
+p m-gift
+"이거 선물|이에요=이다:pol. 강릉 커피|예요=이다:pol." 즉, @마크|를 위한=위하다:descp 선물|이었어요=이다:pp. | "This is a present for you. It's coffee from Gangneung." In other words, a present just for Mark. | "Esto es un regalo. Es café de Gangneung." Es decir, un regalo para Mark. | "Isto é um presente. É café de Gangneung." Ou seja, um presente para o Mark.
+p m-emoticon-happy
+"와, 고마워요=고맙다:pol! 내일 아침|에 마실게요=마시다:will." | "Wow, thank you! I'll drink it tomorrow morning." | "¡Uau, gracias! Me lo tomo mañana por la mañana." | "Nossa, obrigado! Vou tomar amanhã de manhã."
+p m-weather-night
+밤|이 늦었어요=늦다:pp. "피곤하겠어요=피곤하다:must_be. 잘 자요=자다:pol!" | It was late. "You must be tired. Sleep well!" | Se había hecho tarde. "Estarás cansada. ¡Que duermas bien!" | Já era tarde. "Você deve estar cansada. Durma bem!"
+
+@ k2-134 K2.23.1 Plans scroll
+# 주말 잘 보내세요 | Have a Good Weekend | Buen fin de semana | Bom fim de semana
+? What are Jiwoo's plans for next year? | ¿Qué planes tiene Jiwoo para el año que viene? | Quais são os planos da Jiwoo para o ano que vem?
+- To study abroad | Estudiar en el extranjero | Estudar no exterior
+- To buy a house | Comprarse una casa | Comprar uma casa
+- To get married | Casarse | Casar
+? What did the old man say to Jiwoo? | ¿Qué le dijo el señor mayor a Jiwoo? | O que o senhor disse para a Jiwoo?
+- Have a nice day | Que tenga un buen día | Tenha um bom dia
+- Be careful | Tenga cuidado | Tome cuidado
+- Thank you | Gracias | Obrigado
+g 0 0 l-geoyeyo
+g 3 0 neunde
+g 6 0 seyo
+p calendar-plus
+@지우|는 내년|에 미국|에서 공부할=공부하다:fut 거|예요=이다:pol. 그래서 지금 계획|을 세우고=세우다:go 있어요=있다:pol. | Jiwoo is going to study in America next year. So she's making plans now. | Jiwoo va a estudiar en Estados Unidos el año que viene. Por eso ahora está haciendo planes. | A Jiwoo vai estudar nos Estados Unidos no ano que vem. Por isso agora está fazendo planos.
+p m-office-building
+금요일 오후|에 회사|에서 동료|들|에게 인사했어요=인사하다:pp. "주말 잘 보내세요=보내다:req!" | On Friday afternoon she said goodbye to her colleagues. "Have a good weekend!" | El viernes por la tarde se despidió de sus compañeros. "¡Buen fin de semana!" | Na sexta à tarde ela se despediu dos colegas. "Bom fim de semana!"
+p m-store
+집|에 가는=가다:desc 길|에 동네 빵집|에 들렀어요=들르다:pp. | On her way home she stopped at the local bakery. | De camino a casa pasó por la panadería del barrio. | No caminho de casa ela passou na padaria do bairro.
+p bread
+"이 빵 맛있어요=맛있다:pol?" "글쎄요, 저|는 이게 제일 맛있는데=맛있다:neunde|요." | "Is this bread good?" "Hmm, I think this one's the best." | "¿Este pan está bueno?" "Pues no sé, a mí el que más me gusta es este." | "Este pão é gostoso?" "Hum, para mim este é o mais gostoso."
+p m-hand-okay
+"그럼 그걸로 주세요=주다:req. 고맙습니다=고맙다:formal." "천만에요." | "Then I'll have that one. Thank you." "You're welcome." | "Pues póngame ese. Gracias." "De nada." | "Então vou levar esse. Obrigada." "De nada."
+p m-human-cane
+가게|를 나올=나오다:fut 때 할아버지 사장님|이 말씀하셨어요=말씀하다:honp. | As she left the shop, the old owner said to her, | Al salir de la tienda, el dueño, un señor mayor, le dijo: | Quando ela saiu da loja, o dono, um senhor, disse:
+p m-weather-sunny
+"맛있게=맛있다:ge 드세요=드시다:req. 좋은=좋다:desc 하루 보내세요=보내다:req!" | "Enjoy it. Have a nice day!" | "Que aproveche. ¡Que tenga un buen día!" | "Bom apetite. Tenha um bom dia!"
+
+@ k2-135 K2.23.2 Feelings 2 scroll
+# 세상에! | Oh My Goodness! | ¡Madre mía! | Nossa Senhora!
+? Why was Minsu surprised? | ¿Por qué se sorprendió Minsu? | Por que o Minsu se surpreendeu?
+- His friends threw him a surprise party | Sus amigos le hicieron una fiesta sorpresa | Os amigos fizeram uma festa surpresa
+- He won a prize | Ganó un premio | Ele ganhou um prêmio
+- His house was flooded | Se le inundó la casa | A casa dele alagou
+? How did Minsu feel before the party? | ¿Cómo se sentía Minsu antes de la fiesta? | Como o Minsu se sentia antes da festa?
+- Lonely | Solo | Sozinho
+- Excited | Ilusionado | Empolgado
+- Angry | Enfadado | Bravo
+g 0 0 neunde
+g 3 0 myeon
+g 6 0 neyo
+p m-calendar-star
+오늘|은 @민수|의 생일|인데=이다:neunde 아무|도 연락|이 없었어요=없다:pp. | Today was Minsu's birthday, but nobody had been in touch. | Hoy era el cumpleaños de Minsu, pero nadie le había dicho nada. | Hoje era o aniversário do Minsu, mas ninguém tinha dado notícias.
+p m-emoticon-cry
+@민수|는 좀 외로웠어요=외롭다:pp. "다들 잊어버렸나=잊어버리다:did_they?" | Minsu felt a bit lonely. "Has everyone forgotten?" | Minsu se sentía un poco solo. "¿Se habrán olvidado todos?" | O Minsu se sentiu meio sozinho. "Será que todo mundo esqueceu?"
+p m-door
+퇴근하고=퇴근하다:go 집|에 들어가자=들어가다:as_soon_as 불|이 켜졌어요=켜지다:pp. | When he got home from work and went in, the lights came on. | Al llegar del trabajo y entrar en casa, se encendieron las luces. | Quando ele chegou do trabalho e entrou em casa, as luzes acenderam.
+p m-party-popper
+"생일 축하해=축하하다:cas!" 친구|들|이 다 모여=모이다:aux 있었어요=있다:pp. | "Happy birthday!" All his friends were there. | "¡Feliz cumpleaños!" Estaban todos sus amigos. | "Feliz aniversário!" Os amigos estavam todos lá.
+p m-emoticon-excited
+"깜짝이야! 세상|에! 진짜|요=이다:pol?" @민수|는 너무 놀랐어요=놀라다:pp. | "You scared me! Oh my goodness! Really?" Minsu was so surprised. | "¡Qué susto! ¡Madre mía! ¿En serio?" Minsu se quedó de piedra. | "Que susto! Nossa Senhora! Sério?" O Minsu ficou muito surpreso.
+p cake
+친구|가 웃었어요=웃다:pp. "준비하느라고=준비하다:because_busy 고생 많았어=많다:casp." | His friend laughed. "We worked hard getting this ready." | Un amigo se rio. "Nos ha costado lo suyo prepararlo." | Um amigo riu. "Deu trabalho preparar tudo."
+p m-heart
+"고생 많으셨어요=많다:honp. 정말 고마워요=고맙다:pol." @민수|의 눈|에 눈물|이 고였네요=고이다:neyo. | "You really went to a lot of trouble. Thank you so much." Tears welled up in Minsu's eyes. | "Os habéis esforzado mucho. Muchísimas gracias." A Minsu se le llenaron los ojos de lágrimas. | "Vocês se esforçaram muito. Muito obrigado." Os olhos do Minsu se encheram de lágrimas.
+
+@ k2-136 K2.23.3 Plans scroll
+# 올해의 목표 | This Year's Goals | Los objetivos del año | As metas do ano
+? What is Sujin's first goal? | ¿Cuál es el primer objetivo de Sujin? | Qual é a primeira meta da Sujin?
+- To read twenty books | Leer veinte libros | Ler vinte livros
+- To lose weight | Perder peso | Emagrecer
+- To buy a car | Comprarse un coche | Comprar um carro
+? How many places does she want to visit? | ¿Cuántos sitios quiere visitar? | Quantos lugares ela quer visitar?
+- Five | Cinco | Cinco
+- Ten | Diez | Dez
+- Two | Dos | Dois
+g 0 0 go-sipda
+g 3 0 go
+g 6 0 l-geoyeyo
+p list-numbers
+@수진|은 새해|에 목표|를 세 개 정했어요=정하다:pp. 첫째, 책|을 스무 권 읽고=읽다:go 싶어요=싶다:pol. | Sujin set three goals for the new year. First, she wants to read twenty books. | Sujin se puso tres objetivos para el año nuevo. Primero, quiere leer veinte libros. | A Sujin definiu três metas para o ano novo. Primeiro, quer ler vinte livros.
+p m-map-marker
+둘째, 한국|의 다섯 군데|를 여행하고=여행하다:go 싶어요=싶다:pol. | Second, she wants to travel to five places in Korea. | Segundo, quiere viajar a cinco sitios de Corea. | Segundo, quer viajar para cinco lugares da Coreia.
+p m-car
+셋째, 차|를 한 대 사고=사다:go 싶어요=싶다:pol. | Third, she wants to buy a car. | Tercero, quiere comprarse un coche. | Terceiro, quer comprar um carro.
+p book-open
+일월|에|는 책|을 네 권 읽고=읽다:go 강릉|에|도 갔어요=가다:pp. | In January she read four books and went to Gangneung too. | En enero leyó cuatro libros y además fue a Gangneung. | Em janeiro ela leu quatro livros e foi para Gangneung também.
+p m-cash
+그런데 차|는 너무 비싸서=비싸다:aseo 돈|을 먼저 모아야=모으다:must 해요=하다:pol. | But cars are so expensive that she has to save up first. | Pero los coches son tan caros que primero tiene que ahorrar. | Mas carro é tão caro que ela tem que juntar dinheiro primeiro.
+p m-face-woman
+친구|가 말했어요=말하다:pp. "나중|에 봐요=보다:pol. 천천히 하면=하다:if 돼요=되다:pol." | Her friend said, "We'll see later. You can take it slowly." | Su amiga le dijo: "Ya veremos más adelante. Puedes ir poco a poco." | A amiga disse: "Depois a gente vê. Pode ir com calma."
+p m-trophy
+"맞아요=맞다:pol. 올해 안|에 꼭 다 할=하다:fut 거|예요=이다:pol!" | "That's right. But I'm going to do it all this year!" | "Tienes razón. ¡Pero este año lo consigo todo!" | "É verdade. Mas este ano eu vou fazer tudo!"
+
++ 가지 | kind, sort | counter | tipo | tipo
++ 갈색 | brown | noun | marrón | marrom
++ 고생 | hardship, trouble | noun | esfuerzo, sacrificio | trabalho, sacrifício
++ 고이다 | to well up | verb | acumularse | se acumular
++ 과학자 | scientist | noun | científico | cientista
++ 군데 | place (counter) | counter | sitio (contador) | lugar (contador)
++ 그걸로 | (with) that one | pronoun | ese | esse
++ 그러다가 | then, while doing that | conjunction | entonces | aí
++ 그렇지만 | but, however | conjunction | pero | mas
++ 글쎄요 | hmm, well | interjection | pues no sé | hum, sei lá
++ 기억나다 | to come back to mind | verb | acordarse | lembrar
++ 길어지다 | to get longer | verb | alargarse | ficar mais longo
++ 깊다 | deep | adjective | profundo | fundo
++ 깜짝이야 | you scared me! | interjection | ¡qué susto! | que susto!
++ 깨뜨리다 | to break | verb | romper | quebrar
++ 너무너무 | really, really | adverb | muchísimo | muito, muito
++ 높다 | high | adjective | alto | alto
++ 달려가다 | to run over | verb | ir corriendo | correr até
++ 달력 | calendar | noun | calendario | calendário
++ 대부분 | most | noun | la mayor parte | a maior parte
++ 더욱 | even more | adverb | todavía más | ainda mais
++ 딱딱하다 | hard | adjective | duro | duro
++ 라고 | (quoting) that, called | - | que, llamado | que, chamado
++ 모이다 | to gather | verb | reunirse | se reunir
++ 바닷가 | seaside | noun | playa | praia
++ 보라색 | purple | noun | morado | roxo
++ 분홍색 | pink | noun | rosa | rosa
++ 비자 | visa | noun | visado | visto
++ 사무소 | office | noun | oficina | escritório
++ 사흘 | three days | noun | tres días | três dias
++ 선택하다 | to choose | verb | elegir | escolher
++ 씻다 | to wash | verb | lavar | lavar
++ 아버님 | father (honorific) | noun | padre (honorífico) | pai (honorífico)
++ 약속하다 | to promise | verb | prometer | prometer
++ 어린이 | child | noun | niño | criança
++ 어머님 | mother (honorific) | noun | madre (honorífico) | mãe (honorífico)
++ 언제나 | always | adverb | siempre | sempre
++ 여자친구 | girlfriend | noun | novia | namorada
++ 연휴 | long weekend, holidays | noun | puente, días festivos | feriadão
++ 오른손 | right hand | noun | mano derecha | mão direita
++ 온 | whole | determiner | todo | todo
++ 왼손 | left hand | noun | mano izquierda | mão esquerda
++ 용돈 | pocket money | noun | paga | mesada
++ 이모 | aunt (mother's sister) | noun | tía (materna) | tia (materna)
++ 이요 | (polite short answer) | - | (respuesta cortés) | (resposta educada)
++ 일월 | January | noun | enero | janeiro
++ 전부 | all, everything | noun | todo | tudo
++ 전통 | tradition | noun | tradición | tradição
++ 전혀 | (not) at all | adverb | en absoluto | nem um pouco
++ 절대 | never, absolutely | adverb | nunca, para nada | jamais
++ 정말로 | really | adverb | de verdad | de verdade
++ 정하다 | to decide, set | verb | decidir, fijar | decidir, definir
++ 즉 | that is, in other words | adverb | es decir | ou seja
++ 찬성하다 | to agree | verb | estar de acuerdo | concordar
++ 창밖 | outside the window | noun | por la ventana | lá fora da janela
++ 천만에요 | you're welcome | expression | de nada | de nada
++ 출입국 | immigration | noun | inmigración | imigração
++ 퇴근하다 | to leave work | verb | salir del trabajo | sair do trabalho
++ 파랗다 | blue | adjective | azul | azul
++ 팔리다 | to be sold | verb | venderse | ser vendido
++ 평범하다 | ordinary | adjective | normal | comum
++ 한국말 | Korean (language) | noun | coreano | coreano
++ 한복 | hanbok | noun | hanbok | hanbok
++ 훌륭하다 | wonderful, excellent | adjective | maravilloso | incrível
++ 흔하다 | common | adjective | común | comum
