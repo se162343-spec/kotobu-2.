@@ -9,7 +9,7 @@ use kotobu_core::scheduler::{self, Options, MASTERED_LEVEL};
 use leptos::prelude::*;
 
 use crate::audio;
-use crate::data::{now_ms, t, today, CardInfo};
+use crate::data::{now_ms, t, today, CardInfo, KanjiInfo};
 use crate::icons::icon;
 use crate::screens::{LangSwitch, ProfileButton};
 use crate::ui::{failed, line_html, load, loading, sound_of, Say, SayProps, TopBar};
@@ -235,6 +235,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     };
     // the bar counts cards finished for today, not repeats
     let done = Signal::derive(move || pos.get().min(first + again.get() as usize).saturating_sub(again.get() as usize).min(first));
+    let kopen = RwSignal::new(None::<String>);
     let grade = move |g: u8| {
         let Some(i) = queue.with_untracked(|q| q.get(pos.get_untracked()).copied()) else { return };
         ctx.saved.update(|s| s.answer(i, g, now_ms()));
@@ -244,6 +245,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
             queue.update(|q| q.push(i));
         }
         audio::hush();
+        kopen.set(None);
         shown.set(false);
         pos.update(|p| *p += 1);
     };
@@ -251,6 +253,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     let rev = RwSignal::new(false);
     let lift = RwSignal::new(false);
     let pics = load::<PicMap>("assets/pics-map.json".into());
+    let kanji = load::<HashMap<String, KanjiInfo>>("assets/content/kanji.json".into());
     let flip = move || {
         if shown.get_untracked() {
             return;
@@ -264,7 +267,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     // 1.0.3's keys: Space (or Enter, Right arrow) turns the card; then 1 and 2/Enter in two-button mode,
     // 1 to 4 (3 or Enter is Good) in four-button mode; P says the word
     let keys = window_event_listener(leptos::ev::keydown, move |e| {
-        if e.ctrl_key() || e.meta_key() || e.alt_key() || pos.get_untracked() >= queue.with_untracked(|q| q.len()) {
+        if e.ctrl_key() || e.meta_key() || e.alt_key() || pos.get_untracked() >= queue.with_untracked(|q| q.len()) || kopen.with_untracked(|k| k.is_some()) {
             return;
         }
         let four = ctx.saved.with_untracked(|s| s.four);
@@ -377,6 +380,29 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
                 }
             }
         };
+        let chips = {
+            let mut seen = Vec::new();
+            for ch in info.front.chars().filter(|c| kotobu_core::lang::japanese::is_kanji(*c)) {
+                if !seen.contains(&ch) {
+                    seen.push(ch);
+                }
+            }
+            move || {
+                let seen = seen.clone();
+                (!seen.is_empty()).then(|| {
+                    let btns = seen
+                        .into_iter()
+                        .map(|ch| {
+                            let c = ch.to_string();
+                            let c2 = c.clone();
+                            let m = move || kanji.get().and_then(|r| r.ok()).and_then(|k| k.get(&c2).map(|i| i.0.get(&ctx.saved.with(|s| s.ui.clone())))).unwrap_or_default();
+                            view! { <button class="kchip" on:click=move |e| { e.stop_propagation(); kopen.set(Some(c.clone())); }><b class="jp" lang="ja">{ch}</b><span>{m}</span></button> }
+                        })
+                        .collect_view();
+                    view! { <div class="kchips"><small>{t("Tap a kanji for details")}</small><div>{btns}</div></div> }
+                })
+            }
+        };
         let back_face = {
             let (word, romaji, tag, meaning) = (word.clone(), romaji.clone(), tag.clone(), meaning.clone());
             move || {
@@ -388,6 +414,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
                     {move || rev.get().then(|| view! { {word()}{romaji()} })}
                     <div class="rule"></div>
                     {example()}
+                    {chips()}
                 }
             }
         };
@@ -420,6 +447,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
                         <div class="face back"><span class="spk">{speak_back}</span>{back_face}</div>
                     </div>
                 </div>
+                {let deck2 = deck.clone(); move || kopen.get().map(|c| kanji_sheet(c, kanji, deck2.clone(), kopen))}
                 {buttons}
                 <p class="hint">{move || if ctx.saved.with(|s| s.four) { t("Space to flip · 1 Again · 2 Hard · 3/Enter Good · 4 Easy · P = pronounce · Esc = end") } else { t("Tap or Space to flip · 1 Don't remember · 2/Enter Remember · P = pronounce · Esc = end") }}</p>
             </div>
@@ -431,5 +459,46 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
             <TopBar done=done total=first.max(1) on_close=close/>
             {body}
         </section>
+    }
+}
+
+/// A kanji's details over the card: meaning, each reading with its sound, and words that use it.
+fn kanji_sheet(c: String, kanji: RwSignal<Option<Result<Arc<HashMap<String, KanjiInfo>>, String>>>, deck: Arc<Deck>, kopen: RwSignal<Option<String>>) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let s = ctx.saved.get_untracked();
+    let info = kanji.get_untracked().and_then(|r| r.ok()).and_then(|k| k.get(&c).cloned());
+    let said = |label: String, all: &str| {
+        all.split(['、', ','])
+            .map(str::trim)
+            .filter(|r| !r.is_empty())
+            .map(|r| {
+                let plain: String = r.chars().filter(|ch| !"()（）.-・".contains(*ch)).collect();
+                view! { <div class="wotd"><Say text=plain/><div class="tx"><b class="jp" lang="ja">{r.to_string()}</b><span>{label.clone()}</span></div></div> }
+            })
+            .collect_view()
+    };
+    let mut ws: Vec<&CardInfo> = deck.values().filter(|w| w.id.contains(':') && w.front.contains(c.as_str())).collect();
+    ws.sort_by(|a, b| a.front.chars().count().cmp(&b.front.chars().count()).then(a.id.cmp(&b.id)));
+    let words = ws
+        .into_iter()
+        .take(3)
+        .map(|w| {
+            view! {
+                <div class="wotd"><Say text=w.front.clone()/>
+                    <div class="tx"><b class="jp" lang="ja">{w.front.clone()}</b><span class="rd">{sound_of(&s, &w.front, &w.reading, "")}</span><span>{w.meaning.get(&s.ui)}</span></div>
+                    {(!w.ex.is_empty()).then(|| { let html = line_html(&s, &kotobu_core::lang::japanese::extract_kanji_kana(&w.ex).0, &w.ex); view! { <p class="jp exs" lang="ja" inner_html=html></p> } })}</div>
+            }
+        })
+        .collect_view();
+    let head = info.clone().map(|k| k.0.get(&s.ui)).unwrap_or_default();
+    let body = info.map(|k| view! { <h3>{t("Readings")}</h3><div class="results">{said(t("On reading"), &k.1)}{said(t("Kun reading"), &k.2)}</div> });
+    view! {
+        <div class="kback" on:click=move |_| kopen.set(None)></div>
+        <div class="ksheet" role="dialog" aria-label=t("Kanji details")>
+            <div class="khead"><p class="big jp" lang="ja">{c.clone()}</p><div><b>{head}</b></div>
+                <button class="ghostx" aria-label=t("Close") on:click=move |_| kopen.set(None)>{icon("close")}</button></div>
+            {body}
+            <h3>{t("Words with this kanji")}</h3><div class="results">{words}</div>
+        </div>
     }
 }

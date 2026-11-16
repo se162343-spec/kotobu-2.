@@ -793,5 +793,31 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 .face .rule { width: 56%; border-top: 1.5px dashed var(--line); }
 .face .mean { display: contents; }
 .grades.two { grid-template-columns: repeat(2, 1fr); }
-.grade.good b { color: #58C48A; }
 @media (prefers-reduced-motion: reduce) { .card3 { transition: opacity .2s; } .card-scene.lift { animation: none; } }
+
+/* richer flashcards */
+.face { background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--accent) 14%, var(--card-top)) 0%, var(--card-top) 38%, var(--surface) 100%); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 22%, var(--line)), 0 14px 32px -16px #000; }
+.face.front .big { font-size: 56px; color: var(--text); text-shadow: 0 2px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+.face .rd { color: var(--accent-text); font-size: 18px; font-weight: 600; letter-spacing: .04em; }
+.face .ctag > span:last-child { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-text); padding: 4px 10px; border-radius: 999px; }
+.face .ctag .new { background: var(--accent); color: var(--on-accent); padding: 4px 10px; border-radius: 999px; }
+.face .pic.card { width: 104px; height: 104px; opacity: 1; filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--accent) 40%, transparent)); }
+.face .mn.big { color: var(--text); }
+.face .ex { background: color-mix(in srgb, var(--surface-3) 55%, transparent); border-radius: 18px; padding: 12px 16px; max-width: 100%; }
+.face .ex p:first-child { color: var(--text); font-size: 19px; }
+.face .ex p:last-child { color: var(--dim); font-size: 14px; margin-top: 2px; }
+.kchips { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-top: 4px; }
+.kchips small { font-size: 11px; color: var(--faint); letter-spacing: .06em; text-transform: uppercase; }
+.kchips > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.kchip { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border-radius: 999px; background: var(--surface-3); color: var(--text); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 40%, transparent); }
+.kchip b { font-size: 22px; color: var(--accent-text); } .kchip span { font-size: 13px; color: var(--dim); max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kback { position: fixed; inset: 0; background: #0009; z-index: 7; }
+.ksheet { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(560px, 100%); max-height: 82dvh; overflow-y: auto; z-index: 8; background: var(--surface-2); border-radius: 28px 28px 0 0; padding: 20px 18px max(24px, env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px #0008, inset 0 1.5px 0 color-mix(in srgb, var(--accent) 30%, transparent); animation: rise .22s ease-out; display: flex; flex-direction: column; gap: 10px; }
+.ksheet h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-top: 6px; }
+.khead { display: flex; align-items: center; gap: 16px; }
+.khead .big { font-size: 64px; line-height: 1; color: var(--accent-text); } .khead b { font-size: 20px; flex: 1; } .khead > div { flex: 1; }
+.ghostx { width: 44px; height: 44px; border-radius: 50%; background: var(--surface-3); color: var(--text); display: grid; place-items: center; }
+.ksheet .exs { font-size: 14px; color: var(--dim); flex-basis: 100%; }
+.ksheet .wotd { flex-wrap: wrap; }
+.grade.again { background: color-mix(in srgb, #F0705F 16%, var(--surface-2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #F0705F 45%, transparent); }
+.grade.good b { color: inherit; }
