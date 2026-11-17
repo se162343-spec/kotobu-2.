@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 7.1";
+pub const VERSION: &str = "2.0 beta 8";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -300,13 +300,23 @@ fn shop_group(ctx: Ctx, s: &Saved) -> impl IntoView {
                 <span class="tx"><b>{t("Streak freeze")}</b><span>{if freeze > 0 { t("You have one ready. It covers one missed day by itself.") } else { t("Covers one missed day by itself.") }}</span></span>
                 <span class="xp">{format!("{FREEZE_COST} XP")}</span>
             </button>
-            {revive.map(|r| view! {
-                <button class="row" disabled={balance < REVIVE_COST} on:click=move |_| ctx.saved.update(|s| { s.progress.buy_revive(today()); })>
-                    <span class="ic">{icon("flame")}</span>
-                    <span class="tx"><b>{t("Bring back my {n}-day streak").replace("{n}", &r.count.to_string())}</b><span>{t("Only possible for a short while after it breaks.")}</span></span>
-                    <span class="xp">{format!("{REVIVE_COST} XP")}</span>
-                </button>
-            })}
+            // the reviver is always on the shelf; it can be bought only in the short while after a streak breaks
+            {match revive {
+                Some(r) => view! {
+                    <button class="row" disabled={balance < REVIVE_COST} on:click=move |_| ctx.saved.update(|s| { s.progress.buy_revive(today()); })>
+                        <span class="ic">{icon("flame")}</span>
+                        <span class="tx"><b>{t("Bring back my {n}-day streak").replace("{n}", &r.count.to_string())}</b><span>{t("Only possible for a short while after it breaks.")}</span></span>
+                        <span class="xp">{format!("{REVIVE_COST} XP")}</span>
+                    </button>
+                }.into_any(),
+                None => view! {
+                    <button class="row" disabled=true>
+                        <span class="ic">{icon("flame")}</span>
+                        <span class="tx"><b>{t("Streak reviver")}</b><span>{t("Brings back a streak of 2 days or more if you buy it within 2 days of it breaking.")}</span></span>
+                        <span class="xp">{format!("{REVIVE_COST} XP")}</span>
+                    </button>
+                }.into_any(),
+            }}
         </div>
     }
 }
@@ -454,7 +464,7 @@ pub fn Rewards() -> impl IntoView {
                     </div>
                 </div>
                 <button class="row" on:click=move |_| ctx.view.set(View::Shop)>
-                    <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze")}</span></span>{icon("next")}
+                    <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>{icon("next")}
                 </button>
             </section>
         }
@@ -998,7 +1008,7 @@ pub fn Settings() -> impl IntoView {
                 <div class="group">
                     <h2>{t("More")}</h2>
                     <button class="row" on:click=move |_| ctx.view.set(View::Shop)>
-                        <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze")}</span></span>{icon("next")}
+                        <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>{icon("next")}
                     </button>
                 </div>
                 <div class="group">

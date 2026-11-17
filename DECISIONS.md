@@ -144,5 +144,6 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - Seoul front-house layers: solid ground under the first row of houses.
 - Removed unused CSS, Inter and Outfit fonts, the tap sound and unused strings.
 
-## 2026-11-17 · Beta 7.1 (2.0.9) hot fix
+## 2026-11-17 · Beta 8 (2.0.9)
 - Beta 7 could not scroll on Android: `overflow-x: hidden` on both html and body made body its own scroller. Now only html clips sideways (`overflow-x: clip`) and `touch-action: pan-x pan-y` keeps pinch zoom off.
+- The Streak shop always shows the streak reviver (10,000 XP); it can be bought only within 2 days of a streak of 2+ days breaking.

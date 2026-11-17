@@ -65,7 +65,7 @@ pub fn Play() -> impl IntoView {
                 <p class="count">{t("Games use the words from your lessons. Today: {n} of {m} game XP.").replace("{n}", &earned.to_string()).replace("{m}", &GAME_CAP.to_string())}</p>
                 <button class="row shoprow" on:click=move |_| ctx.view.set(View::Shop)>
                     <span class="ic">{icon("shop")}</span>
-                    <span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze")}</span></span>
+                    <span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>
                     <span class="xp">{format!("{} XP", s.progress.xp.balance())}</span>
                 </button>
                 <div class="games">
