@@ -907,7 +907,8 @@ h1, h2, h3, .t { font-family: var(--font-title); font-weight: 700; letter-spacin
 
 /* ======================= Beta 7 ======================= */
 /* screens stay put: no sideways panning, no pinch or double-tap zoom, nothing wider than the window */
-html, body { overflow-x: hidden; overscroll-behavior: none; touch-action: pan-y; }
+/* no sideways drift and no pinch zoom, but normal up-and-down scrolling: clip (not hidden) keeps the page itself the scroller */
+html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y; }
 .app { overflow-x: clip; max-width: 100vw; }
 .board { touch-action: none; }
 /* flashcards: a calmer, weightier turn; the next card is dealt in from the right; an answered card is swept away */

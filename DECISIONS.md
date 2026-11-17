@@ -143,3 +143,6 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - Loaded screens are cached; faster screen fade; release builds use LTO.
 - Seoul front-house layers: solid ground under the first row of houses.
 - Removed unused CSS, Inter and Outfit fonts, the tap sound and unused strings.
+
+## 2026-11-17 · Beta 7.1 (2.0.9) hot fix
+- Beta 7 could not scroll on Android: `overflow-x: hidden` on both html and body made body its own scroller. Now only html clips sideways (`overflow-x: clip`) and `touch-action: pan-x pan-y` keeps pinch zoom off.
