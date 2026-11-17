@@ -23,9 +23,23 @@ pub fn shuffled<T>(mut v: Vec<T>) -> Vec<T> {
 
 /// Fetch a content file once; `None` while it loads.
 pub fn load<T: DeserializeOwned + Send + Sync + 'static>(url: String) -> RwSignal<Option<Result<Arc<T>, String>>> {
+    // a file read once stays in memory, so coming back to a screen draws it at once, with no "loading" moment
+    if let Some(v) = LOADED.with(|m| m.borrow().get(&url).cloned()).and_then(|v| v.downcast::<T>().ok()) {
+        return RwSignal::new(Some(Ok(v)));
+    }
     let sig = RwSignal::new(None);
-    leptos::task::spawn_local(async move { sig.set(Some(fetch_json::<T>(&url).await.map(Arc::new))) });
+    leptos::task::spawn_local(async move {
+        let got = fetch_json::<T>(&url).await.map(Arc::new);
+        if let Ok(v) = &got {
+            LOADED.with(|m| m.borrow_mut().insert(url, v.clone() as Arc<dyn std::any::Any + Send + Sync>));
+        }
+        sig.set(Some(got))
+    });
     sig
+}
+
+thread_local! {
+    static LOADED: std::cell::RefCell<std::collections::HashMap<String, Arc<dyn std::any::Any + Send + Sync>>> = Default::default();
 }
 
 pub fn loading() -> AnyView {

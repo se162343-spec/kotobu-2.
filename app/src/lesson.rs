@@ -21,8 +21,8 @@ enum Step {
     Gap(usize),
     Draw(String),
     Hear(usize),
-    Beat(usize),
-    Branch,
+    /// the whole scene, as one role-play
+    Scene,
     Pick(usize),
     Build(usize),
     Listen(usize),
@@ -154,9 +154,8 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<(Step, usize)> {
     // Listen: sound only, the other way round from Recognise (read for meaning -> hear and pick the line, and back)
     steps.extend((0..n).map(|i| (if reads(i) || script { Step::Listen(i) } else { Step::Hear(i) }, 4)));
     // Scene: a short conversation where you put your own replies together
-    steps.extend((0..l.scene.beats.len()).map(|k| (Step::Beat(k), 5)));
-    if f.branch.is_some() {
-        steps.push((Step::Branch, 5));
+    if !l.scene.beats.is_empty() || f.branch.is_some() {
+        steps.push((Step::Scene, 5));
     }
     steps
 }
@@ -207,7 +206,9 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
             let i = pos.get_untracked();
             // the copy that comes back is marked too, so a miss returns only once
             let n = steps.with_untracked(Vec::len);
-            if retried.try_update_value(|r| r.insert(i) && r.insert(n)).unwrap_or(false) {
+            // the scene corrects you in the talk itself, so it doesn't come round again
+            let scene = steps.with_untracked(|s| matches!(s.get(i), Some((Step::Scene, _))));
+            if !scene && retried.try_update_value(|r| r.insert(i) && r.insert(n)).unwrap_or(false) {
                 // a second try comes at the end, under Completed
                 steps.update(|s| {
                     let again = s[i].0.clone();
@@ -322,8 +323,7 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
                 }
                 .into_any()
             }
-            Step::Beat(k) => view! { <BeatStep f=f.clone() k=k on_done=next/> }.into_any(),
-            Step::Branch => view! { <BranchStep f=f.clone() on_done=next/> }.into_any(),
+            Step::Scene => view! { <SceneChat f=f.clone() on_done=next/> }.into_any(),
             Step::Build(k) => {
                 let mut p = l.phrases[k].clone();
                 if let Some((tiles, spaced)) = tiles_for(&p) {
@@ -425,101 +425,275 @@ pub fn LineRow(line: Line, #[prop(optional)] auto: bool) -> impl IntoView {
     }
 }
 
-/// One moment of the scene: someone speaks, you pick your line, they answer.
-#[component]
-fn BeatStep(f: Arc<LessonFile>, k: usize, on_done: Callback<bool>) -> impl IntoView {
-    let l = &f.lesson;
-    let b = l.scene.beats[k].clone();
-    let p = l.phrases.get(b.phrase).cloned().unwrap_or_default();
-    let answer = b.your_line.as_ref().map_or(p.text.clone(), |y| y.text.clone());
-    // your reply is put together from tiles when it can be; otherwise you pick it
-    let build = {
-        let mut a = beat_answer(l, &b);
-        tiles_for(&a).filter(|_| scene_builds(l).contains(&a.text)).map(|(tiles, spaced)| {
-            (a.tiles, a.tiles_join_with_space) = (tiles, spaced);
-            a
-        })
-    };
-    let mut options = if !b.wrong_choices.is_empty() {
-        b.wrong_choices.clone()
-    } else if !p.wrong_choices.is_empty() && b.your_line.is_none() {
-        p.wrong_choices.clone()
-    } else {
-        others(&l.phrases, b.phrase.min(l.phrases.len().saturating_sub(1)), |p| &p.text)
-    };
-    options.retain(|o| o != &answer);
-    options.push(answer.clone());
-    let prompt = if !b.prompt.is_empty() {
-        b.prompt.clone()
-    } else if !p.situation.is_empty() {
-        p.situation.clone()
-    } else {
-        p.meaning.clone()
-    };
-    let result = RwSignal::new(None::<bool>);
-    let reply = b.reply.clone();
-    let has_reply = reply.is_some();
-    let picked = Callback::new(move |right: bool| if has_reply { result.set(Some(right)) } else { on_done.run(right) });
-    view! {
-        <p class="eyebrow"><span class="dot"></span>{t("Scene")}" · "{l.scene.title.clone()}</p>
-        <p class="setting">{b.setting.clone()}</p>
-        {b.other.clone().map(|o| view! { <div class="bubble"><LineRow line=o auto=true/></div> })}
-        {match &build {
-            Some(_) => ().into_any(),
-            None => view! { <h2 class="t ask">{prompt.clone()}</h2> }.into_any(),
-        }}
-        {move || match (result.get(), build.clone()) {
-            (None, Some(a)) => view! { <Tiles p=a ask=prompt.clone() quiet=has_reply on_done=picked/> }.into_any(),
-            (None, None) => view! { <Choice options=options.clone() answer=answer.clone() jp=true why=p.note.clone() on_done=picked/> }.into_any(),
-            (Some(right), _) => view! {
-                {(!right).then(|| view! { <p class="verdict-note">{t("Not quite. Here is the line:")}</p> })}
-                <div class="bubble mine"><p class="jp">{answer.clone()}</p></div>
-                {reply.clone().map(|r| view! { <div class="bubble"><LineRow line=r auto=true/></div> })}
-                <button class="btn" on:click=move |_| on_done.run(right)>{t("Continue")}{icon("arrow")}</button>
-            }.into_any(),
-        }}
-    }
+/// One line in the scene's conversation.
+#[derive(Clone)]
+enum Msg {
+    /// a new moment: the time and place
+    Moment(String),
+    Them(Line),
+    /// your line, and the line you picked if it was not the natural one
+    Me(Line, Option<String>),
 }
 
-/// The scene's ending depends on what you choose to say.
+/// What the bottom of the scene asks for now.
+#[derive(Clone, Copy, PartialEq)]
+enum Turn {
+    /// your reply to moment `k`
+    Reply(usize),
+    /// moment `k` is answered; tap to go on
+    Next(usize),
+    /// the ending you choose
+    Choose,
+    /// you chose ending `i`
+    Ended(usize),
+}
+
+/// The scene as a role-play: a conversation that builds up like a chat. People speak to you and you answer,
+/// picking or putting together your reply; they react, and the talk moves on to the next moment of the day.
+/// At the end you choose what to say, and each answer takes the talk somewhere else.
 #[component]
-fn BranchStep(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
+fn SceneChat(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let s = ctx.saved.get_untracked();
-    let l = &f.lesson;
-    let br = f.branch.clone().expect("a branch step is only planned when there is one");
-    // the usual line is the last one you said in the scene
-    let last = l.scene.beats.last().cloned().unwrap_or_default();
-    let usual = last.your_line.clone().unwrap_or_else(|| {
-        let p = l.phrases.get(last.phrase).cloned().unwrap_or_default();
-        Line { text: p.text, translation: p.meaning, reading: p.reading, ruby: p.ruby, ..Line::default() }
-    });
-    let usual_reply = last.reply.clone();
-    let pick = RwSignal::new(None::<usize>);
-    let lines = StoredValue::new([(usual, usual_reply), (br.line.clone(), Some(br.reply.clone()))]);
-    view! {
-        <p class="eyebrow"><span class="dot"></span>{t("Scene")}" · "{t("Your choice")}</p>
-        <h2 class="t ask">{t("What do you say? Each answer takes the talk somewhere else.")}</h2>
-        {move || match pick.get() {
-            None => (0..2).map(|i| {
-                let (line, _) = lines.with_value(|l| l[i].clone());
-                let text = line.text.clone();
-                view! {
-                    <button class="opt two" on:click=move |_| { ctx.saved.with_untracked(|s| audio::speak(s, &text)); pick.set(Some(i)) }>
-                        <b class="jp" inner_html=line_html(&s, &line.text, &line.ruby)></b><span>{line.translation.clone()}</span>
-                    </button>
+    let jl = StoredValue::new(s.lang.clone());
+    let l = StoredValue::new(f.lesson.clone());
+    let branch = StoredValue::new(f.branch.clone());
+    let n = f.lesson.scene.beats.len();
+    let log = RwSignal::new(Vec::<Msg>::new());
+    let missed = StoredValue::new(false);
+    let say = move |text: &str| ctx.saved.with_untracked(|s| audio::speak(s, text));
+    let scroll_down = move || {
+        set_timeout(
+            || {
+                if let Some(el) = document().query_selector(".chat .composer").ok().flatten() {
+                    el.scroll_into_view_with_bool(false);
                 }
-            }).collect_view().into_any(),
-            Some(i) => {
-                let (line, reply) = lines.with_value(|l| l[i].clone());
-                view! {
-                    <div class="bubble mine"><p class="jp">{line.text}</p></div>
-                    {reply.map(|r| view! { <div class="bubble"><LineRow line=r auto=true/></div> })}
-                    <button class="btn ghost" on:click=move |_| pick.set(None)>{t("Try the other answer")}</button>
-                    <button class="btn" on:click=move |_| on_done.run(true)>{t("Continue")}{icon("arrow")}</button>
-                }.into_any()
+            },
+            std::time::Duration::from_millis(60),
+        )
+    };
+    // a moment opens: its place and time if new, then what the other person says
+    let open = move |k: usize| {
+        l.with_value(|l| {
+            let b = &l.scene.beats[k];
+            let prev = k.checked_sub(1).map(|j| l.scene.beats[j].setting.clone());
+            log.update(|v| {
+                if !b.setting.is_empty() && prev.as_ref() != Some(&b.setting) {
+                    v.push(Msg::Moment(b.setting.clone()));
+                }
+                if let Some(o) = &b.other {
+                    v.push(Msg::Them(o.clone()));
+                }
+            });
+            if let Some(o) = &b.other {
+                say(&o.text);
             }
-        }}
+        });
+        scroll_down();
+    };
+    let first = if n > 0 { Turn::Reply(0) } else { Turn::Choose };
+    let turn = RwSignal::new(first);
+    if n > 0 {
+        open(0);
+    }
+    // you answered moment k: your line goes in, then their reaction
+    let answered = Callback::new(move |(k, picked): (usize, Option<String>)| {
+        let (mine, reply) = l.with_value(|l| {
+            let b = &l.scene.beats[k];
+            let a = beat_answer(l, b);
+            let mine = b.your_line.clone().unwrap_or(Line { text: a.text.clone(), translation: a.meaning.clone(), ..Line::default() });
+            (mine, b.reply.clone())
+        });
+        let wrong = picked.filter(|p| p != &mine.text);
+        if wrong.is_some() {
+            missed.set_value(true);
+        }
+        say(&mine.text);
+        log.update(|v| v.push(Msg::Me(mine.clone(), wrong)));
+        turn.set(Turn::Next(k));
+        if let Some(r) = reply {
+            // they answer once you've finished speaking
+            set_timeout(
+                move || {
+                    say(&r.text);
+                    log.update(|v| v.push(Msg::Them(r)));
+                    scroll_down();
+                },
+                std::time::Duration::from_millis(1100),
+            );
+        }
+        scroll_down();
+    });
+    let go_on = move |k: usize| {
+        audio::hush();
+        if k + 1 < n {
+            turn.set(Turn::Reply(k + 1));
+            open(k + 1);
+        } else if branch.with_value(Option::is_some) {
+            turn.set(Turn::Choose);
+            scroll_down();
+        } else {
+            on_done.run(!missed.get_value());
+        }
+    };
+    // the two endings: the usual last line, and the branch's other one
+    let endings = move || {
+        let br = branch.get_value().unwrap_or_default();
+        let last = l.with_value(|l| l.scene.beats.last().cloned().unwrap_or_default());
+        let usual = last.your_line.clone().unwrap_or_else(|| {
+            let p = l.with_value(|l| l.phrases.get(last.phrase).cloned().unwrap_or_default());
+            Line { text: p.text, translation: p.meaning, reading: p.reading, ruby: p.ruby, ..Line::default() }
+        });
+        [(usual, last.reply.clone()), (br.line.clone(), Some(br.reply.clone()))]
+    };
+    let choose = move |i: usize| {
+        let (line, reply) = endings()[i].clone();
+        say(&line.text);
+        log.update(|v| v.push(Msg::Me(line, None)));
+        turn.set(Turn::Ended(i));
+        if let Some(r) = reply {
+            set_timeout(
+                move || {
+                    say(&r.text);
+                    log.update(|v| v.push(Msg::Them(r)));
+                    scroll_down();
+                },
+                std::time::Duration::from_millis(1100),
+            );
+        }
+        scroll_down();
+    };
+
+    let bubble = move |line: Line, mine: bool, note: Option<String>| {
+        let s = ctx.saved.get_untracked();
+        let sound = sound_of(&s, &line.text, &line.reading, &line.romanization);
+        let who = if mine { t("You") } else if line.speaker.is_empty() { String::new() } else { line.speaker.clone() };
+        let initial = who.chars().next().map(|c| c.to_uppercase().to_string()).unwrap_or_default();
+        view! {
+            <div class="msg" class:mine=mine>
+                {(!mine).then(|| view! { <span class="who-ic" aria-hidden="true">{initial}</span> })}
+                <div class="bub">
+                    {(!who.is_empty() && !mine).then(|| view! { <span class="who">{who.clone()}</span> })}
+                    <b class="jp" lang=jl.get_value() inner_html=line_html(&s, &line.text, &line.ruby)></b>
+                    {(!sound.is_empty()).then(|| view! { <span class="rd">{sound}</span> })}
+                    <span class="tr">{line.translation.clone()}</span>
+                    {note.map(|p| if p.is_empty() {
+                        view! { <span class="fix">{t("Not quite. Here is the line:")}</span> }.into_any()
+                    } else {
+                        view! { <span class="fix">{t("You picked:")}" "<span class="jp">{p}</span>" · "{t("this is the natural reply.")}</span> }.into_any()
+                    })}
+                </div>
+                <Say text=line.text.clone()/>
+            </div>
+        }
+    };
+
+    let composer = move || match turn.get() {
+        Turn::Reply(k) => {
+            let (prompt, build, options) = l.with_value(|l| {
+                let b = l.scene.beats[k].clone();
+                let p = l.phrases.get(b.phrase).cloned().unwrap_or_default();
+                let answer = b.your_line.as_ref().map_or(p.text.clone(), |y| y.text.clone());
+                let mut a = beat_answer(l, &b);
+                let build = tiles_for(&a).filter(|_| scene_builds(l).contains(&a.text)).map(|(tiles, spaced)| {
+                    (a.tiles, a.tiles_join_with_space) = (tiles, spaced);
+                    a
+                });
+                let mut options = if !b.wrong_choices.is_empty() {
+                    b.wrong_choices.clone()
+                } else if !p.wrong_choices.is_empty() && b.your_line.is_none() {
+                    p.wrong_choices.clone()
+                } else {
+                    others(&l.phrases, b.phrase.min(l.phrases.len().saturating_sub(1)), |p| &p.text)
+                };
+                options.retain(|o| o != &answer);
+                options.push(answer.clone());
+                let prompt = if !b.prompt.is_empty() {
+                    b.prompt.clone()
+                } else if !p.situation.is_empty() {
+                    p.situation.clone()
+                } else {
+                    p.meaning.clone()
+                };
+                (prompt, build, shuffled(options))
+            });
+            let body = match build {
+                Some(a) => view! {
+                    <Tiles p=a quiet=true ask=String::new() on_done=Callback::new(move |right: bool| answered.run((k, (!right).then(String::new))))/>
+                }
+                .into_any(),
+                None => options
+                    .into_iter()
+                    .map(|o| {
+                        let o2 = o.clone();
+                        view! {
+                            <button class="reply jp" lang=jl.get_value() on:click=move |_| answered.run((k, Some(o2.clone())))>{o.clone()}</button>
+                        }
+                    })
+                    .collect_view()
+                    .into_any(),
+            };
+            view! {
+                <div class="composer">
+                    <p class="cue"><span class="dot"></span>{prompt}</p>
+                    <div class="replies">{body}</div>
+                </div>
+            }
+            .into_any()
+        }
+        Turn::Next(k) => view! {
+            <div class="composer">
+                <button class="btn" on:click=move |_| go_on(k)>{if k + 1 < n || branch.with_value(Option::is_some) { t("Continue") } else { t("Finish the scene") }}{icon("arrow")}</button>
+            </div>
+        }
+        .into_any(),
+        Turn::Choose => {
+            let opts = endings();
+            view! {
+                <div class="composer">
+                    <p class="cue"><span class="dot"></span>{t("What do you say? Each answer takes the talk somewhere else.")}</p>
+                    <div class="replies">
+                        {opts.into_iter().enumerate().map(|(i, (line, _))| view! {
+                            <button class="reply two" on:click=move |_| choose(i)><b class="jp" lang=jl.get_value()>{line.text.clone()}</b><span>{line.translation.clone()}</span></button>
+                        }).collect_view()}
+                    </div>
+                </div>
+            }
+            .into_any()
+        }
+        Turn::Ended(i) => view! {
+            <div class="composer">
+                <button class="btn ghost" on:click=move |_| {
+                    // take the other answer: the talk goes back to before your choice
+                    log.update(|v| {
+                        while matches!(v.last(), Some(Msg::Them(_))) && v.len() > 1 { v.pop(); if matches!(v.last(), Some(Msg::Me(..))) { v.pop(); break; } }
+                    });
+                    choose(1 - i)
+                }>{t("Try the other answer")}</button>
+                <button class="btn" on:click=move |_| on_done.run(!missed.get_value())>{t("Finish the scene")}{icon("arrow")}</button>
+            </div>
+        }
+        .into_any(),
+    };
+
+    let title = f.lesson.scene.title.clone();
+    let blurb = f.lesson.scene.blurb.clone();
+    view! {
+        <div class="chat">
+            <div class="chat-head">
+                <p class="eyebrow"><span class="dot"></span>{t("Scene")}</p>
+                <h2 class="t">{title}</h2>
+                {(!blurb.is_empty()).then(|| view! { <p class="blurb">{blurb.clone()}</p> })}
+            </div>
+            <div class="thread" role="log" aria-live="polite">
+                {move || log.get().into_iter().map(|m| match m {
+                    Msg::Moment(t) => view! { <p class="moment"><span>{t}</span></p> }.into_any(),
+                    Msg::Them(line) => bubble(line, false, None).into_any(),
+                    Msg::Me(line, note) => bubble(line, true, note).into_any(),
+                }).collect_view()}
+            </div>
+            {composer}
+        </div>
     }
 }
 
@@ -613,7 +787,7 @@ fn Finish(f: Arc<LessonFile>, wrong: u32) -> impl IntoView {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::data::{Lesson, Said, Scene};
+    use crate::data::{Lesson, Said, Scene as SceneData};
 
     #[test]
     fn a_line_with_no_tiles_still_gets_some() {
@@ -638,7 +812,7 @@ mod tests {
                     Phrase { tiles: vec!["また".into(), "明日".into()], ..ph("また明日", &["明", "日"], true) },
                     ph("毎日", &["毎", "日"], false),
                 ],
-                scene: Scene { beats: vec![crate::data::Beat::default()], ..Scene::default() },
+                scene: SceneData { beats: vec![crate::data::Beat::default()], ..SceneData::default() },
                 ..Lesson::default()
             },
             furi: Default::default(),
@@ -662,8 +836,7 @@ mod tests {
                 (SayIt(0), 3),
                 (Listen(0), 4),
                 (Hear(1), 4),
-                (Beat(0), 5),
-                (Branch, 5)
+                (Scene, 5)
             ]
         );
     }

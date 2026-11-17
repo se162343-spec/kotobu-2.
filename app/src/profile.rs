@@ -734,8 +734,9 @@ pub fn Library() -> impl IntoView {
 
 // ---------------- Settings ----------------
 
-const PALETTES: [(&str, &str, &str, &str); 7] = [
+const PALETTES: [(&str, &str, &str, &str); 8] = [
     ("sumi", "Sumi", "#F7F6F2", "#17171A"),
+    ("hinoki", "Hinoki", "#F3ECE0", "#3A2C1F"),
     ("night", "Night", "#0D1222", "#F5B94A"),
     ("sakura", "Sakura", "#18121A", "#F4A6BE"),
     ("matcha", "Matcha", "#0F1411", "#A9CC6E"),

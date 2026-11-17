@@ -368,7 +368,9 @@ pub fn Learn() -> impl IntoView {
         };
         let lm = art.with_value(|a| a.landmark(&s.lang, ui));
         let eb = eyebrow(&levels, At { level: li, unit: ui, lesson: 0 });
-        let width = (if wide { vw - 248.0 - 48.0 } else { vw.min(520.0) }).max(320.0);
+        // the page is drawn zoomed (text size), so a CSS pixel inside it is wider than the window's
+        let vw = vw / crate::data::page_zoom(s.text);
+        let width = (if wide { vw - 248.0 - 48.0 } else { vw.min(520.0) }).max(300.0);
         let next_bar = first_open.map(|k| {
             let l = unit.lessons[k].clone();
             let id = l.id.clone();

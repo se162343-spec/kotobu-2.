@@ -76,9 +76,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-c); flex: none; }
 :root { --line-c: var(--ja); }
 :root[data-lang="ko"] { --line-c: var(--ko); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.screen { animation: fadein .28s ease-out; }
+.screen { animation: fadein .16s ease-out; }
 @keyframes fadein { from { opacity: 0; } }
 .app { position: relative; min-height: 100dvh; max-width: 520px; margin: 0 auto; padding-bottom: 104px; }
 .loading { min-height: 60dvh; display: grid; place-items: center; color: var(--faint); }
@@ -114,7 +113,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .sky .star { animation: twinkle 5s ease-in-out infinite; }
 .sky .blink { animation: twinkle 7s steps(2, jump-none) infinite; }
 .sky .glint { animation: twinkle 4s ease-in-out infinite; }
-.sky .beacon { animation: twinkle 2.4s ease-in-out infinite; }
 @keyframes ride { 0% { transform: translateX(-560px); } 72%, 100% { transform: translateX(1200px); } }
 @keyframes drift { from { transform: translateX(-420px); } to { transform: translateX(1400px); } }
 @keyframes halo { from { transform: scale(.94); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
@@ -133,8 +131,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 @keyframes flap { from { transform: rotate(-22deg); } to { transform: rotate(32deg); } }
 @keyframes flapr { from { transform: rotate(22deg); } to { transform: rotate(-32deg); } }
 @keyframes glide { from { transform: translateX(-60px); } to { transform: translateX(260px) translateY(-30px); } }
-.sky .boat { animation: bob 5s ease-in-out infinite alternate; }
-@keyframes bob { to { transform: translateY(-3px); } }
 .sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 78%); }
 .today .toprow { position: absolute; left: 20px; right: 20px; top: max(16px, env(safe-area-inset-top)); z-index: 2; }
 .today .body { position: relative; padding: 0 20px; display: flex; flex-direction: column; }
@@ -239,10 +235,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .seg { display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 999px; }
 .seg button { flex: 1; height: 40px; border-radius: 999px; font-weight: 500; color: var(--faint); }
 .seg button[aria-pressed="true"] { background: var(--surface-3); color: var(--text); font-weight: 600; }
-.soon { min-height: 70dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 0 32px; }
-.soon .art { width: 132px; height: 96px; }
-.soon h1 { font-size: 24px; font-weight: 600; }
-.soon p { color: var(--dim); max-width: 300px; }
 
 /* ---------- PC: a sidebar, wider screens ---------- */
 .side { display: none; }
@@ -421,10 +413,6 @@ ruby rt { font-size: .5em; font-weight: 500; color: var(--faint); letter-spacing
 .linerow .tx span, .wotd .tx span { font-size: 13px; color: var(--dim); }
 .linerow .rd, .wotd .rd { color: var(--faint) !important; }
 .linerow .who { font-size: 11px !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--line-c) !important; }
-.setting { font-size: 13px; color: var(--faint); }
-.bubble { align-self: flex-start; max-width: 92%; }
-.bubble .linerow { border-radius: 22px 22px 22px 6px; }
-.bubble.mine { align-self: flex-end; border-radius: 22px 22px 6px 22px; background: var(--line-c); color: #FFF6E8; padding: 12px 18px; font-size: 18px; font-weight: 600; }
 .choices { display: flex; flex-direction: column; gap: 10px; }
 .opt { min-height: 58px; border-radius: 20px; background: var(--surface); padding: 12px 18px; text-align: left; font-size: 16px; font-weight: 500; box-shadow: inset 0 0 0 1.5px var(--line); transition: transform .12s ease-out, box-shadow .15s ease-out; }
 .opt.jp { font-size: 19px; }
@@ -491,17 +479,8 @@ ruby rt { font-size: .5em; font-weight: 500; color: var(--faint); letter-spacing
 .weekbars li:first-child .bar span { background: var(--accent); }
 .weekbars li:first-child .d { color: var(--accent-text); font-weight: 600; }
 .wotd { display: flex; gap: 12px; align-items: center; border-radius: 22px; background: var(--surface); padding: 12px 14px; }
-.flash { position: relative; flex: 1; max-height: 60dvh; min-height: 300px; border-radius: 32px; background: linear-gradient(160deg, var(--card-top) 0%, var(--surface) 60%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px 20px; text-align: center; box-shadow: inset 0 0 0 1px var(--line); }
-.flash .big { font-size: 40px; }
 /* the card turns over to show its answer, like 1.0's flip */
-.flash.open { animation: flip .6s cubic-bezier(.32, .72, .18, 1); }
-.flash.open .back { animation: rise .25s ease-out .3s backwards; }
 @keyframes flip { 0% { transform: perspective(2400px) rotateY(0); } 50% { transform: perspective(2400px) rotateY(90deg) scale(1.03); } 100% { transform: perspective(2400px) rotateY(0); } }
-.flash .back { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 14px; border-top: 1.5px dashed var(--line); width: 100%; animation: rise .25s ease-out; }
-.flash .back .mn { font-size: 20px; font-weight: 500; }
-.flash .ex { font-size: 14px; color: var(--dim); display: flex; flex-direction: column; gap: 2px; }
-.flash .ex .jp { font-size: 17px; color: var(--text); line-height: 1.9; }
-.newtag { position: absolute; left: 18px; top: 16px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--line-c); }
 .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: auto; position: sticky; bottom: max(16px, env(safe-area-inset-bottom)); }
 .grade { height: 62px; border-radius: 20px; background: var(--surface-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
 .grade b { font-family: var(--font-title); font-size: 15px; } .grade span { font-size: 11px; color: var(--faint); }
@@ -724,13 +703,6 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 @keyframes stampin { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
 @keyframes breathe { 50% { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 55%, #000), 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .step > *, .brief li, .choices button, .stamp, .today .lesson-card .btn { animation: none; } }
-.stages { margin: 6px 0 2px; }
-.stages .dots { display: flex; gap: 4px; }
-.stages i { flex: 1; height: 6px; border-radius: 3px; background: var(--track); transition: background .3s; }
-.stages i.done { background: var(--accent); }
-.stages i.now { background: var(--line-c); box-shadow: 0 0 10px color-mix(in srgb, var(--line-c) 60%, transparent); }
-.stages p { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--dim); }
-.stages b { color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .i.ph { fill: currentColor; stroke: none; }
 
 /* Beta 5: Profile like 1.0.3 (picture banner, ringed avatar, three numbers), picture picker, statistics, Settings as a list */
@@ -913,7 +885,6 @@ h1, h2, h3, .t { font-family: var(--font-title); font-weight: 700; letter-spacin
 .topbar .stages i span { position: absolute; inset: 0 auto 0 0; background: var(--text); transition: width .45s cubic-bezier(.22, 1, .36, 1); }
 .topbar .stages i.now span { background: var(--line-c); }
 .topbar .stagen { flex: none; font-size: 12px; font-weight: 800; color: var(--dim); font-variant-numeric: tabular-nums; padding: 3px 7px; box-shadow: inset 0 0 0 1px var(--line); }
-.verdict-note { font-size: 14px; color: var(--dim); }
 .eyebrow.center { text-align: center; }
 .choices button, .opt { box-shadow: inset 0 0 0 1px var(--line); }
 .tilebtn { box-shadow: inset 0 0 0 1px var(--line), 0 2px 0 var(--line); }
@@ -933,3 +904,87 @@ h1, h2, h3, .t { font-family: var(--font-title); font-weight: 700; letter-spacin
   .today .sky { box-shadow: inset 0 0 0 1px var(--line); }
 }
 .meet { background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ======================= Beta 7 ======================= */
+/* screens stay put: no sideways panning, no pinch or double-tap zoom, nothing wider than the window */
+html, body { overflow-x: hidden; overscroll-behavior: none; touch-action: pan-y; }
+.app { overflow-x: clip; max-width: 100vw; }
+.board { touch-action: none; }
+/* flashcards: a calmer, weightier turn; the next card is dealt in from the right; an answered card is swept away */
+.card3 { transition: transform .7s cubic-bezier(.2, .75, .25, 1); }
+.card-scene.lift { animation: cardLift .7s cubic-bezier(.2, .75, .25, 1); }
+@keyframes cardLift { 0%, 100% { transform: none; } 45% { transform: translateY(-6px) scale(.97); } }
+.card-scene.deal { animation: deal .42s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes deal { from { opacity: 0; transform: translateX(46%) translateY(10px) rotate(7deg); } }
+.card-scene.out-l, .card-scene.out-r { transition: transform .23s cubic-bezier(.5, 0, .75, 0), opacity .23s ease-in; opacity: 0; pointer-events: none; }
+.card-scene.out-l { transform: translateX(-70%) rotate(-9deg); }
+.card-scene.out-r { transform: translateX(70%) rotate(9deg); }
+.step:has(> .card-scene) > *:not(.card-scene) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .card-scene.deal, .card-scene.lift { animation: none; } .card-scene.out-l, .card-scene.out-r { transition: none; } }
+/* the Hinoki palette (beta 7): cypress wood and sepia ink, warm where Sumi is cool */
+:root[data-palette="hinoki"] {
+  --ja: #E8775A; --ko: #6CBF9A;
+  --bg: #16120E; --bg-2: #1A1511; --surface: #1F1914; --surface-2: #29211A; --surface-3: #352B22;
+  --tabbar: #16120E; --line: #3A3027; --track: #2E261E;
+  --text: #F3EADC; --dim: #C4B6A2; --faint: #9A8C79;
+  --accent: #E6CFA6; --on-accent: #1A140D; --accent-text: #F0A587;
+  --hero-top: #1F1914; --card-top: #1F1914; --glass: rgba(22, 18, 14, .86); --shadow: none;
+  --m-street: rgba(243, 234, 220, .05); --m-river1: #22262A; --m-river2: #2A2F33; --m-park: rgba(243, 234, 220, .03); --m-tree: #3A4332; --m-tree2: #4A5540;
+  --m-bldg: #29211A; --m-bldg2: #352B22; --m-roof: #0E0B08; --m-lit: #EAD3A2; --m-litOp: .7; --m-casing: #0E0B08; --m-track: #43382D; --m-sleeper: rgba(243, 234, 220, .2);
+  --m-blossom: #9A7466; --m-blossom2: #B48A7A; --m-hill: #2A2A22; --m-shadow: rgba(0, 0, 0, .3); --m-stone: #43382D; --m-tower: #F3EADC; --m-card: #1F1914;
+  --m-plate: #F3EADC; --m-plateInk: #16120E; --m-halo: #16120E;
+}
+:root[data-palette="hinoki"][data-lang="ko"] { --accent-text: #8ED2B3; }
+:root[data-theme="light"][data-palette="hinoki"] {
+  --ja: #B8452C; --ko: #2F7D62;
+  --bg: #F3ECE0; --bg-2: #F8F3EA; --surface: #FCF9F3; --surface-2: #EBE2D3; --surface-3: #DFD3C0;
+  --tabbar: #F3ECE0; --line: #DCCFBB; --track: #E4D9C7;
+  --text: #2B2118; --dim: #65574A; --faint: #7D6E5F;
+  --accent: #3A2C1F; --on-accent: #F8F3EA; --accent-text: #A23E27;
+  --hero-top: #FCF9F3; --card-top: #FCF9F3; --glass: rgba(243, 236, 224, .9); --shadow: none;
+  --m-street: rgba(43, 33, 24, .05); --m-river1: #D9DEDA; --m-river2: #E4E8E3; --m-park: rgba(43, 33, 24, .03); --m-tree: #A3AA8E; --m-tree2: #BAC0A6;
+  --m-bldg: #EAE0CF; --m-bldg2: #F4ECDF; --m-roof: #4A3A2B; --m-lit: #E3C27E; --m-litOp: .6; --m-casing: #FCF9F3; --m-track: #CDBFA9; --m-sleeper: rgba(43, 33, 24, .22);
+  --m-blossom: #E0B2AC; --m-blossom2: #EDCCC6; --m-hill: #DCD9C4; --m-shadow: rgba(43, 33, 24, .07); --m-stone: #BBAB93; --m-tower: #65574A; --m-card: #FCF9F3;
+  --m-plate: #2B2118; --m-plateInk: #F8F3EA; --m-halo: #F3ECE0;
+}
+:root[data-theme="light"][data-palette="hinoki"][data-lang="ko"] { --accent-text: #23684F; }
+
+/* the scene: a role-play that builds up like a chat. Their lines on the left with a name mark,
+   yours on the right in the language's colour, the time and place as a quiet rule between moments,
+   and the reply box pinned to the bottom so the next answer is always under your thumb. */
+.chat { flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.chat-head { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.chat-head .t { font-size: 24px; line-height: 1.2; }
+.chat-head .blurb { font-size: 14px; color: var(--dim); line-height: 1.5; }
+.thread { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 8px; }
+.moment { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 6px 0 2px; }
+.moment::before, .moment::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.moment span { max-width: 70%; text-align: center; }
+.msg { display: flex; align-items: flex-end; gap: 6px; max-width: 100%; animation: said .3s cubic-bezier(.22, 1, .36, 1) both; }
+.msg.mine { align-self: flex-end; flex-direction: row-reverse; padding-left: 36px; }
+.who-ic { flex: none; width: 30px; height: 30px; display: grid; place-items: center; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); font: 700 13px/1 var(--font-title); color: var(--text); }
+.bub { display: flex; flex-direction: column; gap: 2px; padding: 10px 13px 11px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+.msg.mine .bub { background: color-mix(in srgb, var(--line-c) 9%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-c) 38%, var(--line)), inset -3px 0 0 var(--line-c); }
+.bub .who { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--line-c); }
+.bub b.jp { font-size: 18px; line-break: strict; font-weight: 600; line-height: 1.7; }
+.bub .rd { font-size: 13px; color: var(--faint); }
+.bub .tr { font-size: 13.5px; color: var(--dim); }
+.bub .fix { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--dim); }
+.bub .fix .jp { color: var(--text); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--line-c) 70%, transparent); }
+.msg .say { width: 34px; height: 34px; background: transparent; box-shadow: inset 0 0 0 1px var(--line) !important; }
+.msg .say .i { width: 17px; height: 17px; }
+.chat .composer { margin-top: auto; position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px 0 max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 14px); border-top: 1px solid var(--line); animation: rise .28s cubic-bezier(.22, 1, .36, 1) both; }
+.chat .composer .btn.ghost + .btn { margin-top: 0; }
+.cue { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--dim); }
+.cue .dot { width: 6px; height: 6px; background: var(--line-c); flex: none; }
+.replies { display: flex; flex-direction: column; gap: 8px; }
+.reply { min-height: 52px; padding: 10px 16px; text-align: left; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 18px; font-weight: 500; transition: box-shadow .15s ease-out, transform .12s ease-out; }
+.reply:hover { box-shadow: inset 0 0 0 1px var(--text); }
+.reply:active { transform: scale(.985); }
+.reply.two { display: flex; flex-direction: column; gap: 2px; }
+.reply.two b { font-size: 18px; line-height: 1.6; }
+.reply.two span { font-size: 13px; color: var(--dim); }
+@keyframes said { from { opacity: 0; transform: translateY(8px); } }
+.step:has(> .chat) > * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .msg, .chat .composer { animation: none; } }
+.txt .bar > span { white-space: nowrap; }

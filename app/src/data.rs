@@ -89,7 +89,7 @@ pub struct LessonFile {
     pub cards: Vec<String>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Default, Deserialize)]
 pub struct Branch {
     #[serde(flatten)]
     pub line: Line,
@@ -301,6 +301,15 @@ impl Art {
     pub fn landmark(&self, lang: &str, n: usize) -> String {
         let l = if lang == "ko" { &self.lm.ko } else { &self.lm.ja };
         format!(r#"<svg viewBox="0 0 132 96" aria-hidden="true">{}</svg>"#, l[n % l.len()])
+    }
+}
+
+/// How much the whole page is zoomed for a text size (see `.app { zoom }` in app.css).
+pub fn page_zoom(text: u32) -> f64 {
+    match text {
+        130 => 1.3,
+        115 => 1.15,
+        _ => 1.08,
     }
 }
 

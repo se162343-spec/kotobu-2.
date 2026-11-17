@@ -238,8 +238,9 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     // the bar counts cards finished for today, not repeats
     let done = Signal::derive(move || pos.get().min(first + again.get() as usize).saturating_sub(again.get() as usize).min(first));
     let kopen = RwSignal::new(None::<String>);
-    let grade = move |g: u8| {
-        let Some(i) = queue.with_untracked(|q| q.get(pos.get_untracked()).copied()) else { return };
+    // the answered card is swept away (left when forgotten, right when remembered) before the next is dealt
+    let leaving = RwSignal::new(None::<bool>);
+    let next_card = move |i: usize, g: u8| {
         ctx.saved.update(|s| s.answer(i, g, now_ms()));
         if g == 1 {
             // forgotten: it comes back at the end of this session until it sticks
@@ -250,7 +251,17 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         kopen.set(None);
         shown.set(false);
         turned.set(false);
+        leaving.set(None);
         pos.update(|p| *p += 1);
+    };
+    let grade = move |g: u8| {
+        if leaving.get_untracked().is_some() {
+            return;
+        }
+        let Some(i) = queue.with_untracked(|q| q.get(pos.get_untracked()).copied()) else { return };
+        leaving.set(Some(g > 1));
+        let ms = if window().match_media("(prefers-reduced-motion: reduce)").ok().flatten().is_some_and(|m| m.matches()) { 0 } else { 230 };
+        set_timeout(move || next_card(i, g), std::time::Duration::from_millis(ms));
     };
     let cur = RwSignal::new(String::new());
     let rev = RwSignal::new(false);
@@ -450,7 +461,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
                     <button aria-pressed=move || ctx.saved.with(|s| s.furigana).to_string() on:click=move |_| ctx.saved.update(|s| s.furigana = !s.furigana)><i></i>"Furigana"</button>
                     <button aria-pressed=move || rev.get().to_string() on:click=move |_| rev.update(|r| *r = !*r)><i></i>{t("Reverse")}</button>
                 </div>
-                <div class="card-scene" class:lift=move || lift.get() tabindex="0" role="button" aria-label=t("Flashcard. Press space or enter to flip.") on:click=move |_| flip()>
+                <div class="card-scene deal" class:lift=move || lift.get() class:out-l=move || leaving.get() == Some(false) class:out-r=move || leaving.get() == Some(true) tabindex="0" role="button" aria-label=t("Flashcard. Press space or enter to flip.") on:click=move |_| flip()>
                     <div class="card3" class:flipped=move || turned.get()>
                         <div class="face front"><span class="spk" on:click=|e| e.stop_propagation()>{speak}</span>{front}</div>
                         <div class="face back"><span class="spk" on:click=|e| e.stop_propagation()>{speak_back}</span>{back_face}</div>

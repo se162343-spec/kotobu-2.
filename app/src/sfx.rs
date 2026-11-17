@@ -2,12 +2,13 @@
 //! each one retuned onto A major pentatonic so sounds that follow each other never clash, a run of
 //! right answers climbs the scale, a soft low-pass and compressor, and effects sit under the voice.
 //! One listener watches the screen, so no screen needs to know about sound: a "right" or "wrong"
-//! verdict appearing, a flashcard turning, a stamp, a grade button or any button press plays its cue.
+//! verdict appearing, a flashcard turning, a stamp or a grade button plays its cue. Moving around the app
+//! and choosing things is silent (David, beta 7): sounds belong to learning, not to navigation.
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen(inline_js = r#"
-const VOL = { correct: 0.3, wrong: 0.22, flip: 0.32, tap: 0.2, good: 0.28, easy: 0.26, again: 0.22, complete: 0.42, streak: 0.3 };
-const TUNE = { correct: -10, easy: -34, good: -29, complete: -11, tap: -387, wrong: -314, again: -301, flip: -28, streak: 0 };
+const VOL = { correct: 0.3, wrong: 0.22, flip: 0.32, good: 0.28, easy: 0.26, again: 0.22, complete: 0.42, streak: 0.3 };
+const TUNE = { correct: -10, easy: -34, good: -29, complete: -11, wrong: -314, again: -301, flip: -28, streak: 0 };
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
 let ac = null, out = null, master = 0.4, on = true, run = 0, started = false;
 const bufs = {}, lastAt = {}, ringing = {};
@@ -54,16 +55,15 @@ export function start() {
   // browsers only let sound start after a touch; the first one wakes the audio
   document.addEventListener('pointerdown', () => { try { ctx(); Object.keys(VOL).forEach(buf); } catch (e) {} }, { once: true, capture: true });
   document.addEventListener('click', e => {
-    const el = e.target.closest && e.target.closest('.grade, .opt, .plate, button, a, .nav, .tab');
+    const el = e.target.closest && e.target.closest('.grade');
     if (!el || el.disabled) return;
-    if (el.classList.contains('grade')) play(el.classList.contains('again') ? 'again' : el.classList.contains('easy') ? 'easy' : 'good');
-    else if (!el.matches('.opt, .plate, .say, .tilebtn')) play('tap');
+    play(el.classList.contains('again') ? 'again' : el.classList.contains('easy') ? 'easy' : 'good');
   }, true);
   new MutationObserver(list => {
     for (const m of list) {
       if (m.type === 'attributes') {
         const t = m.target;
-        if (t.classList.contains('flash') && t.classList.contains('open') && !(m.oldValue || '').includes('open')) play('flip');
+        if (t.classList.contains('card3') && t.classList.contains('flipped') && !(m.oldValue || '').includes('flipped')) play('flip');
         continue;
       }
       for (const n of m.addedNodes) {

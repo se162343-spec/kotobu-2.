@@ -603,7 +603,7 @@ pub fn RailMap(
 
     let (w, h) = (lay.w, lay.h);
     view! {
-        <div class="map" style=format!("height: {h:.0}px")>
+        <div class="map" style=format!("height: {h:.0}px; width: {w:.0}px; margin-left: calc(50% - {:.0}px); margin-right: calc(50% - {:.0}px)", w / 2.0, w / 2.0)>
             <svg class="tk" aria-hidden="true" viewBox=format!("0 0 {w:.0} {h:.0}") width=format!("{w:.0}") height=format!("{h:.0}")>
                 <defs>
                     <pattern id="ground-dots" width="14" height="14" patternUnits="userSpaceOnUse">
