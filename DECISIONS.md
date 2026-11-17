@@ -134,3 +134,12 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - Lessons, made less repetitive (David: "some steps and exercises are redundant"): Briefing, Meet (letters are written right after they are met), Recognise (one choice per phrase, in turn read-for-meaning and pick-for-the-moment), Build (tiles, new kanji, fill the gap, say it), Listen (sound only, the other way round from Recognise), Scene (you put your own replies together when the line comes apart into real words), Completed. Before, each phrase was asked by choice four or five times.
 - App icon (David picked "Ink tickets", 2026-11-17): the two tickets, flat and square-cornered, jade 고 behind and vermilion こ in front, on ink #17171A. Source and generator in tools/icon.
 - Fixes: no blue tap flash on Android; one progress bar in lessons (seven segments); Streak shop on top of Play; flashcards turn both ways once the answer is shown (tap, Space or Left arrow); the train rides on the deck (Tokyo y = 795, Seoul y = 764); the landscape fades into the page.
+
+## 2026-11-17 · Beta 7 (2.0.8)
+- Lesson Scene rebuilt as a role-play chat (their lines, your replies from a pinned reply box, corrections shown in your bubble, branch ending with "try the other answer"). A scene with mistakes no longer repeats at the end.
+- Lesson map sized with the page zoom and centred; sideways scroll and pinch zoom turned off.
+- New palette: Hinoki (cypress wood). Flashcards: smoother flip, deal-in and slide-out on grade.
+- Sounds only for learning (answers, flips, grades, finishing); navigation is silent.
+- Loaded screens are cached; faster screen fade; release builds use LTO.
+- Seoul front-house layers: solid ground under the first row of houses.
+- Removed unused CSS, Inter and Outfit fonts, the tap sound and unused strings.

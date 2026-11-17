@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 6";
+pub const VERSION: &str = "2.0 beta 7";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -1087,9 +1087,9 @@ pub fn Notices() -> impl IntoView {
                     <p class="eyebrow"><span class="dot"></span>{t("What's new")}</p>
                     <h2 class="t">{t("Kotobu 2.0 beta")}</h2>
                     <ul>
-                        <li>{t("A new look: Sumi, ink on paper with one red seal. Your other palettes are still in Settings.")}</li>
-                        <li>{t("Lessons repeat less: every step asks something new, and the scene has you build your own replies.")}</li>
-                        <li>{t("One progress bar in lessons, and cards that flip both ways.")}</li>
+                        <li>{t("Scenes are now real conversations: people talk to you and you answer.")}</li>
+                        <li>{t("A new palette, Hinoki, warm wood like a tea house.")}</li>
+                        <li>{t("Smoother flashcards, a steady lesson map and quieter, faster screens.")}</li>
                     </ul>
                     <button class="btn" on:click=move |_| s.update(|v| v.seen_version = VERSION.into())>{t("Got it")}</button>
                 </div>
