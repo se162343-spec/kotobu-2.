@@ -9,8 +9,15 @@ use kotobu_core::Rng;
 pub const W: f64 = 1170.0;
 pub const H: f64 = 1260.0;
 
-/// Where the train rides: its top edge, so it sits on the viaduct (the picture's rail is at y = 840).
-const TRAIN_Y: f64 = 777.0;
+/// Where the train rides: its top edge, so its wheels sit on the deck. The train picture has 18 px of
+/// empty space under the wheels; Tokyo's viaduct deck is at y = 840, Seoul's bridge deck at y = 806.
+const fn train_y(seoul: bool) -> f64 {
+    if seoul {
+        764.0
+    } else {
+        795.0
+    }
+}
 const LIT: &str = "#FFD58A";
 
 /// Window and star positions found in the pictures: `city-hour  w|s  x  y`.
@@ -270,8 +277,11 @@ pub fn svg(city: &str, tod: &str) -> String {
     }
 
     // the train on the viaduct, then the old houses in front of it
-    let _ =
-        write!(o, r#"<g class="ride"><image href="assets/landscape/{city}-train-{tod}.webp" y="{TRAIN_Y}" width="446" height="63"/></g>"#);
+    let _ = write!(
+        o,
+        r#"<g class="ride"><image href="assets/landscape/{city}-train-{tod}.webp" y="{}" width="446" height="63"/></g>"#,
+        train_y(seoul)
+    );
     let _ = write!(o, r#"<image href="assets/landscape/{city}-front-{tod}.webp" width="{W}" height="{H}"/>"#);
     if !seoul {
         sakura(&mut o, night);

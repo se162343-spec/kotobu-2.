@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 5";
+pub const VERSION: &str = "2.0 beta 6";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -734,7 +734,8 @@ pub fn Library() -> impl IntoView {
 
 // ---------------- Settings ----------------
 
-const PALETTES: [(&str, &str, &str, &str); 6] = [
+const PALETTES: [(&str, &str, &str, &str); 7] = [
+    ("sumi", "Sumi", "#F7F6F2", "#17171A"),
     ("night", "Night", "#0D1222", "#F5B94A"),
     ("sakura", "Sakura", "#18121A", "#F4A6BE"),
     ("matcha", "Matcha", "#0F1411", "#A9CC6E"),
@@ -974,7 +975,7 @@ pub fn Settings() -> impl IntoView {
         let theme = format!(
             "{} · {}",
             t(if v.theme == "light" { "Light" } else { "Dark" }),
-            t(PALETTES.iter().find(|p| p.0 == v.palette).map_or("Night", |p| p.1))
+            t(PALETTES.iter().find(|p| p.0 == v.palette).map_or("Sumi", |p| p.1))
         );
         view! {
             <section class="page" aria-label=t("Settings")>
@@ -1085,9 +1086,9 @@ pub fn Notices() -> impl IntoView {
                     <p class="eyebrow"><span class="dot"></span>{t("What's new")}</p>
                     <h2 class="t">{t("Kotobu 2.0 beta")}</h2>
                     <ul>
-                        <li>{t("Rebuilt from the ground up: faster, smoother, and a new look.")}</li>
-                        <li>{t("New voices for every line, and they work offline.")}</li>
-                        <li>{t("Korean now has as many stories as Japanese: 602 each.")}</li>
+                        <li>{t("A new look: Sumi, ink on paper with one red seal. Your other palettes are still in Settings.")}</li>
+                        <li>{t("Lessons repeat less: every step asks something new, and the scene has you build your own replies.")}</li>
+                        <li>{t("One progress bar in lessons, and cards that flip both ways.")}</li>
                     </ul>
                     <button class="btn" on:click=move |_| s.update(|v| v.seen_version = VERSION.into())>{t("Got it")}</button>
                 </div>

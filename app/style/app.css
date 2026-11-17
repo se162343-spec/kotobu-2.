@@ -767,7 +767,7 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 .totals span { font-size: 12px; color: var(--dim); }
 .row.danger .tx b { color: #E5736B; }
 .row.danger .ic { background: color-mix(in srgb, #E5736B 18%, transparent); color: #E5736B; }
-.shoprow { margin-top: 16px; }
+.shoprow { margin: 4px 0 8px; }
 
 /* Beta 5: the flashcard as in 1.0.3: a card that turns over (0.6 s, with a small lift), the word on the front,
    picture, word and meaning on the back, two answer buttons by default, keys for everything */
@@ -821,3 +821,115 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 .ksheet .wotd { flex-wrap: wrap; }
 .grade.again { background: color-mix(in srgb, #F0705F 16%, var(--surface-2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #F0705F 45%, transparent); }
 .grade.good b { color: inherit; }
+
+/* ======================= Sumi (beta 6): ink on paper, one red seal =======================
+   The look for every palette: square corners, hairlines instead of shadows, Shippori Mincho titles,
+   one seal colour per language (Japanese vermilion, Korean jade). The Sumi palette is the default;
+   the six older palettes keep their own colours in the same shapes. */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"], .opt, .tilebtn, .tab, .row, .game { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:root { --font-title: "Shippori Mincho", "Zen Kaku Gothic New", Georgia, serif; --seal-ink: #FFF8EE; }
+:root[data-lang="ko"] { --font-title: "Shippori Mincho", "Gothic A1", "IBM Plex Sans KR", Georgia, serif; }
+
+/* the Sumi palette: paper (light) and ink (dark) */
+:root[data-palette="sumi"] {
+  --ja: #E25A42; --ko: #4DB894;
+  --bg: #111113; --bg-2: #151517; --surface: #19191C; --surface-2: #222226; --surface-3: #2C2C31;
+  --tabbar: #111113; --line: #303035; --track: #2A2A2F;
+  --text: #F1EFE9; --dim: #B5B3AD; --faint: #8F8D88;
+  --accent: #F1EFE9; --on-accent: #111113; --accent-text: #F08670;
+  --hero-top: #19191C; --card-top: #19191C; --glass: rgba(17, 17, 19, .86); --shadow: none;
+  --m-street: rgba(241, 239, 233, .05); --m-river1: #1C2024; --m-river2: #22272C; --m-park: rgba(241, 239, 233, .03); --m-tree: #2F3A35; --m-tree2: #3D4A43;
+  --m-bldg: #222226; --m-bldg2: #2C2C31; --m-roof: #0B0B0C; --m-lit: #E9D9B0; --m-litOp: .7; --m-casing: #0B0B0C; --m-track: #3A3A40; --m-sleeper: rgba(241, 239, 233, .2);
+  --m-blossom: #8E6A72; --m-blossom2: #A98088; --m-hill: #24282A; --m-shadow: rgba(0, 0, 0, .3); --m-stone: #3A3A40; --m-tower: #F1EFE9; --m-card: #19191C;
+  --m-plate: #F1EFE9; --m-plateInk: #111113; --m-halo: #111113;
+}
+:root[data-palette="sumi"][data-lang="ko"] { --accent-text: #6FCFAE; }
+:root[data-theme="light"][data-palette="sumi"] {
+  --ja: #C8432E; --ko: #2E8A70;
+  --bg: #F7F6F2; --bg-2: #FBFAF7; --surface: #FFFFFF; --surface-2: #EFEEE8; --surface-3: #E4E2DA;
+  --tabbar: #F7F6F2; --line: #DAD8D0; --track: #E6E4DD;
+  --text: #17171A; --dim: #55555C; --faint: #6E6E76;
+  --accent: #17171A; --on-accent: #F7F6F2; --accent-text: #B03622;
+  --hero-top: #FFFFFF; --card-top: #FFFFFF; --glass: rgba(247, 246, 242, .9); --shadow: none;
+  --m-street: rgba(23, 23, 26, .05); --m-river1: #DFE3E2; --m-river2: #E9ECEA; --m-park: rgba(23, 23, 26, .03); --m-tree: #9FAAA2; --m-tree2: #B7C0B9;
+  --m-bldg: #ECEAE3; --m-bldg2: #F5F3EE; --m-roof: #3A3A40; --m-lit: #E7C98F; --m-litOp: .6; --m-casing: #FFFFFF; --m-track: #C9C7BF; --m-sleeper: rgba(23, 23, 26, .22);
+  --m-blossom: #E3B9C2; --m-blossom2: #F0D3D9; --m-hill: #D9DDD6; --m-shadow: rgba(23, 23, 26, .07); --m-stone: #B9B7AE; --m-tower: #55555C; --m-card: #FFFFFF;
+  --m-plate: #17171A; --m-plateInk: #F7F6F2; --m-halo: #F7F6F2;
+}
+:root[data-theme="light"][data-palette="sumi"][data-lang="ko"] { --accent-text: #23725E; }
+
+/* shapes: square corners everywhere except true dots and pictures */
+.app *:not(.dot, .star, .swatch .pv, .hero103 .avatar, .hero103 .ring, .quick i, .pips i, .toggle, svg, svg *, img) { border-radius: 3px; }
+.toggle { border-radius: 3px; } .toggle::after { border-radius: 2px; }
+.dot { border-radius: 1px; }
+h1, h2, h3, .t { font-family: var(--font-title); font-weight: 700; letter-spacing: 0; }
+.eyebrow { letter-spacing: .13em; font-weight: 800; }
+
+/* surfaces: hairlines, no drop shadows */
+.lesson-card { border-top: 0; box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
+.lesson-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--line-c); }
+.row, .brief li { box-shadow: inset 0 0 0 1px var(--line); }
+.row.now { box-shadow: inset 0 0 0 1px var(--text), inset 3px 0 0 var(--line-c); }
+.chip { box-shadow: inset 0 0 0 1px var(--line); }
+.switch { box-shadow: inset 0 0 0 1px var(--line); }
+.switch button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+.notice { box-shadow: inset 0 0 0 1px var(--line) !important; border: 0 !important; background: var(--surface) !important; }
+.face { background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--line) !important; }
+.face .rule { border-top: 1.5px solid var(--line-c); width: 40px; }
+.face .pic.card { filter: none; background: var(--text); opacity: .85; }
+.face .ctag > span:last-child, .face .ctag .new { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--dim); }
+.face .ctag .new { color: var(--accent-text); box-shadow: inset 0 0 0 1px currentColor; }
+.face .ex { background: var(--surface-2); }
+.kchip { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.kchip b { color: var(--text); }
+
+/* the button: solid ink (paper at night), a square arrow chip, no 3D ledge, no glow */
+.btn { box-shadow: none; height: 56px; font-size: 17px; }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.btn .i { width: 40px; height: 40px; padding: 10px; background: var(--on-accent); color: var(--accent); }
+.btn.ghost { box-shadow: inset 0 0 0 1px var(--text); color: var(--text); }
+.btn.ghost .i { background: transparent; color: var(--text); }
+.today .lesson-card .btn { animation: none; }
+.say { box-shadow: none !important; }
+.say.big { background: var(--text); color: var(--bg); }
+
+/* the tab bar: paper, a hairline, a seal-coloured mark over the current tab */
+.tabs { background: var(--tabbar) !important; border-top: 1px solid var(--line); box-shadow: none; }
+.tab[aria-current="page"] .i { background: transparent; color: var(--text); width: 32px; padding: 4px; }
+.tab[aria-current="page"] { position: relative; }
+.tab[aria-current="page"]::before { content: ""; position: absolute; top: -9px; left: 50%; width: 22px; height: 2px; margin-left: -11px; background: var(--line-c); }
+
+/* the landscape: soft-colour paintings that fade into the paper; no frame on PC */
+.sky::after { height: 30%; background: linear-gradient(transparent, var(--bg) 92%); }
+
+/* the lesson map: ink stations, the current one in the seal colour */
+.stop { box-shadow: inset 0 0 0 1.5px var(--text); }
+.stop.now, .tile.now { box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px color-mix(in srgb, var(--line-c) 40%, transparent); color: var(--seal-ink); }
+
+/* lessons: one bar (seven segments) next to the close button, then the step */
+.topbar .stages { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0; }
+.topbar .stages i { position: relative; height: 4px; border-radius: 0; background: var(--track); overflow: hidden; box-shadow: none; }
+.topbar .stages i span { position: absolute; inset: 0 auto 0 0; background: var(--text); transition: width .45s cubic-bezier(.22, 1, .36, 1); }
+.topbar .stages i.now span { background: var(--line-c); }
+.topbar .stagen { flex: none; font-size: 12px; font-weight: 800; color: var(--dim); font-variant-numeric: tabular-nums; padding: 3px 7px; box-shadow: inset 0 0 0 1px var(--line); }
+.verdict-note { font-size: 14px; color: var(--dim); }
+.eyebrow.center { text-align: center; }
+.choices button, .opt { box-shadow: inset 0 0 0 1px var(--line); }
+.tilebtn { box-shadow: inset 0 0 0 1px var(--line), 0 2px 0 var(--line); }
+.stamp { background: var(--line-c) !important; color: var(--seal-ink) !important; }
+@media (min-width: 1024px) {
+  .page.lesson { max-width: 640px; }
+}
+.btn { font-family: var(--font-ui); }
+.game { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.game:hover { transform: none; box-shadow: inset 0 0 0 1px var(--text); }
+.game .ic { box-shadow: none; }
+.tile { box-shadow: inset 0 0 0 1.5px var(--text); background: var(--bg); color: var(--text); }
+.tile.done { box-shadow: none; }
+@media (min-width: 1024px) {
+  .side { border-right: 1px solid var(--line); }
+  .nav[aria-current="page"] { background: var(--surface-2); color: var(--text); box-shadow: inset 2px 0 0 var(--line-c); }
+  .today .sky { box-shadow: inset 0 0 0 1px var(--line); }
+}
+.meet { background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--line); }

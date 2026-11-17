@@ -227,6 +227,8 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     let queue = RwSignal::new(queue);
     let pos = RwSignal::new(0usize);
     let shown = RwSignal::new(false);
+    // which side faces you; once the answer is shown the card turns both ways
+    let turned = RwSignal::new(false);
     let again = RwSignal::new(0u32);
     let back = if warmup { View::Today } else { View::Review };
     let close = {
@@ -247,6 +249,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         audio::hush();
         kopen.set(None);
         shown.set(false);
+        turned.set(false);
         pos.update(|p| *p += 1);
     };
     let cur = RwSignal::new(String::new());
@@ -255,11 +258,12 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     let pics = load::<PicMap>("assets/pics-map.json".into());
     let kanji = load::<HashMap<String, KanjiInfo>>("assets/content/kanji.json".into());
     let flip = move || {
+        lift.set(true);
+        set_timeout(move || lift.set(false), std::time::Duration::from_millis(600));
+        turned.update(|t| *t = !*t);
         if shown.get_untracked() {
             return;
         }
-        lift.set(true);
-        set_timeout(move || lift.set(false), std::time::Duration::from_millis(600));
         shown.set(true);
         // the word is read aloud as the card turns, like 1.0
         ctx.saved.with_untracked(|s| cur.with_untracked(|c| audio::speak(s, c)));
@@ -267,14 +271,19 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     // 1.0.3's keys: Space (or Enter, Right arrow) turns the card; then 1 and 2/Enter in two-button mode,
     // 1 to 4 (3 or Enter is Good) in four-button mode; P says the word
     let keys = window_event_listener(leptos::ev::keydown, move |e| {
-        if e.ctrl_key() || e.meta_key() || e.alt_key() || pos.get_untracked() >= queue.with_untracked(|q| q.len()) || kopen.with_untracked(|k| k.is_some()) {
+        if e.ctrl_key()
+            || e.meta_key()
+            || e.alt_key()
+            || pos.get_untracked() >= queue.with_untracked(|q| q.len())
+            || kopen.with_untracked(|k| k.is_some())
+        {
             return;
         }
         let four = ctx.saved.with_untracked(|s| s.four);
         let k = e.key();
         let open = shown.get_untracked();
         match (k.as_str(), open) {
-            (" " | "Enter" | "ArrowRight", false) => flip(),
+            (" " | "Enter" | "ArrowRight", false) | (" " | "ArrowLeft", true) => flip(),
             ("1", true) => grade(1),
             ("2", true) => grade(if four { 2 } else { 3 }),
             ("Enter" | "ArrowRight", true) => grade(3),
@@ -441,10 +450,10 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
                     <button aria-pressed=move || ctx.saved.with(|s| s.furigana).to_string() on:click=move |_| ctx.saved.update(|s| s.furigana = !s.furigana)><i></i>"Furigana"</button>
                     <button aria-pressed=move || rev.get().to_string() on:click=move |_| rev.update(|r| *r = !*r)><i></i>{t("Reverse")}</button>
                 </div>
-                <div class="card-scene" class:lift=move || lift.get() tabindex="0" role="button" aria-label=t("Flashcard. Press space or enter to flip.") on:click=move |_| if !shown.get_untracked() { flip() }>
-                    <div class="card3" class:flipped=move || shown.get()>
-                        <div class="face front"><span class="spk">{speak}</span>{front}</div>
-                        <div class="face back"><span class="spk">{speak_back}</span>{back_face}</div>
+                <div class="card-scene" class:lift=move || lift.get() tabindex="0" role="button" aria-label=t("Flashcard. Press space or enter to flip.") on:click=move |_| flip()>
+                    <div class="card3" class:flipped=move || turned.get()>
+                        <div class="face front"><span class="spk" on:click=|e| e.stop_propagation()>{speak}</span>{front}</div>
+                        <div class="face back"><span class="spk" on:click=|e| e.stop_propagation()>{speak_back}</span>{back_face}</div>
                     </div>
                 </div>
                 {let deck2 = deck.clone(); move || kopen.get().map(|c| kanji_sheet(c, kanji, deck2.clone(), kopen))}
@@ -463,7 +472,12 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
 }
 
 /// A kanji's details over the card: meaning, each reading with its sound, and words that use it.
-fn kanji_sheet(c: String, kanji: RwSignal<Option<Result<Arc<HashMap<String, KanjiInfo>>, String>>>, deck: Arc<Deck>, kopen: RwSignal<Option<String>>) -> impl IntoView {
+fn kanji_sheet(
+    c: String,
+    kanji: RwSignal<Option<Result<Arc<HashMap<String, KanjiInfo>>, String>>>,
+    deck: Arc<Deck>,
+    kopen: RwSignal<Option<String>>,
+) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let s = ctx.saved.get_untracked();
     let info = kanji.get_untracked().and_then(|r| r.ok()).and_then(|k| k.get(&c).cloned());
@@ -491,7 +505,8 @@ fn kanji_sheet(c: String, kanji: RwSignal<Option<Result<Arc<HashMap<String, Kanj
         })
         .collect_view();
     let head = info.clone().map(|k| k.0.get(&s.ui)).unwrap_or_default();
-    let body = info.map(|k| view! { <h3>{t("Readings")}</h3><div class="results">{said(t("On reading"), &k.1)}{said(t("Kun reading"), &k.2)}</div> });
+    let body = info
+        .map(|k| view! { <h3>{t("Readings")}</h3><div class="results">{said(t("On reading"), &k.1)}{said(t("Kun reading"), &k.2)}</div> });
     view! {
         <div class="kback" on:click=move |_| kopen.set(None)></div>
         <div class="ksheet" role="dialog" aria-label=t("Kanji details")>

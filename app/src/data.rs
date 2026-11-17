@@ -364,6 +364,10 @@ pub struct Saved {
     pub custom: Vec<CardInfo>,
     /// card schedules from a 1.0 backup, by the card's text, until their deck is opened
     pub pending: Vec<(String, Srs)>,
+    /// which look the learner has been moved to: 1 = Sumi (2.0 beta 6) became the default once;
+    /// a save from before beta 6 has no such field and reads as 0
+    #[serde(default)]
+    pub look: u32,
 }
 
 impl Default for Saved {
@@ -371,8 +375,8 @@ impl Default for Saved {
         Saved {
             lang: "ja".into(),
             ui: "en".into(),
-            palette: "night".into(),
-            theme: "dark".into(),
+            palette: "sumi".into(),
+            theme: "light".into(),
             done: BTreeMap::new(),
             progress: Progress::default(),
             used_on: None,
@@ -404,6 +408,7 @@ impl Default for Saved {
             avatar: String::new(),
             custom: vec![],
             pending: vec![],
+            look: 1,
         }
     }
 }
@@ -416,8 +421,20 @@ fn storage() -> Option<web_sys::Storage> {
 }
 
 impl Saved {
+    /// Beta 6 makes Sumi (ink on paper) the look: anyone still on an older look moves to it once,
+    /// on the light side; after that their own choice stands.
+    pub fn sumi_once(&mut self) {
+        if self.look < 1 {
+            self.palette = "sumi".into();
+            self.theme = "light".into();
+            self.look = 1;
+        }
+    }
+
     pub fn load() -> Saved {
-        storage().and_then(|s| s.get_item(KEY).ok()?).and_then(|j| serde_json::from_str(&j).ok()).unwrap_or_default()
+        let mut s: Saved = storage().and_then(|s| s.get_item(KEY).ok()?).and_then(|j| serde_json::from_str(&j).ok()).unwrap_or_default();
+        s.sumi_once();
+        s
     }
 
     pub fn save(&self) {

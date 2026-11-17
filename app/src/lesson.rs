@@ -1,5 +1,6 @@
-//! A lesson: Meet, Hear it, Scene, Your turn, Say it. Letters and new kanji are drawn along the way.
-//! A wrong answer explains itself and the step comes back once at the end.
+//! A lesson in seven stages: Briefing, Meet, Recognise, Build, Listen, Scene, Completed. Each stage asks
+//! something the earlier ones did not, so nothing is asked twice the same way. Letters are written right
+//! after they are met; new kanji in Build. A wrong answer explains itself and the step comes back once at the end.
 use std::collections::HashSet;
 use std::sync::Arc;
 
@@ -10,7 +11,7 @@ use crate::audio;
 use crate::data::{t, today, KanjiInfo, LessonFile, Line, Phrase, Strokes};
 use crate::draw::{strokes_of, Board};
 use crate::icons::icon;
-use crate::ui::{failed, line_html, load, loading, shuffled, sound_of, Choice, Say, TopBar};
+use crate::ui::{failed, line_html, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -29,27 +30,34 @@ enum Step {
     SayIt(usize),
 }
 
-/// Which of the seven stages a step belongs to: Briefing, Meet, Prove, Return, Teach and prove, Scene, Completed.
-fn stage(s: &Step) -> usize {
-    match s {
-        Step::Brief => 0,
-        Step::Meet(_) => 1,
-        Step::Pick(_) | Step::Build(_) => 2,
-        Step::Hear(_) | Step::Listen(_) => 3,
-        Step::Draw(_) | Step::Read(_) | Step::Gap(_) | Step::SayIt(_) => 4,
-        Step::Beat(_) | Step::Branch => 5,
-    }
+/// The seven stages' names; a step's stage is planned with it, and a second try counts as Completed.
+fn stage_names() -> [String; 7] {
+    [t("Briefing"), t("Meet"), t("Recognise"), t("Build"), t("Listen"), t("Scene"), t("Completed")]
 }
 
-/// The seven stages as a strip on top of every step, so you always see where you are in the lesson.
+/// The lesson's one progress bar: the close button, then seven segments (the current one fills as you go)
+/// and "n / 7 · stage".
 #[component]
-fn StageStrip(n: usize) -> impl IntoView {
-    let names = [t("Briefing"), t("Meet"), t("Prove"), t("Return"), t("Teach and prove"), t("Scene"), t("Completed")];
-    let dots = (0..7).map(|i| view! { <i class:done=i < n class:now=i == n></i> }).collect_view();
+fn StageBar(stage: Signal<usize>, part: Signal<f64>, on_close: Callback<()>) -> impl IntoView {
+    let names = stage_names();
+    let seg = move |i: usize| {
+        view! {
+            <i class:done=move || i < stage.get() class:now=move || i == stage.get()>
+                <span style=move || {
+                    let w = if i < stage.get() { 100.0 } else if i == stage.get() { (part.get() * 100.0).clamp(8.0, 100.0) } else { 0.0 };
+                    format!("width: {w:.0}%")
+                }></span>
+            </i>
+        }
+    };
     view! {
-        <div class="stages" role="group" aria-label=t("Lesson stages")>
-            <div class="dots">{dots}</div>
-            <p><b>{n + 1}" / 7"</b>" · "{names[n].clone()}</p>
+        <div class="topbar">
+            <button class="chip round" aria-label=t("Close") on:click=move |_| on_close.run(())>{icon("close")}</button>
+            <div class="stages" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow=move || stage.get() + 1
+                aria-valuetext=move || format!("{} / 7 · {}", stage.get() + 1, names[stage.get()])>
+                {(0..7).map(seg).collect_view()}
+            </div>
+            <span class="stagen">{move || format!("{} / 7", stage.get() + 1)}</span>
         </div>
     }
 }
@@ -79,37 +87,76 @@ fn tiles_for(p: &Phrase) -> Option<(Vec<String>, bool)> {
     (parts.len() >= 2).then_some((parts, false))
 }
 
-/// The lesson's steps in order.
-fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Step> {
+/// What you say in a scene beat: your own line if the beat has one, else the phrase it practises.
+fn beat_answer(l: &crate::data::Lesson, b: &crate::data::Beat) -> Phrase {
+    let p = l.phrases.get(b.phrase).cloned().unwrap_or_default();
+    match &b.your_line {
+        Some(y) if y.text != p.text => Phrase { text: y.text.clone(), meaning: y.translation.clone(), ..Phrase::default() },
+        _ => p,
+    }
+}
+
+/// The lines you put together as your replies in the scene. A script lesson's scene is reading signs,
+/// so there you pick instead; so do lines that are a single word.
+fn scene_builds(l: &crate::data::Lesson) -> HashSet<String> {
+    if l.kind == "script" {
+        return HashSet::new();
+    }
+    // only lines that come apart into real words (the lesson's own tiles, or words between spaces);
+    // cutting a single word into pieces would make an odd reply
+    let words = |p: &Phrase| p.tiles.len() >= 2 || p.text.split_whitespace().count() >= 2;
+    l.scene.beats.iter().map(|b| beat_answer(l, b)).filter(|p| words(p)).map(|p| p.text).collect()
+}
+
+/// The lesson's steps in order, each with its stage (0 to 5; the Finish screen is stage 6).
+/// Every phrase is met, recognised once (reading it for its meaning or picking it for a situation, in turn),
+/// put together from tiles once (in Build, or as your reply in the Scene), and heard once the other way round
+/// from how it was recognised. Nothing is asked twice the same way.
+fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<(Step, usize)> {
     let l = &f.lesson;
-    // Briefing, Meet, Prove, Return, Teach and prove, Scene; the Finish screen is step 6
-    let mut steps = vec![Step::Brief];
-    let mut drawn = HashSet::new();
+    let script = l.kind == "script";
     let n = l.phrases.len();
-    steps.extend((0..n).map(Step::Meet));
-    // Prove: choose each phrase for its situation, then build the ones that have word tiles
-    steps.extend((0..n).map(Step::Pick));
-    steps.extend(l.phrases.iter().enumerate().filter(|(_, p)| tiles_for(p).is_some()).map(|(i, _)| Step::Build(i)));
-    // Return: hear each phrase again from a new angle, alternating "what does it mean" and "which did you hear"
-    steps.extend((0..n).map(|i| if i % 2 == 0 { Step::Hear(i) } else { Step::Listen(i) }));
-    // Teach and prove: write the letters and kanji, read each phrase back for its meaning, fill gaps, say it
-    for p in &l.phrases {
-        // letters in a script lesson, new kanji in the others; each once, at most four per phrase
-        let chars: Vec<String> = if l.kind == "script" { p.text.chars().map(String::from).collect() } else { p.new_kanji.clone() };
+    let mut steps = vec![(Step::Brief, 0)];
+    let mut drawn = HashSet::new();
+    let mut draw = |chars: Vec<String>, stage: usize, steps: &mut Vec<(Step, usize)>| {
+        // each character once, at most four per phrase
         for c in chars.into_iter().filter(|c| drawable(c)).take(4) {
             if drawn.insert(c.clone()) {
-                steps.push(Step::Draw(c));
+                steps.push((Step::Draw(c), stage));
             }
         }
+    };
+    // Meet: see and hear each phrase; in a script lesson its new letters are written right away
+    for (i, p) in l.phrases.iter().enumerate() {
+        steps.push((Step::Meet(i), 1));
+        if script {
+            draw(p.text.chars().map(String::from).collect(), 1, &mut steps);
+        }
     }
-    if l.kind != "script" {
-        steps.extend((0..n).map(Step::Read));
+    // Recognise: one choice per phrase, in turn "what does this say?" and "which fits this moment?"
+    let reads = |i: usize| !script && i % 2 == 0;
+    steps.extend((0..n).map(|i| (if reads(i) { Step::Read(i) } else { Step::Pick(i) }, 2)));
+    // Build: put together the phrases the scene won't have you build, write the new kanji, fill gaps, say it
+    let scene_builds = scene_builds(l);
+    for (i, p) in l.phrases.iter().enumerate() {
+        let built = tiles_for(p).is_some() && !scene_builds.contains(&p.text);
+        if built {
+            steps.push((Step::Build(i), 3));
+        }
+        if !script {
+            draw(p.new_kanji.clone(), 3, &mut steps);
+        }
+        if p.gap.is_some() && !built {
+            steps.push((Step::Gap(i), 3));
+        }
     }
-    steps.extend(l.phrases.iter().enumerate().filter(|(_, p)| p.gap.is_some()).map(|(i, _)| Step::Gap(i)));
-    steps.extend(l.phrases.iter().enumerate().filter(|(_, p)| p.say.is_some()).map(|(i, _)| Step::SayIt(i)));
-    steps.extend((0..l.scene.beats.len()).map(Step::Beat));
+    steps.extend(l.phrases.iter().enumerate().filter(|(_, p)| p.say.is_some()).map(|(i, _)| (Step::SayIt(i), 3)));
+    // Listen: sound only, the other way round from Recognise (read for meaning -> hear and pick the line, and back)
+    steps.extend((0..n).map(|i| (if reads(i) || script { Step::Listen(i) } else { Step::Hear(i) }, 4)));
+    // Scene: a short conversation where you put your own replies together
+    steps.extend((0..l.scene.beats.len()).map(|k| (Step::Beat(k), 5)));
     if f.branch.is_some() {
-        steps.push(Step::Branch);
+        steps.push((Step::Branch, 5));
     }
     steps
 }
@@ -153,7 +200,6 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
     let pos = RwSignal::new(0usize);
     let wrong = RwSignal::new(0u32);
     let retried = StoredValue::new(HashSet::<usize>::new());
-    let total = Signal::derive(move || steps.with(Vec::len));
     // right or wrong, the lesson moves on; a miss returns once at the end
     let next = Callback::new(move |right: bool| {
         if !right {
@@ -162,9 +208,10 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
             // the copy that comes back is marked too, so a miss returns only once
             let n = steps.with_untracked(Vec::len);
             if retried.try_update_value(|r| r.insert(i) && r.insert(n)).unwrap_or(false) {
+                // a second try comes at the end, under Completed
                 steps.update(|s| {
-                    let again = s[i].clone();
-                    s.push(again)
+                    let again = s[i].0.clone();
+                    s.push((again, 6))
                 });
             }
         }
@@ -175,7 +222,7 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
     let f2 = f.clone();
     let body = move || {
         let i = pos.get();
-        let Some(step) = steps.with(|s| s.get(i).cloned()) else {
+        let Some((step, _)) = steps.with(|s| s.get(i).cloned()) else {
             return view! { <Finish f=f2.clone() wrong=wrong.get_untracked()/> }.into_any();
         };
         let f = f2.clone();
@@ -255,7 +302,7 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
                 };
                 options.push(answer.clone());
                 view! {
-                    <p class="eyebrow"><span class="dot"></span>{t("Listen again")}</p>
+                    <p class="eyebrow"><span class="dot"></span>{t("Listen")}</p>
                     <h2 class="t ask">{if by_text { t("Which one did you hear?") } else { t("What does it mean?") }}</h2>
                     <div class="hear"><Say text=p.text.clone() big=true auto=true/></div>
                     <Choice options=options answer=answer jp=by_text why=p.note.clone() on_done=next/>
@@ -332,13 +379,23 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
         };
         view! { <div class="step">{inner}</div> }.into_any()
     };
+    let stage = Signal::derive(move || steps.with(|s| s.get(pos.get()).map_or(6, |x| x.1)));
+    // how far into the current stage you are, for the filling segment
+    let part = Signal::derive(move || {
+        let (i, st) = (pos.get(), stage.get());
+        steps.with(|s| {
+            let all = s.iter().filter(|x| x.1 == st).count().max(1);
+            let before = s.iter().take(i).filter(|x| x.1 == st).count();
+            if st == 6 && i >= s.len() {
+                1.0
+            } else {
+                (before as f64 + 0.5) / all as f64
+            }
+        })
+    });
     view! {
         <section class="page lesson" aria-label=t("Lesson")>
-            <TopBar done=pos.into() total=total on_close=close/>
-            {move || {
-                let n = steps.with(|s| s.get(pos.get()).map_or(6, stage));
-                view! { <StageStrip n=n/> }
-            }}
+            <StageBar stage=stage part=part on_close=close/>
             {body}
         </section>
     }
@@ -375,6 +432,14 @@ fn BeatStep(f: Arc<LessonFile>, k: usize, on_done: Callback<bool>) -> impl IntoV
     let b = l.scene.beats[k].clone();
     let p = l.phrases.get(b.phrase).cloned().unwrap_or_default();
     let answer = b.your_line.as_ref().map_or(p.text.clone(), |y| y.text.clone());
+    // your reply is put together from tiles when it can be; otherwise you pick it
+    let build = {
+        let mut a = beat_answer(l, &b);
+        tiles_for(&a).filter(|_| scene_builds(l).contains(&a.text)).map(|(tiles, spaced)| {
+            (a.tiles, a.tiles_join_with_space) = (tiles, spaced);
+            a
+        })
+    };
     let mut options = if !b.wrong_choices.is_empty() {
         b.wrong_choices.clone()
     } else if !p.wrong_choices.is_empty() && b.your_line.is_none() {
@@ -399,10 +464,15 @@ fn BeatStep(f: Arc<LessonFile>, k: usize, on_done: Callback<bool>) -> impl IntoV
         <p class="eyebrow"><span class="dot"></span>{t("Scene")}" · "{l.scene.title.clone()}</p>
         <p class="setting">{b.setting.clone()}</p>
         {b.other.clone().map(|o| view! { <div class="bubble"><LineRow line=o auto=true/></div> })}
-        <h2 class="t ask">{prompt}</h2>
-        {move || match result.get() {
-            None => view! { <Choice options=options.clone() answer=answer.clone() jp=true why=p.note.clone() on_done=picked/> }.into_any(),
-            Some(right) => view! {
+        {match &build {
+            Some(_) => ().into_any(),
+            None => view! { <h2 class="t ask">{prompt.clone()}</h2> }.into_any(),
+        }}
+        {move || match (result.get(), build.clone()) {
+            (None, Some(a)) => view! { <Tiles p=a ask=prompt.clone() quiet=has_reply on_done=picked/> }.into_any(),
+            (None, None) => view! { <Choice options=options.clone() answer=answer.clone() jp=true why=p.note.clone() on_done=picked/> }.into_any(),
+            (Some(right), _) => view! {
+                {(!right).then(|| view! { <p class="verdict-note">{t("Not quite. Here is the line:")}</p> })}
                 <div class="bubble mine"><p class="jp">{answer.clone()}</p></div>
                 {reply.clone().map(|r| view! { <div class="bubble"><LineRow line=r auto=true/></div> })}
                 <button class="btn" on:click=move |_| on_done.run(right)>{t("Continue")}{icon("arrow")}</button>
@@ -455,7 +525,16 @@ fn BranchStep(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
 
 /// Put the pieces of a phrase in order.
 #[component]
-fn Tiles(p: Phrase, on_done: Callback<bool>) -> impl IntoView {
+fn Tiles(
+    p: Phrase,
+    /// the question above the tiles; by default "Put it in order"
+    #[prop(optional)]
+    ask: String,
+    /// hand the result straight on (a scene shows your line and the reply instead of a verdict)
+    #[prop(optional)]
+    quiet: bool,
+    on_done: Callback<bool>,
+) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let lang = ctx.saved.with_untracked(|s| s.lang.clone());
     let pool = StoredValue::new(shuffled((0..p.tiles.len()).collect::<Vec<_>>()));
@@ -470,7 +549,11 @@ fn Tiles(p: Phrase, on_done: Callback<bool>) -> impl IntoView {
         // equal tiles may stand in for each other
         let right = placed.with(|pl| tiles.with_value(|t| pl.iter().map(|&i| &t[i]).eq(t.iter())));
         ctx.saved.with_untracked(|s| audio::speak(s, &text));
-        checked.set(Some(right));
+        if quiet {
+            on_done.run(right);
+        } else {
+            checked.set(Some(right));
+        }
     };
     let lang = StoredValue::new(lang);
     let tile = move |i: usize, in_answer: bool| {
@@ -481,8 +564,9 @@ fn Tiles(p: Phrase, on_done: Callback<bool>) -> impl IntoView {
         }
     };
     view! {
-        <h2 class="t ask">{t("Put it in order")}</h2>
-        <p class="mn center">{p.meaning.clone()}</p>
+        <h2 class="t ask">{if ask.is_empty() { t("Put it in order") } else { ask.clone() }}</h2>
+        {(!p.meaning.is_empty()).then(|| view! { <p class="mn center">{p.meaning.clone()}</p> })}
+        {(!ask.is_empty()).then(|| view! { <p class="eyebrow center">{t("Put your reply together")}</p> })}
         <div class="answer" aria-label=t("Your answer")>{move || placed.get().into_iter().map(|i| tile(i, true)).collect_view()}</div>
         <div class="pool">{pool.get_value().into_iter().map(|i| tile(i, false)).collect_view()}</div>
         {move || match checked.get() {
@@ -540,7 +624,7 @@ mod tests {
     }
 
     #[test]
-    fn a_lesson_runs_brief_meet_prove_return_teach_scene() {
+    fn a_lesson_meets_recognises_builds_listens_then_plays_the_scene() {
         let ph = |text: &str, kanji: &[&str], say: bool| Phrase {
             text: text.into(),
             new_kanji: kanji.iter().map(|k| k.to_string()).collect(),
@@ -550,7 +634,10 @@ mod tests {
         let f = LessonFile {
             lesson: Lesson {
                 kind: "phrases".into(),
-                phrases: vec![ph("また明日", &["明", "日"], true), ph("毎日", &["毎", "日"], false)],
+                phrases: vec![
+                    Phrase { tiles: vec!["また".into(), "明日".into()], ..ph("また明日", &["明", "日"], true) },
+                    ph("毎日", &["毎", "日"], false),
+                ],
                 scene: Scene { beats: vec![crate::data::Beat::default()], ..Scene::default() },
                 ..Lesson::default()
             },
@@ -560,25 +647,54 @@ mod tests {
         };
         use Step::*;
         let d = |c: &str| Draw(c.to_string());
-        // 日 is drawn once; 毎 has no stroke data here, so it is skipped
+        // また明日 is built as the scene's reply, so Build doesn't ask it too; 日 is drawn once and
+        // 毎 has no stroke data here; each phrase is recognised one way and heard the other way
         assert_eq!(
             plan(&f, &|c| c != "毎"),
             vec![
-                Brief,
-                Meet(0),
-                Meet(1),
-                Pick(0),
-                Pick(1),
-                Build(0),
-                Hear(0),
-                Listen(1),
-                d("明"),
-                d("日"),
-                Read(0),
-                Read(1),
-                SayIt(0),
-                Beat(0),
-                Branch
+                (Brief, 0),
+                (Meet(0), 1),
+                (Meet(1), 1),
+                (Read(0), 2),
+                (Pick(1), 2),
+                (d("明"), 3),
+                (d("日"), 3),
+                (SayIt(0), 3),
+                (Listen(0), 4),
+                (Hear(1), 4),
+                (Beat(0), 5),
+                (Branch, 5)
+            ]
+        );
+    }
+
+    #[test]
+    fn a_script_lesson_writes_letters_as_they_are_met() {
+        let f = LessonFile {
+            lesson: Lesson {
+                kind: "script".into(),
+                phrases: vec![Phrase { text: "あい".into(), ..Phrase::default() }, Phrase { text: "いう".into(), ..Phrase::default() }],
+                ..Lesson::default()
+            },
+            furi: Default::default(),
+            branch: None,
+            cards: vec![],
+        };
+        use Step::*;
+        let d = |c: &str| Draw(c.to_string());
+        assert_eq!(
+            plan(&f, &|_| true),
+            vec![
+                (Brief, 0),
+                (Meet(0), 1),
+                (d("あ"), 1),
+                (d("い"), 1),
+                (Meet(1), 1),
+                (d("う"), 1),
+                (Pick(0), 2),
+                (Pick(1), 2),
+                (Listen(0), 4),
+                (Listen(1), 4)
             ]
         );
     }
