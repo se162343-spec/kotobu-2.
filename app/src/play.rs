@@ -3,6 +3,7 @@ use std::sync::Arc;
 
 use kotobu_core::path::{XpReason, GAME_CAP};
 use leptos::prelude::*;
+use wasm_bindgen::prelude::*;
 
 use crate::audio;
 use crate::data::{t, today, CardInfo, Saved};
@@ -15,32 +16,49 @@ use crate::{Ctx, View};
 pub const ROUNDS: usize = 8;
 const XP_EACH: u32 = 3;
 
-/// (id, icon, name, Korean name, what you do)
-pub const GAMES: [(&str, &str, &str, &str, &str); 6] = [
-    ("karuta", "cards", "Karuta", "Card grab", "Hear a word, grab its card"),
-    ("tiles", "tiles", "Word tiles", "Word tiles", "Build the word from its pieces"),
-    ("sushi", "train", "Sushi train", "Market stall", "Catch the right plate as it passes"),
-    ("listening", "sound", "Listening", "Listening", "Hear it, pick the meaning"),
-    ("match", "match", "Match", "Match", "Pair each word with its meaning"),
-    ("quiz", "quiz", "Quiz", "Quiz", "See the word, pick the meaning"),
+/// (id, English name, Korean-course name, what you do). Ids stay as they were so old saves still match.
+pub const GAMES: [(&str, &str, &str, &str); 6] = [
+    ("karuta", "Karuta Duel", "Card Duel", "Hear a word, grab its card before your rival does"),
+    ("tiles", "Tile Drop", "Tile Drop", "Catch the falling letters in the right order"),
+    ("sushi", "Sushi Rush", "Plate Rush", "Grab the plate the customer ordered as it rolls by"),
+    ("listening", "Last Train", "Last Train", "Hear the announcement, find the platform in time"),
+    ("match", "Memory Pairs", "Memory Pairs", "Flip cards to pair each word with its meaning"),
+    ("quiz", "Lightning 60", "Lightning 60", "As many right answers as you can in 60 seconds"),
 ];
 
-pub fn game_name(g: &(&str, &str, &'static str, &'static str, &str), lang: &str) -> String {
-    t(if lang == "ko" { g.3 } else { g.2 })
+pub fn game_name(g: &(&str, &'static str, &'static str, &str), lang: &str) -> String {
+    t(if lang == "ko" { g.2 } else { g.1 })
+}
+
+#[wasm_bindgen(module = "/src/games.js")]
+extern "C" {
+    #[wasm_bindgen(js_name = art)]
+    fn game_art(id: &str, lang: &str) -> String;
+    #[wasm_bindgen(js_name = best)]
+    fn game_best(lang: &str, id: &str) -> u32;
+    #[wasm_bindgen(js_name = stop)]
+    fn stop_game();
+    #[wasm_bindgen(js_name = start)]
+    fn start_game(el: &web_sys::Element, words: &JsValue, opt: &JsValue, say: &JsValue, done: &JsValue, quit: &JsValue);
 }
 
 /// The words a game draws from: the last three lessons when they have enough, else everything
 /// learned, topped up from the start of the course so the games work on day one.
 pub fn pool(deck: &[CardInfo], s: &Saved) -> Vec<CardInfo> {
+    pool_of(deck, s, ROUNDS)
+}
+
+/// The same, topped up to at least `min` words (the games want more than a quiz round).
+pub fn pool_of(deck: &[CardInfo], s: &Saved, min: usize) -> Vec<CardInfo> {
     let known: Vec<&CardInfo> = deck.iter().filter(|c| s.cards.iter().any(|x| x.id == c.id)).collect();
     let mut last: Vec<(&chrono::NaiveDate, &String)> =
         s.done.iter().filter(|(id, _)| crate::data::card_lang(id) == s.lang).map(|(id, d)| (d, id)).collect();
     last.sort();
     let recent: Vec<&String> = last.iter().rev().take(3).map(|(_, id)| *id).collect();
     let fresh: Vec<&CardInfo> = known.iter().copied().filter(|c| recent.contains(&&c.home)).collect();
-    let mut out: Vec<CardInfo> = if fresh.len() >= ROUNDS { fresh } else { known }.into_iter().cloned().collect();
+    let mut out: Vec<CardInfo> = if fresh.len() >= min { fresh } else { known }.into_iter().cloned().collect();
     for c in deck.iter().filter(|c| c.id.contains(':')) {
-        if out.len() >= ROUNDS {
+        if out.len() >= min {
             break;
         }
         if !out.iter().any(|x| x.id == c.id) {
@@ -68,13 +86,18 @@ pub fn Play() -> impl IntoView {
                     <span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>
                     <span class="xp">{format!("{} XP", s.progress.xp.balance())}</span>
                 </button>
-                <div class="games">
+                <div class="glist">
                     {GAMES.iter().map(|g| {
                         let id = g.0;
+                        let best = game_best(&s.lang, id);
                         view! {
-                            <button class="game" on:click=move |_| ctx.view.set(View::Game(id.to_string()))>
-                                <span class="ic">{icon(g.1)}</span>
-                                <span class="tx"><b class="t">{game_name(g, &s.lang)}</b><span>{t(g.4)}</span></span>
+                            <button class="gcard" on:click=move |_| ctx.view.set(View::Game(id.to_string()))>
+                                <span class="art" aria-hidden="true" inner_html=game_art(id, &s.lang)></span>
+                                <span class="tx">
+                                    <b class="t">{game_name(g, &s.lang)}</b>
+                                    <span>{t(g.3)}</span>
+                                    <span class="best">{if best > 0 { t("Best: {n}").replace("{n}", &best.to_string()) } else { t("Not played yet") }}</span>
+                                </span>
                             </button>
                         }
                     }).collect_view()}
@@ -91,33 +114,141 @@ pub fn Game(kind: String) -> impl IntoView {
     on_cleanup(audio::hush);
     move || match deck.get() {
         Some(Ok(d)) => {
+            let all = ctx.saved.with_untracked(|s| crate::profile::with_custom(&d, s));
             // a unit review and the catch-up are quiz rounds on their own words
-            let (words, play, back) = ctx.saved.with_untracked(|s| {
-                let all = crate::profile::with_custom(&d, s);
+            let quiz = ctx.saved.with_untracked(|s| {
                 if let Some(unit) = kind.strip_prefix("unit:") {
-                    (all.iter().filter(|c| c.home.starts_with(&format!("{unit}."))).cloned().collect(), "quiz".to_string(), View::Learn)
+                    Some((all.iter().filter(|c| c.home.starts_with(&format!("{unit}."))).cloned().collect::<Vec<_>>(), View::Learn))
                 } else if kind == "catchup" {
-                    (all.iter().filter(|c| s.missed.contains(&c.id)).cloned().collect(), "quiz".to_string(), View::Today)
+                    Some((all.iter().filter(|c| s.missed.contains(&c.id)).cloned().collect(), View::Today))
                 } else {
-                    (pool(&all, s), kind.clone(), View::Play)
+                    None
                 }
             });
-            let mut words: Vec<CardInfo> = shuffled(words);
-            if words.len() < 4 {
-                words = shuffled(ctx.saved.with_untracked(|s| pool(&d, s)));
+            match quiz {
+                Some((words, back)) => {
+                    let mut words: Vec<CardInfo> = shuffled(words);
+                    if words.len() < 4 {
+                        words = shuffled(ctx.saved.with_untracked(|s| pool(&all, s)));
+                    }
+                    view! { <Rounds words=Arc::new(words) back=back/> }.into_any()
+                }
+                None => {
+                    let words = ctx.saved.with_untracked(|s| pool_of(&all, s, 16));
+                    view! { <Arcade kind=kind.clone() words=words/> }.into_any()
+                }
             }
-            view! { <Rounds kind=play words=Arc::new(words) back=back/> }.into_any()
         }
         Some(Err(e)) => failed(&e),
         None => loading(),
     }
 }
 
+/// Letters a word is built from in Tile Drop: kana for Japanese (from the reading), hangul for Korean.
+fn tile_letters(c: &CardInfo, lang: &str) -> String {
+    let src = if lang == "ja" && !c.reading.is_empty() { &c.reading } else { &c.front };
+    src.chars()
+        .filter(|&ch| if lang == "ko" { ('\u{AC00}'..='\u{D7A3}').contains(&ch) } else { ('\u{3041}'..='\u{30FA}').contains(&ch) || ch == 'ー' })
+        .collect()
+}
+
+/// Words and every line the games show, in the learner's language.
+fn game_labels(lang: &str) -> serde_json::Map<String, serde_json::Value> {
+    let ko = lang == "ko";
+    let pairs: Vec<(&str, &str)> = vec![
+        ("karuta.name", if ko { "Card Duel" } else { "Karuta Duel" }),
+        ("karuta.d", "Hear a word, grab its card before your rival does"),
+        ("karuta.r1", "First to 6 cards wins"),
+        ("karuta.r2", "Your rival gets faster each round"),
+        ("karuta.r3", "A wrong grab costs a heart"),
+        ("tiles.name", "Tile Drop"),
+        ("tiles.d", "Catch the falling letters in the right order"),
+        ("tiles.r1", "Build the word before the tiles land"),
+        ("tiles.r2", "Each word speeds things up"),
+        ("tiles.r3", "3 hearts"),
+        ("sushi.name", if ko { "Plate Rush" } else { "Sushi Rush" }),
+        ("sushi.d", "Grab the plate the customer ordered as it rolls by"),
+        ("sushi.r1", "Tap the right plate on the belt"),
+        ("sushi.r2", "The belt speeds up with every order"),
+        ("sushi.r3", "Miss an order and lose a heart"),
+        ("train.name", "Last Train"),
+        ("train.d", "Hear the announcement, find the platform in time"),
+        ("train.r1", "Pick the meaning before the train leaves"),
+        ("train.r2", "Streaks give bonus points"),
+        ("train.r3", "3 hearts"),
+        ("memory.name", "Memory Pairs"),
+        ("memory.d", "Flip cards to pair each word with its meaning"),
+        ("memory.r1", "Find all 6 pairs"),
+        ("memory.r2", "Fewer flips, more stars"),
+        ("memory.r3", "No timer, just focus"),
+        ("light.name", "Lightning 60"),
+        ("light.d", "As many right answers as you can in 60 seconds"),
+        ("light.r1", "Streaks raise the multiplier up to ×4"),
+        ("light.r2", "A miss resets it"),
+        ("light.r3", "Beat your best"),
+    ];
+    let plain = [
+        "Game", "Play", "Back to games", "Quit game", "Hear again", "Listen…", "You", "Rival", "Rival took {w}",
+        "You beat the rival {a} to {b}.", "The rival won {b} to {a}. Rematch?", "Build the word for", "Words built: {n}",
+        "Order", "Tap the right plate as it passes", "{n} in a row!", "Good catch", "That was {m}", "Missed: {m}",
+        "Orders served: {n}", "Now announcing", "Departs", "Platform {n}", "Wrong platform", "Train left", "{n} streak",
+        "Trains caught: {a} of {b}", "{n} flips", "All pairs in {f} flips and {s} seconds.", "Card", "What does it mean?",
+        "{a} right out of {b}.", "Perfect", "Great run", "Nice try", "Round over", "score", "best", "New", "Games", "Play again",
+    ];
+    let mut m = serde_json::Map::new();
+    for (k, v) in pairs {
+        m.insert(k.to_string(), t(v).into());
+    }
+    for k in plain {
+        m.insert(k.to_string(), t(k).into());
+    }
+    m
+}
+
+/// One of the six games, run by games.js inside this box.
 #[component]
-fn Rounds(kind: String, words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView {
+fn Arcade(kind: String, words: Vec<CardInfo>) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let host = NodeRef::<leptos::html::Section>::new();
+    let (lang, ui) = ctx.saved.with_untracked(|s| (s.lang.clone(), s.ui.clone()));
+    let list: Vec<serde_json::Value> = words
+        .iter()
+        .filter(|c| !c.front.is_empty() && !c.meaning.get(&ui).is_empty())
+        .map(|c| serde_json::json!({ "f": c.front, "m": c.meaning.get(&ui), "t": tile_letters(c, &lang) }))
+        .collect();
+    let opt = serde_json::json!({ "id": kind, "lang": lang, "labels": game_labels(&lang) });
+    let started = StoredValue::new(false);
+    Effect::new(move |_| {
+        let Some(el) = host.get() else { return };
+        if started.get_value() {
+            return;
+        }
+        started.set_value(true);
+        let parse = |v: &serde_json::Value| js_sys::JSON::parse(&v.to_string()).unwrap_or(JsValue::NULL);
+        let say = Closure::<dyn Fn(String)>::new(move |text: String| ctx.saved.with_untracked(|s| audio::speak(s, &text))).into_js_value();
+        let done = Closure::<dyn Fn(u32, u32) -> u32>::new(move |score: u32, stars: u32| {
+            let before = ctx.saved.with_untracked(|s| s.progress.xp.total);
+            ctx.saved.update(|s| {
+                s.games += 1;
+                s.progress.xp.add((score / 20 + stars * 2).min(15), XpReason::Game, today());
+                s.used();
+            });
+            ctx.saved.with_untracked(|s| s.progress.xp.total) - before
+        })
+        .into_js_value();
+        let quit = Closure::<dyn Fn()>::new(move || ctx.view.set(View::Play)).into_js_value();
+        start_game(&el, &parse(&serde_json::Value::Array(list.clone())), &parse(&opt), &say, &done, &quit);
+    });
+    on_cleanup(stop_game);
+    view! { <section class="page g10" aria-label=t("Game") node_ref=host></section> }
+}
+
+/// A unit review or the catch-up: eight "what does it mean?" rounds on the unit's own words.
+#[component]
+fn Rounds(words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let ui = ctx.saved.with_untracked(|s| s.ui.clone());
-    let n = if kind == "match" { 1 } else { words.len().min(ROUNDS) };
+    let n = words.len().min(ROUNDS);
     let pos = RwSignal::new(0usize);
     let score = RwSignal::new(0u32);
     let next = Callback::new(move |right: bool| {
@@ -129,12 +260,10 @@ fn Rounds(kind: String, words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView 
     });
     let back = StoredValue::new(back);
     let close = Callback::new(move |_| ctx.view.set(back.get_value()));
-    let k2 = kind.clone();
     let body = move || {
         let i = pos.get();
-        let kind = k2.clone();
         if i >= n {
-            let total = if kind == "match" { words.len().min(6) as u32 } else { n as u32 };
+            let total = n as u32;
             let got = score.get_untracked().min(total);
             let before = ctx.saved.with_untracked(|s| s.progress.xp.total);
             ctx.saved.update(|s| {
@@ -145,7 +274,7 @@ fn Rounds(kind: String, words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView 
             let xp = ctx.saved.with_untracked(|s| s.progress.xp.total) - before;
             return view! {
                 <div class="step finish">
-                    <div class="stamp" aria-hidden="true">{icon("check")}</div>
+                    <div class="stamp ring" aria-hidden="true"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="38" class="rg"/><path d="M28 45l11 11 21-23" class="ck"/></svg></div>
                     <h1 class="t">{if got == total { t("A perfect round") } else { t("Round over") }}</h1>
                     <ul class="gains">
                         <li><b>{format!("{got}/{total}")}</b><span>{t("right")}</span></li>
@@ -160,198 +289,28 @@ fn Rounds(kind: String, words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView 
             .into_any();
         }
         let w = words[i].clone();
-        // three other words to stand beside the right one
-        let rest = || {
-            shuffled(
-                words.iter().filter(|x| x.id != w.id && x.meaning.en != w.meaning.en && x.front != w.front).cloned().collect::<Vec<_>>(),
-            )
-        };
-        let meanings = || {
-            let mut o: Vec<String> = rest().iter().take(3).map(|x| x.meaning.get(&ui)).collect();
-            o.push(w.meaning.get(&ui));
-            o
-        };
-        let inner = match kind.as_str() {
-            "quiz" => view! {
+        let mut o: Vec<String> = shuffled(
+            words.iter().filter(|x| x.id != w.id && x.meaning.en != w.meaning.en && x.front != w.front).cloned().collect::<Vec<_>>(),
+        )
+        .iter()
+        .take(3)
+        .map(|x| x.meaning.get(&ui))
+        .collect();
+        o.push(w.meaning.get(&ui));
+        view! {
+            <div class="step">
                 <h2 class="t ask">{t("What does it mean?")}</h2>
                 <div class="meet"><p class="big jp">{w.front.clone()}</p><Say text=w.front.clone() auto=true/></div>
-                <Choice options=meanings() answer=w.meaning.get(&ui) on_done=next/>
-            }
-            .into_any(),
-            "listening" => view! {
-                <h2 class="t ask">{t("What did you hear?")}</h2>
-                <div class="hear"><Say text=w.front.clone() big=true auto=true/></div>
-                <Choice options=meanings() answer=w.meaning.get(&ui) on_done=next/>
-            }
-            .into_any(),
-            "karuta" => {
-                let mut o: Vec<String> = rest().iter().take(5).map(|x| x.front.clone()).collect();
-                o.push(w.front.clone());
-                view! {
-                    <h2 class="t ask">{t("Grab the card you hear")}</h2>
-                    <div class="hear"><Say text=w.front.clone() big=true auto=true/></div>
-                    <div class="karuta"><Choice options=o answer=w.front.clone() jp=true why=w.meaning.get(&ui) on_done=next/></div>
-                }
-                .into_any()
-            }
-            "sushi" => {
-                let mut o: Vec<String> = rest().iter().take(3).map(|x| x.front.clone()).collect();
-                o.push(w.front.clone());
-                view! { <Belt order=w.meaning.get(&ui) plates=shuffled(o) answer=w.front.clone() on_done=next/> }.into_any()
-            }
-            "tiles" => {
-                let extra: Vec<char> = rest().iter().flat_map(|x| x.front.chars()).filter(|c| !w.front.contains(*c)).take(3).collect();
-                view! { <Spell word=w.front.clone() meaning=w.meaning.get(&ui) extra=extra on_done=next/> }.into_any()
-            }
-            _ => {
-                let six: Vec<CardInfo> = words.iter().take(6).cloned().collect();
-                view! { <Pairs words=six score=score on_done=next/> }.into_any()
-            }
-        };
-        view! { <div class="step">{inner}</div> }.into_any()
+                <Choice options=o answer=w.meaning.get(&ui) on_done=next/>
+            </div>
+        }
+        .into_any()
     };
     view! {
         <section class="page lesson" aria-label=t("Game")>
             <TopBar done=pos.into() total=n.max(1) on_close=close/>
             {body}
         </section>
-    }
-}
-
-/// Sushi train / Market stall: the plates pass once; catch the one that was ordered.
-#[component]
-fn Belt(order: String, plates: Vec<String>, answer: String, on_done: Callback<bool>) -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    let result = RwSignal::new(None::<bool>);
-    let answer = StoredValue::new(answer);
-    let n = plates.len();
-    let ko = ctx.saved.with_untracked(|s| s.lang == "ko");
-    view! {
-        <h2 class="t ask">{if ko { t("The customer wants:") } else { t("The order:") }}" "<span class="order">{order}</span></h2>
-        <div class="belt" class:stopped=move || result.get().is_some()>
-            {plates.into_iter().enumerate().map(|(i, p)| {
-                let right = answer.with_value(|a| a == &p);
-                let p2 = p.clone();
-                view! {
-                    <button class="plate jp" class:right=move || result.get().is_some() && right
-                        style=format!("animation-delay: {}s", i as f64 * 1.6)
-                        disabled=move || result.get().is_some()
-                        // the last plate leaving the belt ends the round
-                        on:animationend=move |_| if i + 1 == n && result.get_untracked().is_none() { result.set(Some(false)) }
-                        on:click=move |_| { ctx.saved.with_untracked(|s| audio::speak(s, &p2)); result.set(Some(right)) }>{p.clone()}</button>
-                }
-            }).collect_view()}
-        </div>
-        {move || result.get().map(|right| view! {
-            <div class=if right { "verdict right" } else { "verdict wrong" } role="status">
-                <b>{if right { t("That's right") } else { t("Not quite") }}</b>
-                {(!right).then(|| view! { <p>{t("The answer:")}" "<span class="jp">{answer.get_value()}</span></p> })}
-                <button class="btn" on:click=move |_| on_done.run(right)>{t("Continue")}{icon("arrow")}</button>
-            </div>
-        })}
-    }
-}
-
-/// Word tiles: build the word letter by letter.
-#[component]
-fn Spell(word: String, meaning: String, extra: Vec<char>, on_done: Callback<bool>) -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    let mut all: Vec<char> = word.chars().filter(|c| !c.is_whitespace()).collect();
-    let target: String = all.iter().collect();
-    all.extend(extra);
-    let tiles = StoredValue::new(shuffled(all));
-    let placed = RwSignal::new(Vec::<usize>::new());
-    let checked = RwSignal::new(None::<bool>);
-    let len = target.chars().count();
-    let target = StoredValue::new(target);
-    let word = StoredValue::new(word);
-    let tile = move |i: usize, in_answer: bool| {
-        let c = tiles.with_value(|t| t[i]);
-        view! {
-            <button class="tilebtn jp" disabled=move || checked.get().is_some() || (!in_answer && placed.with(|p| p.contains(&i)))
-                on:click=move |_| placed.update(|p| if in_answer { p.retain(|&x| x != i) } else { p.push(i) })>{c.to_string()}</button>
-        }
-    };
-    let check = move |_| {
-        let built: String = placed.with(|p| tiles.with_value(|t| p.iter().map(|&i| t[i]).collect()));
-        ctx.saved.with_untracked(|s| audio::speak(s, &word.get_value()));
-        checked.set(Some(target.with_value(|t| *t == built)));
-    };
-    view! {
-        <h2 class="t ask">{t("Build the word")}</h2>
-        <p class="mn center big-mn">{meaning}</p>
-        <div class="answer">{move || placed.get().into_iter().map(|i| tile(i, true)).collect_view()}</div>
-        <div class="pool">{(0..tiles.with_value(Vec::len)).map(|i| tile(i, false)).collect_view()}</div>
-        {move || match checked.get() {
-            None => view! { <button class="btn" disabled=move || placed.with(Vec::len) < len on:click=check>{t("Check")}</button> }.into_any(),
-            Some(right) => view! {
-                <div class=if right { "verdict right" } else { "verdict wrong" } role="status">
-                    <b>{if right { t("That's right") } else { t("Not quite") }}</b>
-                    {(!right).then(|| view! { <p>{t("The answer:")}" "<span class="jp">{word.get_value()}</span></p> })}
-                    <button class="btn" on:click=move |_| on_done.run(right)>{t("Continue")}{icon("arrow")}</button>
-                </div>
-            }.into_any(),
-        }}
-    }
-}
-
-/// Match: tap a word, then its meaning. A pair found on the first try scores.
-#[component]
-fn Pairs(words: Vec<CardInfo>, score: RwSignal<u32>, on_done: Callback<bool>) -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    let ui = ctx.saved.with_untracked(|s| s.ui.clone());
-    let n = words.len();
-    // a card is (pair number, is the meaning side, text)
-    let cards: Vec<(usize, bool, String)> =
-        shuffled(words.iter().enumerate().flat_map(|(i, w)| [(i, false, w.front.clone()), (i, true, w.meaning.get(&ui))]).collect());
-    let found = RwSignal::new(Vec::<usize>::new());
-    let missed = RwSignal::new(Vec::<usize>::new());
-    let sel = RwSignal::new(None::<usize>);
-    let bad = RwSignal::new(None::<(usize, usize)>);
-    let cards = StoredValue::new(cards);
-    let tap = move |k: usize| {
-        let (pair, side, text) = cards.with_value(|c| c[k].clone());
-        if !side {
-            ctx.saved.with_untracked(|s| audio::speak(s, &text));
-        }
-        match sel.get_untracked() {
-            None => sel.set(Some(k)),
-            Some(j) if j == k => sel.set(None),
-            Some(j) => {
-                let (p2, s2, _) = cards.with_value(|c| c[j].clone());
-                sel.set(None);
-                if p2 == pair && s2 != side {
-                    if !missed.with_untracked(|m| m.contains(&pair)) {
-                        score.update(|s| *s += 1);
-                    }
-                    found.update(|f| f.push(pair));
-                    if found.with_untracked(Vec::len) == n {
-                        // the round's score is already counted pair by pair
-                        set_timeout(move || on_done.run(false), std::time::Duration::from_millis(500));
-                    }
-                } else {
-                    missed.update(|m| m.extend([pair, p2]));
-                    bad.set(Some((j, k)));
-                    set_timeout(move || bad.set(None), std::time::Duration::from_millis(450));
-                }
-            }
-        }
-    };
-    view! {
-        <h2 class="t ask">{t("Pair each word with its meaning")}</h2>
-        <div class="pairs">
-            {(0..n * 2).map(|k| {
-                let (pair, side, text) = cards.with_value(|c| c[k].clone());
-                view! {
-                    <button class="pair" class:jp=!side
-                        class:sel=move || sel.get() == Some(k)
-                        class:bad=move || bad.get().is_some_and(|(a, b)| a == k || b == k)
-                        class:found=move || found.with(|f| f.contains(&pair))
-                        disabled=move || found.with(|f| f.contains(&pair))
-                        on:click=move |_| tap(k)>{text}</button>
-                }
-            }).collect_view()}
-        </div>
     }
 }
 

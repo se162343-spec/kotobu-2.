@@ -52,6 +52,7 @@ export function set_on(v) { on = v; }
 export function set_volume(v) { master = v; if (out) out.gain.value = 0.62 * master; }
 export function start() {
   if (started) return; started = true;
+  window.__kotobuCue = (n, s) => play(n, s); // the games (games.js) call their cues directly
   // browsers only let sound start after a touch; the first one wakes the audio
   document.addEventListener('pointerdown', () => { try { ctx(); Object.keys(VOL).forEach(buf); } catch (e) {} }, { once: true, capture: true });
   document.addEventListener('click', e => {
