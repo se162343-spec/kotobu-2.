@@ -1003,12 +1003,12 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .lesson h2.ask, .lesson .ask { font-family: var(--font-ui); font-weight: 800; font-size: 20px; line-height: 1.3; letter-spacing: -.005em; text-wrap: balance; }
 .partbar { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; }
 .partbar .segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.partbar .seg { display: grid; gap: 4px; min-width: 0; }
+.partbar .seg { display: grid; gap: 4px; min-width: 0; padding: 0; background: none; border-radius: 0; }
 .partbar .seg i { display: block; height: 5px; border-radius: 2px; background: var(--track); overflow: hidden; position: relative; }
 .partbar .seg i b { position: absolute; inset: 0 auto 0 0; background: var(--text); transition: width .35s ease; }
 .partbar .seg.now i b { background: var(--ja); }
 :root[data-lang="ko"] .partbar .seg.now i b { background: var(--ko); }
-.partbar .seg span { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); white-space: nowrap; overflow: hidden; }
+.partbar .seg span { font-size: 9px; font-weight: 800; letter-spacing: .02em; text-overflow: ellipsis; text-transform: uppercase; color: var(--faint); white-space: nowrap; overflow: hidden; }
 .partbar .seg.now span { color: var(--text); }
 .streak { display: inline-flex; align-items: center; gap: 3px; height: 32px; padding: 0 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--faint); font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; transition: background .2s, color .2s; }
 .streak svg { width: 13px; height: 13px; fill: currentColor; }
@@ -1041,7 +1041,7 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .parts b { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 3px; font-size: 12px; }
 .parts .now b { background: var(--ja); border-color: var(--ja); color: var(--seal-ink); }
 .parts .done b { background: var(--text); border-color: var(--text); color: var(--bg); }
-.hook .lines, .finish .lines { display: grid; gap: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: 3px; padding: 8px 10px; text-align: left; }
+.hook .lines, .finish .lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: 3px; padding: 8px 10px; text-align: left; }
 .hk { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: 5px 2px; }
 .hk .who { font-size: 11px; font-weight: 800; color: var(--faint); grid-row: span 2; align-self: start; padding-top: 6px; }
 .hk b.jp { font-size: 16px; font-weight: 700; min-width: 0; }
@@ -1062,7 +1062,9 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .kch:active { transform: scale(.95); }
 .hint { font-size: 13px; color: var(--faint); text-align: center; }
 .sit { font-size: 14px; color: var(--dim); border-left: 2px solid var(--ja); padding-left: 10px; }
-.meet .big.fit { white-space: nowrap; max-width: 100%; overflow: hidden; font-size: clamp(22px, 9vw, 40px); }
+.meet { container-type: inline-size; }
+.meet .big.fit { white-space: nowrap; max-width: 100%; width: 100%; line-height: 1.25; }
+.meet .big.fit.wrap { white-space: normal; text-wrap: balance; }
 .clock { height: 4px; background: var(--track); border-radius: 2px; overflow: hidden; }
 .clock i { display: block; height: 100%; background: var(--text); transform-origin: left; animation: k10clock linear forwards; }
 .clock.live i { animation: none; transition: transform .1s linear; }
@@ -1100,7 +1102,8 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .tchip.flash { background: #3DBE8B; border-color: #3DBE8B; color: #fff; }
 .tchip.miss { animation: k10shake .3s; border-color: #F0705F; }
 .spsc { color: var(--dim); } .spsc b { font-size: 24px; color: var(--text); font-variant-numeric: tabular-nums; }
-.finish .stamp.ring { background: none; box-shadow: none; width: 88px; height: 88px; }
+.finish .stamp.ring { background: none !important; box-shadow: none; width: 88px; height: 88px; border-radius: 50%; transform: none; animation: k10pop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes k10pop { from { opacity: 0; transform: scale(.6); } }
 .finish .stamp.ring svg { width: 88px; height: 88px; }
 .ring .rg { fill: none; stroke: var(--ja); stroke-width: 5; stroke-dasharray: 239; stroke-dashoffset: 239; transform: rotate(-90deg); transform-origin: center; transform-box: fill-box; animation: k10draw .7s ease forwards; }
 :root[data-lang="ko"] .ring .rg { stroke: var(--ko); }

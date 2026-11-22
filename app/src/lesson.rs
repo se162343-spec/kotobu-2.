@@ -58,6 +58,20 @@ struct Item {
     again: bool,
 }
 
+/// Big phrase sizes itself to the card: one line up to 12 letters, then a smaller wrapped size.
+fn fit_wraps(text: &str) -> bool {
+    text.chars().count() > 12
+}
+
+fn fit_style(text: &str) -> String {
+    let n = text.chars().count().max(1);
+    if n > 12 {
+        "font-size: clamp(20px, 7cqw, 28px)".to_string()
+    } else {
+        format!("font-size: clamp(20px, calc(100cqw / {:.2}), 40px)", n as f32 * 1.06)
+    }
+}
+
 fn part_names() -> [String; 4] {
     [t("Learn"), t("Practise"), t("Challenge"), t("Use it")]
 }
@@ -405,7 +419,7 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
                 });
                 view! {
                     <div class="meet">
-                        <p class="big jp fit" lang=jl.clone() inner_html=line_html(&s, &p.text, &ruby)></p>
+                        <p class="big jp fit" class:wrap={fit_wraps(&p.text)} style=fit_style(&p.text) lang=jl.clone() inner_html=line_html(&s, &p.text, &ruby)></p>
                         {(!sound.is_empty()).then(|| view! { <p class="rd">{sound}</p> })}
                         <p class="mn">{p.meaning.clone()}</p>
                         <div class="says"><Say text=p.text.clone() big=true auto=true/><Slow text=p.text.clone()/></div>
@@ -510,7 +524,7 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
                 view! {
                     <h2 class="ask">{t("Listen, then say it out loud")}</h2>
                     <div class="meet">
-                        <p class="big jp fit" lang=jl.clone()>{text.clone()}</p>
+                        <p class="big jp fit" class:wrap={fit_wraps(&text)} style=fit_style(&text) lang=jl.clone()>{text.clone()}</p>
                         {(!sound.is_empty()).then(|| view! { <p class="rd">{sound}</p> })}
                         <p class="mn">{tr}</p>
                         <div class="says"><Say text=text.clone() big=true auto=true/><Slow text=text.clone()/></div>
