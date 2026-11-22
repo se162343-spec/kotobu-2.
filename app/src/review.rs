@@ -344,16 +344,14 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
             n if n < 365 => t("{n} mo").replace("{n}", &(n / 30).to_string()),
             n => t("{n} yr").replace("{n}", &format!("{:.1}", n as f64 / 365.0)),
         };
-        let snd = sound_of(&s, &info.front, &info.reading, "");
-        let rd = if s.lang == "ja" && !info.reading.is_empty() && info.reading != info.front {
-            if snd.is_empty() {
-                info.reading.clone()
-            } else {
-                format!("{} · {snd}", info.reading)
-            }
+        // the romaji line and the furigana are worked out whatever the switches say now, so that
+        // turning either switch on or off mid-session always shows or hides them (beta 10 fix)
+        let rd = if s.lang == "ko" {
+            kotobu_core::lang::korean::romanize(&info.front)
         } else {
-            snd
+            kotobu_core::lang::japanese::kana_to_romaji(if info.reading.is_empty() { &info.front } else { &info.reading })
         };
+        let furi = (s.lang == "ja" && !info.reading.is_empty() && info.reading != info.front).then(|| info.reading.clone());
         cur.set(info.front.clone());
         let is_new = card.srs.is_none();
         let level = info.home.split('.').next().unwrap_or("").to_string();
@@ -369,10 +367,28 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         let jl = s.lang.clone();
         let (front_txt, meaning, ex_jp, ex_en, ui) =
             (info.front.clone(), info.meaning.get(&s.ui), info.ex.clone(), info.exm.get(&s.ui), s.ui.clone());
-        let size = format!("font-size: clamp(22px, {}px, 54px)", 280 / info.front.chars().count().max(1));
+        // the word always fits the card on one line: its size follows the card's width (container units),
+        // so こんにちは never breaks onto a second line on a phone; very long lines may wrap
+        let n = info.front.chars().count().max(1);
+        let size = if n > 12 {
+            "font-size: clamp(20px, 7cqw, 30px)".to_string()
+        } else {
+            format!("font-size: clamp(20px, calc((100cqw - 16px) / {:.2}), 54px)", n as f32 * 1.08)
+        };
         let word = {
-            let (front_txt, size, jl) = (front_txt.clone(), size.clone(), jl.clone());
-            move || view! { <p class="big jp" style=size.clone() lang=jl.clone()>{front_txt.clone()}</p> }
+            let (front_txt, size, jl, furi) = (front_txt.clone(), size.clone(), jl.clone(), furi.clone());
+            move || {
+                let shown = ctx.saved.with(|s| s.furigana);
+                let html = match (&furi, shown) {
+                    (Some(r), true) => format!(
+                        "<ruby>{}<rt>{}</rt></ruby>",
+                        kotobu_core::lang::japanese::escape_html(&front_txt),
+                        kotobu_core::lang::japanese::escape_html(r)
+                    ),
+                    _ => kotobu_core::lang::japanese::escape_html(&front_txt),
+                };
+                view! { <p class="big jp" class:wrap={n > 12} style=size.clone() lang=jl.clone() inner_html=html></p> }
+            }
         };
         let romaji = {
             let rd = rd.clone();

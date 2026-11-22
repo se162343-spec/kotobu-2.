@@ -78,7 +78,17 @@ fn width() -> f64 {
 fn App() -> impl IntoView {
     let ctx = Ctx {
         saved: RwSignal::new(Saved::load()),
-        view: RwSignal::new(View::Today),
+        // a preview link may open a lesson or a game straight away: #lesson=N5.0.0 or #game=karuta
+        view: RwSignal::new({
+            let h: String = window().location().hash().unwrap_or_default();
+            if let Some(id) = h.strip_prefix("#lesson=") {
+                View::Lesson(id.to_string())
+            } else if let Some(id) = h.strip_prefix("#game=") {
+                View::Game(id.to_string())
+            } else {
+                View::Today
+            }
+        }),
         levels: RwSignal::new(None),
         vw: RwSignal::new(width()),
     };
