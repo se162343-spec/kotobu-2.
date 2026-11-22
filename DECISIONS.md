@@ -147,3 +147,15 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 ## 2026-11-17 · Beta 8 (2.0.9)
 - Beta 7 could not scroll on Android: `overflow-x: hidden` on both html and body made body its own scroller. Now only html clips sideways (`overflow-x: clip`) and `touch-action: pan-x pan-y` keeps pinch zoom off.
 - The Streak shop always shows the streak reviver (10,000 XP); it can be bought only within 2 days of a streak of 2+ days breaking.
+
+## 2026-11-22 · Beta 10 (2.0.11)
+- Lessons in four parts, always in this order: Learn (pairs: learn, check, learn, compare; then a culture or writing note), Practise (Recognise → Recall → Produce), Challenge (30-second speed round) and Use it (the role-play scene). No warm-up inside lessons (reviews live in the Review tab). Each part opens with a title card; a header row shows the group and "n of m".
+- The lesson opens with its scene: translations hidden behind a "Show translation" switch (no blur), a sound button on every line. Question text uses the normal UI/Japanese font, not Shippori Mincho.
+- No kanji seals in lessons: the streak is a lightning icon with a number; the finish is a self-drawing ring and tick. Mastery bars per phrase, fast track past easy steps on a streak, a missed step comes back once, 2–3 steps later.
+- Hiragana and Hangul lessons use the same four parts (tap-to-hear letters, tracing, letter dictation, read the signs).
+- The ½× slow button on every new phrase. The "pitch line" from the preview was left out: the content has no pitch data.
+- Flashcards: Romaji and Furigana switches rebuilt (both ways, on Android and Windows); the front word sizes itself to stay on one line. Decks stay as they are (about 4,000 cards per language already; David, Nov 22: no new words).
+- Six real games, as in the approved preview: Karuta Duel, Tile Drop, Sushi Rush (Plate Rush in Korean), Last Train, Memory Pairs, Lightning 60. Hearts, combos, stars and a best score; XP per round up to 15, inside the daily game cap.
+- Learn page: an Up next card (goal, time, scene) on every screen size, and a list of the unit's stops with one line on what each is for, ending with the unit's story and the unit checkpoint.
+- Android: no blur anywhere; the last box-shadow pulse is now transform-only; long story lists skip drawing what is off screen.
+- Three new profile pictures with a Korean feel: hanbok, palace gate, paper lantern.

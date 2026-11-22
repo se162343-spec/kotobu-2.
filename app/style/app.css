@@ -701,7 +701,7 @@ h1, h2, .t, .eyebrow { font-weight: 800; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(8px); } }
 @keyframes stampin { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
-@keyframes breathe { 50% { box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 55%, #000), 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); } }
+@keyframes breathe { 50% { transform: scale(1.015); } } /* transform only: a box-shadow pulse repainted every frame on Android */
 @media (prefers-reduced-motion: reduce) { .step > *, .brief li, .choices button, .stamp, .today .lesson-card .btn { animation: none; } }
 .i.ph { fill: currentColor; stroke: none; }
 
@@ -832,7 +832,7 @@ button, a, [role="button"], .opt, .tilebtn, .tab, .row, .game { -webkit-tap-high
 :root[data-theme="light"][data-palette="sumi"][data-lang="ko"] { --accent-text: #23725E; }
 
 /* shapes: square corners everywhere except true dots and pictures */
-.app *:not(.dot, .star, .swatch .pv, .hero103 .avatar, .hero103 .ring, .quick i, .pips i, .toggle, .g-plate .dish, svg, svg *, img) { border-radius: 3px; }
+.app *:not(.dot, .st10 .sd, .star, .swatch .pv, .hero103 .avatar, .hero103 .ring, .quick i, .pips i, .toggle, .g-plate .dish, svg, svg *, img) { border-radius: 3px; }
 .toggle { border-radius: 3px; } .toggle::after { border-radius: 2px; }
 .dot { border-radius: 1px; }
 h1, h2, h3, .t { font-family: var(--font-title); font-weight: 700; letter-spacing: 0; }
@@ -1247,3 +1247,32 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .g-lq { display: grid; gap: 10px; padding: 10px 16px; }
 .g-mult { position: absolute; right: 16px; top: 6px; font-weight: 800; font-size: 13px; color: var(--accent-text); }
 @media (prefers-reduced-motion: reduce) { .g-belt::after, .g-start, .g-end, .g-stars i.on, .g-w.in, .g-pop { animation: none; } }
+
+/* Beta 10: smoother on Android. Long lists draw only what is on screen. */
+.read .group { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+
+/* Beta 10: the Learn page says what comes next and what each stop is for */
+.upnext { margin-top: 14px; width: 100%; display: grid; gap: 6px; text-align: left; border: 1px solid var(--text); background: var(--surface); border-radius: 3px; padding: 14px 16px 16px; }
+.upnext .row1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.upnext .eyebrow { margin: 0; color: var(--accent-text); }
+.upnext b.t { font-size: 20px; line-height: 1.25; }
+.upnext .goal { color: var(--dim); font-size: 14px; }
+.upnext .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.upnext .tag, .stops10 .kind { font-size: 11px; font-weight: 800; color: var(--faint); }
+.upnext .meta .tag { border: 1px solid var(--line); padding: 2px 7px; border-radius: 3px; }
+.upnext .btn { margin-top: 6px; pointer-events: none; }
+.stops10 { margin-top: 14px; border: 1px solid var(--line); background: var(--surface); border-radius: 3px; display: grid; }
+.st10 { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); min-height: 56px; }
+.st10:last-child { border-bottom: 0; }
+.st10 .sd { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-size: 12px; font-weight: 800; color: var(--faint); }
+.st10 .sd .i, .st10 .sd svg { width: 15px; height: 15px; }
+.st10 .sd svg:not(.i) { fill: currentColor; }
+.st10.fin .sd { background: var(--text); border-color: var(--text); color: var(--bg); }
+.st10.now .sd { background: var(--ja); border-color: var(--ja); color: var(--seal-ink); }
+:root[data-lang="ko"] .st10.now .sd { background: var(--ko); border-color: var(--ko); }
+.st10 .tx { display: grid; gap: 1px; min-width: 0; }
+.st10 .nm { font-weight: 700; font-size: 14.5px; }
+.st10 .sub { font-size: 12.5px; color: var(--dim); line-height: 1.35; }
+.st10.now .kind { color: var(--accent-text); }
+.st10.lock { opacity: .55; }
+.st10.extra .nm { font-family: var(--font-title); }

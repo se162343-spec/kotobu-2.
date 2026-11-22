@@ -59,6 +59,11 @@ pub struct LessonRef {
     pub phrases: u32,
     pub story: Option<String>,
     pub title: Tr,
+    /// the lesson's scene, and one line on what it is for (Beta 10 map)
+    #[serde(default)]
+    pub scene: Tr,
+    #[serde(default)]
+    pub goal: Tr,
 }
 
 /// Where a lesson sits: level, unit, lesson (all indices).
@@ -614,7 +619,7 @@ mod tests {
     use super::*;
 
     fn lesson(id: &str) -> LessonRef {
-        LessonRef { id: id.into(), kind: "phrases".into(), minutes: 10, phrases: 4, story: None, title: Tr::default() }
+        LessonRef { id: id.into(), kind: "phrases".into(), minutes: 10, phrases: 4, story: None, title: Tr::default(), scene: Tr::default(), goal: Tr::default() }
     }
 
     #[test]

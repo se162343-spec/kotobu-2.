@@ -21,6 +21,14 @@ fn path(name: &str) -> &'static str {
         "av-daruma" => {
             r#"<path d="M12 4c4.500 0 7 3 7 7.500S16.500 20 12 20 5 16 5 11.500 7.500 4 12 4zM8.500 10.500c1.500-1 5.500-1 7 0V13c-1.500 1-5.500 1-7 0z"/>"#
         }
+        // Beta 10: three more with a Korean feel
+        "av-hanbok" => {
+            r#"<path d="M8.500 4.500 12 7l3.500-2.500M8.500 4.500C6.500 5 4.500 6 3.500 8.500L6 10l2-1.500M15.500 4.500c2 .500 4 1.500 5 4L18 10l-2-1.500M8 8.500V10h8V8.500M12 10l-1.500 3M12 10l1.500 2.500M8 10c-1.500 3-3 6.500-3.500 10h15c-.500-3.500-2-7-3.500-10"/>"#
+        }
+        "av-gate" => {
+            r#"<path d="M3 20h18M4.500 20v-7h15v7M9.500 20v-3a2.500 2.500 0 0 1 5 0v3M2 13c3 0 4-1.500 5-3h10c1 1.500 2 3 5 3M5 8c2 0 3-1 4-2.500h6C16 7 17 8 19 8M8 8v2M16 8v2"/>"#
+        }
+        "av-chorong" => r#"<path d="M12 2.500v2M8.500 4.500h7l1 2v9l-1 2h-7l-1-2v-9zM7.500 6.500h9M7.500 15.500h9M12 17.500v4M10.500 21.500h3"/>"#,
         "bell" => r#"<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>"#,
         "globe" => {
             r#"<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5S14.5 18 12 20.5C9.5 18 8.5 15 8.5 12S9.5 6 12 3.5z"/>"#
@@ -127,7 +135,7 @@ fn phosphor(name: &str) -> Option<&'static str> {
 }
 
 /// The profile pictures: line art with a Japanese or Korean feel. "user" is the plain default.
-pub const AVATARS: [&str; 13] = [
+pub const AVATARS: [&str; 16] = [
     "user",
     "av-torii",
     "av-fuji",
@@ -141,6 +149,9 @@ pub const AVATARS: [&str; 13] = [
     "av-taegeuk",
     "av-moon",
     "av-daruma",
+    "av-hanbok",
+    "av-gate",
+    "av-chorong",
 ];
 
 pub fn icon(name: &'static str) -> impl IntoView {

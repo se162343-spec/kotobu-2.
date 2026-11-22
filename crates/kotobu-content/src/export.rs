@@ -84,7 +84,10 @@ pub fn export_web(c: &Content, out: &Path) -> std::io::Result<usize> {
                     .map(|((le, ls), lp)| {
                         json!({ "id": le.id, "title": { "en": le.title, "es": ls.title, "pt": lp.title },
                                 "minutes": le.minutes, "kind": le.kind, "phrases": le.phrases.len(),
-                                "story": le.story.as_ref().map(|s| &s.id) })
+                                "story": le.story.as_ref().map(|s| &s.id),
+                                // Beta 10: the map shows what each lesson is for (its scene)
+                                "scene": { "en": le.scene.title, "es": ls.scene.title, "pt": lp.scene.title },
+                                "goal": { "en": le.scene.blurb, "es": ls.scene.blurb, "pt": lp.scene.blurb } })
                     })
                     .collect();
                 units.push(json!({ "id": ue.id, "symbol": ue.symbol, "title": { "en": ue.title, "es": us.title, "pt": up.title }, "lessons": lessons }));

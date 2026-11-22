@@ -374,14 +374,58 @@ pub fn Learn() -> impl IntoView {
         let next_bar = first_open.map(|k| {
             let l = unit.lessons[k].clone();
             let id = l.id.clone();
+            let goal = l.goal.get(&s.ui);
+            let scene = l.scene.get(&s.ui);
             view! {
-                <div class="next-bar">
-                    <span class="n t">{k + 1}</span>
-                    <div class="tx"><b>{l.title.get(&s.ui)}</b><span>{t("Next stop")}" · "{lesson_meta(&l)}</span></div>
-                    <button class="btn" on:click=move |_| ctx.view.set(View::Lesson(id.clone()))>{t("Board the train")}{icon("arrow")}</button>
-                </div>
+                <button class="upnext" on:click=move |_| ctx.view.set(View::Lesson(id.clone()))>
+                    <span class="row1"><span class="eyebrow">{t("Up next · Lesson {n}").replace("{n}", &(k + 1).to_string())}</span><span class="tag">{t("{n} min").replace("{n}", &l.minutes.to_string())}</span></span>
+                    <b class="t">{l.title.get(&s.ui)}</b>
+                    {(!goal.is_empty()).then(|| view! { <span class="goal">{goal}</span> })}
+                    <span class="meta">
+                        <span class="tag">{lesson_meta(&l)}</span>
+                        {(!scene.is_empty()).then(|| view! { <span class="tag">{t("Scene: {x}").replace("{x}", &scene)}</span> })}
+                    </span>
+                    <span class="btn">{t("Start lesson")}{icon("arrow")}</span>
+                </button>
             }
         });
+        // every stop in order with what it is for, then the unit's story and its checkpoint
+        let stops = {
+            let ui_lang = s.ui.clone();
+            let rows = unit.lessons.iter().enumerate().map(|(k, l)| {
+                let st = states[k];
+                let id = l.id.clone();
+                let goal = l.goal.get(&ui_lang);
+                view! {
+                    <button class="st10" class:fin={st == State::Done} class:now={st == State::Now} on:click=move |_| ctx.view.set(View::Lesson(id.clone()))>
+                        <span class="sd">{if st == State::Done { icon("check").into_any() } else { (k + 1).to_string().into_any() }}</span>
+                        <span class="tx"><span class="nm">{l.title.get(&ui_lang)}</span>{(!goal.is_empty()).then(|| view! { <span class="sub">{goal}</span> })}</span>
+                        <span class="kind">{if st == State::Now { t("Now") } else { String::new() }}</span>
+                    </button>
+                }
+            }).collect_view();
+            let story = unit.lessons.iter().find_map(|l| l.story.clone().map(|sid| (sid, s.done.contains_key(&l.id))));
+            let story_row = story.map(|(sid, open)| view! {
+                <button class="st10 extra" class:lock=!open disabled=!open on:click=move |_| ctx.view.set(View::Story(sid.clone()))>
+                    <span class="sd">{icon("read")}</span>
+                    <span class="tx"><span class="nm">{t("Story")}</span><span class="sub">{t("Read a short story with this unit's words")}</span></span>
+                    <span class="kind">{if open { t("Open") } else { String::new() }}</span>
+                </button>
+            });
+            let key = format!("unit:{}", unit_key.clone());
+            let all_done = done_n == total;
+            view! {
+                <div class="stops10" aria-label=t("Stops in this unit")>
+                    {rows}
+                    {story_row}
+                    <button class="st10 extra" class:lock=!all_done disabled=!all_done on:click=move |_| ctx.view.set(View::Game(key.clone()))>
+                        <span class="sd" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.300 5.800.800-4.200 4.100 1 5.800L12 16.800 6.800 19.500l1-5.800L3.600 9.600l5.800-.800z"/></svg></span>
+                        <span class="tx"><span class="nm">{t("Unit checkpoint")}</span><span class="sub">{t("A mixed round on everything from this unit")}</span></span>
+                        <span class="kind">{if all_done { t("Open") } else { t("{n} of {m} stops").replace("{n}", &done_n.to_string()).replace("{m}", &total.to_string()) }}</span>
+                    </button>
+                </div>
+            }
+        };
 
         view! {
             <section class="learn" aria-label=t("Learn")>
@@ -410,18 +454,9 @@ pub fn Learn() -> impl IntoView {
                         </div>
                     </div>
                 </div>
-                <RailMap unit=unit states=states lang=s.lang.clone() ui=s.ui.clone() width=width wide=wide on_open=open/>
+                <RailMap unit=unit.clone() states=states.clone() lang=s.lang.clone() ui=s.ui.clone() width=width wide=wide on_open=open/>
                 {next_bar}
-                {(done_n == total).then(|| {
-                    let key = format!("unit:{}", unit_key.clone());
-                    view! {
-                        <div class="next-bar">
-                            <span class="n t">{icon("review")}</span>
-                            <div class="tx"><b>{t("Unit review")}</b><span>{t("A quick round on everything from this unit")}</span></div>
-                            <button class="btn ghost" on:click=move |_| ctx.view.set(View::Game(key.clone()))>{t("Review the unit")}{icon("arrow")}</button>
-                        </div>
-                    }
-                })}
+                {stops}
             </section>
         }
         .into_any()
