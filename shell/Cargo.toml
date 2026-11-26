@@ -1,7 +1,7 @@
 [package]
 name = "kotobu-shell"
 description = "Kotobu 2.0's app shell: a Tauri 2 window around the app's screens, for Windows and Android."
-version = "2.0.12"
+version = "2.0.13"
 edition = "2021"
 publish = false
 

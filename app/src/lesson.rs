@@ -187,6 +187,8 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
         push(&mut v, Step::Part(3), 3, "", false);
         push(&mut v, Step::Scene, 3, &t("Role-play"), false);
     }
+    // Beta 12: no title card before each part; the bar at the top already names the part
+    v.retain(|x| !matches!(x.step, Step::Part(_)));
     v
 }
 
@@ -653,7 +655,6 @@ fn Hook(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
     let lines = scene_lines(&f);
     let show = RwSignal::new(false);
     let jl = ctx.saved.with_untracked(|s| s.lang.clone());
-    let names = part_names();
     let all: Vec<String> = lines.iter().map(|l| l.text.clone()).collect();
     let play_all = move |_| {
         let all = all.clone();
@@ -687,7 +688,6 @@ fn Hook(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
                 </div>
                 <button class="btn ghost" on:click=play_all.clone()>{icon("sound")}{t("Listen to it all")}</button>
             })}
-            <div class="parts">{names.iter().enumerate().map(|(j, n)| view! { <span><b>{j + 1}</b>{n.clone()}</span> }).collect_view()}</div>
         </div>
         <button class="btn" on:click=move |_| on_done.run(true)>{t("Start")}{icon("arrow")}</button>
     }
@@ -753,7 +753,8 @@ fn SceneChat(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
     let n = f.lesson.scene.beats.len();
     let log = RwSignal::new(Vec::<Msg>::new());
     let missed = StoredValue::new(false);
-    let say = move |text: &str| ctx.saved.with_untracked(|s| audio::speak(s, text));
+    // Beta 12: lines are never read out on their own; each bubble has its own sound button
+    let say = move |_text: &str| {};
     let scroll_down = move || {
         set_timeout(
             || {
@@ -1010,11 +1011,9 @@ fn Tiles(
     let n = p.tiles.len();
     let sep = if p.tiles_join_with_space { " " } else { "" };
     let full = p.tiles.join(sep);
-    let text = p.text.clone();
     let check = move |_| {
         // equal tiles may stand in for each other
         let right = placed.with(|pl| tiles.with_value(|t| pl.iter().map(|&i| &t[i]).eq(t.iter())));
-        ctx.saved.with_untracked(|s| audio::speak(s, &text));
         if quiet {
             on_done.run(right);
         } else {
@@ -1076,9 +1075,6 @@ fn MatchPairs(phrases: Vec<Phrase>, on_done: Callback<bool>) -> impl IntoView {
     let started = js_sys::Date::now();
     let secs = RwSignal::new(0.0f64);
     let tap = move |is_left: bool, k: usize| {
-        if is_left {
-            ps.with_value(|p| ctx.saved.with_untracked(|s| audio::speak(s, &p[k].text)));
-        }
         match sel.get_untracked() {
             Some((side, j)) if side != is_left => {
                 if j == k {
@@ -1136,15 +1132,22 @@ fn TrueFalse(phrases: Vec<Phrase>, items: Vec<(usize, usize)>, on_done: Callback
     let ps = StoredValue::new(phrases);
     let n = items.with_value(Vec::len);
     let note = RwSignal::new(None::<String>);
+    // a fast double tap used to answer the next card before it was even seen (Beta 11 bug:
+    // "こんにちは marked wrong"), so each new card ignores taps for a moment
+    let ready_at = StoredValue::new(0.0f64);
     let decide = move |yes: bool| {
-        if gone.get_untracked().is_some() || k.get_untracked() >= n {
+        if gone.get_untracked().is_some() || k.get_untracked() >= n || js_sys::Date::now() < ready_at.get_value() {
             return;
         }
         let (a, b) = items.with_value(|v| v[k.get_untracked()]);
         if yes != (a == b) {
             all_right.set(false);
-            let p = ps.with_value(|p| p[a].clone());
-            note.set(Some(format!("{} = {}", p.text, p.meaning)));
+            let (pa, pb) = ps.with_value(|p| (p[a].clone(), p[b].clone()));
+            note.set(Some(if a == b {
+                t("{x} does mean “{m}”.").replace("{x}", &pa.text).replace("{m}", &pa.meaning)
+            } else {
+                t("{x} means “{m}”, not “{p}”.").replace("{x}", &pa.text).replace("{m}", &pa.meaning).replace("{p}", &pb.meaning)
+            }));
         }
         gone.set(Some(yes));
         set_timeout(
@@ -1152,6 +1155,7 @@ fn TrueFalse(phrases: Vec<Phrase>, items: Vec<(usize, usize)>, on_done: Callback
                 gone.set(None);
                 dx.set(0.0);
                 k.update(|k| *k += 1);
+                ready_at.set_value(js_sys::Date::now() + 450.0);
             },
             std::time::Duration::from_millis(260),
         );
@@ -1161,7 +1165,6 @@ fn TrueFalse(phrases: Vec<Phrase>, items: Vec<(usize, usize)>, on_done: Callback
         (i < n).then(|| {
             let (a, b) = items.with_value(|v| v[i]);
             let (text, meaning) = ps.with_value(|p| (p[a].text.clone(), p[b].meaning.clone()));
-            ctx.saved.with_untracked(|s| audio::speak(s, &text));
             view! {
                 <div class="tfc" style=move || match gone.get() {
                         Some(y) => format!("transform: translateX({}px) rotate({}deg); opacity: 0", if y { 340 } else { -340 }, if y { 16 } else { -16 }),
@@ -1230,7 +1233,6 @@ fn Dictation(phrases: Vec<Phrase>, k: usize, on_done: Callback<bool>) -> impl In
         {move || match result.get() {
             None => view! { <button class="btn ghost" disabled=move || got.with(Vec::is_empty) on:click=move |_| got.update(|g| { g.pop(); })>{t("Undo")}</button> }.into_any(),
             Some(ok) => {
-                ctx.saved.with_untracked(|s| audio::speak(s, &text));
                 verdict(ok, if ok { t("That's right") } else { t("Not quite") }, (!ok).then(|| format!("{} {}", t("The answer:"), text)), on_done).into_any()
             }
         }}
@@ -1455,7 +1457,9 @@ mod tests {
         assert_eq!(v[0].step, Step::Hook);
         // parts never go backwards
         assert!(v.windows(2).all(|w| w[0].part <= w[1].part));
-        let parts: Vec<usize> = v.iter().filter_map(|x| if let Step::Part(k) = x.step { Some(k) } else { None }).collect();
+        assert!(!v.iter().any(|x| matches!(x.step, Step::Part(_))), "no part title cards");
+        let mut parts: Vec<usize> = v.iter().map(|x| x.part).collect();
+        parts.dedup();
         assert_eq!(parts, vec![0, 1, 2, 3]);
         // every phrase is met, and checked right after
         for k in 0..4 {

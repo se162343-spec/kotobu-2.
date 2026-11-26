@@ -276,8 +276,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
             return;
         }
         shown.set(true);
-        // the word is read aloud as the card turns, like 1.0
-        ctx.saved.with_untracked(|s| cur.with_untracked(|c| audio::speak(s, c)));
+        // Beta 12: turning a card no longer reads it out; the sound button and the P key do
     };
     // 1.0.3's keys: Space (or Enter, Right arrow) turns the card; then 1 and 2/Enter in two-button mode,
     // 1 to 4 (3 or Enter is Good) in four-button mode; P says the word

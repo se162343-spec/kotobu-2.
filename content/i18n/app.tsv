@@ -483,7 +483,7 @@ Plate Rush	Carrera de platos	Corrida de pratos
 Platform {n}	Andén {n}	Plataforma {n}
 Quit game	Salir del juego	Sair do jogo
 Rival	Rival	Rival
-Rival took {w}	El rival tomó {w}	O rival pegou {w}
+Rival took {p}	El rival tomó {p}	O rival pegou {p}
 Streaks give bonus points	Las rachas dan puntos extra	Sequências dão pontos extras
 Streaks raise the multiplier up to ×4	Las rachas suben el multiplicador hasta ×4	Sequências aumentam o multiplicador até ×4
 Sushi Rush	Carrera de sushi	Corrida de sushi
@@ -537,3 +537,9 @@ Erase progress now takes effect straight away.	Borrar el progreso ahora funciona
 A weekly recap on Today, and a sharper Today picture on PC.	Un resumen semanal en Hoy, y una imagen de Hoy más nítida en PC.	Um resumo semanal em Hoje, e uma imagem de Hoje mais nítida no PC.
 New pictures for the games, the profile banner and the profile pictures. You can also use your own photo.	Nuevas imágenes para los juegos, el banner y las fotos de perfil. También puedes usar tu propia foto.	Novas imagens para os jogos, o banner e as fotos de perfil. Você também pode usar sua própria foto.
 A new train and river bridge on the lesson map.	Un tren y un puente nuevos en el mapa de lecciones.	Um trem e uma ponte novos no mapa de lições.
+{x} does mean “{m}”.	{x} sí significa “{m}”.	{x} significa mesmo “{m}”.
+{x} means “{m}”, not “{p}”.	{x} significa “{m}”, no “{p}”.	{x} significa “{m}”, não “{p}”.
+Lessons go straight from part to part, without the extra title cards.	Las lecciones pasan de una parte a otra sin las tarjetas de título.	As lições passam de uma parte para outra sem os cartões de título.
+Sounds play only when you tap them, in lessons and flashcards.	Los sonidos solo suenan cuando los tocas, en lecciones y tarjetas.	Os sons só tocam quando você toca neles, nas lições e nos cartões.
+New, much nicer profile pictures.	Imágenes de perfil nuevas y mucho más bonitas.	Fotos de perfil novas e muito mais bonitas.
+Today fits every screen and window size, and the petals and birds move more naturally.	Hoy se adapta a cualquier pantalla y ventana, y los pétalos y pájaros se mueven con más naturalidad.	Hoje se adapta a qualquer tela e janela, e as pétalas e os pássaros se movem de forma mais natural.

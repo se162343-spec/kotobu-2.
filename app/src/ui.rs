@@ -90,9 +90,8 @@ pub fn Say(text: String, #[prop(optional)] big: bool, #[prop(optional)] auto: bo
         let text = text.clone();
         move || ctx.saved.with_untracked(|s| audio::speak(s, &text))
     };
-    if auto {
-        go();
-    }
+    // Beta 12: nothing plays by itself any more (David); `auto` is kept so callers still compile
+    let _ = auto;
     view! { <button class=if big { "say big" } else { "say" } aria-label=t("Listen") on:click=move |_| go()>{icon("sound")}</button> }
 }
 
@@ -127,7 +126,6 @@ pub fn Choice(
                 view! {
                     <button class=state class:jp=jp lang=jp.then(|| lang.clone()) disabled=move || picked.get().is_some()
                         on:click=move |_| {
-                            if jp { ctx.saved.with_untracked(|s| audio::speak(s, &o3)); }
                             picked.set(Some(o3.clone()))
                         }>{o.clone()}</button>
                 }

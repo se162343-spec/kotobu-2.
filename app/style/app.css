@@ -123,14 +123,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 @keyframes mist { from { transform: translateX(-90px); } to { transform: translateX(120px); } }
 .sky .meteor { animation: meteor 11s linear infinite; opacity: 0; }
 @keyframes meteor { 0%, 90% { opacity: 0; transform: translate(60px, -30px); } 92% { opacity: .9; } 100% { opacity: 0; transform: translate(-200px, 110px); } }
-.sky .petal { animation: fall 12s linear infinite; }
-@keyframes fall { 0% { transform: translate(0, -20px) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(-140px, 1000px) rotate(420deg); opacity: 0; } }
+/* petals turn round their own middle and drift side to side as they fall (they used to swing round the picture's corner) */
+.sky .petal { animation: petal 12s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes petal {
+  0% { transform: translate(0, -20px) rotate(0) scaleX(1); opacity: 0; }
+  8% { opacity: .9; }
+  25% { transform: translate(-46px, 230px) rotate(110deg) scaleX(.45); }
+  50% { transform: translate(-18px, 480px) rotate(200deg) scaleX(1); }
+  75% { transform: translate(-96px, 730px) rotate(300deg) scaleX(.5); }
+  92% { opacity: .8; }
+  100% { transform: translate(-130px, 960px) rotate(400deg) scaleX(1); opacity: 0; } }
+/* birds: each wing beats from the shoulder (they used to turn round the picture's corner) and birds fade in and out at the ends of their glide */
 .sky .bird { animation: glide 34s linear infinite; }
-.sky .wl, .sky .wr { transform-origin: 0 0; animation: flap .5s ease-in-out infinite alternate; }
-.sky .wr { animation-name: flapr; }
-@keyframes flap { from { transform: rotate(-22deg); } to { transform: rotate(32deg); } }
-@keyframes flapr { from { transform: rotate(22deg); } to { transform: rotate(-32deg); } }
-@keyframes glide { from { transform: translateX(-60px); } to { transform: translateX(260px) translateY(-30px); } }
+.sky .wl, .sky .wr { transform-box: fill-box; animation: flap .5s ease-in-out infinite alternate; }
+.sky .wl { transform-origin: 100% 100%; }
+.sky .wr { transform-origin: 0% 100%; animation-name: flapr; }
+@keyframes flap { from { transform: rotate(-16deg); } to { transform: rotate(24deg); } }
+@keyframes flapr { from { transform: rotate(16deg); } to { transform: rotate(-24deg); } }
+@keyframes glide { 0% { transform: translate(-60px, 0); opacity: 0; } 10%, 85% { opacity: 1; } 100% { transform: translate(260px, -30px); opacity: 0; } }
 .sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 78%); }
 .today .toprow { position: absolute; left: 20px; right: 20px; top: max(16px, env(safe-area-inset-top)); z-index: 2; }
 .today .body { position: relative; padding: 0 20px; display: flex; flex-direction: column; }
@@ -1316,30 +1326,32 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 /* motion: each scene has one idle loop, quicker on hover; nothing moves with reduced motion */
 .mv { animation-duration: 3.6s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; transform-box: fill-box; }
 .gcard:hover .art .mv { animation-duration: 1.8s; }
-@keyframes slap { 0%,55%,100% { transform: translate(0,0) } 70% { transform: translate(-6px,10px) } 80% { transform: translate(-6px,12px) } }
-@keyframes rival { 0%,60%,100% { transform: translate(0,0) } 75% { transform: translate(8px,-6px) } }
-@keyframes fall { 0% { transform: translateY(-8px) } 100% { transform: translateY(8px) } }
-@keyframes belt { from { transform: translateX(0) } to { transform: translateX(-80px) } }
-@keyframes arrive { 0% { transform: translateX(26px) } 60%,100% { transform: translateX(0) } }
-@keyframes blink { 0%,45% { opacity: 1 } 50%,95% { opacity: .35 } 100% { opacity: 1 } }
-@keyframes flip { 0%,40% { transform: scaleX(1) } 50% { transform: scaleX(0) } 60%,100% { transform: scaleX(1) } }
-@keyframes sweep { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -276 } }
-@keyframes pop { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
-.m-slap { animation-name: slap; } .m-rival { animation-name: rival; } .m-fall { animation-name: fall; animation-direction: alternate; }
-.m-belt { animation: belt 6s linear infinite; } .gcard:hover .m-belt { animation-duration: 3s; }
-.m-arrive { animation-name: arrive; animation-direction: alternate; } .m-blink { animation-name: blink; animation-duration: 1.4s; }
-.m-flip { animation-name: flip; transform-origin: center; } .m-pop { animation-name: pop; transform-origin: center; }
-.m-sweep { animation: sweep 12s linear infinite; } .gcard:hover .m-sweep { animation-duration: 5s; }
+@keyframes gk-slap { 0%,55%,100% { transform: translate(0,0) } 70% { transform: translate(-6px,10px) } 80% { transform: translate(-6px,12px) } }
+@keyframes gk-rival { 0%,60%,100% { transform: translate(0,0) } 75% { transform: translate(8px,-6px) } }
+@keyframes gk-fall { 0% { transform: translateY(-8px) } 100% { transform: translateY(8px) } }
+@keyframes gk-belt { from { transform: translateX(0) } to { transform: translateX(-80px) } }
+@keyframes gk-arrive { 0% { transform: translateX(26px) } 60%,100% { transform: translateX(0) } }
+@keyframes gk-blink { 0%,45% { opacity: 1 } 50%,95% { opacity: .35 } 100% { opacity: 1 } }
+@keyframes gk-flip { 0%,40% { transform: scaleX(1) } 50% { transform: scaleX(0) } 60%,100% { transform: scaleX(1) } }
+@keyframes gk-sweep { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -276 } }
+@keyframes gk-pop { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+.m-slap { animation-name: gk-slap; } .m-rival { animation-name: gk-rival; } .m-fall { animation-name: gk-fall; animation-direction: alternate; }
+.m-belt { animation: gk-belt 6s linear infinite; } .gcard:hover .m-belt { animation-duration: 3s; }
+.m-arrive { animation-name: gk-arrive; animation-direction: alternate; } .m-blink { animation-name: gk-blink; animation-duration: 1.4s; }
+.m-flip { animation-name: gk-flip; transform-origin: center; } .m-pop { animation-name: gk-pop; transform-origin: center; }
+.m-sweep { animation: gk-sweep 12s linear infinite; } .gcard:hover .m-sweep { animation-duration: 5s; }
 @media (prefers-reduced-motion: reduce) { .mv, .m-belt, .m-sweep { animation: none !important; }  }
 
 /* PC Today: the picture is never drawn bigger than its own pixels (it was blown up and soft on big windows);
    it stays the same upright shape, fits the window height, and stays put while the stops scroll */
 @media (min-width: 960px) {
-  .today { grid-template-columns: minmax(0, min(540px, calc((100vh - 56px) * 1170 / 1180))) minmax(380px, 560px); gap: 40px; justify-content: center; }
+  /* both columns have a floor, so neither can be squeezed to a sliver at in-between window sizes (Beta 11 bug) */
+  .today { grid-template-columns: minmax(280px, 540px) minmax(340px, 560px); gap: 32px; justify-content: center; }
   .today { grid-template-rows: auto 1fr; row-gap: 16px; }
-  .today .sky { grid-column: 1; grid-row: 1; width: 100%; max-width: 540px; aspect-ratio: 1170 / 1180; max-height: calc(100vh - 56px); border-radius: 3px; }
+  .today .sky { grid-column: 1; grid-row: 1; width: 100%; max-width: min(540px, calc((100vh - 56px) * 1170 / 1180)); aspect-ratio: 1170 / 1180; border-radius: 3px; justify-self: center; }
   .today .body { grid-column: 2; grid-row: 1 / span 2; max-width: 560px; }
-  .today .week { grid-column: 1; grid-row: 2; margin: 0; max-width: 540px; align-self: start; }
+  .today .week { grid-column: 1; grid-row: 2; margin: 0; width: 100%; max-width: 540px; align-self: start; justify-self: center; min-width: 0; }
+  .today .body { min-width: 0; }
 }
 
 /* Profile banner: the living Today picture cut to its skyline, with a soft shade behind the name */
@@ -1371,3 +1383,12 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .map .art .dim, :root[data-theme="light"] .map .art .dim { opacity: .8; }
 .map .art .dim .w { opacity: .45; }
 @media (min-width: 960px) { .map { border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--line); } }
+/* narrow PC windows (sidebar showing, little room left): slimmer columns so nothing spills sideways */
+@media (min-width: 960px) and (max-width: 1099px) {
+  .today { grid-template-columns: minmax(220px, 1fr) minmax(300px, 1.2fr); gap: 24px; }
+  .app { padding-right: 20px; }
+}
+
+/* Beta 12: the name never runs off the banner on small phones */
+.hero103 .name { font-size: clamp(20px, 6vw, 28px) !important; text-overflow: ellipsis; }
+@media (max-width: 480px) { .hero103 .avatar .ring { width: 72px !important; height: 72px !important; } .hero103 .top { gap: 10px; padding: 22px 16px; } }
