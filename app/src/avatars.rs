@@ -19,7 +19,7 @@ pub fn avatar_svg(name: &str) -> String {
         "av-chorong" => ("#E7EAD9", r##"<path d="M32 8v6" stroke="#2B2B30" stroke-width="2"/><path d="M22 18h20l-3 4H25z" fill="#3B4A43"/><rect x="21" y="22" width="22" height="24" rx="3" fill="#4E8F7E" stroke="#2B2B30" stroke-width="1.5"/><rect x="21" y="27" width="22" height="13" fill="#E2735A"/><rect x="25" y="46" width="14" height="3" fill="#3B4A43"/><path d="M32 49v7" stroke="#C8432E" stroke-width="2"/><rect x="26" y="29" width="12" height="9" fill="#F3B48F" opacity=".7"/>"##),
         _ => ("#E4E2DA", r##"<circle cx="32" cy="25" r="10" fill="#FBFAF7" stroke="#2B2B30" stroke-width="2"/><path d="M14 52c3-10 10-14 18-14s15 4 18 14" fill="#FBFAF7" stroke="#2B2B30" stroke-width="2"/>"##),
     };
-    format!(r##"<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="{bg}"/><clipPath id="av-c"><circle cx="32" cy="32" r="32"/></clipPath><g fill="none" stroke-linecap="round" clip-path="url(#av-c)">{body}</g></svg>"##)
+    format!(r##"<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="{bg}"/><g fill="none" stroke-linecap="round">{body}</g></svg>"##)
 }
 
 /// The learner's picture: their own photo when they added one, else the chosen badge.
