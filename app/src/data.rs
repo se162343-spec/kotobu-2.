@@ -374,6 +374,8 @@ pub struct Saved {
     pub name: String,
     /// one of `icons::AVATARS`; empty is the plain person
     pub avatar: String,
+    /// the learner's own photo (a small square JPEG as a data URL); empty uses `avatar`
+    pub photo: String,
     /// words the learner added in the Library
     pub custom: Vec<CardInfo>,
     /// card schedules from a 1.0 backup, by the card's text, until their deck is opened
@@ -420,6 +422,7 @@ impl Default for Saved {
             games: 0,
             name: String::new(),
             avatar: String::new(),
+            photo: String::new(),
             custom: vec![],
             pending: vec![],
             look: 1,

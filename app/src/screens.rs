@@ -9,7 +9,7 @@ use crate::audio;
 use crate::data::{self, next_stop, now_ms, sky_of, t, today, Art, At, LessonRef, Level, Saved, StoryRef};
 use crate::icons::{flame, icon};
 use crate::map::{RailMap, State};
-use crate::profile::{skipped_day, Notices};
+use crate::profile::{just_erased, skipped_day, Notices};
 use crate::read::{load_stories, next_story};
 use crate::review::{load_deck, WARMUP_CAP};
 use crate::ui::{failed, load, loading, Choice, Say, TopBar};
@@ -79,7 +79,7 @@ pub fn Streak() -> impl IntoView {
 #[component]
 pub fn ProfileButton() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    view! { <button class="chip round" aria-label=t("Profile") on:click=move |_| ctx.view.set(View::Profile)>{move || icon(crate::icons::AVATARS.iter().copied().find(|a| ctx.saved.with(|s| s.avatar == *a)).unwrap_or("user"))}</button> }
+    view! { <button class="chip round" aria-label=t("Profile") on:click=move |_| ctx.view.set(View::Profile)><span class="me" inner_html=move || ctx.saved.with(|s| crate::avatars::avatar_html(&s.photo, &s.avatar))></span></button> }
 }
 
 /// A monthly checkpoint is offered in the first ten days of a month, once, to someone who studied
@@ -103,6 +103,7 @@ pub fn Today() -> impl IntoView {
     let lang = Memo::new(move |_| ctx.saved.with(|s| s.lang.clone()));
     let stories = RwSignal::new(load_stories(&lang.get_untracked()));
     let deck = RwSignal::new(load_deck(&lang.get_untracked()));
+    let erased = RwSignal::new(just_erased());
     Effect::new(move |prev: Option<String>| {
         let l = lang.get();
         if prev.is_some_and(|p| p != l) {
@@ -161,7 +162,14 @@ pub fn Today() -> impl IntoView {
             } else {
                 ""
             };
-            let inner = if flags[i] { icon("check").into_any() } else { (i + 1).into_any() };
+            // a brand-new learner has nothing to warm up: the stop is skipped, not ticked
+            let inner = if i == 0 && flags[0] && s.cards.is_empty() {
+                "–".into_any()
+            } else if flags[i] {
+                icon("check").into_any()
+            } else {
+                (i + 1).into_any()
+            };
             view! { <span class=format!("stop s{i} {cls}")>{inner}</span> }
         };
         let labels = [t("Warm-up"), t("Lesson"), t("Use it")];
@@ -281,6 +289,13 @@ pub fn Today() -> impl IntoView {
                         {stop(0)}{stop(1)}{stop(2)}
                         {lab(0)}{lab(1)}{lab(2)}
                     </div>
+                    {move || erased.get().then(|| view! {
+                        <div class="notice erased" role="status">
+                            <h2 class="t">{t("Progress erased")}</h2>
+                            <p class="mn">{t("A fresh start. Your settings are kept.")}</p>
+                            <button class="btn" on:click=move |_| erased.set(false)>{t("Got it")}</button>
+                        </div>
+                    })}
                     <Notices/>
                     {(now == Some(0)).then_some(warm_card)}
                     {lesson_card}
@@ -289,9 +304,53 @@ pub fn Today() -> impl IntoView {
                     {checkpoint}
                     {later}
                 </div>
+                {week_card(&s, &levels, deck.get().get().and_then(|r| r.ok()), day)}
             </section>
         }
         .into_any()
+    }
+}
+
+/// The weekly recap: this week's XP day by day, with the lessons, new words, reviews and time behind it.
+fn week_card(s: &Saved, levels: &[Level], deck: Option<Arc<Vec<data::CardInfo>>>, day: chrono::NaiveDate) -> impl IntoView {
+    let monday = day - chrono::Duration::days(day.weekday().num_days_from_monday() as i64);
+    let days: Vec<chrono::NaiveDate> = (0..7).map(|i| monday + chrono::Duration::days(i)).collect();
+    let xp: Vec<u32> = days.iter().map(|d| s.progress.xp.log.get(d).copied().unwrap_or(0)).collect();
+    let in_week = |d: &chrono::NaiveDate| *d >= monday && *d <= day;
+    let lessons: Vec<&String> = s.done.iter().filter(|(id, d)| in_week(d) && data::card_lang(id) == s.lang).map(|(id, _)| id).collect();
+    let words = deck.map_or(0, |d| d.iter().filter(|c| lessons.contains(&&c.home) && s.cards.iter().any(|x| x.id == c.id)).count());
+    let reviews: u32 = s.log.iter().filter(|(d, _)| in_week(d)).map(|(_, (n, _))| *n).sum();
+    let lesson_min: u32 = levels.iter().flat_map(|l| &l.units).flat_map(|u| &u.lessons).filter(|x| lessons.contains(&&x.id)).map(|x| x.minutes).sum();
+    let minutes = lesson_min + reviews.div_ceil(6);
+    let total: u32 = xp.iter().sum();
+    let top = xp.iter().copied().max().unwrap_or(0).max(1);
+    let names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    let bars = days.iter().zip(&xp).enumerate().map(|(i, (d, x))| {
+        let h = if *x == 0 { 4.0 } else { 8.0 + 56.0 * *x as f64 / top as f64 };
+        let cls = if *d == day { "bar now" } else if *d > day { "bar later" } else { "bar" };
+        view! {
+            <li class=cls title=format!("{} XP", x)>
+                <span class="v">{(*x > 0).then(|| x.to_string())}</span>
+                <span class="b" style=format!("height: {h:.0}px")></span>
+                <span class="d">{t(names[i])}</span>
+            </li>
+        }
+    }).collect_view();
+    let stat = |n: String, label: String| view! { <div class="ws"><b>{n}</b><span>{label}</span></div> };
+    view! {
+        <div class="week" aria-label=t("This week")>
+            <div class="wk-head">
+                <p class="eyebrow">{t("This week")}</p>
+                <p class="wk-xp"><b>{total}</b>" XP"</p>
+            </div>
+            <ol class="wk-bars" aria-hidden="true">{bars}</ol>
+            <div class="wk-stats">
+                {stat(lessons.len().to_string(), t("lessons"))}
+                {stat(words.to_string(), t("new words"))}
+                {stat(reviews.to_string(), t("cards reviewed"))}
+                {stat(t("{n} min").replace("{n}", &minutes.to_string()), t("about, studying"))}
+            </div>
+        </div>
     }
 }
 

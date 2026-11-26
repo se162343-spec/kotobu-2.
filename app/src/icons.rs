@@ -3,6 +3,7 @@ use leptos::prelude::*;
 
 fn path(name: &str) -> &'static str {
     match name {
+        "camera" => r#"<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>"#,
         "av-torii" => r#"<path d="M3 6.5c3 1.4 15 1.4 18 0M5 9.5h14M7 9.5V20M17 9.5V20M12 7.5v2"/>"#,
         "av-fuji" => r#"<path d="M2 19h20M5 19l5-11h4l5 11M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/>"#,
         "av-sakura" => {

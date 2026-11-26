@@ -38,6 +38,29 @@ export function pick_file() {
     i.click();
   });
 }
+export function pick_photo() {
+  // a JPG or PNG from the device, cut to a centred square and shrunk to 256 px so it stays small
+  return new Promise(ok => {
+    const i = document.createElement('input');
+    i.type = 'file'; i.accept = 'image/png,image/jpeg';
+    i.onchange = () => {
+      const f = i.files[0]; if (!f) return ok('');
+      const img = new Image();
+      img.onload = () => {
+        const n = 256, c = document.createElement('canvas'); c.width = n; c.height = n;
+        const s = Math.min(img.naturalWidth, img.naturalHeight);
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        g.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, n, n);
+        URL.revokeObjectURL(img.src);
+        ok(c.toDataURL('image/jpeg', 0.86));
+      };
+      img.onerror = () => ok('');
+      img.src = URL.createObjectURL(f);
+    };
+    i.oncancel = () => ok('');
+    i.click();
+  });
+}
 export function set_reminder(time, title, body) {
   const t = window.__TAURI_INTERNALS__;
   if (t) t.invoke('set_reminder', { time, title, body }).catch(() => {});
@@ -47,12 +70,55 @@ extern "C" {
     #[wasm_bindgen(catch)]
     async fn save_file(name: String, text: String) -> Result<JsValue, JsValue>;
     async fn pick_file() -> JsValue;
+    async fn pick_photo() -> JsValue;
     pub fn set_reminder(time: &str, title: &str, body: &str);
 }
 
 /// Reminders exist only in the Android app (Windows has no scheduled notifications in Tauri yet).
 pub fn can_remind() -> bool {
     web_sys::window().and_then(|w| w.navigator().user_agent().ok()).is_some_and(|ua| ua.contains("Android"))
+}
+
+/// Erase everything learned (settings stay), then start the app afresh so every screen shows it at once.
+/// Beta 10 changed the progress in place: on Windows the screens only caught up after a restart.
+fn erase_all(v: Saved) {
+    let fresh = Saved { lang: v.lang.clone(), ui: v.ui.clone(), palette: v.palette.clone(), theme: v.theme.clone(), voice: v.voice.clone(),
+        engine: v.engine.clone(), sfx: v.sfx, sfx_vol: v.sfx_vol, four: v.four, furigana: v.furigana, romaji: v.romaji, reminder: v.reminder.clone(),
+        reminder_asked: v.reminder_asked, text: v.text, easy_read: v.easy_read, sky: v.sky.clone(), started: true, seen_version: v.seen_version.clone(),
+        name: v.name.clone(), avatar: v.avatar.clone(), photo: v.photo.clone(), ..Saved::default() };
+    fresh.save();
+    let w = window();
+    if let Ok(Some(st)) = w.local_storage() {
+        // the games' best scores go too
+        let n = st.length().unwrap_or(0);
+        let keys: Vec<String> = (0..n).filter_map(|i| st.key(i).ok().flatten()).filter(|k| k.starts_with("kotobu.best.")).collect();
+        for k in keys {
+            let _ = st.remove_item(&k);
+        }
+    }
+    if let Ok(Some(ss)) = w.session_storage() {
+        let _ = ss.set_item("kotobu.erased", "1");
+    }
+    let loc = w.location();
+    let _ = loc.set_hash("");
+    let _ = loc.reload();
+}
+
+/// The Profile banner: the full living Today picture (back, train, front and overlays), cut to its skyline band
+/// and never drawn bigger than its own pixels. Beta 10 blew up only the back layer, so it looked empty and soft.
+fn banner_svg(city: &str, tod: &str) -> String {
+    let band = if city == "seoul" { "0 380 1170 420" } else { "0 330 1170 420" };
+    crate::sky::svg(city, tod)
+        .replacen("viewBox=\"0 0 1170 1260\"", &format!("viewBox=\"{band}\""), 1)
+        .replacen("preserveAspectRatio=\"xMidYMin slice\"", "preserveAspectRatio=\"xMidYMid slice\"", 1)
+}
+
+/// True once, right after an erase: Today says so.
+pub fn just_erased() -> bool {
+    let Ok(Some(ss)) = window().session_storage() else { return false };
+    let hit = ss.get_item("kotobu.erased").ok().flatten().is_some();
+    let _ = ss.remove_item("kotobu.erased");
+    hit
 }
 
 pub fn apply_reminder(s: &Saved) {
@@ -141,10 +207,11 @@ pub fn Profile() -> impl IntoView {
         view! {
             <section class="page" aria-label=t("Profile")>
                 <Head title=t("Profile") back=View::Today/>
-                <div class="hero103" style=format!("--pic: url(assets/landscape/{}-{}.webp)", crate::screens::city(&s.lang), crate::data::sky_of(&s))>
+                <div class="hero103">
+                    <div class="banner" aria-hidden="true" inner_html=banner_svg(crate::screens::city(&s.lang), crate::data::sky_of(&s))></div>
                     <div class="top">
                         <button class="avatar" aria-label=t("Change picture") aria-expanded=move || pick.get().to_string() on:click=move |_| pick.update(|p| *p = !*p)>
-                            <span class="ring">{icon(AVATARS.iter().copied().find(|a| *a == s.avatar).unwrap_or("user"))}</span>
+                            <span class="ring" inner_html=crate::avatars::avatar_html(&s.photo, &s.avatar)></span>
                         </button>
                         <div class="tx">
                             <input class="name t" aria-label=t("Your name") placeholder=t("Add your name") prop:value=s.name.clone()
@@ -160,10 +227,18 @@ pub fn Profile() -> impl IntoView {
                 </div>
                 {move || pick.get().then(|| view! {
                     <div class="avpick" role="group" aria-label=t("Choose a picture")>
+                        <button class="up" on:click=move |_| leptos::task::spawn_local(async move {
+                            let url = pick_photo().await.as_string().unwrap_or_default();
+                            if url.starts_with("data:image/") {
+                                ctx.saved.update(|s| s.photo = url);
+                                pick.set(false);
+                            }
+                        })>{icon("camera")}<span>{t("Your photo")}</span></button>
                         {AVATARS.iter().map(|a| {
                             let a = *a;
-                            view! { <button aria-pressed=move || (ctx.saved.with(|s| s.avatar == a) || (a == "user" && ctx.saved.with(|s| s.avatar.is_empty()))).to_string()
-                                on:click=move |_| { ctx.saved.update(|s| s.avatar = if a == "user" { String::new() } else { a.to_string() }); pick.set(false); }>{icon(a)}</button> }
+                            view! { <button aria-label=a.trim_start_matches("av-").to_string() aria-pressed=move || ctx.saved.with(|s| s.photo.is_empty() && (s.avatar == a || (a == "user" && s.avatar.is_empty()))).to_string()
+                                on:click=move |_| { ctx.saved.update(|s| { s.photo.clear(); s.avatar = if a == "user" { String::new() } else { a.to_string() }; }); pick.set(false); }
+                                inner_html=crate::avatars::avatar_svg(a)></button> }
                         }).collect_view()}
                     </div>
                 })}
@@ -961,13 +1036,7 @@ pub fn Settings() -> impl IntoView {
                         <p class="note" role="alert">{t("This erases your lessons, cards, streak and XP in both languages. It cannot be undone.")}</p>
                         <div class="rowline">
                             <button class="btn ghost" on:click=move |_| page.set(None)>{t("Keep my progress")}</button>
-                            <button class="btn danger" on:click=move |_| {
-                                // settings stay; everything learned goes
-                                s.update(|v| *v = Saved { lang: v.lang.clone(), ui: v.ui.clone(), palette: v.palette.clone(), theme: v.theme.clone(), voice: v.voice.clone(),
-                                    engine: v.engine.clone(), text: v.text, easy_read: v.easy_read, sky: v.sky.clone(), started: true, seen_version: v.seen_version.clone(), ..Saved::default() });
-                                page.set(None);
-                                ctx.view.set(View::Today);
-                            }>{t("Erase everything")}</button>
+                            <button class="btn danger" on:click=move |_| erase_all(s.get_untracked())>{t("Erase everything")}</button>
                         </div>
                     </div>
                 }.into_any()),

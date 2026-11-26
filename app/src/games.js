@@ -31,24 +31,106 @@ const IC = {
   x: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
 };
 
-const ART = {
-  karuta: ch => '<svg viewBox="0 0 160 84" preserveAspectRatio="xMidYMid slice"><rect width="160" height="84" fill="var(--g-tatami)"/><g stroke="var(--g-tatami-line)">' + Array.from({ length: 8 }, (_, i) => `<line x1="${i * 22}" y1="0" x2="${i * 22}" y2="84"/>`).join('') + `</g><rect x="40" y="16" width="26" height="40" fill="#FBF8EE" stroke="#C9C0A0" transform="rotate(-8 53 36)"/><rect x="72" y="20" width="26" height="40" fill="#FBF8EE" stroke="#C9C0A0"/><rect x="104" y="14" width="26" height="40" fill="#FBF8EE" stroke="var(--g-seal)" stroke-width="2" transform="rotate(7 117 34)"/><text x="85" y="44" font-size="14" text-anchor="middle" fill="#17171A" font-family="var(--font-jp)">${ch}</text></svg>`,
-  tiles: ch => `<svg viewBox="0 0 160 84" preserveAspectRatio="xMidYMid slice"><rect width="160" height="84" fill="var(--surface-2)"/><g font-family="var(--font-jp)" font-size="13" text-anchor="middle"><rect x="24" y="8" width="24" height="20" fill="var(--surface)" stroke="var(--line)"/><text x="36" y="22" fill="var(--text)">${ch[0]}</text><rect x="70" y="30" width="24" height="20" fill="var(--text)"/><text x="82" y="44" fill="var(--bg)">${ch[1]}</text><rect x="114" y="14" width="24" height="20" fill="var(--surface)" stroke="var(--line)"/><text x="126" y="28" fill="var(--text)">${ch[2]}</text></g><rect y="80" width="160" height="4" fill="var(--g-seal)"/></svg>`,
-  sushi: () => '<svg viewBox="0 0 160 84" preserveAspectRatio="xMidYMid slice"><rect width="160" height="84" fill="var(--surface-2)"/><rect y="30" width="160" height="40" fill="var(--g-belt)" stroke="var(--line)"/><circle cx="40" cy="50" r="16" fill="#FBF8EE" stroke="var(--g-seal)" stroke-width="4"/><circle cx="90" cy="50" r="16" fill="#FBF8EE" stroke="#3C6E91" stroke-width="4"/><circle cx="140" cy="50" r="16" fill="#FBF8EE" stroke="#C9A13B" stroke-width="4"/><rect x="34" y="46" width="12" height="7" fill="#E8835E"/></svg>',
-  listening: () => '<svg viewBox="0 0 160 84" preserveAspectRatio="xMidYMid slice"><rect width="160" height="84" fill="var(--surface-2)"/><rect x="14" y="12" width="132" height="22" fill="#17171A"/><text x="24" y="27" fill="#F2B34E" font-size="11" font-family="Manrope" font-weight="800">23:58  ▸ 2</text><rect x="20" y="52" width="100" height="16" fill="var(--text)"/><rect x="120" y="52" width="12" height="16" fill="var(--g-seal)"/><rect y="70" width="160" height="2" fill="var(--line)"/></svg>',
-  match: (ch, m) => `<svg viewBox="0 0 160 84" preserveAspectRatio="xMidYMid slice"><rect width="160" height="84" fill="var(--surface-2)"/><g><rect x="22" y="14" width="30" height="56" fill="var(--text)"/><rect x="58" y="14" width="30" height="56" fill="var(--surface)" stroke="var(--g-good)"/><rect x="94" y="14" width="30" height="56" fill="var(--surface)" stroke="var(--g-good)"/><rect x="130" y="14" width="30" height="56" fill="var(--text)"/></g><text x="73" y="46" text-anchor="middle" font-size="13" fill="var(--text)" font-family="var(--font-jp)">${ch}</text><text x="109" y="46" text-anchor="middle" font-size="10" fill="var(--text)" font-family="Manrope" font-weight="700">${m}</text></svg>`,
-  quiz: () => '<svg viewBox="0 0 160 84" preserveAspectRatio="xMidYMid slice"><rect width="160" height="84" fill="var(--surface-2)"/><circle cx="80" cy="42" r="28" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="80" cy="42" r="28" fill="none" stroke="var(--g-seal)" stroke-width="6" stroke-dasharray="120 176" transform="rotate(-90 80 42)"/><text x="80" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text)" font-family="Manrope">60</text></svg>',
+const WORDS = {
+  ja: { karuta: ['ね','は','す','き'], tiles: ['や','ま','か'], sushi: 'さけ', order: 'salmon', board: ['しぶや','23:58','2'], pair: ['いぬ','dog'], quiz: 'みず' },
+  ko: { karuta: ['네','물','집','밥'], tiles: ['바','다','가'], sushi: '연어', order: 'salmon', board: ['서울역','23:58','2'], pair: ['개','dog'], quiz: '물' },
 };
+const T = (x,y,s,c,txt,extra='') => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="middle" font-family="var(--font-jp)" font-weight="700" ${extra}>${txt}</text>`;
+const card = (x,y,r,ch,hl) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-17" y="-24" width="34" height="48" rx="2" fill="var(--card)" stroke="${hl?'var(--acc)':'var(--card-line)'}" stroke-width="${hl?2.5:1}"/><rect x="-13" y="-20" width="26" height="40" fill="none" stroke="var(--card-line)" stroke-width=".6"/>${T(0,7,18,'#17171A',ch)}</g>`;
+const sleeve = '#2B2F35';
 
+const ART = {
+  karuta: w => `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="150" fill="var(--tatami)"/>
+    <g stroke="var(--tatami-line)" stroke-width="1">${Array.from({length:40},(_,i)=>`<line x1="0" y1="${i*4}" x2="320" y2="${i*4}"/>`).join('')}</g>
+    <rect y="0" width="320" height="9" fill="var(--tatami-edge)"/><rect y="141" width="320" height="9" fill="var(--tatami-edge)"/>
+    <g fill="none" stroke="var(--card)" stroke-opacity=".5" stroke-width="1"><path d="M0 4.5h320M0 145.5h320" stroke-dasharray="6 5"/></g>
+    <g filter="drop-shadow(0 2px 2px var(--shadow))">
+      ${card(70,92,-9,w.karuta[1])}${card(118,80,4,w.karuta[2])}${card(208,84,-4,w.karuta[3])}${card(254,96,10,w.karuta[1])}
+      ${card(162,88,0,w.karuta[0],true)}
+    </g>
+    <g class="mv m-rival"><path d="M232 -4 C228 18 214 30 200 36 L190 28 C204 20 212 8 214 -4Z" fill="#6E6E76"/><ellipse cx="194" cy="33" rx="10" ry="7" fill="#E6CDB4"/></g>
+    <g class="mv m-slap"><path d="M118 160 C120 134 134 120 150 112 L160 122 C146 130 138 142 136 160Z" fill="${sleeve}"/><path d="M146 110 c6 -8 18 -10 24 -4 c4 4 2 10 -4 13 l-14 6 c-6 2 -9 -9 -6 -15z" fill="#E6CDB4"/></g>
+    <g stroke="var(--acc)" stroke-width="2" stroke-linecap="round"><path d="M182 62l8 -6M186 74l10 -2M138 62l-8 -6"/></g>
+    <g transform="translate(40 30)"><rect x="-22" y="-12" width="44" height="24" rx="12" fill="var(--surface)" stroke="var(--line)"/><path d="M-10 -4v8M-5 -7v14M0 -3v6M5 -6v12M10 -2v4" stroke="var(--text)" stroke-width="2" stroke-linecap="round" class="mv m-blink"/></g>
+  </svg>`,
+
+  tiles: w => `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky)"/></linearGradient></defs>
+    <rect width="320" height="150" fill="url(#tsky)"/>
+    <g stroke="var(--line)" stroke-dasharray="2 5"><path d="M110 0v118M160 0v118M210 0v118"/></g>
+    <g class="mv m-fall"><path d="M210 4v22" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" opacity=".35"/><rect x="194" y="28" width="32" height="32" rx="3" fill="var(--surface)" stroke="var(--text)" stroke-width="1.5"/>${T(210,51,18,'var(--text)',w.tiles[2])}</g>
+    <g class="mv m-fall" style="animation-delay:-1.2s"><rect x="94" y="12" width="32" height="32" rx="3" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>${T(110,35,18,'var(--faint)',w.karuta[1])}</g>
+    <rect x="60" y="118" width="200" height="22" fill="var(--surface)" stroke="var(--line)"/>
+    <rect x="94" y="84" width="32" height="32" rx="3" fill="var(--text)"/>${T(110,107,18,'var(--bg)',w.tiles[0])}
+    <rect x="144" y="84" width="32" height="32" rx="3" fill="var(--acc)"/>${T(160,107,18,'#FFF8EE',w.tiles[1])}
+    <rect x="194" y="84" width="32" height="32" rx="3" fill="none" stroke="var(--faint)" stroke-dasharray="4 3"/>
+    <g font-family="Manrope, sans-serif" font-weight="800" font-size="10" fill="var(--faint)" text-anchor="middle"><text x="110" y="133">1</text><text x="160" y="133">2</text><text x="210" y="133">3</text></g>
+    <g transform="translate(278 30)"><circle r="16" fill="var(--surface)" stroke="var(--line)"/><text y="5" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" fill="var(--acc)">×3</text></g>
+  </svg>`,
+
+  sushi: w => { const plate = (x,rim,top) => `<g transform="translate(${x} 92)"><ellipse rx="27" ry="10" cy="6" fill="var(--shadow)"/><ellipse rx="27" ry="11" fill="#FBF8F1" stroke="${rim}" stroke-width="4"/>${top}</g>`;
+    const nigiri = c => `<rect x="-14" y="-10" width="28" height="12" rx="6" fill="var(--rice)" stroke="#E5DFD2"/><path d="M-16 -9 q16 -10 32 0 q-16 6 -32 0z" fill="${c}"/>`;
+    const maki = `<g><rect x="-17" y="-12" width="14" height="14" rx="3" fill="var(--nori)"/><circle cx="-10" cy="-7" r="4.5" fill="var(--rice)"/><circle cx="-10" cy="-7" r="2" fill="var(--cucumber)"/><rect x="2" y="-12" width="14" height="14" rx="3" fill="var(--nori)"/><circle cx="9" cy="-7" r="4.5" fill="var(--rice)"/><circle cx="9" cy="-7" r="2" fill="var(--salmon)"/></g>`;
+    const tam = `<rect x="-14" y="-10" width="28" height="12" rx="6" fill="var(--rice)"/><rect x="-15" y="-17" width="30" height="10" rx="2" fill="var(--tamago)"/><rect x="-3" y="-17" width="6" height="18" fill="var(--nori)"/>`;
+    const set = (o) => plate(o+30,'var(--plate-b)',tam)+plate(o+110,'var(--plate-r)',nigiri('var(--salmon)'))+plate(o+190,'var(--plate-g)',maki)+plate(o+270,'var(--plate-b)',nigiri('var(--salmon)'));
+    return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="150" fill="var(--wood)"/><g stroke="var(--wood2)" stroke-width="1.2" fill="none"><path d="M0 18c80 -6 160 6 320 -2M0 34c90 6 200 -6 320 2"/></g>
+    <rect y="66" width="320" height="56" fill="var(--belt)"/><rect y="66" width="320" height="4" fill="var(--belt2)"/><rect y="118" width="320" height="4" fill="var(--belt2)"/>
+    <g class="m-belt"><g stroke="var(--belt2)" stroke-width="2">${Array.from({length:30},(_,i)=>`<line x1="${i*16}" y1="72" x2="${i*16}" y2="116"/>`).join('')}</g>${set(0)}${set(320)}</g>
+    <rect y="122" width="320" height="28" fill="var(--wood2)"/>
+    <g transform="translate(232 12)"><rect width="78" height="44" rx="3" fill="#FBF8F1" stroke="var(--line)"/><path d="M14 44l-4 9 12 -9" fill="#FBF8F1" stroke="var(--line)"/><text x="39" y="22" text-anchor="middle" font-family="var(--font-jp)" font-weight="700" font-size="15" fill="#17171A">${w.sushi}</text><text x="39" y="36" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="600" font-size="9" fill="#6E6E76">order</text></g>
+    <g transform="translate(110 92)" class="mv m-pop"><ellipse rx="34" ry="16" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g transform="translate(40 40)" font-family="Manrope, sans-serif" font-weight="800"><circle r="15" fill="#FBF8F1" stroke="var(--line)"/><text y="4" text-anchor="middle" font-size="12" fill="var(--acc)">♥3</text></g>
+  </svg>`; },
+
+  listening: w => `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--night)"/><stop offset="1" stop-color="var(--night2)"/></linearGradient></defs>
+    <rect width="320" height="150" fill="url(#nsky)"/>
+    <g fill="#FFFFFF" opacity=".5"><circle cx="40" cy="20" r="1"/><circle cx="120" cy="12" r="1"/><circle cx="270" cy="24" r="1.2"/><circle cx="300" cy="10" r=".8"/></g>
+        <g transform="translate(26 18)"><rect width="168" height="40" rx="2" fill="var(--board)" stroke="#3A4048"/>
+      <text x="12" y="17" font-family="Manrope, sans-serif" font-weight="800" font-size="10" fill="var(--amber)">${w.board[1]}</text>
+      <text x="12" y="33" font-family="var(--font-jp)" font-weight="700" font-size="13" fill="var(--amber)" class="mv m-blink">${w.board[0]}</text>
+      <rect x="126" y="8" width="32" height="24" rx="2" fill="var(--acc)"/><text x="142" y="25" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="15" fill="#FFF8EE">${w.board[2]}</text></g>
+    <line x1="60" y1="0" x2="60" y2="18" stroke="#6E747B"/><line x1="160" y1="0" x2="160" y2="18" stroke="#6E747B"/>
+    <g class="mv m-arrive"><rect x="60" y="72" width="300" height="44" rx="10" fill="var(--train)"/><rect x="60" y="104" width="300" height="5" fill="var(--stripe)"/>
+      <g fill="var(--win)">${[0,1,2,3,4,5,6].map(i=>`<rect x="${82+i*38}" y="80" width="26" height="16" rx="2"/>`).join('')}</g>
+      <path d="M60 82 q-14 4 -16 22 l16 4z" fill="var(--train)"/><circle cx="50" cy="100" r="2.5" fill="var(--amber)"/></g>
+    <rect y="116" width="320" height="34" fill="#8B8F93" opacity=".55"/><rect y="116" width="320" height="4" fill="var(--amber)" opacity=".7"/>
+    <g transform="translate(274 38)" font-family="Manrope, sans-serif"><circle r="16" fill="none" stroke="#F1EFE9" stroke-opacity=".6" stroke-width="1.5"/><path d="M-6 -5h4l6 -5v20l-6 -5h-4z" fill="#F1EFE9"/><path d="M8 -5q4 5 0 10" stroke="#F1EFE9" fill="none" stroke-width="1.5" class="mv m-blink"/></g>
+  </svg>`,
+
+  match: w => { const back = (x,y) => `<g transform="translate(${x} ${y})"><rect x="-19" y="-26" width="38" height="52" rx="3" fill="var(--back)"/><g fill="none" stroke="var(--back-line)" stroke-width="1.2">${[-14,-2,10,22].map(cy=>`<path d="M-15 ${cy} a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0"/>`).join('')}</g><rect x="-19" y="-26" width="38" height="52" rx="3" fill="none" stroke="var(--back-line)"/></g>`;
+    const face = (x,y,txt,jp,cls='') => `<g transform="translate(${x} ${y})"><g class="${cls}"><rect x="-19" y="-26" width="38" height="52" rx="3" fill="var(--surface)" stroke="var(--good)" stroke-width="2.5"/><text y="${jp?6:4}" text-anchor="middle" font-family="${jp?'var(--font-jp)':'Manrope, sans-serif'}" font-weight="700" font-size="${jp?14:11}" fill="var(--text)">${txt}</text></g></g>`;
+    return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="150" fill="var(--surface-2)"/>
+    ${back(45,46)}${back(91,46)}${back(229,46)}${back(275,46)}${back(45,106)}${back(137,106)}${back(183,106)}${back(275,106)}
+    ${face(137,46,w.pair[0],true)}${face(183,46,w.pair[1],false,'mv m-flip')}
+    <path d="M139 74 q21 14 42 0" fill="none" stroke="var(--good)" stroke-width="2" stroke-dasharray="3 3"/>
+    <g transform="translate(160 82)"><circle r="9" fill="var(--good)"/><path d="M-4 0l3 3 5 -6" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+    <g transform="translate(91 106)"><rect x="-19" y="-26" width="38" height="52" rx="3" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/></g>
+    <g transform="translate(229 106)"><rect x="-19" y="-26" width="38" height="52" rx="3" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/></g>
+  </svg>`; },
+
+  quiz: w => `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="150" fill="var(--surface-2)"/>
+    <circle cx="160" cy="75" r="44" fill="var(--surface)"/>
+    <path d="M160 31 a44 44 0 1 1 -2 0" fill="none" stroke="var(--text)" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="160" cy="75" r="44" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="200 76" transform="rotate(-90 160 75)" class="m-sweep"/>
+    <text x="160" y="84" text-anchor="middle" font-family="var(--font-title)" font-weight="700" font-size="30" fill="var(--text)">60</text>
+    <path d="M232 30 l-12 24 h10 l-8 22 20 -28 h-10 l8 -18z" fill="var(--amber)" stroke="#17171A" stroke-width="1" stroke-linejoin="round" class="mv m-pop"/>
+    <g font-family="Manrope, sans-serif" font-weight="800" font-size="11">
+      <g transform="translate(58 46) rotate(-6)"><rect x="-30" y="-13" width="60" height="26" rx="13" fill="var(--surface)" stroke="var(--good)" stroke-width="2"/><text y="4" text-anchor="middle" fill="var(--text)">water</text></g>
+      <g transform="translate(64 104) rotate(4)" opacity=".55"><rect x="-26" y="-13" width="52" height="26" rx="13" fill="var(--surface)" stroke="var(--line)"/><text y="4" text-anchor="middle" fill="var(--dim)">fire</text></g>
+      <g transform="translate(262 104) rotate(-3)"><rect x="-30" y="-13" width="60" height="26" rx="13" fill="var(--surface)" stroke="var(--line)"/>${T(0,5,14,'var(--text)',w.quiz)}</g>
+    </g>
+    <g transform="translate(270 44)"><text text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="12" fill="var(--acc)">+12</text></g>
+  </svg>`,
+};
 /** The little picture on a game's card in the Play tab. */
 export function art(id, lang) {
-  const ko = lang === 'ko';
   const f = ART[id];
-  if (!f) return '';
-  if (id === 'karuta') return f(ko ? '네' : 'ね');
-  if (id === 'tiles') return f(ko ? ['바', '다', '가'] : ['や', 'ま', 'か']);
-  if (id === 'match') return f(ko ? '개' : 'いぬ', 'dog');
-  return f();
+  return f ? f(WORDS[lang === 'ko' ? 'ko' : 'ja']) : '';
 }
 
 /** The learner's best score in a game, 0 when never played. */

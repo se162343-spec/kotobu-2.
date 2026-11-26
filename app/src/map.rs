@@ -327,23 +327,34 @@ fn scene(lay: &Layout, pool: &[(String, u32, u32, String)], label_w: &[f64], rea
     if !lay.river.is_empty() {
         let d = poly(&lay.river);
         under += &format!(
-            r#"<path d="{d}" stroke="var(--m-shore)" stroke-width="40" stroke-linejoin="round"/><path d="{d}" stroke="var(--m-river1)" stroke-width="32" stroke-linejoin="round"/><path d="{d}" stroke="var(--m-river2)" stroke-width="14" stroke-linejoin="round" opacity=".55"/><path d="{d}" stroke="var(--m-sleeper)" stroke-width="1.4" stroke-dasharray="2 18" opacity=".7" transform="translate(0 -6)"/><path d="{d}" stroke="var(--m-sleeper)" stroke-width="1.4" stroke-dasharray="2 22" opacity=".5" transform="translate(4 6)"/>"#
+            r#"<path d="{d}" stroke="var(--m-shore)" stroke-width="52" stroke-linejoin="round"/><path d="{d}" stroke="var(--m-river1)" stroke-width="42" stroke-linejoin="round"/><path d="{d}" stroke="var(--m-river2)" stroke-width="18" stroke-linejoin="round" opacity=".55"/><path d="{d}" stroke="var(--m-sleeper)" stroke-width="1.4" stroke-dasharray="2 18" opacity=".7" transform="translate(0 -6)"/><path d="{d}" stroke="var(--m-sleeper)" stroke-width="1.4" stroke-dasharray="2 22" opacity=".5" transform="translate(4 6)"/>"#
         );
-        g.fill_line(&lay.river, 24.0);
+        g.fill_line(&lay.river, 30.0);
         let samples = lay.samples();
         let near = |q: &Pt| lay.river.iter().map(|r| (r.x - q.x).hypot(r.y - q.y)).fold(f64::MAX, f64::min);
-        if let Some((p, a)) = samples.iter().min_by(|a, b| near(&a.0).total_cmp(&near(&b.0))) {
-            if near(p) < 12.0 {
-                let posts: String = (0..7)
-                    .map(|k| {
-                        let x = -27.0 + k as f64 * 9.0;
-                        format!(r#"<circle cx="{x}" cy="-16" r="1.6" fill="var(--m-roof)"/><circle cx="{x}" cy="16" r="1.6" fill="var(--m-roof)"/>"#)
-                    })
-                    .collect();
+        if let Some((p, _)) = samples.iter().min_by(|a, b| near(&a.0).total_cmp(&near(&b.0))) {
+            // the deck follows the track itself across the water (a straight slab looked skewed on curves):
+            // railings with posts on both sides, piers in the water and an abutment on each bank
+            let mm = Measured::new(samples.clone());
+            let dc = mm.dist_of(*p);
+            if near(p) < 16.0 {
+                let pts: Vec<Pt> = (0..=24).map(|k| mm.at(dc - 36.0 + k as f64 * 3.0).0).collect();
+                let d = poly(&pts);
+                let block = |dd: f64, w: f64, h: f64| {
+                    let (q, a) = mm.at(dd);
+                    format!(r#"<g transform="translate({:.1} {:.1}) rotate({a:.1})"><rect x="{:.1}" y="{:.1}" width="{w}" height="{h}" rx="2" fill="var(--m-stone)" stroke="var(--m-roof)" stroke-opacity=".45"/></g>"#, q.x, q.y, -w / 2.0, -h / 2.0)
+                };
+                let pier = |dd: f64| {
+                    let (q, a) = mm.at(dd);
+                    format!(r#"<g transform="translate({:.1} {:.1}) rotate({a:.1})"><ellipse rx="5" ry="21" fill="var(--m-shadow)" transform="translate(3 6)"/></g>"#, q.x, q.y)
+                };
+                under += &pier(dc - 13.0);
+                under += &pier(dc + 13.0);
                 under += &format!(
-                    r#"<g transform="translate({:.1} {:.1}) rotate({:.1})"><rect x="-32" y="-19" width="64" height="38" rx="5" fill="var(--m-shadow)" transform="translate(0 3)"/><rect x="-32" y="-19" width="64" height="38" rx="5" fill="var(--m-stone)"/><path d="M-30 -16H30M-30 16H30" stroke="var(--m-roof)" stroke-width="1.4" opacity=".55"/>{posts}</g>"#,
-                    p.x, p.y, a
+                    r#"<g fill="none" stroke-linecap="butt"><path d="{d}" stroke="var(--m-shadow)" stroke-width="40" transform="translate(2 5)"/><path d="{d}" stroke="var(--m-roof)" stroke-width="41" stroke-dasharray="3 6" opacity=".9"/><path d="{d}" stroke="var(--m-roof)" stroke-width="37" opacity=".85"/><path d="{d}" stroke="var(--m-stone)" stroke-width="33"/></g>"#
                 );
+                under += &block(dc - 38.0, 9.0, 46.0);
+                under += &block(dc + 38.0, 9.0, 46.0);
             }
         }
     }
@@ -493,19 +504,25 @@ fn scene(lay: &Layout, pool: &[(String, u32, u32, String)], label_w: &[f64], rea
 
 /// The learner's train, drawn from above: two cars in the line's colour, lit windows, a headlight.
 fn train(m: &Measured, front: f64) -> String {
+    // seen from above: an ivory bullet train with the line's colour along the roof, window rows on both sides
+    // and a tapered nose on the lead car
     let car = |d: f64, lead: bool| {
         let (p, a) = m.at(d);
-        let light = if lead {
-            r#"<path d="M18 -6L54 -18V18L18 6Z" fill="var(--m-lit)" opacity=".13"/><circle cx="17" cy="-4" r="1.8" fill="var(--m-lit)"/><circle cx="17" cy="4" r="1.8" fill="var(--m-lit)"/>"#
+        let (body, light) = if lead {
+            (
+                "M-21 -8.5H10C20 -8.5 27 -4 27 0C27 4 20 8.5 10 8.5H-21Q-23 8.5 -23 6.5V-6.5Q-23 -8.5 -21 -8.5Z",
+                r#"<path d="M26 -5L60 -18V18L26 5Z" fill="var(--m-lit)" opacity=".14"/><circle cx="24" cy="-2.8" r="1.4" fill="var(--m-lit)"/><circle cx="24" cy="2.8" r="1.4" fill="var(--m-lit)"/>"#,
+            )
         } else {
-            ""
+            ("M-21 -8.5H21Q23 -8.5 23 -6.5V6.5Q23 8.5 21 8.5H-21Q-23 8.5 -23 6.5V-6.5Q-23 -8.5 -21 -8.5Z", "")
         };
+        let nose = if lead { r##"<path d="M14 -3.2C19 -3.2 23 -1.6 24 0C23 1.6 19 3.2 14 3.2Z" fill="#20242B" opacity=".75"/>"## } else { "" };
         format!(
-            r##"<g transform="translate({:.1} {:.1}) rotate({a:.1})">{light}<rect x="-18" y="-8.5" width="36" height="17" rx="7.5" fill="var(--m-shadow)" transform="translate(1 2.5)"/><rect x="-18" y="-8.5" width="36" height="17" rx="7.5" fill="var(--line-c)"/><rect x="-14" y="-4.5" width="28" height="9" rx="4" fill="#0A0E1C" opacity=".45"/><path d="M-12 0H12" stroke="var(--m-lit)" stroke-width="4" stroke-dasharray="4.5 2.5"/><rect x="-18" y="-8.5" width="36" height="3" rx="1.5" fill="#FFFFFF" opacity=".25"/></g>"##,
-            p.x, p.y
+            r##"<g transform="translate({:.1} {:.1}) rotate({a:.1})">{light}<path d="{body}" fill="var(--m-shadow)" transform="translate(1.5 3)"/><path d="{body}" fill="#F4F2EC" stroke="#20242B" stroke-opacity=".28" stroke-width=".8"/><path d="M-19 -6.2H12M-19 6.2H12" stroke="#20242B" stroke-width="2" stroke-dasharray="4 1.6" opacity=".62"/><rect x="-21" y="-1.6" width="{}" height="3.2" rx="1.6" fill="var(--line-c)"/>{nose}</g>"##,
+            p.x, p.y, if lead { 34 } else { 42 }
         )
     };
-    car(front - 39.0, false) + &car(front, true)
+    car(front - 47.0, false) + &car(front, true)
 }
 
 #[component]

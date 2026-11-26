@@ -1276,3 +1276,98 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .st10.now .kind { color: var(--accent-text); }
 .st10.lock { opacity: .55; }
 .st10.extra .nm { font-family: var(--font-title); }
+
+/* ======================= Beta 11 ======================= */
+/* weekly recap on Today */
+.week { margin: 16px 16px 0; padding: 18px 20px 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 14px; }
+.wk-head { display: flex; align-items: baseline; justify-content: space-between; }
+.wk-xp { margin: 0; color: var(--dim); font-size: 13px; }
+.wk-xp b { font-family: var(--font-title); font-size: 22px; color: var(--text); margin-right: 2px; }
+.wk-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 96px; }
+.wk-bars li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+.wk-bars .b { width: 100%; max-width: 28px; background: var(--text); opacity: .78; border-radius: 2px 2px 0 0; transition: height .5s cubic-bezier(.2, .8, .2, 1); }
+.wk-bars .now .b { background: var(--accent-text); opacity: 1; }
+.wk-bars .later .b { background: var(--line); opacity: 1; }
+.wk-bars .v { font-size: 10.5px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; min-height: 13px; }
+.wk-bars .d { font-size: 11px; color: var(--faint); font-weight: 600; }
+.wk-bars .now .d { color: var(--accent-text); }
+.wk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.wk-stats .ws { display: grid; gap: 2px; min-width: 0; }
+.wk-stats b { font-family: var(--font-title); font-size: 19px; font-variant-numeric: tabular-nums; }
+.wk-stats span { font-size: 11.5px; color: var(--dim); line-height: 1.25; }
+@media (max-width: 420px) { .wk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; } }
+.notice.erased { box-shadow: inset 0 0 0 1.5px var(--accent-text); }
+
+/* game card pictures: painted scenes drawn for the card's real shape (Beta 10's were cut off on PC) */
+.gcard .art { height: auto; aspect-ratio: 16 / 7.5;
+  --acc: var(--ja); --sky: #E9ECEA; --sky2: #F6F4EE; --tatami: #E3DDBF; --tatami-line: #D2CAA4; --tatami-edge: #6F7D6A;
+  --card: #FBF8EE; --card-line: #CBC2A2; --wood: #D9C3A1; --wood2: #C8AE88; --belt: #B9BDB8; --belt2: #A7ABA6;
+  --rice: #FBF8F1; --salmon: #E8977A; --tamago: #EDCB7A; --nori: #3B4A43; --cucumber: #9DBE8E;
+  --plate-r: #D27A68; --plate-b: #7E9DB4; --plate-g: #CDB273;
+  --night: #3D4752; --night2: #56616B; --board: #22272C; --amber: #F0C46E; --win: #F3DFAE; --train: #EDEBE5; --stripe: var(--acc);
+  --back: #2B2F35; --back-line: #464C54; --good: #6FAF95; --shadow: rgba(23,23,26,.10); }
+:root[data-lang="ko"] .gcard .art { --acc: var(--ko); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gcard .art { --sky: #262B30; --sky2: #2C3136; --tatami: #4A4636; --tatami-line: #575240; --tatami-edge: #39433A;
+  --card: #E8E4D6; --card-line: #A39B80; --wood: #5B4C3A; --wood2: #4C3F30; --belt: #3A3D40; --belt2: #313437;
+  --night: #1A1F25; --night2: #252B32; --board: #0E1013; --train: #C9C6BE; --back: #33373E; --back-line: #4B515A; --shadow: rgba(0,0,0,.35); } }
+:root[data-theme="dark"] .gcard .art { --sky: #262B30; --sky2: #2C3136; --tatami: #4A4636; --tatami-line: #575240; --tatami-edge: #39433A;
+  --card: #E8E4D6; --card-line: #A39B80; --wood: #5B4C3A; --wood2: #4C3F30; --belt: #3A3D40; --belt2: #313437;
+  --night: #1A1F25; --night2: #252B32; --board: #0E1013; --train: #C9C6BE; --back: #33373E; --back-line: #4B515A; --shadow: rgba(0,0,0,.35); }
+/* motion: each scene has one idle loop, quicker on hover; nothing moves with reduced motion */
+.mv { animation-duration: 3.6s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; transform-box: fill-box; }
+.gcard:hover .art .mv { animation-duration: 1.8s; }
+@keyframes slap { 0%,55%,100% { transform: translate(0,0) } 70% { transform: translate(-6px,10px) } 80% { transform: translate(-6px,12px) } }
+@keyframes rival { 0%,60%,100% { transform: translate(0,0) } 75% { transform: translate(8px,-6px) } }
+@keyframes fall { 0% { transform: translateY(-8px) } 100% { transform: translateY(8px) } }
+@keyframes belt { from { transform: translateX(0) } to { transform: translateX(-80px) } }
+@keyframes arrive { 0% { transform: translateX(26px) } 60%,100% { transform: translateX(0) } }
+@keyframes blink { 0%,45% { opacity: 1 } 50%,95% { opacity: .35 } 100% { opacity: 1 } }
+@keyframes flip { 0%,40% { transform: scaleX(1) } 50% { transform: scaleX(0) } 60%,100% { transform: scaleX(1) } }
+@keyframes sweep { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -276 } }
+@keyframes pop { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+.m-slap { animation-name: slap; } .m-rival { animation-name: rival; } .m-fall { animation-name: fall; animation-direction: alternate; }
+.m-belt { animation: belt 6s linear infinite; } .gcard:hover .m-belt { animation-duration: 3s; }
+.m-arrive { animation-name: arrive; animation-direction: alternate; } .m-blink { animation-name: blink; animation-duration: 1.4s; }
+.m-flip { animation-name: flip; transform-origin: center; } .m-pop { animation-name: pop; transform-origin: center; }
+.m-sweep { animation: sweep 12s linear infinite; } .gcard:hover .m-sweep { animation-duration: 5s; }
+@media (prefers-reduced-motion: reduce) { .mv, .m-belt, .m-sweep { animation: none !important; }  }
+
+/* PC Today: the picture is never drawn bigger than its own pixels (it was blown up and soft on big windows);
+   it stays the same upright shape, fits the window height, and stays put while the stops scroll */
+@media (min-width: 960px) {
+  .today { grid-template-columns: minmax(0, min(540px, calc((100vh - 56px) * 1170 / 1180))) minmax(380px, 560px); gap: 40px; justify-content: center; }
+  .today { grid-template-rows: auto 1fr; row-gap: 16px; }
+  .today .sky { grid-column: 1; grid-row: 1; width: 100%; max-width: 540px; aspect-ratio: 1170 / 1180; max-height: calc(100vh - 56px); border-radius: 3px; }
+  .today .body { grid-column: 2; grid-row: 1 / span 2; max-width: 560px; }
+  .today .week { grid-column: 1; grid-row: 2; margin: 0; max-width: 540px; align-self: start; }
+}
+
+/* Profile banner: the living Today picture cut to its skyline, with a soft shade behind the name */
+.hero103 { position: relative; }
+.hero103 .top { position: relative; background: none !important; min-height: 176px; padding: 26px 22px; isolation: isolate; }
+.hero103 .banner { position: absolute; left: 0; right: 0; top: 0; height: 176px; overflow: hidden; z-index: 0; }
+.hero103 .banner svg { width: 100%; height: 100%; display: block; }
+.hero103 .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 12 20 / .62) 0%, rgb(10 12 20 / .28) 55%, rgb(10 12 20 / 0) 85%), linear-gradient(0deg, rgb(10 12 20 / .25), transparent 40%); }
+.hero103 .top > * { position: relative; z-index: 1; }
+@media (min-width: 960px) { .hero103 .top, .hero103 .banner { min-height: 200px; height: 200px; } }
+
+/* profile pictures: painted badges, or the learner's own photo */
+.av { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.av.photo { object-fit: cover; }
+.hero103 .avatar { background: conic-gradient(from 200deg, var(--ja), var(--ko), var(--ja)); padding: 3px; }
+.hero103 .ring { background: var(--surface); padding: 3px; overflow: hidden; }
+.hero103 .ring .av { border-radius: 50%; }
+.chip.round .me { display: block; width: 100%; height: 100%; border-radius: 50% !important; overflow: hidden; }
+.avpick button { border-radius: 50% !important; background: none; padding: 0; overflow: hidden; box-shadow: 0 0 0 1px var(--line); transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.avpick button:hover { transform: translateY(-2px); }
+.avpick button[aria-pressed="true"] { background: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-text); }
+.avpick .up { background: var(--surface-2) !important; color: var(--text); flex-direction: column; gap: 2px; font-size: 11px; font-weight: 700; }
+.avpick .up .i { width: 24px; height: 24px; }
+.chip.round .me .av, .chip.round .me img { width: 38px !important; height: 38px !important; }
+.chip.round:has(.me) { padding: 3px; border-radius: 50% !important; }
+.hero103 .tx { padding-left: 6px; }
+
+/* lesson map: the stops ahead are only lightly faded, so the neighbourhood reads as one solid place */
+.map .art .dim, :root[data-theme="light"] .map .art .dim { opacity: .8; }
+.map .art .dim .w { opacity: .45; }
+@media (min-width: 960px) { .map { border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--line); } }

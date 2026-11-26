@@ -1,5 +1,6 @@
 //! Kotobu 2.0's screens. The same build runs in the Tauri shell and in a plain browser.
 mod audio;
+mod avatars;
 mod data;
 mod draw;
 mod icons;
