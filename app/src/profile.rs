@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 12";
+pub const VERSION: &str = "2.0 beta 13";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -247,11 +247,13 @@ pub fn Profile() -> impl IntoView {
                     <div class="tx"><span>{te}" · "{t("Level {n}").replace("{n}", &lv.to_string())}</span><div class="prog" aria-hidden="true"><div style=format!("width: {pct}%")></div></div></div>
                     <span class="small">{format!("{} / {hi} XP", xp.total)}</span>
                 </div>
+                <div class="rows">
                 {link(View::Progress, "chart", t("Your progress"), t("What you can do now"))}
                 {link(View::Streak, "flame", t("Streak"), if streak == 1 { t("1 day") } else { t("{n} days").replace("{n}", &streak.to_string()) })}
                 {link(View::Rewards, "seal", t("Rewards"), t("{n} of {m} seals").replace("{n}", &got.to_string()).replace("{m}", "14"))}
                 {link(View::Library, "book", t("Library"), t("Your decks, kanji and your own words"))}
                 {link(View::Settings, "settings", t("Settings"), t("Voice, language, colours, backup"))}
+                </div>
             </section>
         }
     }
@@ -1063,25 +1065,32 @@ pub fn Settings() -> impl IntoView {
                 <p class="note">{t("This is the whole list. How much you learn each day is set by the line.")}</p>
                 <div class="group">
                     <h2>{t("You")}</h2>
+                    <div class="rows">
                     {can_remind().then(|| row("reminder", "bell", t("Daily reminder"), if v.reminder.is_empty() { t("Off") } else { v.reminder.clone() }, false))}
                     {row("voice", "sound", t("Voice"), format!("{} · {}", t(if v.engine == "google" { "Google voice" } else { "Kotobu voices" }), t(if v.voice == "m" { "Male" } else { "Female" })), false)}
                     {row("language", "globe", t("App language"), match v.ui.as_str() { "es" => "Español", "pt" => "Português", _ => "English" }.to_string(), false)}
                     {row("cards", "cards", t("Flashcards"), if v.four { t("Four buttons") } else { t("Two buttons") }, false)}
                     {row("sound", "sound", t("Sound effects"), if v.sfx { format!("{} · {}%", t("On"), v.sfx_vol) } else { on(false) }, false)}
+                    </div>
                 </div>
                 <div class="group">
                     <h2>{t("Look")}</h2>
+                    <div class="rows">
                     {row("look", "moon", t("Appearance"), theme, false)}
                     {row("reading", "text", t("Text and reading"), format!("{}%", v.text), false)}
+                    </div>
                 </div>
                 <div class="group">
                     <h2>{t("More")}</h2>
+                    <div class="rows">
                     <button class="row" on:click=move |_| ctx.view.set(View::Shop)>
                         <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>{icon("next")}
                     </button>
+                    </div>
                 </div>
                 <div class="group">
                     <h2>{t("Data")}</h2>
+                    <div class="rows">
                     {row("backup", "download", t("Backup and restore"), t("Save a backup file"), false)}
                     {row("privacy", "shield", t("Privacy"), t("What stays on this device"), false)}
                     {row("help", "help", t("Help"), format!("Kotobu {VERSION}"), false)}
@@ -1089,6 +1098,7 @@ pub fn Settings() -> impl IntoView {
                         <span class="ic">{icon("flag")}</span><span class="tx"><b>{t("Start over")}</b><span>{t("See the welcome screens again. Your progress stays.")}</span></span>{icon("next")}
                     </button>
                     {row("reset", "reset", t("Reset progress"), t("Back to zero"), true)}
+                    </div>
                 </div>
             </section>
         }
@@ -1166,10 +1176,10 @@ pub fn Notices() -> impl IntoView {
                     <p class="eyebrow"><span class="dot"></span>{t("What's new")}</p>
                     <h2 class="t">{t("Kotobu 2.0 beta")}</h2>
                     <ul>
-                        <li>{t("Lessons go straight from part to part, without the extra title cards.")}</li>
-                        <li>{t("Sounds play only when you tap them, in lessons and flashcards.")}</li>
-                        <li>{t("New, much nicer profile pictures.")}</li>
-                        <li>{t("Today fits every screen and window size, and the petals and birds move more naturally.")}</li>
+                        <li>{t("A cleaner look: a header bar on PC with word search (Ctrl K) and the language switch.")}</li>
+                        <li>{t("Stories on PC show the dictionary beside the text.")}</li>
+                        <li>{t("Keys: Alt 1 to 6 opens a section, 1 to 4 answers in lessons.")}</li>
+                        <li>{t("Settings and Profile lists are grouped, and the phone tab bar floats.")}</li>
                     </ul>
                     <button class="btn" on:click=move |_| s.update(|v| v.seen_version = VERSION.into())>{t("Got it")}</button>
                 </div>

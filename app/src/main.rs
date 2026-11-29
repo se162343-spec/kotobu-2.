@@ -19,6 +19,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use leptos::prelude::*;
+use wasm_bindgen::JsCast;
 
 use data::{fetch_json, t, Art, Level, Saved};
 use icons::icon;
@@ -61,6 +62,8 @@ pub struct Ctx {
     pub levels: RwSignal<Option<Arc<Vec<Level>>>>,
     /// the window's width, for the phone and PC layouts
     pub vw: RwSignal<f64>,
+    /// the dictionary's search words, shared with the header search on PC
+    pub query: RwSignal<String>,
 }
 
 const TABS: [(View, &str, &str); 5] = [
@@ -92,6 +95,7 @@ fn App() -> impl IntoView {
         }),
         levels: RwSignal::new(None),
         vw: RwSignal::new(width()),
+        query: RwSignal::new(String::new()),
     };
     provide_context(ctx);
     provide_context(StoredValue::new(Art::load()));
@@ -150,12 +154,52 @@ fn App() -> impl IntoView {
     });
 
     Effect::new(move |_| {
-        ctx.view.track();
+        if ctx.view.get() != View::Dictionary {
+            ctx.query.set(String::new());
+        }
         window().scroll_to_with_x_and_y(0.0, 0.0);
     });
     // Esc (and the phone's back key, which the shell sends as Esc) leaves a page the way its close button does
+    // COSMIC-style keys: Ctrl K searches, Alt 1-6 opens a section, 1-4 picks a lesson answer
     let _ = window_event_listener(leptos::ev::keydown, move |e| {
-        if e.key() == "Escape" {
+        let k = e.key();
+        if (e.ctrl_key() || e.meta_key()) && k.eq_ignore_ascii_case("k") {
+            if let Some(el) = document().get_element_by_id("find") {
+                e.prevent_default();
+                let _ = el.unchecked_into::<web_sys::HtmlElement>().focus();
+            }
+            return;
+        }
+        if e.alt_key() && !ctx.view.with_untracked(View::focused) {
+            let to = match k.as_str() {
+                "1" => View::Today,
+                "2" => View::Learn,
+                "3" => View::Review,
+                "4" => View::Read,
+                "5" => View::Play,
+                "6" => View::Profile,
+                _ => return,
+            };
+            e.prevent_default();
+            ctx.view.set(to);
+            return;
+        }
+        let typing = document().active_element().is_some_and(|a| matches!(a.tag_name().as_str(), "INPUT" | "TEXTAREA"));
+        if matches!(ctx.view.get_untracked(), View::Lesson(_) | View::Checkpoint(_)) && !typing && !e.ctrl_key() && !e.meta_key() && !e.alt_key() {
+            if let Ok(n @ 1..=4) = k.parse::<u32>() {
+                // the newest question on screen is the last list of choices
+                if let Ok(list) = document().query_selector_all(".screen .choices") {
+                    if let Some(last) = list.item(list.length().saturating_sub(1)) {
+                        if let Ok(Some(b)) = last.unchecked_into::<web_sys::Element>().query_selector(&format!("button:nth-of-type({n}):not([disabled])")) {
+                            e.prevent_default();
+                            b.unchecked_into::<web_sys::HtmlElement>().click();
+                        }
+                    }
+                }
+                return;
+            }
+        }
+        if k == "Escape" {
             let back = match ctx.view.get_untracked() {
                 View::Lesson(_) | View::Checkpoint(_) => View::Learn,
                 View::Session(true) => View::Today,
@@ -212,8 +256,7 @@ fn App() -> impl IntoView {
         view! {
             <div class="shell" class:focused=move || focused.get()>
                 <aside class="side">
-                    <p class="brand t">"Kotobu"</p>
-                    <LangSwitch/>
+                    <p class="brand t"><span class="seal jp" aria-hidden="true">{move || if ctx.saved.with(|s| s.lang == "ko") { "말" } else { "言" }}</span>"Kotobu"</p>
                     <nav aria-label=t("Tabs")>
                         {TABS.iter().map(|(v, ic, label)| view! {
                             <button class="nav" aria-current=current(v) on:click=go(v.clone())>{icon(ic)}{t(label)}</button>
@@ -225,7 +268,22 @@ fn App() -> impl IntoView {
                         <button class="nav" aria-current=current(&View::Profile) on:click=go(View::Profile)>{icon("user")}{t("Profile")}</button>
                     </div>
                 </aside>
-                <main class="app">{screen}</main>
+                <div class="col">
+                    <header class="hbar" class:hide=move || focused.get()>
+                        <label class="find">
+                            {icon("search")}
+                            <input id="find" type="search" autocomplete="off" placeholder=t("Search a word") aria-label=t("Search a word")
+                                prop:value=move || ctx.query.get()
+                                on:input=move |e| {
+                                    ctx.query.set(event_target_value(&e));
+                                    if ctx.view.get_untracked() != View::Dictionary { ctx.view.set(View::Dictionary) }
+                                }/>
+                            <kbd>"Ctrl K"</kbd>
+                        </label>
+                        <LangSwitch/>
+                    </header>
+                    <main class="app">{screen}</main>
+                </div>
             </div>
             <div class="tabfade" aria-hidden="true" class:hide=move || focused.get()></div>
             <nav class="tabs" aria-label=t("Tabs") class:hide=move || focused.get()>

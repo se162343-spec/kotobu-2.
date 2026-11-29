@@ -382,7 +382,11 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
         .into_any()
     };
     let sheet = move || {
-        look.get().map(|(w, r, m, form)| {
+        let Some((w, r, m, form)) = look.get() else {
+            // on PC the dictionary waits beside the story; phones show nothing until a word is tapped
+            return view! { <div class="sheet idle" aria-hidden="true"><p>{t("Tap a word in the story to see its reading and meaning here.")}</p></div> }.into_any();
+        };
+        {
             view! {
                 <div class="sheet" role="dialog" aria-label=t("Word")>
                     <div class="tx">
@@ -395,7 +399,8 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                     <button class="chip round" aria-label=t("Close") on:click=move |_| look.set(None)>{icon("close")}</button>
                 </div>
             }
-        })
+            .into_any()
+        }
     };
     view! {
         <section class="page lesson reader" aria-label=t("Story")>
@@ -440,7 +445,7 @@ pub fn Dictionary() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let (lang, ui) = ctx.saved.with_untracked(|s| (s.lang.clone(), s.ui.clone()));
     let dict = load::<Vec<DictEntry>>(format!("assets/content/{lang}/dict.json"));
-    let q = RwSignal::new(String::new());
+    let q = ctx.query;
     let results = move || {
         let d = match dict.get() {
             Some(Ok(d)) => d,

@@ -159,3 +159,9 @@ Native-speaker review of content, real beta testers, accounts and sync, app stor
 - Learn page: an Up next card (goal, time, scene) on every screen size, and a list of the unit's stops with one line on what each is for, ending with the unit's story and the unit checkpoint.
 - Android: no blur anywhere; the last box-shadow pulse is now transform-only; long story lists skip drawing what is off screen.
 - Three new profile pictures with a Korean feel: hanbok, palace gate, paper lantern.
+
+## 2026-11-29 · Beta 13 (2.0.14): Sumi with COSMIC ease of use
+David approved the "Kotobu Sumi Cosmic" preview. Sumi stays the look (map, game pictures, landscapes, seal colours unchanged).
+Added: PC header bar with word search (Ctrl K) and the language switch, seal brand mark, floating phone tab bar,
+story dictionary beside the text on wide windows, grouped Profile/Settings lists, Alt 1-6 sections, 1-4 lesson answers.
+Cleanup: 25 stylesheet rules no screen used were removed (next-bar, brief, old 7-segment lesson bar, ...).

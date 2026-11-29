@@ -17,4 +17,4 @@ wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
 sha1_smol.workspace = true
-web-sys = { version = "0.3", features = ["Window", "Navigator", "Storage", "Response", "Request", "RequestInit", "Headers", "Location", "MediaQueryList", "Document", "Element", "PointerEvent", "MouseEvent", "DomRect", "SvgElement", "SvgsvgElement"] }
+web-sys = { version = "0.3", features = ["Window", "Navigator", "Storage", "Response", "Request", "RequestInit", "Headers", "Location", "MediaQueryList", "Document", "Element", "PointerEvent", "MouseEvent", "DomRect", "SvgElement", "SvgsvgElement", "HtmlElement", "NodeList"] }
