@@ -147,10 +147,25 @@ pub fn contour(s: &Shape) -> Vec<Option<f64>> {
     voiced.sort_by(|x, y| x.partial_cmp(y).unwrap());
     let mid = voiced[voiced.len() / 2];
     let st: Vec<Option<f64>> = part.iter().map(|p| (*p > 0.0).then(|| 12.0 * (p / mid).log2())).collect();
-    // a median of three drops single-frame octave jumps
+    // octave slips (a frame read at half or double the pitch) are folded back next to the speaker's middle,
+    // then a median over seven frames smooths what is left
+    let st: Vec<Option<f64>> = st
+        .into_iter()
+        .map(|v| {
+            v.map(|v| {
+                if v < -8.0 {
+                    v + 12.0
+                } else if v > 8.0 {
+                    v - 12.0
+                } else {
+                    v
+                }
+            })
+        })
+        .collect();
     (0..st.len())
         .map(|i| {
-            let mut w: Vec<f64> = st[i.saturating_sub(1)..(i + 2).min(st.len())].iter().flatten().copied().collect();
+            let mut w: Vec<f64> = st[i.saturating_sub(3)..(i + 4).min(st.len())].iter().flatten().copied().collect();
             if st[i].is_none() || w.is_empty() {
                 return None;
             }
@@ -212,7 +227,7 @@ mod tests {
         let s = Shape { url: String::new(), env: vec![0.8; 40], pitch };
         let c = contour(&s);
         assert!(c.first().unwrap().unwrap() < c.last().unwrap().unwrap());
-        assert!(svg(&s, true, "me").contains("class=\"pitch\""));
-        assert!(!svg(&s, false, "me").contains("class=\"pitch\""));
+        assert!(svg(&s, true, "mine").contains("class=\"pitch\""));
+        assert!(!svg(&s, false, "mine").contains("class=\"pitch\""));
     }
 }

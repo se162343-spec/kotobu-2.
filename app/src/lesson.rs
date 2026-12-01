@@ -1637,7 +1637,7 @@ fn SpeakAloud(text: String, on_done: Callback<bool>) -> impl IntoView {
         match state.get() {
         1 => view! {
             <div class="speak">
-                <button class="btn rec on" on:click=move |_| stop()><span class="dot" aria-hidden="true"></span>{icon("stop")}{t("Stop")}</button>
+                <button class="btn rec on" on:click=move |_| stop()><span class="lbl"><span class="dot" aria-hidden="true"></span>{t("Stop")}</span>{icon("stop")}</button>
                 <p class="hint">{t("Speak now. It stops by itself after a few seconds.")}</p>
             </div>
         }
@@ -1645,21 +1645,21 @@ fn SpeakAloud(text: String, on_done: Callback<bool>) -> impl IntoView {
         2 => {
             let say = say.clone();
             let row_theirs = theirs.get().map(|th| crate::mic::svg(&th, pitch, "kotobu")).unwrap_or_default();
-            let row_mine = mine.get().map(|m| crate::mic::svg(&m, pitch, "me")).unwrap_or_default();
+            let row_mine = mine.get().map(|m| crate::mic::svg(&m, pitch, "mine")).unwrap_or_default();
             view! {
                 <div class="speak compare">
                     <div class="vrow">
                         <button class="chip round" aria-label=t("Play the Kotobu voice") on:click=move |_| say()>{icon("sound")}</button>
                         <div class="vtx"><b>{t("Kotobu voice")}</b><div inner_html=row_theirs></div></div>
                     </div>
-                    <div class="vrow me">
+                    <div class="vrow mine">
                         <button class="chip round" aria-label=t("Play your voice") on:click=move |_| { if let Some(u) = mine.with_untracked(|m| m.as_ref().map(|m| m.url.clone())) { leptos::task::spawn_local(crate::mic::play(u)) } }>{icon("sound")}</button>
                         <div class="vtx"><b>{t("You")}</b><div inner_html=row_mine></div></div>
                     </div>
                     {pitch.then(|| view! { <p class="hint">{t("The line shows where the voice rises and falls. Try to match its shape.")}</p> })}
                     <div class="rowbtns">
                         <button class="btn ghost" on:click=both.clone()>{t("Play both")}</button>
-                        <button class="btn ghost" on:click=record>{icon("mic")}{t("Try again")}</button>
+                        <button class="btn ghost" on:click=record>{t("Try again")}{icon("mic")}</button>
                     </div>
                     <button class="btn" on:click=move |_| on_done.run(true)>{t("Continue")}{icon("arrow")}</button>
                 </div>
@@ -1675,7 +1675,7 @@ fn SpeakAloud(text: String, on_done: Callback<bool>) -> impl IntoView {
         .into_any(),
         _ => view! {
             <div class="speak">
-                <button class="btn rec" on:click=record>{icon("mic")}{t("Record yourself")}</button>
+                <button class="btn rec" on:click=record>{t("Record yourself")}{icon("mic")}</button>
                 <p class="hint">{t("Your recording stays on this device.")}</p>
                 <button class="btn ghost" on:click=skip>{t("Can't speak now")}</button>
             </div>
