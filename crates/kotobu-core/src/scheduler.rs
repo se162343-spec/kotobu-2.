@@ -215,3 +215,67 @@ pub fn review(
     next.learned_at.get_or_insert(now);
     Ok((next, (now, grade, round(el, 10.0), round(stability_before, 100.0))))
 }
+
+/// The least memory strength (days) that still reads as `level` (the inverse of [`level_from_interval`]).
+fn level_floor(level: u8) -> f64 {
+    [0.0, 0.5, 2.0, 5.0, 10.0, 21.0, 45.0][level.min(MAX_LEVEL) as usize]
+}
+
+/// Beta 14's "Don't remember": after the engine's answer, the card waits until tomorrow (it is not asked
+/// again in the same session) and its Retention level goes down one step, never back to zero.
+pub fn soften_lapse(before: Option<&Srs>, next: &mut Srs, now: i64) {
+    let level = before.map_or(1, |b| b.level.saturating_sub(1)).max(1);
+    next.level = level;
+    if let Some(m) = next.fs.as_mut() {
+        m.s = m.s.max(level_floor(level));
+    }
+    next.interval = 1;
+    next.due = Some(start_of_day(now, 1));
+}
+
+/// Beta 14's Discover: a new word marked Easy joins the spaced deck and first comes back in 3 days.
+pub fn easy_first_seen(next: &mut Srs, now: i64) {
+    next.interval = 3;
+    next.due = Some(start_of_day(now, 3));
+    next.level = next.level.max(level_from_interval(3.0));
+    if let Some(m) = next.fs.as_mut() {
+        m.s = m.s.max(3.0);
+    }
+}
+
+#[cfg(test)]
+mod beta14_tests {
+    use super::*;
+
+    #[test]
+    fn dont_remember_drops_one_level_and_waits_a_day() {
+        let now = 1_790_000_000_000;
+        let mut rng = Rng::seeded(7);
+        let before = Srs {
+            level: 4,
+            interval: 14,
+            due: Some(now),
+            last_reviewed: Some(now - 14 * DAY),
+            fs: Some(Memory { s: 14.0, d: 5.0 }),
+            reps: 4,
+            ..Srs::default()
+        };
+        let (mut next, _) = review(Some(&before), AGAIN, now, &Options::default(), None, &mut rng).unwrap();
+        soften_lapse(Some(&before), &mut next, now);
+        assert_eq!(next.level, 3);
+        assert_eq!(next.due, Some(start_of_day(now, 1)));
+        assert_eq!(level_from_interval(next.fs.unwrap().s), 3, "the next answer keeps the lowered level, not zero");
+        let mut fresh = Srs::default();
+        soften_lapse(None, &mut fresh, now);
+        assert_eq!(fresh.level, 1);
+    }
+
+    #[test]
+    fn easy_new_words_return_in_three_days() {
+        let now = 1_790_000_000_000;
+        let mut rng = Rng::seeded(7);
+        let (mut next, _) = review(None, GOOD, now, &Options::default(), None, &mut rng).unwrap();
+        easy_first_seen(&mut next, now);
+        assert_eq!(next.due, Some(start_of_day(now, 3)));
+    }
+}

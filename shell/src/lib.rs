@@ -87,6 +87,11 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_notification::init())
+        // Beta 14: the speak-aloud part of lessons records the learner's voice (it never leaves the device)
+        .on_permission_request(|_, kind| match kind {
+            tauri::webview::PermissionKind::Microphone => tauri::webview::PermissionResponse::Allow,
+            _ => tauri::webview::PermissionResponse::Default,
+        })
         .invoke_handler(tauri::generate_handler![voice, save_backup, set_reminder])
         .run(tauri::generate_context!())
         .expect("Kotobu could not start");

@@ -11,7 +11,7 @@ use kotobu_core::lang::japanese;
 use leptos::prelude::*;
 
 use crate::audio;
-use crate::data::{t, today, KanjiInfo, LessonFile, Line, Phrase, Strokes};
+use crate::data::{t, today, CardInfo, KanjiInfo, LessonFile, Line, Phrase, Strokes};
 use crate::draw::{strokes_of, Board};
 use crate::icons::icon;
 use crate::ui::{failed, line_html, load, loading, shuffled, sound_of, Choice, Say};
@@ -43,6 +43,8 @@ enum Step {
     Spot(Vec<(usize, usize)>),
     Build(usize),
     SayIt(usize),
+    /// Beta 14: one of today's Hard words from Discover, met again inside the lesson
+    Tricky(usize),
     Speed,
     Scene,
 }
@@ -164,7 +166,9 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
         push(&mut v, Step::TrueFalse(tf), 1, &rec, false);
     }
     // dictation: the shortest line that is still a few letters long
-    if let Some(k) = (0..n).filter(|&k| (2..=8).contains(&letters(&l.phrases[k].text).len())).min_by_key(|&k| letters(&l.phrases[k].text).len()) {
+    if let Some(k) =
+        (0..n).filter(|&k| (2..=8).contains(&letters(&l.phrases[k].text).len())).min_by_key(|&k| letters(&l.phrases[k].text).len())
+    {
         push(&mut v, Step::Dictation(k), 1, &cal, false);
     }
     if let Some(k) = (0..n).find(|&k| l.phrases[k].gap.is_some()) {
@@ -175,7 +179,8 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
         push(&mut v, Step::Spot(vec![(0, 0), wrong, (n - 1, n - 1)]), 1, &cal, false);
     }
     let in_scene = scene_builds(l);
-    let builds: Vec<usize> = (0..n).filter(|&k| tiles_for(&l.phrases[k]).is_some() && !in_scene.contains(&l.phrases[k].text)).take(2).collect();
+    let builds: Vec<usize> =
+        (0..n).filter(|&k| tiles_for(&l.phrases[k]).is_some() && !in_scene.contains(&l.phrases[k].text)).take(2).collect();
     for k in builds {
         push(&mut v, Step::Build(k), 1, &pro, false);
     }
@@ -196,18 +201,30 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
 fn part_card(k: usize, script: bool) -> (String, Vec<String>, String) {
     match k {
         0 => (
-            if script { t("Meet the letters in pairs. Each one is checked right away.") } else { t("Meet the phrases in pairs. Each one is checked right away.") },
+            if script {
+                t("Meet the letters in pairs. Each one is checked right away.")
+            } else {
+                t("Meet the phrases in pairs. Each one is checked right away.")
+            },
             vec![t("Learn, check, learn, compare"), t("Then a short note to remember")],
             t("About 3 min"),
         ),
         1 => (
             t("From easiest to hardest: first recognise, then recall, then produce."),
-            vec![t("Recognise · match, listen, true or false"), t("Recall · dictation, fill the gap, spot the mistake"), t("Produce · build it, say it")],
+            vec![
+                t("Recognise · match, listen, true or false"),
+                t("Recall · dictation, fill the gap, spot the mistake"),
+                t("Produce · build it, say it"),
+            ],
             t("About 3 min"),
         ),
         2 => (t("Thirty seconds to answer as many as you can."), vec![t("Speed round")], t("30 seconds")),
         _ => (
-            if script { t("Back to the opening. This time you read every sign.") } else { t("Back to the opening scene. This time you take part.") },
+            if script {
+                t("Back to the opening. This time you read every sign.")
+            } else {
+                t("Back to the opening scene. This time you take part.")
+            },
             vec![t("Role-play")],
             t("About 1 min"),
         ),
@@ -260,7 +277,6 @@ fn scene_builds(l: &crate::data::Lesson) -> HashSet<String> {
     l.scene.beats.iter().map(|b| beat_answer(l, b)).filter(|p| words(p)).map(|p| p.text).collect()
 }
 
-
 #[component]
 pub fn LessonPlayer(id: String) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
@@ -268,15 +284,26 @@ pub fn LessonPlayer(id: String) -> impl IntoView {
     let file = load::<LessonFile>(format!("assets/content/{lang}/lessons/{id}.{ui}.json"));
     let strokes = load::<Strokes>("assets/content/strokes.json".into());
     let kanji = load::<std::collections::HashMap<String, KanjiInfo>>("assets/content/kanji.json".into());
+    let deck = crate::review::load_deck(&lang);
     on_cleanup(audio::hush);
 
     move || {
-        let (f, st, kj) = match (file.get(), strokes.get(), kanji.get()) {
-            (Some(Ok(f)), Some(Ok(s)), Some(Ok(k))) => (f, s, k),
-            (Some(Err(e)), _, _) | (_, Some(Err(e)), _) | (_, _, Some(Err(e))) => return failed(&e),
+        let (f, st, kj, d) = match (file.get(), strokes.get(), kanji.get(), deck.get()) {
+            (Some(Ok(f)), Some(Ok(s)), Some(Ok(k)), Some(d)) => (f, s, k, d.unwrap_or_default()),
+            (Some(Err(e)), _, _, _) | (_, Some(Err(e)), _, _) | (_, _, Some(Err(e)), _) => return failed(&e),
             _ => return loading(),
         };
-        view! { <Run f=f strokes=st kanji=kj/> }.into_any()
+        // today's Hard words from Discover, at most two, practised again inside the lesson
+        let tricky: Vec<CardInfo> = ctx.saved.with_untracked(|s| {
+            s.disc_today()
+                .into_iter()
+                .filter(|(_, hard)| *hard)
+                .filter_map(|(id, _)| d.iter().find(|c| c.id == id).cloned())
+                .take(2)
+                .collect()
+        });
+        let pool: Vec<String> = d.iter().filter(|c| crate::data::is_core_word(&c.id)).take(80).map(|c| c.meaning.get(&ui)).collect();
+        view! { <Run f=f strokes=st kanji=kj tricky=tricky pool=pool/> }.into_any()
     }
 }
 
@@ -306,12 +333,26 @@ fn Slow(text: String) -> impl IntoView {
 }
 
 #[component]
-fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::HashMap<String, KanjiInfo>>) -> impl IntoView {
+fn Run(
+    f: Arc<LessonFile>,
+    strokes: Arc<Strokes>,
+    kanji: Arc<std::collections::HashMap<String, KanjiInfo>>,
+    tricky: Vec<CardInfo>,
+    pool: Vec<String>,
+) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let steps = {
         let st = strokes.clone();
-        RwSignal::new(plan(&f, &move |c| strokes_of(&st, c).is_some()))
+        let mut v = plan(&f, &move |c| strokes_of(&st, c).is_some());
+        // Beta 14: today's Hard words come back at the end of Practise
+        let at = v.iter().position(|x| x.part >= 2).unwrap_or(v.len());
+        for k in (0..tricky.len()).rev() {
+            v.insert(at, Item { step: Step::Tricky(k), part: 1, group: t("Today's tricky words"), easy: false, again: false });
+        }
+        RwSignal::new(v)
     };
+    let tricky = Arc::new(tricky);
+    let pool = Arc::new(pool);
     let pos = RwSignal::new(0usize);
     let score = RwSignal::new(Score { mastery: vec![0; f.lesson.phrases.len()], ..Score::default() });
     // right or wrong, the lesson moves on; a miss comes back once, a few steps later (before the Challenge)
@@ -522,7 +563,6 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
                     _ => (p.text.clone(), p.meaning.clone()),
                 };
                 let sound = sound_of(&s, &text, "", &p.romanization);
-                let said = RwSignal::new(false);
                 view! {
                     <h2 class="ask">{t("Listen, then say it out loud")}</h2>
                     <div class="meet">
@@ -531,12 +571,24 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
                         <p class="mn">{tr}</p>
                         <div class="says"><Say text=text.clone() big=true auto=true/><Slow text=text.clone()/></div>
                     </div>
-                    <p class="hint">{t("Say it two or three times, then compare with the voice.")}</p>
-                    {move || if said.get() {
-                        view! { <div class="verdict right" role="status"><b>{t("Well done")}</b><button class="btn" on:click=move |_| next.run(true)>{t("Continue")}{icon("arrow")}</button></div> }.into_any()
-                    } else {
-                        view! { <button class="btn" on:click=move |_| said.set(true)>{t("I said it")}</button> }.into_any()
-                    }}
+                    <SpeakAloud text=text.clone() on_done=next/>
+                }
+                .into_any()
+            }
+            Step::Tricky(k) => {
+                let w = tricky[k].clone();
+                let answer = w.meaning.get(&s.ui);
+                let mut options: Vec<String> = shuffled(pool.iter().filter(|m| **m != answer).cloned().collect());
+                options.truncate(2);
+                options.push(answer.clone());
+                let html = line_html(&s, &w.front, &japanese::word_ruby(&w.front, &w.reading));
+                view! {
+                    <h2 class="ask">{t("You marked this word Hard earlier today. What does it mean?")}</h2>
+                    <div class="meet">
+                        <p class="big jp fit" lang=jl.clone() inner_html=html></p>
+                        <div class="says"><Say text=w.front.clone() big=true/></div>
+                    </div>
+                    <Choice options=shuffled(options) answer=answer on_done=next/>
                 }
                 .into_any()
             }
@@ -553,7 +605,8 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
         });
         view! { <div class="step slide">{row}{inner}</div> }.into_any()
     };
-    let part = Signal::derive(move || steps.with(|s| s.get(pos.get()).map_or(4, |x| if matches!(x.step, Step::Hook) { 0 } else { x.part })));
+    let part =
+        Signal::derive(move || steps.with(|s| s.get(pos.get()).map_or(4, |x| if matches!(x.step, Step::Hook) { 0 } else { x.part })));
     let fill = Signal::derive(move || {
         let (i, pt) = (pos.get(), part.get());
         steps.with(|s| {
@@ -571,7 +624,14 @@ fn Run(f: Arc<LessonFile>, strokes: Arc<Strokes>, kanji: Arc<std::collections::H
     let cur_phrase = Signal::derive(move || {
         steps.with(|s| {
             s.get(pos.get()).and_then(|x| match &x.step {
-                Step::Meet(k) | Step::Hear(k) | Step::Listen(k) | Step::Compare(_, k) | Step::Dictation(k) | Step::Gap(k) | Step::Build(k) | Step::SayIt(k) => Some(*k),
+                Step::Meet(k)
+                | Step::Hear(k)
+                | Step::Listen(k)
+                | Step::Compare(_, k)
+                | Step::Dictation(k)
+                | Step::Gap(k)
+                | Step::Build(k)
+                | Step::SayIt(k) => Some(*k),
                 _ => None,
             })
         })
@@ -638,7 +698,12 @@ fn scene_lines(f: &LessonFile) -> Vec<Line> {
             out.push(o.clone());
         }
         let a = beat_answer(l, b);
-        let mine = b.your_line.clone().unwrap_or(Line { text: a.text.clone(), translation: a.meaning.clone(), ruby: a.ruby.clone(), ..Line::default() });
+        let mine = b.your_line.clone().unwrap_or(Line {
+            text: a.text.clone(),
+            translation: a.meaning.clone(),
+            ruby: a.ruby.clone(),
+            ..Line::default()
+        });
         out.push(Line { speaker: if b.setting.is_empty() { t("You") } else { b.setting.clone() }, ..mine });
         if let Some(r) = &b.reply {
             out.push(r.clone());
@@ -860,7 +925,13 @@ fn SceneChat(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
     let bubble = move |line: Line, mine: bool, note: Option<String>| {
         let s = ctx.saved.get_untracked();
         let sound = sound_of(&s, &line.text, &line.reading, &line.romanization);
-        let who = if mine { t("You") } else if line.speaker.is_empty() { String::new() } else { line.speaker.clone() };
+        let who = if mine {
+            t("You")
+        } else if line.speaker.is_empty() {
+            String::new()
+        } else {
+            line.speaker.clone()
+        };
         let initial = who.chars().next().map(|c| c.to_uppercase().to_string()).unwrap_or_default();
         view! {
             <div class="msg" class:mine=mine>
@@ -881,7 +952,8 @@ fn SceneChat(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
         }
     };
 
-    let composer = move || match turn.get() {
+    let composer = move || {
+        match turn.get() {
         Turn::Reply(k) => {
             let (prompt, build, options) = l.with_value(|l| {
                 let b = l.scene.beats[k].clone();
@@ -967,6 +1039,7 @@ fn SceneChat(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
             </div>
         }
         .into_any(),
+    }
     };
 
     let title = f.lesson.scene.title.clone();
@@ -1047,7 +1120,6 @@ fn Tiles(
     }
 }
 
-
 /// The right-or-wrong box every exercise ends with (its sound comes from the `.verdict` class).
 fn verdict(right: bool, title: String, note: Option<String>, on_done: Callback<bool>) -> impl IntoView {
     view! {
@@ -1074,24 +1146,22 @@ fn MatchPairs(phrases: Vec<Phrase>, on_done: Callback<bool>) -> impl IntoView {
     let missed = RwSignal::new(false);
     let started = js_sys::Date::now();
     let secs = RwSignal::new(0.0f64);
-    let tap = move |is_left: bool, k: usize| {
-        match sel.get_untracked() {
-            Some((side, j)) if side != is_left => {
-                if j == k {
-                    done.update(|d| d.push(k));
-                    sel.set(None);
-                    if done.with_untracked(Vec::len) == n {
-                        secs.set((js_sys::Date::now() - started) / 1000.0);
-                    }
-                } else {
-                    missed.set(true);
-                    bad.set(Some(if is_left { (k, j) } else { (j, k) }));
-                    sel.set(None);
-                    set_timeout(move || bad.set(None), std::time::Duration::from_millis(450));
+    let tap = move |is_left: bool, k: usize| match sel.get_untracked() {
+        Some((side, j)) if side != is_left => {
+            if j == k {
+                done.update(|d| d.push(k));
+                sel.set(None);
+                if done.with_untracked(Vec::len) == n {
+                    secs.set((js_sys::Date::now() - started) / 1000.0);
                 }
+            } else {
+                missed.set(true);
+                bad.set(Some(if is_left { (k, j) } else { (j, k) }));
+                sel.set(None);
+                set_timeout(move || bad.set(None), std::time::Duration::from_millis(450));
             }
-            _ => sel.set(Some((is_left, k))),
         }
+        _ => sel.set(Some((is_left, k))),
     };
     let cell = move |is_left: bool, k: usize| {
         let label = ps.with_value(|p| if is_left { p[k].text.clone() } else { p[k].meaning.clone() });
@@ -1207,7 +1277,8 @@ fn Dictation(phrases: Vec<Phrase>, k: usize, on_done: Callback<bool>) -> impl In
     let p = phrases[k].clone();
     let need = letters(&p.text);
     // three letters from the other phrases that are not in this one, as decoys
-    let mut decoys: Vec<String> = phrases.iter().enumerate().filter(|(j, _)| *j != k).flat_map(|(_, q)| letters(&q.text)).filter(|c| !need.contains(c)).collect();
+    let mut decoys: Vec<String> =
+        phrases.iter().enumerate().filter(|(j, _)| *j != k).flat_map(|(_, q)| letters(&q.text)).filter(|c| !need.contains(c)).collect();
     decoys.sort();
     decoys.dedup();
     let decoys: Vec<String> = shuffled(decoys).into_iter().take(3).collect();
@@ -1217,7 +1288,8 @@ fn Dictation(phrases: Vec<Phrase>, k: usize, on_done: Callback<bool>) -> impl In
     let text = p.text.clone();
     let m = need.with_value(Vec::len);
     let result = Memo::new(move |_| {
-        (got.with(Vec::len) == m).then(|| got.with(|g| pool.with_value(|pl| g.iter().map(|&i| pl[i].clone()).collect::<Vec<_>>())) == need.get_value())
+        (got.with(Vec::len) == m)
+            .then(|| got.with(|g| pool.with_value(|pl| g.iter().map(|&i| pl[i].clone()).collect::<Vec<_>>())) == need.get_value())
     });
     view! {
         <h2 class="ask">{t("Spell what you hear")}</h2>
@@ -1314,7 +1386,10 @@ fn Speed(phrases: Vec<Phrase>, script: bool, score: RwSignal<Score>, on_done: Ca
         cur.set(i);
         let mut o: Vec<String> = pairs.with_value(|p| {
             let mut seen = HashSet::new();
-            shuffled((0..n).filter(|&j| j != i).map(|j| p[j].1.clone()).filter(|x| *x != p[i].1 && seen.insert(x.clone())).collect()).into_iter().take(3).collect()
+            shuffled((0..n).filter(|&j| j != i).map(|j| p[j].1.clone()).filter(|x| *x != p[i].1 && seen.insert(x.clone())).collect())
+                .into_iter()
+                .take(3)
+                .collect()
         });
         o.push(pairs.with_value(|p| p[i].1.clone()));
         opts.set(shuffled(o));
@@ -1340,7 +1415,11 @@ fn Speed(phrases: Vec<Phrase>, script: bool, score: RwSignal<Score>, on_done: Ca
         t0.set_value(js_sys::Date::now());
         running.set(true);
         deal();
-        let h = set_interval_with_handle(move || left.set((30.0 - (js_sys::Date::now() - t0.get_value()) / 1000.0).max(0.0)), std::time::Duration::from_millis(100)).ok();
+        let h = set_interval_with_handle(
+            move || left.set((30.0 - (js_sys::Date::now() - t0.get_value()) / 1000.0).max(0.0)),
+            std::time::Duration::from_millis(100),
+        )
+        .ok();
         handle.set_value(h);
     };
     let pick = move |j: usize| {
@@ -1425,8 +1504,14 @@ fn Finish(f: Arc<LessonFile>, score: Score) -> impl IntoView {
                 {(!missed.is_empty()).then(|| view! { <li><b>{missed.len()}</b><span>{t("come first in your next review:")}" "<span class="jp">{missed.join("、")}</span></span></li> })}
                 {(score.speed > 0).then(|| view! { <li><b>{score.speed}</b><span>{t("right in the speed round")}</span></li> })}
             </ul>
-            <button class="btn" on:click=move |_| ctx.view.set(View::Today)>{t("Back to Today")}{icon("arrow")}</button>
-            {(cards > 0).then(|| view! { <button class="btn ghost" on:click=move |_| ctx.view.set(View::Review)>{t("See your flashcards")}</button> })}
+            {if ctx.flow.get_untracked() {
+                view! { <button class="btn" on:click=move |_| ctx.view.set(crate::screens::ride_on(ctx))>{t("On to Use it")}{icon("arrow")}</button> }.into_any()
+            } else {
+                view! {
+                    <button class="btn" on:click=move |_| ctx.view.set(View::Today)>{t("Back to Today")}{icon("arrow")}</button>
+                    {(cards > 0).then(|| view! { <button class="btn ghost" on:click=move |_| ctx.view.set(View::Review)>{t("See your flashcards")}</button> })}
+                }.into_any()
+            }}
         </div>
     }
 }
@@ -1447,7 +1532,12 @@ mod tests {
     fn lesson(kind: &str, texts: &[&str]) -> LessonFile {
         let phrases = texts.iter().map(|t| Phrase { text: (*t).into(), meaning: format!("m {t}"), ..Phrase::default() }).collect();
         let scene = SceneData { beats: vec![crate::data::Beat::default()], ..SceneData::default() };
-        LessonFile { lesson: Lesson { id: "X.0.0".into(), title: "T".into(), kind: kind.into(), phrases, scene }, furi: Default::default(), branch: None, cards: vec![] }
+        LessonFile {
+            lesson: Lesson { id: "X.0.0".into(), title: "T".into(), kind: kind.into(), phrases, scene },
+            furi: Default::default(),
+            branch: None,
+            cards: vec![],
+        }
     }
 
     #[test]
@@ -1489,5 +1579,108 @@ mod tests {
         let f = lesson("phrases", &["おはようございます", "こんにちは", "こんばんは", "おやすみなさい"]);
         let v = plan(&f, &|_| false);
         assert!(v.iter().any(|x| x.step == Step::Dictation(1)));
+    }
+}
+
+/// Speak aloud (Beta 14): record yourself, then hear and see your voice beside the Kotobu voice. For Japanese a
+/// pitch line is drawn over both. "Can't speak now" skips it with no loss; with no microphone it falls back to
+/// saying it out loud. The recording never leaves the device.
+#[component]
+fn SpeakAloud(text: String, on_done: Callback<bool>) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let s = ctx.saved.get_untracked();
+    let pitch = s.lang == "ja";
+    // 0 ready, 1 recording, 2 compare, 3 no microphone
+    let state = RwSignal::new(0u8);
+    let mine = RwSignal::new(None::<crate::mic::Shape>);
+    let theirs = RwSignal::new(None::<crate::mic::Shape>);
+    let path = crate::audio::clip_path(&s, &s.lang, &text);
+    leptos::task::spawn_local(async move { theirs.set(crate::mic::clip(path).await) });
+    on_cleanup(crate::mic::mic_cancel);
+    let stop = move || {
+        if state.get_untracked() == 1 {
+            mine.set(crate::mic::stop());
+            state.set(if mine.with_untracked(|m| m.is_some()) { 2 } else { 0 });
+        }
+    };
+    let record = move |_| {
+        audio::hush();
+        state.set(1);
+        leptos::task::spawn_local(async move {
+            if !crate::mic::start(move || stop()).await {
+                state.set(3);
+            }
+        });
+    };
+    let say = {
+        let text = text.clone();
+        move || ctx.saved.with_untracked(|s| audio::speak(s, &text))
+    };
+    let both = {
+        let text = text.clone();
+        move |_| {
+            let (s, text) = (ctx.saved.get_untracked(), text.clone());
+            let url = mine.with_untracked(|m| m.as_ref().map(|m| m.url.clone()));
+            leptos::task::spawn_local(async move {
+                audio::say(&s, &s.lang.clone(), &text, 1.0).await;
+                if let Some(u) = url {
+                    crate::mic::play(u).await;
+                }
+            });
+        }
+    };
+    let skip = move |_| {
+        crate::mic::mic_cancel();
+        on_done.run(true)
+    };
+    move || {
+        match state.get() {
+        1 => view! {
+            <div class="speak">
+                <button class="btn rec on" on:click=move |_| stop()><span class="dot" aria-hidden="true"></span>{icon("stop")}{t("Stop")}</button>
+                <p class="hint">{t("Speak now. It stops by itself after a few seconds.")}</p>
+            </div>
+        }
+        .into_any(),
+        2 => {
+            let say = say.clone();
+            let row_theirs = theirs.get().map(|th| crate::mic::svg(&th, pitch, "kotobu")).unwrap_or_default();
+            let row_mine = mine.get().map(|m| crate::mic::svg(&m, pitch, "me")).unwrap_or_default();
+            view! {
+                <div class="speak compare">
+                    <div class="vrow">
+                        <button class="chip round" aria-label=t("Play the Kotobu voice") on:click=move |_| say()>{icon("sound")}</button>
+                        <div class="vtx"><b>{t("Kotobu voice")}</b><div inner_html=row_theirs></div></div>
+                    </div>
+                    <div class="vrow me">
+                        <button class="chip round" aria-label=t("Play your voice") on:click=move |_| { if let Some(u) = mine.with_untracked(|m| m.as_ref().map(|m| m.url.clone())) { leptos::task::spawn_local(crate::mic::play(u)) } }>{icon("sound")}</button>
+                        <div class="vtx"><b>{t("You")}</b><div inner_html=row_mine></div></div>
+                    </div>
+                    {pitch.then(|| view! { <p class="hint">{t("The line shows where the voice rises and falls. Try to match its shape.")}</p> })}
+                    <div class="rowbtns">
+                        <button class="btn ghost" on:click=both.clone()>{t("Play both")}</button>
+                        <button class="btn ghost" on:click=record>{icon("mic")}{t("Try again")}</button>
+                    </div>
+                    <button class="btn" on:click=move |_| on_done.run(true)>{t("Continue")}{icon("arrow")}</button>
+                </div>
+            }
+            .into_any()
+        }
+        3 => view! {
+            <div class="speak">
+                <p class="note">{t("The microphone isn't available here, so just say it out loud and compare with the voice.")}</p>
+                <button class="btn" on:click=move |_| on_done.run(true)>{t("I said it")}{icon("arrow")}</button>
+            </div>
+        }
+        .into_any(),
+        _ => view! {
+            <div class="speak">
+                <button class="btn rec" on:click=record>{icon("mic")}{t("Record yourself")}</button>
+                <p class="hint">{t("Your recording stays on this device.")}</p>
+                <button class="btn ghost" on:click=skip>{t("Can't speak now")}</button>
+            </div>
+        }
+        .into_any(),
+    }
     }
 }

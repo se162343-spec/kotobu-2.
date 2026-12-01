@@ -57,6 +57,15 @@ pub fn pool_of(deck: &[CardInfo], s: &Saved, min: usize) -> Vec<CardInfo> {
     let recent: Vec<&String> = last.iter().rev().take(3).map(|(_, id)| *id).collect();
     let fresh: Vec<&CardInfo> = known.iter().copied().filter(|c| recent.contains(&&c.home)).collect();
     let mut out: Vec<CardInfo> = if fresh.len() >= min { fresh } else { known }.into_iter().cloned().collect();
+    // Beta 14: one or two of today's Discover words (the Hard ones first) always join the game
+    let mut disc = s.disc_today();
+    disc.sort_by_key(|(_, hard)| !hard);
+    for (id, _) in disc.iter().take(2).rev() {
+        if let Some(c) = deck.iter().find(|c| &c.id == id) {
+            out.retain(|x| x.id != c.id);
+            out.insert(0, c.clone());
+        }
+    }
     for c in deck.iter().filter(|c| c.id.contains(':')) {
         if out.len() >= min {
             break;
@@ -148,7 +157,15 @@ pub fn Game(kind: String) -> impl IntoView {
 fn tile_letters(c: &CardInfo, lang: &str) -> String {
     let src = if lang == "ja" && !c.reading.is_empty() { &c.reading } else { &c.front };
     src.chars()
-        .filter(|&ch| if lang == "ko" { ('\u{AC00}'..='\u{D7A3}').contains(&ch) } else { ('\u{3041}'..='\u{30FA}').contains(&ch) || ch == 'ー' })
+        .filter(
+            |&ch| {
+                if lang == "ko" {
+                    ('\u{AC00}'..='\u{D7A3}').contains(&ch)
+                } else {
+                    ('\u{3041}'..='\u{30FA}').contains(&ch) || ch == 'ー'
+                }
+            },
+        )
         .collect()
 }
 
@@ -188,12 +205,47 @@ fn game_labels(lang: &str) -> serde_json::Map<String, serde_json::Value> {
         ("light.r3", "Beat your best"),
     ];
     let plain = [
-        "Game", "Play", "Back to games", "Quit game", "Hear again", "Listen…", "You", "Rival", "Rival took {w}",
-        "You beat the rival {a} to {b}.", "The rival won {b} to {a}. Rematch?", "Build the word for", "Words built: {n}",
-        "Order", "Tap the right plate as it passes", "{n} in a row!", "Good catch", "That was {m}", "Missed: {m}",
-        "Orders served: {n}", "Now announcing", "Departs", "Platform {n}", "Wrong platform", "Train left", "{n} streak",
-        "Trains caught: {a} of {b}", "{n} flips", "All pairs in {f} flips and {s} seconds.", "Card", "What does it mean?",
-        "{a} right out of {b}.", "Perfect", "Great run", "Nice try", "Round over", "score", "best", "New", "Games", "Play again",
+        "Game",
+        "Play",
+        "Back to games",
+        "Quit game",
+        "Hear again",
+        "Listen…",
+        "You",
+        "Rival",
+        "Rival took {w}",
+        "You beat the rival {a} to {b}.",
+        "The rival won {b} to {a}. Rematch?",
+        "Build the word for",
+        "Words built: {n}",
+        "Order",
+        "Tap the right plate as it passes",
+        "{n} in a row!",
+        "Good catch",
+        "That was {m}",
+        "Missed: {m}",
+        "Orders served: {n}",
+        "Now announcing",
+        "Departs",
+        "Platform {n}",
+        "Wrong platform",
+        "Train left",
+        "{n} streak",
+        "Trains caught: {a} of {b}",
+        "{n} flips",
+        "All pairs in {f} flips and {s} seconds.",
+        "Card",
+        "What does it mean?",
+        "{a} right out of {b}.",
+        "Perfect",
+        "Great run",
+        "Nice try",
+        "Round over",
+        "score",
+        "best",
+        "New",
+        "Games",
+        "Play again",
     ];
     let mut m = serde_json::Map::new();
     for (k, v) in pairs {
@@ -236,7 +288,12 @@ fn Arcade(kind: String, words: Vec<CardInfo>) -> impl IntoView {
             ctx.saved.with_untracked(|s| s.progress.xp.total) - before
         })
         .into_js_value();
-        let quit = Closure::<dyn Fn()>::new(move || ctx.view.set(View::Play)).into_js_value();
+        // on today's ride, leaving the game after it counted goes on to the day's summary
+        let quit = Closure::<dyn Fn()>::new(move || {
+            let used = ctx.saved.with_untracked(|s| s.used_on == Some(today()));
+            ctx.view.set(if used { crate::screens::after_stop(ctx, View::Play) } else { View::Play })
+        })
+        .into_js_value();
         start_game(&el, &parse(&serde_json::Value::Array(list.clone())), &parse(&opt), &say, &done, &quit);
     });
     on_cleanup(stop_game);
@@ -282,7 +339,7 @@ fn Rounds(words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView {
                     </ul>
                     <div class="rowbtns">
                         <button class="btn ghost" on:click=move |_| { score.set(0); pos.set(0) }>{t("Play again")}</button>
-                        <button class="btn" on:click=move |_| ctx.view.set(back.get_value())>{t("Continue")}{icon("arrow")}</button>
+                        <button class="btn" on:click=move |_| ctx.view.set(crate::screens::after_stop(ctx, back.get_value()))>{t("Continue")}{icon("arrow")}</button>
                     </div>
                 </div>
             }

@@ -29,7 +29,9 @@ fn path(name: &str) -> &'static str {
         "av-gate" => {
             r#"<path d="M3 20h18M4.500 20v-7h15v7M9.500 20v-3a2.500 2.500 0 0 1 5 0v3M2 13c3 0 4-1.500 5-3h10c1 1.500 2 3 5 3M5 8c2 0 3-1 4-2.500h6C16 7 17 8 19 8M8 8v2M16 8v2"/>"#
         }
-        "av-chorong" => r#"<path d="M12 2.500v2M8.500 4.500h7l1 2v9l-1 2h-7l-1-2v-9zM7.500 6.500h9M7.500 15.500h9M12 17.500v4M10.500 21.500h3"/>"#,
+        "av-chorong" => {
+            r#"<path d="M12 2.500v2M8.500 4.500h7l1 2v9l-1 2h-7l-1-2v-9zM7.500 6.500h9M7.500 15.500h9M12 17.500v4M10.500 21.500h3"/>"#
+        }
         "bell" => r#"<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>"#,
         "globe" => {
             r#"<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5S14.5 18 12 20.5C9.5 18 8.5 15 8.5 12S9.5 6 12 3.5z"/>"#
@@ -57,6 +59,8 @@ fn path(name: &str) -> &'static str {
         "settings" => r#"<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>"#,
         "sound" => r#"<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>"#,
         "search" => r#"<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>"#,
+        "mic" => r#"<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>"#,
+        "stop" => r#"<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>"#,
         "pause" => r#"<path d="M9 6v12M15 6v12"/>"#,
         "snow" => r#"<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>"#,
         "chart" => r#"<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>"#,

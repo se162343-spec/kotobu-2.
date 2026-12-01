@@ -359,6 +359,8 @@ pub struct Saved {
     /// "auto" follows the clock; or morning, afternoon, evening, night
     pub sky: String,
     pub furigana: bool,
+    /// Beta 14: furigana only over kanji the learner doesn't know well yet
+    pub furi_new: bool,
     pub romaji: bool,
     /// "HH:MM", or empty for no reminder
     pub reminder: String,
@@ -384,6 +386,8 @@ pub struct Saved {
     /// a save from before beta 6 has no such field and reads as 0
     #[serde(default)]
     pub look: u32,
+    /// Beta 14's Discover: the day, and each useful word met that day (id, true when marked Hard)
+    pub disc: (Option<NaiveDate>, Vec<(String, bool)>),
 }
 
 impl Default for Saved {
@@ -412,6 +416,7 @@ impl Default for Saved {
             easy_read: false,
             sky: "auto".into(),
             furigana: true,
+            furi_new: false,
             romaji: true,
             reminder: String::new(),
             reminder_asked: false,
@@ -426,6 +431,7 @@ impl Default for Saved {
             custom: vec![],
             pending: vec![],
             look: 1,
+            disc: (None, vec![]),
         }
     }
 }
@@ -471,9 +477,16 @@ impl Saved {
         let fresh = |id: &String| self.fresh.0 == today && self.fresh.1.contains(id);
         // a card met in a lesson (no schedule yet) is first asked the day after
         let due = |c: &Card| queue::is_due(c, now) || (c.srs.is_none() && !fresh(&c.id));
-        let mut d: Vec<usize> = self.mine(lang).into_iter().filter(|&i| queue::is_active(&self.cards[i]) && due(&self.cards[i])).collect();
-        // yesterday's misses first, then the most overdue
-        d.sort_by_key(|&i| (!self.missed.contains(&self.cards[i].id), self.cards[i].srs.as_ref().and_then(|s| s.due)));
+        let mut d: Vec<usize> = self
+            .mine(lang)
+            .into_iter()
+            .filter(|&i| queue::is_active(&self.cards[i]) && due(&self.cards[i]) && !self.undiscovered(i, today))
+            .collect();
+        // yesterday's misses first, then the oldest and the weakest
+        d.sort_by_key(|&i| {
+            let srs = self.cards[i].srs.as_ref();
+            (!self.missed.contains(&self.cards[i].id), srs.and_then(|s| s.due), srs.map_or(0, |s| s.level))
+        });
         d
     }
 
@@ -481,15 +494,62 @@ impl Saved {
     /// flashcards are there the moment a lesson ends (the warm-up still waits a day for them).
     pub fn ready(&self, lang: &str, now: i64) -> Vec<usize> {
         let mut d = self.due(lang, now);
-        let new =
-            self.mine(lang).into_iter().filter(|&i| self.cards[i].srs.is_none() && queue::is_active(&self.cards[i]) && !d.contains(&i));
+        let today = chrono::DateTime::from_timestamp_millis(now).map(|t| t.with_timezone(&Local).date_naive());
+        let new = self.mine(lang).into_iter().filter(|&i| {
+            self.cards[i].srs.is_none() && queue::is_active(&self.cards[i]) && !d.contains(&i) && !self.undiscovered(i, today)
+        });
         let new: Vec<usize> = new.collect();
         d.extend(new);
         d
     }
 
+    /// A useful word (a core word from the word lists, not a lesson phrase) waits for Discover until it is met there.
+    pub fn undiscovered(&self, i: usize, today: Option<NaiveDate>) -> bool {
+        let c = &self.cards[i];
+        c.srs.is_none() && is_core_word(&c.id) && !(self.disc.0 == today && self.disc.1.iter().any(|(id, _)| id == &c.id))
+    }
+
+    /// Useful words from earlier days still waiting for Discover.
+    pub fn has_backlog(&self, lang: &str, today: NaiveDate) -> bool {
+        let fresh = |id: &String| self.fresh.0 == Some(today) && self.fresh.1.contains(id);
+        self.mine(lang).into_iter().any(|i| self.undiscovered(i, Some(today)) && !fresh(&self.cards[i].id))
+    }
+
+    /// Today's Discover words (id, marked Hard).
+    pub fn disc_today(&self) -> Vec<(String, bool)> {
+        if self.disc.0 == Some(today()) {
+            self.disc.1.clone()
+        } else {
+            vec![]
+        }
+    }
+
+    /// Discover: a new useful word met, marked Easy (first review in 3 days) or Hard (back in today's flashcards).
+    pub fn discover(&mut self, id: &str, hard: bool, now: i64) {
+        let day = date_of(now);
+        if self.disc.0 != Some(day) {
+            self.disc = (Some(day), vec![]);
+        }
+        self.disc.1.retain(|(x, _)| x != id);
+        self.disc.1.push((id.to_string(), hard));
+        let i = match self.cards.iter().position(|c| c.id == id) {
+            Some(i) => i,
+            None => {
+                self.cards.push(Card { id: id.to_string(), skip_check: true, ..Card::default() });
+                self.cards.len() - 1
+            }
+        };
+        if !hard {
+            self.answer(i, 3, now);
+            if let Some(srs) = self.cards[i].srs.as_mut() {
+                scheduler::easy_first_seen(srs, now);
+            }
+        }
+    }
+
     pub fn stops(&self, today: NaiveDate) -> Stops {
-        let warm = self.warm_on == Some(today) || self.due(&self.lang, now_ms()).is_empty();
+        // Discover counts as done when there is nothing to do there (useful words from today's own lessons wait for tomorrow)
+        let warm = self.warm_on == Some(today) || (self.due(&self.lang, now_ms()).is_empty() && !self.has_backlog(&self.lang, today));
         Stops { warmup: warm, lesson: self.done.values().any(|d| *d == today), use_it: self.used_on == Some(today) }
     }
 
@@ -542,7 +602,11 @@ impl Saved {
     pub fn answer(&mut self, i: usize, grade: u8, now: i64) {
         let load = queue::due_load_of(&self.cards);
         let mut rng = Rng::seeded(now as u32 ^ i as u32);
-        if let Ok((srs, _)) = scheduler::review(self.cards[i].srs.as_ref(), grade, now, &Options::default(), Some(&load), &mut rng) {
+        if let Ok((mut srs, _)) = scheduler::review(self.cards[i].srs.as_ref(), grade, now, &Options::default(), Some(&load), &mut rng) {
+            if grade == 1 {
+                // Beta 14: "Don't remember" moves the card to tomorrow, one Retention level down
+                scheduler::soften_lapse(self.cards[i].srs.as_ref(), &mut srs, now);
+            }
             self.cards[i].srs = Some(srs);
         }
         let e = self.log.entry(date_of(now)).or_default();
@@ -559,6 +623,12 @@ impl Saved {
         self.used_on = Some(today());
         self.check_day()
     }
+}
+
+/// A core word from the word lists ("ja:N5:12"), not a lesson phrase ("N5.1.2#0") or the learner's own word ("ja:x:3").
+pub fn is_core_word(id: &str) -> bool {
+    let p: Vec<&str> = id.split(':').collect();
+    p.len() == 3 && p[1] != "x"
 }
 
 pub fn card_lang(id: &str) -> &'static str {
@@ -622,7 +692,16 @@ mod tests {
     use super::*;
 
     fn lesson(id: &str) -> LessonRef {
-        LessonRef { id: id.into(), kind: "phrases".into(), minutes: 10, phrases: 4, story: None, title: Tr::default(), scene: Tr::default(), goal: Tr::default() }
+        LessonRef {
+            id: id.into(),
+            kind: "phrases".into(),
+            minutes: 10,
+            phrases: 4,
+            story: None,
+            title: Tr::default(),
+            scene: Tr::default(),
+            goal: Tr::default(),
+        }
     }
 
     #[test]
@@ -674,6 +753,22 @@ mod lang_tests {
         assert_eq!(super::card_lang("KANA.0.0"), "ja");
         assert_eq!(super::card_lang("K1.0.1"), "ko");
         assert_eq!(super::card_lang("HANGUL.0.0"), "ko");
+    }
+
+    #[test]
+    fn useful_words_wait_for_discover() {
+        let mut s = super::Saved::default();
+        let day = chrono::NaiveDate::from_ymd_opt(2026, 11, 15).unwrap();
+        s.finish("N5.0.0", &["N5.0.0#0".to_string(), "ja:N5:3".to_string(), "ja:N5:4".to_string()], day);
+        let at = |d: chrono::NaiveDate| d.and_hms_opt(12, 0, 0).unwrap().and_local_timezone(chrono::Local).unwrap().timestamp_millis();
+        let next = day.succ_opt().unwrap();
+        assert_eq!(s.due("ja", at(next)).len(), 1, "only the phrase card; the useful words wait for Discover");
+        s.discover("ja:N5:3", false, at(next));
+        s.discover("ja:N5:4", true, at(next));
+        let w3 = s.cards.iter().find(|c| c.id == "ja:N5:3").unwrap();
+        assert_eq!(w3.srs.as_ref().unwrap().due, Some(kotobu_core::dates::start_of_day(at(next), 3)), "Easy: back in 3 days");
+        assert!(s.disc.1.iter().any(|(id, hard)| id == "ja:N5:4" && *hard));
+        assert!(s.cards.iter().any(|c| c.id == "ja:N5:4" && c.srs.is_none()));
     }
 
     #[test]

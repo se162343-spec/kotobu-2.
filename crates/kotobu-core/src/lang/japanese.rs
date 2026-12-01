@@ -291,6 +291,45 @@ fn ruby_for(base: &str, reading: &str) -> String {
     format!("<ruby>{base}<rt>{reading}</rt></ruby>")
 }
 
+static RUBY_PAIR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<ruby>([^<]*)<rt>([^<]*)</rt></ruby>").unwrap());
+
+/// Furigana only over kanji (Beta 14): `<ruby>お願いします<rt>おねがいします</rt></ruby>` becomes
+/// お`<ruby>願<rt>ねが</rt></ruby>`いします, and a ruby over kana alone is dropped. Expects sanitized markup.
+pub fn kanji_only_ruby(html: &str) -> String {
+    RUBY_PAIR
+        .replace_all(html, |c: &regex::Captures| {
+            let (base, reading) = (&c[1], &c[2]);
+            if base.chars().all(is_kanji) {
+                c[0].to_string()
+            } else {
+                ruby_for(base, reading)
+            }
+        })
+        .into_owned()
+}
+
+/// A word and its reading as ruby markup, furigana only over its kanji (escaped, safe to show).
+pub fn word_ruby(word: &str, reading: &str) -> String {
+    if reading.is_empty() || reading == word || !has_kanji(word) {
+        return escape_html(word);
+    }
+    kanji_only_ruby(&format!("<ruby>{}<rt>{}</rt></ruby>", escape_html(word), escape_html(reading)))
+}
+
+/// Drops the furigana over kanji the learner already knows well (the "only new kanji" setting).
+pub fn hide_known_ruby(html: &str, known: &dyn Fn(char) -> bool) -> String {
+    RUBY_PAIR
+        .replace_all(html, |c: &regex::Captures| {
+            let base = &c[1];
+            if base.chars().filter(|ch| is_kanji(*ch)).all(known) {
+                base.to_string()
+            } else {
+                c[0].to_string()
+            }
+        })
+        .into_owned()
+}
+
 /// 漢字(かんじ) -> `<ruby>漢字<rt>かんじ</rt></ruby>`; full-width brackets work too.
 pub fn convert_furigana_to_ruby(text: &str) -> String {
     if text.is_empty() {
@@ -357,4 +396,30 @@ pub fn extract_kanji_kana(html: &str) -> (String, String) {
     let (kanji, kana) = (kanji.trim().to_string(), kana.trim().to_string());
     let kana = if kana.is_empty() { kanji.clone() } else { kana };
     (kanji, kana)
+}
+
+#[cfg(test)]
+mod beta14_tests {
+    use super::*;
+
+    #[test]
+    fn furigana_sits_only_over_kanji() {
+        assert_eq!(word_ruby("お願いします", "おねがいします"), "お<ruby>願<rt>ねが</rt></ruby>いします");
+        assert_eq!(
+            word_ruby("どうぞよろしくお願いします", "どうぞよろしくおねがいします"),
+            "どうぞよろしくお<ruby>願<rt>ねが</rt></ruby>いします"
+        );
+        assert_eq!(word_ruby("食べ物", "たべもの"), "<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>");
+        assert_eq!(word_ruby("ありがとう", "ありがとう"), "ありがとう");
+        assert_eq!(kanji_only_ruby("<ruby>新しい<rt>あたらしい</rt></ruby>本"), "<ruby>新<rt>あたら</rt></ruby>しい本");
+        assert_eq!(kanji_only_ruby("<ruby>今日<rt>きょう</rt></ruby>は"), "<ruby>今日<rt>きょう</rt></ruby>は");
+        assert_eq!(kanji_only_ruby("<ruby>すし<rt>すし</rt></ruby>"), "すし");
+    }
+
+    #[test]
+    fn known_kanji_lose_their_furigana() {
+        let html = "<ruby>今日<rt>きょう</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>";
+        assert_eq!(hide_known_ruby(html, &|c| c == '雨'), "<ruby>今日<rt>きょう</rt></ruby>は雨");
+        assert_eq!(hide_known_ruby(html, &|c| c == '今'), html);
+    }
 }

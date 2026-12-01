@@ -43,13 +43,18 @@ pub fn clip_id(lang: &str, text: &str) -> String {
     sha1_smol::Sha1::from(format!("{lang}|{text}")).digest().to_string()[..12].to_string()
 }
 
+/// Where a line's Kotobu clip lives (the shell reads it out of its bucket file).
+pub fn clip_path(s: &Saved, lang: &str, text: &str) -> String {
+    format!("voices/{}/{lang}/{}.ogg", s.voice, clip_id(lang, text.trim()))
+}
+
 /// Say a line and wait until it ends. `lang` is the line's own language.
 pub async fn say(s: &Saved, lang: &str, text: &str, rate: f64) {
     let text = text.trim();
     if text.is_empty() {
         return;
     }
-    let path = format!("voices/{}/{lang}/{}.ogg", s.voice, clip_id(lang, text));
+    let path = clip_path(s, lang, text);
     let q: String = js_sys::encode_uri_component(text).into();
     let google = format!(
         "https://translate.google.com/translate_tts?ie=UTF-8&q={q}&tl={lang}&client=tw-ob&idx=0&total=1&textlen={}",

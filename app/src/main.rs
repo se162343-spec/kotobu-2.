@@ -6,6 +6,7 @@ mod draw;
 mod icons;
 mod lesson;
 mod map;
+mod mic;
 mod play;
 mod profile;
 mod read;
@@ -33,8 +34,10 @@ pub enum View {
     Read,
     Play,
     Lesson(String),
-    /// a review session; true for Today's warm-up
+    /// a review session; true for Today's Discover (due reviews, then up to 5 new useful words)
     Session(bool),
+    /// the end of today's ride: what was learned, reviewed, and what is due tomorrow
+    DayDone,
     Story(String),
     Dictionary,
     Game(String),
@@ -51,7 +54,7 @@ pub enum View {
 impl View {
     /// Lessons, reviews, stories and games fill the screen: no tabs, no profile button.
     fn focused(&self) -> bool {
-        matches!(self, View::Lesson(_) | View::Session(_) | View::Story(_) | View::Game(_) | View::Checkpoint(_))
+        matches!(self, View::Lesson(_) | View::Session(_) | View::Story(_) | View::Game(_) | View::Checkpoint(_) | View::DayDone)
     }
 }
 
@@ -64,6 +67,10 @@ pub struct Ctx {
     pub vw: RwSignal<f64>,
     /// the dictionary's search words, shared with the header search on PC
     pub query: RwSignal<String>,
+    /// Beta 14: on today's ride, each stop leads straight into the next (Discover, Lesson, Use it)
+    pub flow: RwSignal<bool>,
+    /// where today's "Use it" stop goes (a story, else a game), set by Today
+    pub use_it: RwSignal<Option<View>>,
 }
 
 const TABS: [(View, &str, &str); 5] = [
@@ -96,6 +103,8 @@ fn App() -> impl IntoView {
         levels: RwSignal::new(None),
         vw: RwSignal::new(width()),
         query: RwSignal::new(String::new()),
+        flow: RwSignal::new(false),
+        use_it: RwSignal::new(None),
     };
     provide_context(ctx);
     provide_context(StoredValue::new(Art::load()));
@@ -153,6 +162,33 @@ fn App() -> impl IntoView {
         });
     });
 
+    // the ride ends whenever the learner is back on a normal screen
+    Effect::new(move |_| {
+        if !ctx.view.with(View::focused) && ctx.flow.get_untracked() {
+            ctx.flow.set(false);
+        }
+    });
+    // the kanji the learner knows well, for "furigana only on new kanji"
+    let known_deck = RwSignal::new(None::<RwSignal<Option<Result<Arc<Vec<data::CardInfo>>, String>>>>);
+    Effect::new(move |_| known_deck.set(Some(review::load_deck(&lang.get()))));
+    Effect::new(move |_| {
+        let Some(Ok(d)) = known_deck.get().and_then(|d| d.get()) else { return };
+        let known = ctx.saved.with(|s| {
+            let ids: std::collections::HashSet<&str> = s
+                .cards
+                .iter()
+                .filter(|c| c.srs.as_ref().is_some_and(|x| x.level >= kotobu_core::scheduler::MASTERED_LEVEL))
+                .map(|c| c.id.as_str())
+                .collect();
+            d.iter()
+                .filter(|c| ids.contains(c.id.as_str()))
+                .flat_map(|c| c.front.chars())
+                .filter(|c| kotobu_core::lang::japanese::is_kanji(*c))
+                .collect()
+        });
+        ui::set_known_kanji(known);
+    });
+
     Effect::new(move |_| {
         if ctx.view.get() != View::Dictionary {
             ctx.query.set(String::new());
@@ -185,12 +221,19 @@ fn App() -> impl IntoView {
             return;
         }
         let typing = document().active_element().is_some_and(|a| matches!(a.tag_name().as_str(), "INPUT" | "TEXTAREA"));
-        if matches!(ctx.view.get_untracked(), View::Lesson(_) | View::Checkpoint(_)) && !typing && !e.ctrl_key() && !e.meta_key() && !e.alt_key() {
+        if matches!(ctx.view.get_untracked(), View::Lesson(_) | View::Checkpoint(_))
+            && !typing
+            && !e.ctrl_key()
+            && !e.meta_key()
+            && !e.alt_key()
+        {
             if let Ok(n @ 1..=4) = k.parse::<u32>() {
                 // the newest question on screen is the last list of choices
                 if let Ok(list) = document().query_selector_all(".screen .choices") {
                     if let Some(last) = list.item(list.length().saturating_sub(1)) {
-                        if let Ok(Some(b)) = last.unchecked_into::<web_sys::Element>().query_selector(&format!("button:nth-of-type({n}):not([disabled])")) {
+                        if let Ok(Some(b)) =
+                            last.unchecked_into::<web_sys::Element>().query_selector(&format!("button:nth-of-type({n}):not([disabled])"))
+                        {
                             e.prevent_default();
                             b.unchecked_into::<web_sys::HtmlElement>().click();
                         }
@@ -202,7 +245,7 @@ fn App() -> impl IntoView {
         if k == "Escape" {
             let back = match ctx.view.get_untracked() {
                 View::Lesson(_) | View::Checkpoint(_) => View::Learn,
-                View::Session(true) => View::Today,
+                View::Session(true) | View::DayDone => View::Today,
                 View::Session(false) => View::Review,
                 View::Story(_) | View::Dictionary => View::Read,
                 View::Game(_) => View::Play,
@@ -229,6 +272,7 @@ fn App() -> impl IntoView {
             View::Play => view! { <play::Play/> }.into_any(),
             View::Lesson(id) => view! { <lesson::LessonPlayer id=id/> }.into_any(),
             View::Session(warmup) => view! { <review::Session warmup=warmup/> }.into_any(),
+            View::DayDone => view! { <screens::DayDone/> }.into_any(),
             View::Story(id) => view! { <read::Reader id=id/> }.into_any(),
             View::Dictionary => view! { <read::Dictionary/> }.into_any(),
             View::Game(kind) => view! { <play::Game kind=kind/> }.into_any(),

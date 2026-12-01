@@ -58,10 +58,34 @@ pub fn failed(e: &str) -> AnyView {
     .into_any()
 }
 
+thread_local! {
+    /// Kanji the learner knows well (from their "well known" cards), for the "only new kanji" setting.
+    static KNOWN: std::cell::RefCell<std::collections::HashSet<char>> = Default::default();
+}
+
+pub fn set_known_kanji(k: std::collections::HashSet<char>) {
+    KNOWN.with(|x| *x.borrow_mut() = k);
+}
+
+pub fn is_known_kanji(c: char) -> bool {
+    KNOWN.with(|x| x.borrow().contains(&c))
+}
+
+/// Ruby markup as the learner wants it: furigana only over kanji (Beta 14), and with "only new kanji"
+/// on, none over the kanji they know well.
+pub fn tidy_ruby(s: &Saved, html: &str) -> String {
+    let html = japanese::kanji_only_ruby(html);
+    if s.furi_new {
+        japanese::hide_known_ruby(&html, &is_known_kanji)
+    } else {
+        html
+    }
+}
+
 /// A line as HTML: with furigana when there is some and the learner wants it.
 pub fn line_html(s: &Saved, text: &str, ruby: &str) -> String {
     if s.furigana && !ruby.is_empty() {
-        japanese::sanitize_ruby(ruby)
+        tidy_ruby(s, &japanese::sanitize_ruby(ruby))
     } else {
         japanese::escape_html(text)
     }

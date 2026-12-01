@@ -183,6 +183,15 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
     let active = RwSignal::new(None::<(usize, usize)>);
     let reading = RwSignal::new(0u32);
     let wrong = RwSignal::new(0u32);
+    // Beta 14: Use it ends with one or two of today's Discover words (the Hard ones first)
+    let deck = crate::review::load_deck(&jl);
+    let jl_w = jl.clone();
+    let disc_words = move || -> Vec<crate::data::CardInfo> {
+        let Some(Ok(d)) = deck.get() else { return vec![] };
+        let mut disc = ctx.saved.with_untracked(|s| s.disc_today());
+        disc.sort_by_key(|(_, hard)| !hard);
+        disc.iter().filter_map(|(id, _)| d.iter().find(|c| &c.id == id).cloned()).take(2).collect()
+    };
     let close = Callback::new(move |_| ctx.view.set(View::Read));
     on_cleanup(move || reading.update(|r| *r += 1));
     let next = Callback::new(move |right: bool| {
@@ -220,7 +229,9 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                                 .iter()
                                 .map(|p| {
                                     let (k, r) = (p[0].as_str().unwrap_or("").to_string(), p[1].as_str().unwrap_or("").to_string());
-                                    if r.is_empty() {
+                                    let known = ctx.saved.with(|s| s.furi_new)
+                                        && k.chars().filter(|c| japanese::is_kanji(*c)).all(crate::ui::is_known_kanji);
+                                    if r.is_empty() || known || !k.chars().any(japanese::is_kanji) {
                                         k.into_any()
                                     } else {
                                         view! { <ruby>{k}<rt>{r}</rt></ruby> }.into_any()
@@ -359,6 +370,30 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
             }
             .into_any();
         }
+        if let Some(w) = disc_words().get(i - n_pages - st.q.len()).cloned() {
+            let all = deck.get_untracked().and_then(|r| r.ok()).unwrap_or_default();
+            let answer = w.meaning.get(&ui);
+            let mut options: Vec<String> = crate::ui::shuffled(
+                all.iter()
+                    .filter(|c| c.id != w.id && crate::data::is_core_word(&c.id))
+                    .take(60)
+                    .map(|c| c.meaning.get(&ui))
+                    .filter(|m| *m != answer)
+                    .collect(),
+            );
+            options.truncate(2);
+            options.push(answer.clone());
+            let options = crate::ui::shuffled(options);
+            return view! {
+                <div class="step">
+                    <p class="eyebrow"><span class="dot"></span>{t("A word from today's Discover")}</p>
+                    <h2 class="t ask"><span class="jp" lang=jl_w.clone()>{w.front.clone()}</span></h2>
+                    <div class="hear"><Say text=w.front.clone()/></div>
+                    <Choice options=options answer=answer on_done=next/>
+                </div>
+            }
+            .into_any();
+        }
         // finished: the story counts as today's "Use it" stop
         let id = st.id.clone();
         let before = ctx.saved.with_untracked(|s| s.progress.xp.total);
@@ -376,7 +411,7 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                     {(xp > 0).then(|| view! { <li><b>{format!("+{xp} XP")}</b><span>{t("for using what you know")}</span></li> })}
                     {(!st.q.is_empty()).then(|| view! { <li><b>{format!("{}/{}", st.q.len() as u32 - wrong.get_untracked().min(st.q.len() as u32), st.q.len())}</b><span>{t("questions right")}</span></li> })}
                 </ul>
-                <button class="btn" on:click=move |_| ctx.view.set(View::Read)>{t("Continue")}{icon("arrow")}</button>
+                <button class="btn" on:click=move |_| ctx.view.set(crate::screens::after_stop(ctx, View::Read))>{t("Continue")}{icon("arrow")}</button>
             </div>
         }
         .into_any()

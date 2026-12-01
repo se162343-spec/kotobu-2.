@@ -1423,3 +1423,26 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .side :is(.nav, .switch, .switch button, .brand .seal), .hbar :is(.switch, .switch button), .tabs .tab { border-radius: 3px; }
 /* PC: the header bar is the word search, so the Dictionary page does not repeat it */
 @media (min-width: 960px) { .shell:not(.focused) section[aria-label] > input.search[autofocus] { display: none; } }
+
+/* Beta 14: speak aloud in lessons (record, then compare with the Kotobu voice) */
+.speak { display: flex; flex-direction: column; gap: 12px; align-items: stretch; margin-top: 4px; }
+.speak .hint { text-align: center; margin: 0; }
+.btn.rec { gap: 10px; }
+.btn.rec .i { width: 22px; height: 22px; }
+.btn.rec.on { background: var(--surface-2); color: var(--accent-text); box-shadow: inset 0 0 0 2px var(--accent); }
+.btn.rec .dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: ktRecPulse 1s ease-in-out infinite; }
+@keyframes ktRecPulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .btn.rec .dot { animation: none; } }
+.speak.compare .vrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); }
+.speak.compare .vtx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.speak.compare .vtx b { font-size: 13px; color: var(--dim); font-weight: 700; letter-spacing: .04em; }
+svg.voice { display: block; width: 100%; height: 64px; }
+svg.voice .amp { fill: color-mix(in srgb, var(--text) 16%, transparent); }
+svg.voice.me .amp { fill: color-mix(in srgb, var(--accent) 26%, transparent); }
+svg.voice .pitch { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+svg.voice.me .pitch { stroke: var(--accent-text); }
+.speak .rowbtns { display: flex; gap: 10px; }
+.speak .rowbtns .btn { flex: 1; }
+/* Discover: a new word is shown whole, never flipped */
+.card-scene.discover { cursor: default; }
+.eyebrow.center { justify-content: center; text-align: center; }

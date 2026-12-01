@@ -1,5 +1,6 @@
 //! Review: the flashcards. Cards come only from finished lessons and return on the day the
-//! spaced-repetition engine picks. The warm-up on Today is the same session, capped at 20.
+//! spaced-repetition engine picks. Discover (Beta 14, Today's first stop) is the same session: at most 20
+//! due reviews, oldest and weakest first, then up to 5 new useful words marked Easy or Hard.
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -16,6 +17,34 @@ use crate::ui::{failed, line_html, load, loading, sound_of, Say, SayProps, TopBa
 use crate::{Ctx, View};
 
 pub const WARMUP_CAP: usize = 20;
+/// New useful words a day in Discover.
+pub const NEW_CAP: usize = 5;
+
+/// Today's new useful words for Discover: words of today's lesson first (they match its topic), then the
+/// words waiting from earlier lessons; at most 5 a day, counting the ones already met today.
+pub fn discover_picks(s: &crate::data::Saved, deck: &[CardInfo], lesson: Option<&str>) -> Vec<CardInfo> {
+    let met = s.disc_today();
+    let left = NEW_CAP.saturating_sub(met.len());
+    let day = Some(today());
+    let waiting = |id: &str| match s.cards.iter().position(|c| c.id == id) {
+        Some(i) => s.undiscovered(i, day),
+        None => true,
+    };
+    let fresh = |c: &&CardInfo| crate::data::is_core_word(&c.id) && !met.iter().any(|(m, _)| m == &c.id) && waiting(&c.id);
+    let topic = deck.iter().filter(|c| lesson.is_some_and(|l| c.home == l)).filter(fresh);
+    let have: std::collections::HashSet<&str> = s.cards.iter().map(|c| c.id.as_str()).collect();
+    let backlog = deck.iter().filter(|c| have.contains(c.id.as_str())).filter(fresh);
+    let mut out: Vec<CardInfo> = vec![];
+    for c in topic.chain(backlog) {
+        if out.len() >= left {
+            break;
+        }
+        if !out.iter().any(|x| x.id == c.id) {
+            out.push(c.clone());
+        }
+    }
+    out
+}
 
 pub type Deck = HashMap<String, CardInfo>;
 
@@ -145,7 +174,7 @@ pub fn Review() -> impl IntoView {
     }
 }
 
-/// A review session. `warmup` is Today's first stop: at most 20 cards, yesterday's misses first.
+/// A review session. `warmup` is Today's Discover: at most 20 due cards, then up to 5 new useful words.
 #[component]
 pub fn Session(warmup: bool) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
@@ -162,9 +191,19 @@ pub fn Session(warmup: bool) -> impl IntoView {
             Some(Err(e)) => return failed(&e),
             None => return loading(),
         };
+        let news = if warmup {
+            let lesson = ctx.levels.get_untracked().and_then(|lv| {
+                ctx.saved
+                    .with_untracked(|s| crate::data::next_stop(&lv, &s.done))
+                    .map(|at| lv[at.level].units[at.unit].lessons[at.lesson].id.clone())
+            });
+            ctx.saved.with_untracked(|s| discover_picks(s, &list, lesson.as_deref()))
+        } else {
+            vec![]
+        };
         let by_id: Deck =
             ctx.saved.with_untracked(|s| crate::profile::with_custom(&list, s)).into_iter().map(|c| (c.id.clone(), c)).collect();
-        view! { <Cards deck=Arc::new(by_id) queue=queue.get_value() warmup=warmup/> }.into_any()
+        view! { <Cards deck=Arc::new(by_id) queue=queue.get_value() news=news warmup=warmup/> }.into_any()
     }
 }
 
@@ -221,9 +260,15 @@ fn pic_for(m: &PicMap, en: &str) -> Option<String> {
 }
 
 #[component]
-fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
+fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let first = queue.len();
+    // Discover's new words: which one is up, and the ones marked Hard (they come back as flashcards at the end)
+    let news = Arc::new(news);
+    let n_new = news.len();
+    let npos = RwSignal::new(0usize);
+    let later = RwSignal::new(Vec::<usize>::new());
+    let hards = RwSignal::new(0usize);
     let queue = RwSignal::new(queue);
     let pos = RwSignal::new(0usize);
     let shown = RwSignal::new(false);
@@ -231,21 +276,20 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     let turned = RwSignal::new(false);
     let again = RwSignal::new(0u32);
     let back = if warmup { View::Today } else { View::Review };
+    let total = Signal::derive(move || queue.with(|q| q.len()) + n_new + later.with(|l| l.len()));
     let close = {
         let back = back.clone();
         Callback::new(move |_| ctx.view.set(back.clone()))
     };
-    // the bar counts cards finished for today, not repeats
-    let done = Signal::derive(move || pos.get().min(first + again.get() as usize).saturating_sub(again.get() as usize).min(first));
+    let done = Signal::derive(move || pos.get() + npos.get());
     let kopen = RwSignal::new(None::<String>);
     // the answered card is swept away (left when forgotten, right when remembered) before the next is dealt
     let leaving = RwSignal::new(None::<bool>);
     let next_card = move |i: usize, g: u8| {
         ctx.saved.update(|s| s.answer(i, g, now_ms()));
         if g == 1 {
-            // forgotten: it comes back at the end of this session until it sticks
+            // Beta 14: forgotten cards are not asked again today; they come first tomorrow, one level down
             again.update(|a| *a += 1);
-            queue.update(|q| q.push(i));
         }
         audio::hush();
         kopen.set(None);
@@ -263,6 +307,40 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         let ms = if window().match_media("(prefers-reduced-motion: reduce)").ok().flatten().is_some_and(|m| m.matches()) { 0 } else { 230 };
         set_timeout(move || next_card(i, g), std::time::Duration::from_millis(ms));
     };
+    // a new word met in Discover: Easy joins the spaced deck (back in 3 days), Hard comes back as a flashcard today
+    let pick = {
+        let news = news.clone();
+        move |hard: bool| {
+            if leaving.get_untracked().is_some() {
+                return;
+            }
+            let Some(w) = news.get(npos.get_untracked()).cloned() else { return };
+            leaving.set(Some(!hard));
+            let ms =
+                if window().match_media("(prefers-reduced-motion: reduce)").ok().flatten().is_some_and(|m| m.matches()) { 0 } else { 230 };
+            set_timeout(
+                move || {
+                    ctx.saved.update(|s| s.discover(&w.id, hard, now_ms()));
+                    if hard {
+                        hards.update(|h| *h += 1);
+                        if let Some(i) = ctx.saved.with_untracked(|s| s.cards.iter().position(|c| c.id == w.id)) {
+                            later.update(|l| l.push(i));
+                        }
+                    }
+                    audio::hush();
+                    leaving.set(None);
+                    npos.update(|p| *p += 1);
+                    if npos.get_untracked() >= n_new {
+                        let l = later.get_untracked();
+                        later.set(vec![]);
+                        queue.update(|q| q.extend(l));
+                    }
+                },
+                std::time::Duration::from_millis(ms),
+            );
+        }
+    };
+    let pick = StoredValue::new(pick);
     let cur = RwSignal::new(String::new());
     let rev = RwSignal::new(false);
     let lift = RwSignal::new(false);
@@ -281,12 +359,20 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     // 1.0.3's keys: Space (or Enter, Right arrow) turns the card; then 1 and 2/Enter in two-button mode,
     // 1 to 4 (3 or Enter is Good) in four-button mode; P says the word
     let keys = window_event_listener(leptos::ev::keydown, move |e| {
-        if e.ctrl_key()
-            || e.meta_key()
-            || e.alt_key()
-            || pos.get_untracked() >= queue.with_untracked(|q| q.len())
-            || kopen.with_untracked(|k| k.is_some())
-        {
+        if e.ctrl_key() || e.meta_key() || e.alt_key() || kopen.with_untracked(|k| k.is_some()) {
+            return;
+        }
+        if pos.get_untracked() >= queue.with_untracked(|q| q.len()) {
+            // a new word in Discover: 1 Hard, 2 or Enter Easy, P says it
+            if npos.get_untracked() < n_new {
+                match e.key().as_str() {
+                    "1" => pick.with_value(|p| p(true)),
+                    "2" | "Enter" => pick.with_value(|p| p(false)),
+                    "p" | "P" => ctx.saved.with_untracked(|s| cur.with_untracked(|c| audio::speak(s, c))),
+                    _ => return,
+                }
+                e.prevent_default();
+            }
             return;
         }
         let four = ctx.saved.with_untracked(|s| s.four);
@@ -308,20 +394,30 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
     let body = move || {
         let p = pos.get();
         let Some(i) = queue.with(|q| q.get(p).copied()) else {
+            let k = npos.get();
+            if let Some(w) = news.get(k).cloned() {
+                return new_word(w, pick).into_any();
+            }
             if warmup || ctx.saved.with_untracked(|s| s.due(&s.lang, now_ms()).is_empty()) {
                 ctx.saved.update(|s| {
                     s.warm_on = Some(today());
                     s.check_day();
                 });
             }
+            // on today's ride Discover leads straight into the lesson
+            if warmup && ctx.flow.get_untracked() {
+                set_timeout(move || ctx.view.set(crate::screens::ride_on(ctx)), std::time::Duration::from_millis(0));
+                return ().into_any();
+            }
             let back = back.clone();
             return view! {
                 <div class="step finish">
                     <div class="stamp" aria-hidden="true">{icon("check")}</div>
-                    <h1 class="t">{if warmup { t("Warm-up done") } else { t("Review done") }}</h1>
+                    <h1 class="t">{if warmup { t("Discover done") } else { t("Review done") }}</h1>
                     <ul class="gains">
                         <li><b>{first}</b><span>{t("cards reviewed")}</span></li>
-                        {(again.get_untracked() > 0).then(|| view! { <li><b>{again.get_untracked()}</b><span>{t("needed another look; they come first tomorrow")}</span></li> })}
+                        {(n_new > 0).then(|| view! { <li><b>{n_new}</b><span>{t("new words met")}</span></li> })}
+                        {(again.get_untracked() > 0).then(|| view! { <li><b>{again.get_untracked()}</b><span>{t("to see again tomorrow")}</span></li> })}
                     </ul>
                     <button class="btn" on:click=move |_| ctx.view.set(back.clone())>{t("Continue")}{icon("arrow")}</button>
                 </div>
@@ -378,12 +474,9 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
             let (front_txt, size, jl, furi) = (front_txt.clone(), size.clone(), jl.clone(), furi.clone());
             move || {
                 let shown = ctx.saved.with(|s| s.furigana);
+                // Beta 14: furigana only over the kanji (お願いします gets ねが over 願, nothing over the kana)
                 let html = match (&furi, shown) {
-                    (Some(r), true) => format!(
-                        "<ruby>{}<rt>{}</rt></ruby>",
-                        kotobu_core::lang::japanese::escape_html(&front_txt),
-                        kotobu_core::lang::japanese::escape_html(r)
-                    ),
+                    (Some(r), true) => ctx.saved.with(|s| crate::ui::tidy_ruby(s, &kotobu_core::lang::japanese::word_ruby(&front_txt, r))),
                     _ => kotobu_core::lang::japanese::escape_html(&front_txt),
                 };
                 view! { <p class="big jp" class:wrap={n > 12} style=size.clone() lang=jl.clone() inner_html=html></p> }
@@ -489,11 +582,57 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, warmup: bool) -> impl IntoView {
         }
         .into_any()
     };
+    let _ = (first, hards);
     view! {
         <section class="page lesson" aria-label=t("Review")>
-            <TopBar done=done total=first.max(1) on_close=close/>
+            <TopBar done=done total=total on_close=close/>
             {body}
         </section>
+    }
+}
+
+/// Discover: a new useful word, shown whole (word, reading, meaning, example), with Hard and Easy.
+fn new_word(w: CardInfo, pick: StoredValue<impl Fn(bool) + Send + Sync + 'static>) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let s = ctx.saved.get_untracked();
+    let jl = s.lang.clone();
+    let rd = sound_of(&s, &w.front, &w.reading, "");
+    let front = w.front.clone();
+    let word = move || {
+        let html = ctx.saved.with(|s| {
+            if s.lang == "ja" && s.furigana {
+                crate::ui::tidy_ruby(s, &kotobu_core::lang::japanese::word_ruby(&front, &w.reading))
+            } else {
+                kotobu_core::lang::japanese::escape_html(&front)
+            }
+        });
+        view! { <p class="big jp" lang=jl.clone() inner_html=html></p> }
+    };
+    let ex = (!w.ex.is_empty()).then(|| {
+        let html = line_html(&s, &kotobu_core::lang::japanese::extract_kanji_kana(&w.ex).0, &w.ex);
+        view! { <div class="ex"><p class="jp" lang=s.lang.clone() inner_html=html></p><p>{w.exm.get(&s.ui)}</p></div> }
+    });
+    let level = w.home.split('.').next().unwrap_or("").to_string();
+    view! {
+        <div class="step">
+            <p class="eyebrow center"><span class="dot"></span>{t("New word")}</p>
+            <div class="card-scene deal discover">
+                <div class="card3"><div class="face front">
+                    <span class="spk"><Say text=w.front.clone()/></span>
+                    <span class="ctag"><span class="new">{t("New")}</span><span>{level}</span></span>
+                    {word}
+                    {(!rd.is_empty()).then(|| view! { <p class="rd">{rd.clone()}</p> })}
+                    <p class="mn big">{w.meaning.get(&s.ui)}</p>
+                    <div class="rule"></div>
+                    {ex}
+                </div></div>
+            </div>
+            <div class="grades two">
+                <button class="grade again" on:click=move |_| pick.with_value(|p| p(true))><b>{t("Hard")}</b><span>{t("practise it today")}</span></button>
+                <button class="grade good" on:click=move |_| pick.with_value(|p| p(false))><b>{t("Easy")}</b><span>{t("back in 3 days")}</span></button>
+            </div>
+            <p class="hint">{t("1 Hard · 2/Enter Easy · P = pronounce · Esc = end")}</p>
+        </div>
     }
 }
 

@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 13";
+pub const VERSION: &str = "2.0 beta 14";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -82,10 +82,31 @@ pub fn can_remind() -> bool {
 /// Erase everything learned (settings stay), then start the app afresh so every screen shows it at once.
 /// Beta 10 changed the progress in place: on Windows the screens only caught up after a restart.
 fn erase_all(v: Saved) {
-    let fresh = Saved { lang: v.lang.clone(), ui: v.ui.clone(), palette: v.palette.clone(), theme: v.theme.clone(), voice: v.voice.clone(),
-        engine: v.engine.clone(), sfx: v.sfx, sfx_vol: v.sfx_vol, four: v.four, furigana: v.furigana, romaji: v.romaji, reminder: v.reminder.clone(),
-        reminder_asked: v.reminder_asked, text: v.text, easy_read: v.easy_read, sky: v.sky.clone(), started: true, seen_version: v.seen_version.clone(),
-        name: v.name.clone(), avatar: v.avatar.clone(), photo: v.photo.clone(), ..Saved::default() };
+    let fresh = Saved {
+        lang: v.lang.clone(),
+        ui: v.ui.clone(),
+        palette: v.palette.clone(),
+        theme: v.theme.clone(),
+        voice: v.voice.clone(),
+        engine: v.engine.clone(),
+        sfx: v.sfx,
+        sfx_vol: v.sfx_vol,
+        four: v.four,
+        furigana: v.furigana,
+        furi_new: v.furi_new,
+        romaji: v.romaji,
+        reminder: v.reminder.clone(),
+        reminder_asked: v.reminder_asked,
+        text: v.text,
+        easy_read: v.easy_read,
+        sky: v.sky.clone(),
+        started: true,
+        seen_version: v.seen_version.clone(),
+        name: v.name.clone(),
+        avatar: v.avatar.clone(),
+        photo: v.photo.clone(),
+        ..Saved::default()
+    };
     fresh.save();
     let w = window();
     if let Ok(Some(st)) = w.local_storage() {
@@ -108,9 +129,11 @@ fn erase_all(v: Saved) {
 /// and never drawn bigger than its own pixels. Beta 10 blew up only the back layer, so it looked empty and soft.
 fn banner_svg(city: &str, tod: &str) -> String {
     let band = if city == "seoul" { "0 380 1170 420" } else { "0 330 1170 420" };
-    crate::sky::svg(city, tod)
-        .replacen("viewBox=\"0 0 1170 1260\"", &format!("viewBox=\"{band}\""), 1)
-        .replacen("preserveAspectRatio=\"xMidYMin slice\"", "preserveAspectRatio=\"xMidYMid slice\"", 1)
+    crate::sky::svg(city, tod).replacen("viewBox=\"0 0 1170 1260\"", &format!("viewBox=\"{band}\""), 1).replacen(
+        "preserveAspectRatio=\"xMidYMin slice\"",
+        "preserveAspectRatio=\"xMidYMid slice\"",
+        1,
+    )
 }
 
 /// True once, right after an erase: Today says so.
@@ -487,7 +510,7 @@ pub fn StreakPage() -> impl IntoView {
                     <ul class="calgrid names" aria-hidden="true">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(|n| view! { <li>{t(n)}</li> }).collect_view()}</ul>
                     <ul class="calgrid">{cal}</ul>
                 </div>
-                <p class="note">{t("A day counts when you do the warm-up and the lesson. Your best: {n} days.").replace("{n}", &st.best.max(n).to_string())}</p>
+                <p class="note">{t("A day counts when you do Discover and the lesson. Your best: {n} days.").replace("{n}", &st.best.max(n).to_string())}</p>
                 <div class="group">
                     <h2>{t("Take a break")}</h2>
                     <button class="row" role="switch" aria-checked=s.progress.vacation.to_string() on:click=move |_| ctx.saved.update(|s| {
@@ -795,7 +818,7 @@ pub fn Library() -> impl IntoView {
                         <li><b>{mine.len() - new - known}</b><span>{t("learning")}</span></li>
                         <li><b>{known}</b><span>{t("well known")}</span></li>
                     </ul>
-                    <p class="note">{if due > 60 { t("{n} cards are waiting. A few short reviews will clear them; the warm-up never gives you more than 20 at once.").replace("{n}", &due.to_string()) } else { t("Your deck is in good shape.") }}</p>
+                    <p class="note">{if due > 60 { t("{n} cards are waiting. A few short reviews will clear them; Discover never gives you more than 20 at once.").replace("{n}", &due.to_string()) } else { t("Your deck is in good shape.") }}</p>
                     <div class="group">
                         <h2>{t("Tricky cards")}</h2>
                         {tricky.is_empty().then(|| view! { <p class="note">{t("None. Cards you forget three times or more show up here.")}</p> })}
@@ -952,8 +975,8 @@ pub fn Settings() -> impl IntoView {
                         ])
                     } else {
                         (t("Help"), vec![
-                            t("Every day has three stops: a warm-up with the cards that are due, one new lesson, and a story or a game to use what you learned."),
-                            t("The streak grows when you finish the warm-up and the lesson. A story or a game gives bonus XP once a day."),
+                            t("Every day is one ride with three stops: Discover (the cards that are due, then up to 5 new useful words), one new lesson, and a story or a game to use what you learned."),
+                            t("The streak grows when you finish Discover and the lesson. A story or a game gives bonus XP once a day."),
                             t("Cards come only from lessons you finished. Rate each card honestly: Again brings it back today, Good and Easy send it further away."),
                             t("In stories, tap any word to hear it and see what it means."),
                             t("When you draw a letter, start at the dot and follow the arrow. It never has to be perfect."),
@@ -1020,6 +1043,7 @@ pub fn Settings() -> impl IntoView {
                         <div class="seg">{seg(s, &[("100", "100%"), ("115", "115%"), ("130", "130%")], |v| v.text.to_string(), |v, k| v.text = k.parse().unwrap_or(100))}</div>
                         {toggle(t("Easier-to-read text"), t("Wider spacing and a plainer letter shape"), |v| v.easy_read, |v| v.easy_read = !v.easy_read)}
                         {toggle(t("Reading help"), t("Small kana above kanji"), |v| v.furigana, |v| v.furigana = !v.furigana)}
+                        {toggle(t("Furigana only on new kanji"), t("Hide the small kana over kanji you already know well, so your reading keeps growing"), |v| v.furi_new, |v| v.furi_new = !v.furi_new)}
                         {toggle(t("Latin letters"), t("Show how a line sounds in a, b, c"), |v| v.romaji, |v| v.romaji = !v.romaji)}
                     </div>
                 }.into_any()),
@@ -1176,10 +1200,11 @@ pub fn Notices() -> impl IntoView {
                     <p class="eyebrow"><span class="dot"></span>{t("What's new")}</p>
                     <h2 class="t">{t("Kotobu 2.0 beta")}</h2>
                     <ul>
-                        <li>{t("A cleaner look: a header bar on PC with word search (Ctrl K) and the language switch.")}</li>
-                        <li>{t("Stories on PC show the dictionary beside the text.")}</li>
-                        <li>{t("Keys: Alt 1 to 6 opens a section, 1 to 4 answers in lessons.")}</li>
-                        <li>{t("Settings and Profile lists are grouped, and the phone tab bar floats.")}</li>
+                        <li>{t("Today is one ride: Discover, then the lesson, then Use it, with no menus in between.")}</li>
+                        <li>{t("Discover brings your due cards, then up to 5 new useful words. Easy ones come back in 3 days, Hard ones get practice today.")}</li>
+                        <li>{t("Don't remember now moves a card to tomorrow and lowers it one level, instead of asking again right away.")}</li>
+                        <li>{t("Lessons let you record yourself and compare with the Kotobu voice, with a pitch line for Japanese.")}</li>
+                        <li>{t("Furigana now sits only over kanji, and a new setting can hide it over kanji you know well.")}</li>
                     </ul>
                     <button class="btn" on:click=move |_| s.update(|v| v.seen_version = VERSION.into())>{t("Got it")}</button>
                 </div>
