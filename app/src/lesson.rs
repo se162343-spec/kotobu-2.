@@ -30,6 +30,8 @@ enum Step {
     /// which of the pair fits this moment
     Compare(usize, usize),
     Draw(String),
+    /// Beta 15: hear a letter you just wrote, then write it again with no guide (script lessons)
+    Memory(String),
     /// all the phrases again, side by side, before practice
     Recap,
     Match,
@@ -39,8 +41,6 @@ enum Step {
     TrueFalse(Vec<(usize, usize)>),
     Dictation(usize),
     Gap(usize),
-    /// one of these pairs is wrong: (phrase, meaning of)
-    Spot(Vec<(usize, usize)>),
     Build(usize),
     SayIt(usize),
     /// Beta 14: one of today's Hard words from Discover, met again inside the lesson
@@ -127,8 +127,8 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
         for (j, &k) in pair.iter().enumerate() {
             push(&mut v, Step::Meet(k), 0, &g, false);
             if script {
-                // a script lesson writes its new letters right after meeting them (at most four a phrase)
-                for c in l.phrases[k].text.chars().map(String::from).filter(|c| drawable(c)).take(4) {
+                // a script lesson writes every new letter right after meeting it (Beta 15: the whole row, お too)
+                for c in l.phrases[k].text.chars().map(String::from).filter(|c| drawable(c)) {
                     if drawn.insert(c.clone()) {
                         push(&mut v, Step::Draw(c), 0, &g, false);
                     }
@@ -160,10 +160,21 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
     if n >= 3 {
         push(&mut v, Step::Match, 1, &rec, false);
     }
-    push(&mut v, Step::Listen(n / 2), 1, &rec, true);
+    // Beta 15: a script lesson already heard every letter in Learn, so it skips "which did you hear?" here
+    if !script {
+        push(&mut v, Step::Listen(n / 2), 1, &rec, true);
+    }
     if n >= 2 {
         let tf: Vec<(usize, usize)> = vec![(0, 0), (1, 2 % n), (n - 1, n - 1)];
         push(&mut v, Step::TrueFalse(tf), 1, &rec, false);
+    }
+    // ...and writes two of its new letters from memory instead (Run picks which ones)
+    if script {
+        let mut written: Vec<&String> = drawn.iter().collect();
+        written.sort();
+        for c in written.into_iter().take(2) {
+            push(&mut v, Step::Memory(c.clone()), 1, &cal, false);
+        }
     }
     // dictation: the shortest line that is still a few letters long
     if let Some(k) =
@@ -174,10 +185,7 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
     if let Some(k) = (0..n).find(|&k| l.phrases[k].gap.is_some()) {
         push(&mut v, Step::Gap(k), 1, &cal, false);
     }
-    if n >= 3 {
-        let wrong = (1, 2);
-        push(&mut v, Step::Spot(vec![(0, 0), wrong, (n - 1, n - 1)]), 1, &cal, false);
-    }
+    // Beta 15: no "spot the mistake" any more; it judged the very same pairs as true or false
     let in_scene = scene_builds(l);
     let builds: Vec<usize> =
         (0..n).filter(|&k| tiles_for(&l.phrases[k]).is_some() && !in_scene.contains(&l.phrases[k].text)).take(2).collect();
@@ -211,11 +219,7 @@ fn part_card(k: usize, script: bool) -> (String, Vec<String>, String) {
         ),
         1 => (
             t("From easiest to hardest: first recognise, then recall, then produce."),
-            vec![
-                t("Recognise · match, listen, true or false"),
-                t("Recall · dictation, fill the gap, spot the mistake"),
-                t("Produce · build it, say it"),
-            ],
+            vec![t("Recognise · match, listen, true or false"), t("Recall · dictation, fill the gap"), t("Produce · build it, say it")],
             t("About 3 min"),
         ),
         2 => (t("Thirty seconds to answer as many as you can."), vec![t("Speed round")], t("30 seconds")),
@@ -303,7 +307,22 @@ pub fn LessonPlayer(id: String) -> impl IntoView {
                 .collect()
         });
         let pool: Vec<String> = d.iter().filter(|c| crate::data::is_core_word(&c.id)).take(80).map(|c| c.meaning.get(&ui)).collect();
-        view! { <Run f=f strokes=st kanji=kj tricky=tricky pool=pool/> }.into_any()
+        // Beta 15: the speed round also mixes in words you already know and today's Discover words, so
+        // thirty seconds is not the same three phrases over and over
+        let extra: Vec<(String, String)> = ctx.saved.with_untracked(|s| {
+            let today: Vec<String> = s.disc_today().into_iter().map(|(id, _)| id).collect();
+            let known: Vec<String> =
+                shuffled(s.mine(&lang).into_iter().filter(|&i| s.cards[i].srs.is_some()).map(|i| s.cards[i].id.clone()).collect());
+            today
+                .into_iter()
+                .chain(known)
+                .filter_map(|id| d.iter().find(|c| c.id == id))
+                .map(|c| (c.front.clone(), c.meaning.get(&ui)))
+                .filter(|(f, m)| !f.is_empty() && !m.is_empty())
+                .take(10)
+                .collect()
+        });
+        view! { <Run f=f strokes=st kanji=kj tricky=tricky pool=pool extra=extra/> }.into_any()
     }
 }
 
@@ -339,11 +358,33 @@ fn Run(
     kanji: Arc<std::collections::HashMap<String, KanjiInfo>>,
     tricky: Vec<CardInfo>,
     pool: Vec<String>,
+    extra: Vec<(String, String)>,
 ) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let steps = {
         let st = strokes.clone();
         let mut v = plan(&f, &move |c| strokes_of(&st, c).is_some());
+        // Beta 15: no two runs of a lesson feel the same. Exercises inside each practice group come in a
+        // fresh order, and the letters written from memory are any two of the ones met today.
+        let mut i = 0;
+        while i < v.len() {
+            let j = (i..v.len()).find(|&j| v[j].part != v[i].part || v[j].group != v[i].group).unwrap_or(v.len());
+            if v[i].part == 1 && j - i > 1 {
+                let run: Vec<Item> = shuffled(v[i..j].to_vec());
+                v.splice(i..j, run);
+            }
+            i = j;
+        }
+        let met: Vec<String> =
+            shuffled(v.iter().filter_map(|x| if let Step::Draw(c) = &x.step { Some(c.clone()) } else { None }).collect());
+        let mut met = met.into_iter();
+        for x in v.iter_mut() {
+            if let Step::Memory(c) = &mut x.step {
+                if let Some(m) = met.next() {
+                    *c = m;
+                }
+            }
+        }
         // Beta 14: today's Hard words come back at the end of Practise
         let at = v.iter().position(|x| x.part >= 2).unwrap_or(v.len());
         for k in (0..tricky.len()).rev() {
@@ -352,6 +393,7 @@ fn Run(
         RwSignal::new(v)
     };
     let tricky = Arc::new(tricky);
+    let extra = Arc::new(extra);
     let pool = Arc::new(pool);
     let pos = RwSignal::new(0usize);
     let score = RwSignal::new(Score { mastery: vec![0; f.lesson.phrases.len()], ..Score::default() });
@@ -360,7 +402,7 @@ fn Run(
         let i = pos.get_untracked();
         let item = steps.with_untracked(|s| s.get(i).cloned());
         if let Some(item) = item {
-            let graded = !matches!(item.step, Step::Hook | Step::Part(_) | Step::Meet(_) | Step::Draw(_) | Step::Recap);
+            let graded = !matches!(item.step, Step::Hook | Step::Part(_) | Step::Meet(_) | Step::Draw(_) | Step::Memory(_) | Step::Recap);
             if graded {
                 score.update(|sc| {
                     sc.asked += 1;
@@ -497,6 +539,24 @@ fn Run(
                 }
                 .into_any()
             }
+            Step::Memory(c) => {
+                let said = if s.lang == "ko" { kotobu_core::lang::korean::romanize(&c) } else { japanese::kana_to_romaji(&c) };
+                let board = strokes_of(&strokes, &c)
+                    .map(|st| view! { <Board ch=c.clone() strokes=st memory=true on_done=Callback::new(move |_| next.run(true))/> });
+                view! {
+                    <h2 class="ask">{t("Write the letter you hear")}</h2>
+                    <div class="drawcard">
+                        <Say text=c.clone() big=true auto=true/>
+                        <div class="tx">
+                            <b>{said}</b>
+                            <span>{t("From memory this time. A miss shows you the stroke.")}</span>
+                        </div>
+                    </div>
+                    {board}
+                    <button class="btn ghost" on:click=move |_| next.run(true)>{t("Skip")}</button>
+                }
+                .into_any()
+            }
             Step::Hear(k) | Step::Listen(k) => {
                 let p = &l.phrases[k];
                 let by_text = script || matches!(item.step, Step::Listen(_));
@@ -548,7 +608,6 @@ fn Run(
                 }
                 .into_any()
             }
-            Step::Spot(items) => view! { <Spot phrases=l.phrases.clone() items=items on_done=next/> }.into_any(),
             Step::Build(k) => {
                 let mut p = l.phrases[k].clone();
                 if let Some((tiles, spaced)) = tiles_for(&p) {
@@ -592,7 +651,7 @@ fn Run(
                 }
                 .into_any()
             }
-            Step::Speed => view! { <Speed phrases=l.phrases.clone() script=script score=score on_done=next/> }.into_any(),
+            Step::Speed => view! { <Speed phrases=l.phrases.clone() script=script extra=extra.as_ref().clone() score=score on_done=next/> }.into_any(),
             Step::Scene => view! { <SceneChat f=f.clone() on_done=next/> }.into_any(),
         };
         // the group and "n of m" inside the part
@@ -665,6 +724,24 @@ fn Run(
 #[component]
 fn PartBar(part: Signal<usize>, fill: Signal<f64>, streak: Signal<u32>, on_close: Callback<()>) -> impl IntoView {
     let names = part_names();
+    // Beta 15: a short cheer at 3, 5, 10, 15... right in a row
+    let cheer = RwSignal::new(None::<u32>);
+    Effect::new(move |_| {
+        let n = streak.get();
+        if n == 3 || n == 5 || (n >= 10 && n.is_multiple_of(5)) {
+            cheer.set(Some(n));
+            set_timeout(
+                move || {
+                    cheer.update(|c| {
+                        if *c == Some(n) {
+                            *c = None
+                        }
+                    })
+                },
+                std::time::Duration::from_millis(1600),
+            );
+        }
+    });
     let seg = move |i: usize| {
         let name = names[i].clone();
         view! {
@@ -683,8 +760,10 @@ fn PartBar(part: Signal<usize>, fill: Signal<f64>, streak: Signal<u32>, on_close
             <div class="segs" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow=move || part.get().min(3) + 1>{(0..4).map(seg).collect_view()}</div>
             <span class="streak" class:hot={move || streak.get() >= 3} aria-label=t("Streak")>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-                <b>{move || streak.get()}</b>
+                // drawn afresh each time, so the number pops when it grows
+                {move || { let n = streak.get(); view! { <b class:pop={n > 0}>{n}</b> } }}
             </span>
+            {move || cheer.get().map(|n| view! { <span class="cheer" role="status">{t("{n} in a row!").replace("{n}", &n.to_string())}</span> })}
         </div>
     }
 }
@@ -1111,7 +1190,7 @@ fn Tiles(
             None => view! { <button class="btn" disabled=move || placed.with(Vec::len) < n on:click=check.clone()>{t("Check")}</button> }.into_any(),
             Some(right) => view! {
                 <div class=if right { "verdict right" } else { "verdict wrong" } role="status">
-                    <b>{if right { t("That's right") } else { t("Not quite") }}</b>
+                    <b>{if right { praise() } else { t("Not quite") }}</b>
                     {(!right).then(|| view! { <p>{t("The answer:")}" "<span class="jp">{full.clone()}</span></p> })}
                     <button class="btn" on:click=move |_| on_done.run(right)>{t("Continue")}{icon("arrow")}</button>
                 </div>
@@ -1121,6 +1200,12 @@ fn Tiles(
 }
 
 /// The right-or-wrong box every exercise ends with (its sound comes from the `.verdict` class).
+/// Beta 15: a right answer is not always "That's right".
+fn praise() -> String {
+    let all = [t("That's right"), t("Exactly"), t("Spot on"), t("Nicely done"), t("You've got it"), t("Perfect")];
+    all[(js_sys::Math::random() * all.len() as f64) as usize % all.len()].clone()
+}
+
 fn verdict(right: bool, title: String, note: Option<String>, on_done: Callback<bool>) -> impl IntoView {
     view! {
         <div class=if right { "verdict right" } else { "verdict wrong" } role="status">
@@ -1305,49 +1390,21 @@ fn Dictation(phrases: Vec<Phrase>, k: usize, on_done: Callback<bool>) -> impl In
         {move || match result.get() {
             None => view! { <button class="btn ghost" disabled=move || got.with(Vec::is_empty) on:click=move |_| got.update(|g| { g.pop(); })>{t("Undo")}</button> }.into_any(),
             Some(ok) => {
-                verdict(ok, if ok { t("That's right") } else { t("Not quite") }, (!ok).then(|| format!("{} {}", t("The answer:"), text)), on_done).into_any()
+                verdict(ok, if ok { praise() } else { t("Not quite") }, (!ok).then(|| format!("{} {}", t("The answer:"), text)), on_done).into_any()
             }
         }}
     }
 }
 
-/// Three phrases with meanings; one meaning is wrong. Tap it.
-#[component]
-fn Spot(phrases: Vec<Phrase>, items: Vec<(usize, usize)>, on_done: Callback<bool>) -> impl IntoView {
-    let items = shuffled(items);
-    let ctx = expect_context::<Ctx>();
-    let jl = ctx.saved.with_untracked(|s| s.lang.clone());
-    let picked = RwSignal::new(None::<usize>);
-    let wrong_at = items.iter().position(|(a, b)| a != b).unwrap_or(0);
-    let (wa, _) = items[wrong_at];
-    let fix = format!("{} = {}", phrases[wa].text, phrases[wa].meaning);
-    view! {
-        <h2 class="ask">{t("One of these is wrong. Tap it.")}</h2>
-        <div class="choices">{items.iter().enumerate().map(|(i, &(a, b))| {
-            let (text, meaning) = (phrases[a].text.clone(), phrases[b].meaning.clone());
-            let state = move || match picked.get() {
-                Some(_) if i == wrong_at => "opt spot right",
-                Some(p) if p == i => "opt spot wrong",
-                Some(_) => "opt spot off",
-                None => "opt spot",
-            };
-            view! {
-                <button class=state disabled=move || picked.get().is_some() on:click=move |_| picked.set(Some(i))>
-                    <b class="jp" lang=jl.clone()>{text}</b><span>{meaning}</span>
-                </button>
-            }
-        }).collect_view()}</div>
-        {move || picked.get().map(|p| {
-            let ok = p == wrong_at;
-            let _ = &ctx;
-            verdict(ok, if ok { t("Well spotted") } else { t("Not quite") }, Some(fix.clone()), on_done)
-        })}
-    }
-}
-
 /// Thirty seconds: as many right answers as you can (a phrase to its meaning, or a letter to its sound).
 #[component]
-fn Speed(phrases: Vec<Phrase>, script: bool, score: RwSignal<Score>, on_done: Callback<bool>) -> impl IntoView {
+fn Speed(
+    phrases: Vec<Phrase>,
+    script: bool,
+    extra: Vec<(String, String)>,
+    score: RwSignal<Score>,
+    on_done: Callback<bool>,
+) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let lang = ctx.saved.with_untracked(|s| s.lang.clone());
     // (question, answer) pairs
@@ -1363,7 +1420,13 @@ fn Speed(phrases: Vec<Phrase>, script: bool, score: RwSignal<Score>, on_done: Ca
             })
             .collect()
     } else {
-        phrases.iter().map(|p| (p.text.clone(), p.meaning.clone())).collect()
+        let mut seen = HashSet::new();
+        phrases
+            .iter()
+            .map(|p| (p.text.clone(), p.meaning.clone()))
+            .chain(extra)
+            .filter(|(q, a)| seen.insert(q.clone()) && seen.insert(format!("\u{1}{a}")))
+            .collect()
     };
     let pairs = StoredValue::new(pairs);
     let running = RwSignal::new(false);
@@ -1373,16 +1436,23 @@ fn Speed(phrases: Vec<Phrase>, script: bool, score: RwSignal<Score>, on_done: Ca
     let opts = RwSignal::new(Vec::<String>::new());
     let got = RwSignal::new(0u32);
     let flash = RwSignal::new(None::<(usize, bool)>);
+    let bag = StoredValue::new(Vec::<usize>::new());
     let deal = move || {
         let n = pairs.with_value(Vec::len);
         if n == 0 {
             return;
         }
+        // Beta 15: a shuffled bag, so every item comes once before any comes back, never twice in a row
         let prev = cur.get_untracked();
-        let mut i = (js_sys::Math::random() * n as f64) as usize % n;
-        if n > 1 && i == prev {
-            i = (i + 1) % n;
+        let mut b = bag.get_value();
+        if b.is_empty() {
+            b = shuffled((0..n).collect());
+            if n > 1 && b.last() == Some(&prev) {
+                b.swap(0, n - 1);
+            }
         }
+        let i = b.pop().unwrap_or(0);
+        bag.set_value(b);
         cur.set(i);
         let mut o: Vec<String> = pairs.with_value(|p| {
             let mut seen = HashSet::new();
@@ -1572,6 +1642,12 @@ mod tests {
         assert_eq!(v[meet + 1].step, Step::Draw("あ".into()));
         // あ is not written twice
         assert_eq!(v.iter().filter(|x| x.step == Step::Draw("あ".into())).count(), 1);
+        // Beta 15: the whole row is written, お included, and two letters come back from memory
+        assert!(v.iter().any(|x| x.step == Step::Draw("お".into())));
+        assert!(v.iter().any(|x| x.step == Step::Draw("こ".into())));
+        assert_eq!(v.iter().filter(|x| matches!(x.step, Step::Memory(_))).count(), 2);
+        // and no doubled "which did you hear?" in Practise
+        assert!(!v.iter().any(|x| matches!(x.step, Step::Listen(_))));
     }
 
     #[test]

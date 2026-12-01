@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 14";
+pub const VERSION: &str = "2.0 beta 15";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -985,6 +985,7 @@ pub fn Settings() -> impl IntoView {
                     sheet(title, view! {
                         {paras.into_iter().map(|p| view! { <p class="para">{p}</p> }).collect_view()}
                         <p class="small">{format!("Kotobu {VERSION}")}</p>
+                        <p class="small">"Kana stroke order: KanjiVG, Ulrich Apel, CC BY-SA 3.0"</p>
                     }.into_any())
                 }
                 "reminder" => sheet(t("Daily reminder"), view! {
@@ -1200,11 +1201,11 @@ pub fn Notices() -> impl IntoView {
                     <p class="eyebrow"><span class="dot"></span>{t("What's new")}</p>
                     <h2 class="t">{t("Kotobu 2.0 beta")}</h2>
                     <ul>
-                        <li>{t("Today is one ride: Discover, then the lesson, then Use it, with no menus in between.")}</li>
-                        <li>{t("Discover brings your due cards, then up to 5 new useful words. Easy ones come back in 3 days, Hard ones get practice today.")}</li>
-                        <li>{t("Don't remember now moves a card to tomorrow and lowers it one level, instead of asking again right away.")}</li>
-                        <li>{t("Lessons let you record yourself and compare with the Kotobu voice, with a pitch line for Japanese.")}</li>
-                        <li>{t("Furigana now sits only over kanji, and a new setting can hide it over kanji you know well.")}</li>
+                        <li>{t("Kana lessons now let you write every letter, お, こ, そ, と and の included, with smoother, correct strokes.")}</li>
+                        <li>{t("New in kana practice: hear a letter and write it from memory.")}</li>
+                        <li>{t("Fewer repeated exercises, and practice comes in a fresh order each time.")}</li>
+                        <li>{t("The speed round no longer repeats the same words, and mixes in words you already know.")}</li>
+                        <li>{t("The right-answer chime stays at one gentle pitch, and right answers in a row get a cheer.")}</li>
                     </ul>
                     <button class="btn" on:click=move |_| s.update(|v| v.seen_version = VERSION.into())>{t("Got it")}</button>
                 </div>

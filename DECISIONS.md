@@ -165,3 +165,11 @@ David approved the "Kotobu Sumi Cosmic" preview. Sumi stays the look (map, game 
 Added: PC header bar with word search (Ctrl K) and the language switch, seal brand mark, floating phone tab bar,
 story dictionary beside the text on wide windows, grouped Profile/Settings lists, Alt 1-6 sections, 1-4 lesson answers.
 Cleanup: 25 stylesheet rules no screen used were removed (next-bar, brief, old 7-segment lesson bar, ...).
+
+## 2026-12-01 · Beta 15 (2.0.16): lesson fixes and a livelier lesson
+David asked for: writing for every kana (the 5th of each row, お こ そ と の..., was cut by a 4-per-line limit),
+better kana strokes (now KanjiVG, CC BY-SA 3.0, credited in Help; の is 1 stroke, ね 2), no doubled exercises
+("spot the mistake" removed, it judged the same pairs as true/false; kana lessons swap the second "which did you hear?"
+for writing a letter from memory), a speed round that does not repeat (shuffled bag, plus known and Discover words),
+and a steady right-answer chime (no climbing pitch, also in games). "More dynamic": practice exercises come in a fresh
+order inside each group, varied praise, the streak number pops and a cheer shows at 3, 5, 10, 15... in a row.

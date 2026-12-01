@@ -1011,6 +1011,11 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .partbar .seg.now span { color: var(--text); }
 .streak { display: inline-flex; align-items: center; gap: 3px; height: 32px; padding: 0 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--faint); font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; transition: background .2s, color .2s; }
 .streak svg { width: 13px; height: 13px; fill: currentColor; }
+.streak b.pop { display: inline-block; animation: k15pop .32s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes k15pop { 0% { transform: scale(.6); } 60% { transform: scale(1.35); } 100% { transform: none; } }
+.partbar { position: relative; }
+.cheer { position: absolute; right: 8px; top: calc(100% + 6px); z-index: 3; padding: 5px 11px; border-radius: 3px; background: var(--text); color: var(--bg); font-weight: 800; font-size: 13px; white-space: nowrap; pointer-events: none; animation: k15cheer 1.6s ease forwards; }
+@keyframes k15cheer { 0% { opacity: 0; transform: translateY(-6px) scale(.9); } 12%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
 .streak.hot { background: var(--ja); border-color: var(--ja); color: var(--seal-ink); }
 :root[data-lang="ko"] .streak.hot { background: var(--ko); border-color: var(--ko); }
 .mast { display: grid; gap: 6px; margin: -4px 0 10px; }
@@ -1089,9 +1094,6 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .dslots span { width: 40px; height: 48px; display: grid; place-items: center; border-bottom: 2px solid var(--line); font: 700 24px var(--font-jp); }
 .dslots span.f { border-color: var(--text); animation: k10pop .22s ease; }
 @keyframes k10pop { from { transform: scale(.8); opacity: .3; } to { transform: none; opacity: 1; } }
-.opt.spot { display: grid; gap: 3px; }
-.opt.spot b { font-size: 18px; }
-.opt.spot span { font-size: 14px; color: var(--dim); }
 .spd { display: grid; gap: 14px; justify-items: center; }
 .spw { font-size: 28px; font-weight: 700; min-height: 42px; text-align: center; }
 .spw.big { font-size: 56px; min-height: 72px; }
@@ -1116,7 +1118,7 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
 .mrow { display: flex; align-items: center; gap: 10px; padding: 6px 2px; border-top: 1px solid var(--line); }
 .mrow b { flex: 1; min-width: 0; font-size: 15px; }
 .mrow .lv { font-size: 12px; color: var(--dim); font-weight: 700; min-width: 70px; text-align: right; }
-@media (prefers-reduced-motion: reduce) { .step.slide, .dslots span.f, .pair.no, .tchip.miss { animation: none; } .ring .rg, .ring .ck { animation: none; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .streak b.pop, .cheer, .step.slide, .dslots span.f, .pair.no, .tchip.miss { animation: none; } .ring .rg, .ring .ck { animation: none; stroke-dashoffset: 0; } }
 
 /* ---------- Beta 10: the six games ----------
    Ported from the approved preview. Everything is scoped under .g10 (the game screen) or the Play

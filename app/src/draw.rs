@@ -249,10 +249,17 @@ fn arrow(p: Pt, ang: f64, s: f64) -> String {
 // ---------------- the board ----------------
 
 #[component]
-pub fn Board(ch: String, strokes: Vec<Stroke>, on_done: Callback<()>) -> impl IntoView {
+pub fn Board(
+    ch: String,
+    strokes: Vec<Stroke>,
+    on_done: Callback<()>,
+    /// Beta 15: write from memory: no grey letter and no guide, until a miss shows the stroke
+    #[prop(optional)]
+    memory: bool,
+) -> impl IntoView {
     let n = strokes.len();
     let w = (118.0 - n as f64 * 4.2).clamp(46.0, 104.0);
-    let tol = (250.0 - n as f64 * 4.0).max(150.0);
+    let tol = (250.0 - n as f64 * 4.0).max(150.0) * if memory { 1.3 } else { 1.0 };
     let strokes = StoredValue::new(strokes);
     let k = RwSignal::new(0usize);
     let misses = RwSignal::new(0u32);
@@ -308,13 +315,16 @@ pub fn Board(ch: String, strokes: Vec<Stroke>, on_done: Callback<()>) -> impl In
         }
     };
 
-    let ghost = strokes.with_value(|s| s.iter().map(|st| view! { <path d=path_of(st) stroke-width=w/> }).collect_view());
+    let ghost = (!memory).then(|| strokes.with_value(|s| s.iter().map(|st| view! { <path d=path_of(st) stroke-width=w/> }).collect_view()));
     let done = move || {
         strokes.with_value(|s| {
             s.iter().take(k.get()).map(|st| view! { <path class="ok" d=path_of(st) stroke-width=w * 0.78/> }).collect_view()
         })
     };
     let guide = move || {
+        if memory && misses.get() == 0 {
+            return None;
+        }
         strokes.with_value(|s| {
             let st = s.get(k.get())?;
             let (a, b) = (st[0], *st.get(1).unwrap_or(&st[0]));

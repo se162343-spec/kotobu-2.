@@ -1,6 +1,6 @@
 //! Sound effects, Kobu's recorded koto, bell, wood and paper from 1.0.3, kept as they were tuned there:
-//! each one retuned onto A major pentatonic so sounds that follow each other never clash, a run of
-//! right answers climbs the scale, a soft low-pass and compressor, and effects sit under the voice.
+//! each one retuned onto A major pentatonic so sounds that follow each other never clash, right answers
+//! always chime at the same pitch (Beta 15: the climbing scale sounded off), a soft low-pass and compressor, and effects sit under the voice.
 //! One listener watches the screen, so no screen needs to know about sound: a "right" or "wrong"
 //! verdict appearing, a flashcard turning, a stamp or a grade button plays its cue. Moving around the app
 //! and choosing things is silent (David, beta 7): sounds belong to learning, not to navigation.
@@ -9,8 +9,7 @@ use wasm_bindgen::prelude::*;
 #[wasm_bindgen(inline_js = r#"
 const VOL = { correct: 0.3, wrong: 0.22, flip: 0.32, good: 0.28, easy: 0.26, again: 0.22, complete: 0.42, streak: 0.3 };
 const TUNE = { correct: -10, easy: -34, good: -29, complete: -11, wrong: -314, again: -301, flip: -28, streak: 0 };
-const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
-let ac = null, out = null, master = 0.4, on = true, run = 0, started = false;
+let ac = null, out = null, master = 0.4, on = true, started = false;
 const bufs = {}, lastAt = {}, ringing = {};
 function ctx() {
   if (!ac) {
@@ -71,9 +70,9 @@ export function start() {
         if (n.nodeType !== 1) continue;
         const v = n.matches('.verdict') ? n : n.querySelector('.verdict');
         if (v) {
-          if (v.classList.contains('right')) { play('correct', PENTA[Math.min(run, PENTA.length - 1)]); run++; }
-          else { play('wrong'); run = 0; }
-        } else if (n.matches('.stamp') || n.querySelector('.stamp')) { play('complete'); run = 0; }
+          if (v.classList.contains('right')) { play('correct'); }
+          else { play('wrong'); }
+        } else if (n.matches('.stamp') || n.querySelector('.stamp')) { play('complete'); }
       }
     }
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });

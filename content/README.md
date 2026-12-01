@@ -16,7 +16,7 @@ Errors stop the build. Warnings are things a person should look at.
 | `words` | The core word lists, one list per level. |
 | `stories` | Stories: words (`L`), stories (`S`) and grammar notes (`G`). |
 | `dictionary` | The dictionary: word, reading, meaning, part of speech. |
-| `kanji` | Kanji notes (meaning, on and kun readings, level) and stroke order for drawing practice (kanji and kana). |
+| `kanji` | Kanji notes (meaning, on and kun readings, level) and stroke order for drawing practice (kanji and kana). | Kana strokes (Beta 15) come from [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, CC BY-SA 3.0.
 | `path` | Monthly checkpoints, and the spine: the one home lesson of every core word and story. |
 | `i18n` | Spanish and Portuguese for everything outside the lessons, keyed by the English text. |
 | `voices/lines.tsv` | Every spoken line: its id, the text shown, and the kana or hangul a voice reads. |

@@ -17,11 +17,10 @@ const store = {
 };
 const bestKey = (lang, id) => 'kotobu.best.' + lang + '.' + id;
 const speak = t => { try { SPEAK && SPEAK(t); } catch (e) {} };
-// the app's own recorded sounds (sfx.rs); a run of right answers climbs the scale
-const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
+// the app's own recorded sounds (sfx.rs); a right answer always chimes at the same pitch
 const cue = (n, s) => { try { window.__kotobuCue && window.__kotobuCue(n, s); } catch (e) {} };
 const sfx = {
-  good: () => { cue('correct', PENTA[Math.min(run, PENTA.length - 1)]); run++; },
+  good: () => { cue('correct'); run++; },
   bad: () => { cue('wrong'); run = 0; },
   tap: () => cue('flip'),
   win: () => { cue('complete'); run = 0; },
