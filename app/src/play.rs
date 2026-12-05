@@ -26,6 +26,24 @@ pub const GAMES: [(&str, &str, &str, &str); 6] = [
     ("quiz", "Lightning 60", "Lightning 60", "As many right answers as you can in 60 seconds"),
 ];
 
+/// The skill a game trains most (0 listening, 1 reading, 2 writing).
+pub fn game_skill(id: &str) -> usize {
+    match id {
+        "karuta" | "listening" => 0,
+        "tiles" => 2,
+        _ => 1,
+    }
+}
+
+/// Beta 16: the game that trains a skill.
+pub fn game_for_skill(k: usize) -> &'static str {
+    match k {
+        0 => "listening",
+        2 => "tiles",
+        _ => "sushi",
+    }
+}
+
 pub fn game_name(g: &(&str, &'static str, &'static str, &str), lang: &str) -> String {
     t(if lang == "ko" { g.2 } else { g.1 })
 }
@@ -39,11 +57,11 @@ extern "C" {
     #[wasm_bindgen(js_name = stop)]
     fn stop_game();
     #[wasm_bindgen(js_name = start)]
-    fn start_game(el: &web_sys::Element, words: &JsValue, opt: &JsValue, say: &JsValue, done: &JsValue, quit: &JsValue);
+    fn start_game(el: &web_sys::Element, words: &JsValue, opt: &JsValue, say: &JsValue, done: &JsValue, quit: &JsValue, ans: &JsValue);
 }
 
-/// The words a game draws from: the last three lessons when they have enough, else everything
-/// learned, topped up from the start of the course so the games work on day one.
+/// The words a game draws from: words due soon first, then the last three lessons when they have enough, else
+/// everything learned, topped up from the start of the course so the games work on day one.
 pub fn pool(deck: &[CardInfo], s: &Saved) -> Vec<CardInfo> {
     pool_of(deck, s, ROUNDS)
 }
@@ -56,7 +74,27 @@ pub fn pool_of(deck: &[CardInfo], s: &Saved, min: usize) -> Vec<CardInfo> {
     last.sort();
     let recent: Vec<&String> = last.iter().rev().take(3).map(|(_, id)| *id).collect();
     let fresh: Vec<&CardInfo> = known.iter().copied().filter(|c| recent.contains(&&c.home)).collect();
-    let mut out: Vec<CardInfo> = if fresh.len() >= min { fresh } else { known }.into_iter().cloned().collect();
+    // Beta 16: words due in the next three days come first (a game is then a review that counts); brand-new
+    // words (met, not yet reviewed) only when there is nothing else
+    let soon = crate::data::now_ms() + 3 * kotobu_core::dates::DAY;
+    let srs_of = |c: &CardInfo| s.cards.iter().find(|x| x.id == c.id).and_then(|x| x.srs.as_ref());
+    let due: Vec<&CardInfo> = known.iter().copied().filter(|c| srs_of(c).and_then(|x| x.due).is_some_and(|d| d <= soon)).collect();
+    let mut out: Vec<CardInfo> = if due.len() >= min {
+        due
+    } else {
+        let mut v = due;
+        let rest = if fresh.len() >= min { fresh } else { known };
+        let (old, new): (Vec<&CardInfo>, Vec<&CardInfo>) = rest.into_iter().partition(|c| srs_of(c).is_some());
+        for c in old.into_iter().chain(new) {
+            if !v.iter().any(|x| x.id == c.id) {
+                v.push(c);
+            }
+        }
+        v
+    }
+    .into_iter()
+    .cloned()
+    .collect();
     // Beta 14: one or two of today's Discover words (the Hard ones first) always join the game
     let mut disc = s.disc_today();
     disc.sort_by_key(|(_, hard)| !hard);
@@ -89,7 +127,24 @@ pub fn Play() -> impl IntoView {
                     <h1 class="t">{t("Play")}</h1>
                     <div class="end phone-only"><LangSwitch compact=true/><ProfileButton/></div>
                 </div>
-                <p class="count">{t("Games use the words from your lessons. Today: {n} of {m} game XP.").replace("{n}", &earned.to_string()).replace("{m}", &GAME_CAP.to_string())}</p>
+                <p class="count">{t("Games use words you know, the ones due soon first, and every answer counts toward a word's strength. Today: {n} of {m} game XP.").replace("{n}", &earned.to_string()).replace("{m}", &GAME_CAP.to_string())}</p>
+                {
+                    // Beta 16: the game for the weakest skill this week
+                    let weak = s.weakest_skill(today());
+                    let id = weak.map_or("quiz", game_for_skill);
+                    let g = GAMES.iter().find(|g| g.0 == id).copied().unwrap_or(GAMES[5]);
+                    let why = match weak {
+                        Some(k) => t("{x} needs the most work this week").replace("{x}", &crate::data::skill_name(k)),
+                        None => t("A quick round on the words due soon"),
+                    };
+                    view! {
+                        <button class="row picked" on:click=move |_| ctx.view.set(View::Game(id.to_string()))>
+                            <span class="ic">{icon("play")}</span>
+                            <span class="tx"><b>{t("Picked for you · {x}").replace("{x}", &game_name(&g, &s.lang))}</b><span>{why}</span></span>
+                            {icon("next")}
+                        </button>
+                    }
+                }
                 <button class="row shoprow" on:click=move |_| ctx.view.set(View::Shop)>
                     <span class="ic">{icon("shop")}</span>
                     <span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>
@@ -124,7 +179,19 @@ pub fn Game(kind: String) -> impl IntoView {
     move || match deck.get() {
         Some(Ok(d)) => {
             let all = ctx.saved.with_untracked(|s| crate::profile::with_custom(&d, s));
-            // a unit review and the catch-up are quiz rounds on their own words
+            // Beta 16: a unit of phrases gets the real unit review (build and say); a unit of letters and the
+            // catch-up are quiz rounds on their own words
+            if let Some(unit) = kind.strip_prefix("unit:") {
+                let phrases = ctx.levels.get_untracked().is_some_and(|lv| {
+                    lv.iter().flat_map(|l| l.units.iter()).any(|u| {
+                        u.lessons.first().and_then(|l| l.id.rsplit_once('.')).is_some_and(|x| x.0 == unit)
+                            && u.lessons.iter().any(|l| l.kind != "script")
+                    })
+                });
+                if phrases {
+                    return view! { <crate::lesson::UnitReview key=unit.to_string()/> }.into_any();
+                }
+            }
             let quiz = ctx.saved.with_untracked(|s| {
                 if let Some(unit) = kind.strip_prefix("unit:") {
                     Some((all.iter().filter(|c| c.home.starts_with(&format!("{unit}."))).cloned().collect::<Vec<_>>(), View::Learn))
@@ -266,10 +333,11 @@ fn Arcade(kind: String, words: Vec<CardInfo>) -> impl IntoView {
     let list: Vec<serde_json::Value> = words
         .iter()
         .filter(|c| !c.front.is_empty() && !c.meaning.get(&ui).is_empty())
-        .map(|c| serde_json::json!({ "f": c.front, "m": c.meaning.get(&ui), "t": tile_letters(c, &lang) }))
+        .map(|c| serde_json::json!({ "id": c.id, "f": c.front, "m": c.meaning.get(&ui), "t": tile_letters(c, &lang) }))
         .collect();
     let opt = serde_json::json!({ "id": kind, "lang": lang, "labels": game_labels(&lang) });
     let started = StoredValue::new(false);
+    let skill = game_skill(&kind);
     Effect::new(move |_| {
         let Some(el) = host.get() else { return };
         if started.get_value() {
@@ -278,9 +346,26 @@ fn Arcade(kind: String, words: Vec<CardInfo>) -> impl IntoView {
         started.set_value(true);
         let parse = |v: &serde_json::Value| js_sys::JSON::parse(&v.to_string()).unwrap_or(JsValue::NULL);
         let say = Closure::<dyn Fn(String)>::new(move |text: String| ctx.saved.with_untracked(|s| audio::speak(s, &text))).into_js_value();
+        // Beta 16: the first answer on each word this round, handed to the word's memory when the round ends
+        let answers = StoredValue::new(Vec::<(String, bool)>::new());
+        let ans = Closure::<dyn Fn(String, bool)>::new(move |id: String, right: bool| {
+            answers.update_value(|a| {
+                if !a.iter().any(|(x, _)| *x == id) {
+                    a.push((id, right))
+                }
+            })
+        })
+        .into_js_value();
         let done = Closure::<dyn Fn(u32, u32) -> u32>::new(move |score: u32, stars: u32| {
             let before = ctx.saved.with_untracked(|s| s.progress.xp.total);
+            let got = answers.get_value();
+            answers.set_value(vec![]);
             ctx.saved.update(|s| {
+                let now = crate::data::now_ms();
+                for (id, right) in &got {
+                    s.touch(id, *right, now);
+                    s.skill(skill, *right);
+                }
                 s.games += 1;
                 s.progress.xp.add((score / 20 + stars * 2).min(15), XpReason::Game, today());
                 s.used();
@@ -294,7 +379,7 @@ fn Arcade(kind: String, words: Vec<CardInfo>) -> impl IntoView {
             ctx.view.set(if used { crate::screens::after_stop(ctx, View::Play) } else { View::Play })
         })
         .into_js_value();
-        start_game(&el, &parse(&serde_json::Value::Array(list.clone())), &parse(&opt), &say, &done, &quit);
+        start_game(&el, &parse(&serde_json::Value::Array(list.clone())), &parse(&opt), &say, &done, &quit, &ans);
     });
     on_cleanup(stop_game);
     view! { <section class="page g10" aria-label=t("Game") node_ref=host></section> }
@@ -308,9 +393,17 @@ fn Rounds(words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView {
     let n = words.len().min(ROUNDS);
     let pos = RwSignal::new(0usize);
     let score = RwSignal::new(0u32);
+    let ids: Vec<String> = words.iter().map(|w| w.id.clone()).collect();
     let next = Callback::new(move |right: bool| {
         if right {
             score.update(|s| *s += 1);
+        }
+        // Beta 16: each answer reaches the word's one memory
+        if let Some(id) = ids.get(pos.get_untracked()) {
+            ctx.saved.update(|s| {
+                s.touch(id, right, crate::data::now_ms());
+                s.skill(1, right);
+            });
         }
         audio::hush();
         pos.update(|p| *p += 1);

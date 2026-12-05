@@ -388,6 +388,10 @@ pub struct Saved {
     pub look: u32,
     /// Beta 14's Discover: the day, and each useful word met that day (id, true when marked Hard)
     pub disc: (Option<NaiveDate>, Vec<(String, bool)>),
+    /// Beta 16: day -> right and asked for each skill (listening, reading, writing, speaking)
+    pub skills: BTreeMap<NaiveDate, [(u32, u32); 4]>,
+    /// Beta 16: a light day (too many cards waiting): the cards take the lesson's place, streak safe
+    pub light: Option<NaiveDate>,
 }
 
 impl Default for Saved {
@@ -432,6 +436,8 @@ impl Default for Saved {
             pending: vec![],
             look: 1,
             disc: (None, vec![]),
+            skills: BTreeMap::new(),
+            light: None,
         }
     }
 }
@@ -550,7 +556,9 @@ impl Saved {
     pub fn stops(&self, today: NaiveDate) -> Stops {
         // Discover counts as done when there is nothing to do there (useful words from today's own lessons wait for tomorrow)
         let warm = self.warm_on == Some(today) || (self.due(&self.lang, now_ms()).is_empty() && !self.has_backlog(&self.lang, today));
-        Stops { warmup: warm, lesson: self.done.values().any(|d| *d == today), use_it: self.used_on == Some(today) }
+        // Beta 16: on a light day the cards are the lesson, so clearing them keeps the streak
+        let light = self.light == Some(today) && self.warm_on == Some(today);
+        Stops { warmup: warm, lesson: light || self.done.values().any(|d| *d == today), use_it: self.used_on == Some(today) }
     }
 
     pub fn check_day(&mut self) -> DayEvents {
@@ -600,6 +608,14 @@ impl Saved {
 
     /// One answer on a card (grade 1..4), scheduled by the engine.
     pub fn answer(&mut self, i: usize, grade: u8, now: i64) {
+        self.schedule(i, grade, now);
+        let e = self.log.entry(date_of(now)).or_default();
+        e.0 += 1;
+        e.1 += (grade > 1) as u32;
+    }
+
+    /// The engine's part of an answer, without counting it as a flashcard review.
+    fn schedule(&mut self, i: usize, grade: u8, now: i64) {
         let load = queue::due_load_of(&self.cards);
         let mut rng = Rng::seeded(now as u32 ^ i as u32);
         if let Ok((mut srs, _)) = scheduler::review(self.cards[i].srs.as_ref(), grade, now, &Options::default(), Some(&load), &mut rng) {
@@ -609,9 +625,6 @@ impl Saved {
             }
             self.cards[i].srs = Some(srs);
         }
-        let e = self.log.entry(date_of(now)).or_default();
-        e.0 += 1;
-        e.1 += (grade > 1) as u32;
         let id = self.cards[i].id.clone();
         self.missed.retain(|m| m != &id);
         if grade == 1 {
@@ -619,10 +632,119 @@ impl Saved {
         }
     }
 
+    /// Beta 16: one shared memory. A word met in a game, a story or a lesson's Rewind: a right answer on a word
+    /// that is due within two days counts as its review (so it moves on, and is not asked again on the
+    /// flashcards); a miss puts it first in the next Discover. A word not yet scheduled is left to its first
+    /// flashcard, and an answer far ahead of time changes nothing: games alone never master a word.
+    pub fn touch(&mut self, id: &str, right: bool, now: i64) {
+        let Some(i) = self.cards.iter().position(|c| c.id == id) else { return };
+        let Some(srs) = self.cards[i].srs.as_ref() else { return };
+        if right {
+            if srs.due.is_none_or(|d| d <= now + 2 * kotobu_core::dates::DAY) {
+                self.answer(i, scheduler::GOOD, now);
+            }
+        } else if !self.missed.iter().any(|m| m == id) {
+            self.missed.push(id.to_string());
+        }
+    }
+
+    /// Beta 16: a lesson phrase built or said with no miss starts its schedule at once (a first review in a
+    /// few days, not tomorrow); a missed one stays new and comes first in tomorrow's Discover.
+    pub fn after_lesson(&mut self, solid: &[String], shaky: &[String], now: i64) {
+        for id in solid {
+            if let Some(i) = self.cards.iter().position(|c| &c.id == id && c.srs.is_none()) {
+                self.schedule(i, scheduler::GOOD, now);
+            }
+        }
+        for id in shaky {
+            if self.cards.iter().any(|c| &c.id == id) && !self.missed.contains(id) {
+                self.missed.push(id.clone());
+            }
+        }
+    }
+
+    /// Beta 16: one more answer for a skill (0 listening, 1 reading, 2 writing, 3 speaking).
+    pub fn skill(&mut self, k: usize, right: bool) {
+        let day = today();
+        let e = self.skills.entry(day).or_default();
+        e[k.min(3)].1 += 1;
+        e[k.min(3)].0 += right as u32;
+        // two weeks is all the balance needs
+        while self.skills.len() > 14 {
+            self.skills.pop_first();
+        }
+    }
+
+    /// Each skill over the last seven days: (right, asked).
+    pub fn skill_week(&self, day: NaiveDate) -> [(u32, u32); 4] {
+        let from = day - chrono::Duration::days(6);
+        let mut out = [(0, 0); 4];
+        for (_, v) in self.skills.range(from..=day) {
+            for k in 0..4 {
+                out[k].0 += v[k].0;
+                out[k].1 += v[k].1;
+            }
+        }
+        out
+    }
+
+    /// The skill to lean on today: the weakest one with enough answers this week, else the least practised.
+    pub fn weakest_skill(&self, day: NaiveDate) -> Option<usize> {
+        let w = self.skill_week(day);
+        if w.iter().all(|x| x.1 == 0) {
+            return None;
+        }
+        // a skill hardly practised is the weakest; otherwise the lowest share right
+        let score = |k: usize| if w[k].1 < 3 { -1.0 } else { w[k].0 as f64 / w[k].1 as f64 };
+        (0..4).min_by(|&a, &b| score(a).total_cmp(&score(b)))
+    }
+
+    /// Beta 16: too many cards waiting today makes it a light day (decided once, the first time today).
+    pub fn check_light(&mut self, lang: &str, day: NaiveDate, now: i64) -> bool {
+        if self.light != Some(day) && !self.done.values().any(|d| *d == day) && self.due(lang, now).len() > LIGHT_DAY {
+            self.light = Some(day);
+            return true;
+        }
+        false
+    }
+
+    pub fn is_light(&self, day: NaiveDate) -> bool {
+        self.light == Some(day)
+    }
+
     pub fn used(&mut self) -> DayEvents {
         self.used_on = Some(today());
         self.check_day()
     }
+}
+
+/// Beta 16: more cards than this waiting makes a light day.
+pub const LIGHT_DAY: usize = 40;
+/// On a light day Discover takes this many cards.
+pub const LIGHT_CAP: usize = 40;
+
+/// Beta 16: one strength for every word, the same five dots everywhere: 1 New (met), 2 Learning,
+/// 3 Familiar (a few days between reviews), 4 Strong (more than a week), 5 Mastered (three weeks and more).
+pub fn strength(srs: Option<&Srs>) -> u8 {
+    match srs {
+        None => 1,
+        Some(x) if x.last_reviewed.is_none() => 1,
+        Some(x) => match x.level {
+            0 | 1 => 2,
+            2 => 3,
+            3 | 4 => 4,
+            _ => 5,
+        },
+    }
+}
+
+pub fn stage_name(n: u8) -> String {
+    t(["New", "Learning", "Familiar", "Strong", "Mastered"][(n.clamp(1, 5) - 1) as usize])
+}
+
+/// Skill names, in the order `Saved::skill` counts them.
+pub fn skill_name(k: usize) -> String {
+    t(["Listening", "Reading", "Writing", "Speaking"][k.min(3)])
 }
 
 /// A core word from the word lists ("ja:N5:12"), not a lesson phrase ("N5.1.2#0") or the learner's own word ("ja:x:3").
@@ -728,6 +850,82 @@ mod tests {
         assert_eq!(s.cards.len(), 1);
         assert_eq!(s.progress.streak.count, 1);
         assert_eq!(s.progress.xp.total, kotobu_core::path::DAY_XP);
+    }
+
+    const NOW: i64 = 1_765_000_000_000;
+
+    fn scheduled(id: &str, due: i64, level: u8) -> Card {
+        Card::with(
+            id,
+            Srs { level, interval: 3, due: Some(due), last_reviewed: Some(NOW - 3 * kotobu_core::dates::DAY), reps: 2, ..Srs::default() },
+        )
+    }
+
+    #[test]
+    fn strength_is_five_steps() {
+        assert_eq!(strength(None), 1);
+        assert_eq!(strength(Some(&Srs { level: 0, ..Srs::default() })), 1, "never reviewed is new");
+        let at = |level| strength(Some(&Srs { level, last_reviewed: Some(NOW), ..Srs::default() }));
+        assert_eq!([at(1), at(2), at(3), at(4), at(5), at(6)], [2, 3, 4, 4, 5, 5]);
+    }
+
+    #[test]
+    fn games_and_stories_share_the_cards_memory() {
+        let day = kotobu_core::dates::DAY;
+        let mut s = Saved::default();
+        s.cards = vec![scheduled("ja:N5:1", NOW + day, 2), scheduled("ja:N5:2", NOW + 20 * day, 4), Card::new("ja:N5:3")];
+        // right on a word nearly due: it counts as its review and moves on
+        s.touch("ja:N5:1", true, NOW);
+        assert!(s.cards[0].srs.as_ref().and_then(|x| x.due).unwrap() > NOW + day);
+        // right far ahead of time, or on a word never reviewed: nothing changes
+        let before = s.cards[1].clone();
+        s.touch("ja:N5:2", true, NOW);
+        s.touch("ja:N5:3", true, NOW);
+        assert_eq!(s.cards[1], before);
+        assert!(s.cards[2].srs.is_none());
+        // a miss: first in the next Discover, schedule untouched
+        s.touch("ja:N5:2", false, NOW);
+        assert_eq!(s.missed, vec!["ja:N5:2".to_string()]);
+        assert_eq!(s.cards[1], before);
+    }
+
+    #[test]
+    fn a_lesson_feeds_the_memory() {
+        let mut s = Saved::default();
+        s.cards = vec![Card::new("N5.0.0#0"), Card::new("N5.0.0#1")];
+        s.after_lesson(&["N5.0.0#0".into()], &["N5.0.0#1".into()], NOW);
+        assert!(s.cards[0].srs.is_some(), "a phrase produced with no miss is scheduled");
+        assert!(s.cards[1].srs.is_none());
+        assert!(s.missed.contains(&"N5.0.0#1".to_string()));
+        assert!(s.log.is_empty(), "not counted as a flashcard review");
+    }
+
+    #[test]
+    fn the_weakest_skill_leads() {
+        let mut s = Saved::default();
+        assert_eq!(s.weakest_skill(today()), None);
+        for _ in 0..5 {
+            s.skill(0, false);
+            s.skill(1, true);
+            s.skill(2, true);
+            s.skill(3, true);
+        }
+        assert_eq!(s.weakest_skill(today()), Some(0));
+        s.skill(0, true);
+        let w = s.skill_week(today());
+        assert_eq!(w[0], (1, 6));
+    }
+
+    #[test]
+    fn many_cards_waiting_make_a_light_day_that_keeps_the_streak() {
+        let day = today();
+        let mut s = Saved::default();
+        s.cards = (0..LIGHT_DAY + 1).map(|i| scheduled(&format!("ja:N5:{i}"), NOW - kotobu_core::dates::DAY, 2)).collect();
+        assert!(s.check_light("ja", day, NOW));
+        assert!(!s.check_light("ja", day, NOW), "decided once a day");
+        assert!(!s.stops(day).lesson);
+        s.warm_on = Some(day);
+        assert!(s.stops(day).lesson, "clearing the cards stands in for the lesson");
     }
 }
 

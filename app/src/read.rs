@@ -1,4 +1,5 @@
 //! Read: graded stories, a reader with furigana and tap-to-look-up, and the dictionary.
+use std::collections::HashSet;
 use std::sync::Arc;
 
 use kotobu_core::lang::{japanese, korean};
@@ -198,6 +199,7 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
         if !right {
             wrong.update(|w| *w += 1);
         }
+        ctx.saved.update(|s| s.skill(1, right));
         audio::hush();
         reading.update(|r| *r += 1);
         active.set(None);
@@ -397,7 +399,18 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
         // finished: the story counts as today's "Use it" stop
         let id = st.id.clone();
         let before = ctx.saved.with_untracked(|s| s.progress.xp.total);
+        // Beta 16: reading a word you know in a story is a review of it (when it was nearly due)
+        let in_story: HashSet<&str> = st.words.values().map(|w| w.0.as_str()).collect();
+        let known: Vec<String> = match deck.get_untracked() {
+            Some(Ok(d)) => d.iter().filter(|c| in_story.contains(c.front.as_str())).map(|c| c.id.clone()).collect(),
+            _ => vec![],
+        };
+        let met = ctx.saved.with_untracked(|s| known.iter().filter(|id| s.cards.iter().any(|c| &c.id == *id && c.srs.is_some())).count());
         ctx.saved.update(|s| {
+            let now = crate::data::now_ms();
+            for id in known.iter().take(15) {
+                s.touch(id, true, now);
+            }
             s.read.entry(id.clone()).or_insert(today());
             s.used();
         });
@@ -409,6 +422,7 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                 <p class="mn center jp">{st.tj.clone()}</p>
                 <ul class="gains">
                     {(xp > 0).then(|| view! { <li><b>{format!("+{xp} XP")}</b><span>{t("for using what you know")}</span></li> })}
+                    {(met > 0).then(|| view! { <li><b>{met}</b><span>{t("of your words met again in context")}</span></li> })}
                     {(!st.q.is_empty()).then(|| view! { <li><b>{format!("{}/{}", st.q.len() as u32 - wrong.get_untracked().min(st.q.len() as u32), st.q.len())}</b><span>{t("questions right")}</span></li> })}
                 </ul>
                 <button class="btn" on:click=move |_| ctx.view.set(crate::screens::after_stop(ctx, View::Read))>{t("Continue")}{icon("arrow")}</button>
@@ -426,11 +440,26 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                 <div class="sheet" role="dialog" aria-label=t("Word")>
                     <div class="tx">
                         <b class="jp">{w.clone()}</b>
-                        <span class="rd">{r}</span>
-                        <span class="mn">{m}</span>
+                        <span class="rd">{r.clone()}</span>
+                        <span class="mn">{m.clone()}</span>
                         {(!form.is_empty()).then(|| view! { <span class="form jp">{form}</span> })}
                     </div>
-                    <Say text=w/>
+                    <Say text=w.clone()/>
+                    {
+                        // Beta 16: a new word from a story can join your cards (it comes up in your next review)
+                        let have = ctx.saved.with(|s| s.custom.iter().any(|c| c.front == w))
+                            || matches!(deck.get(), Some(Ok(d)) if d.iter().any(|c| c.front == w && ctx.saved.with(|s| s.cards.iter().any(|x| x.id == c.id))));
+                        // the reading line may carry the romanization after a dot
+                        let (w2, r2, m2) = (w.clone(), r.split(" · ").next().unwrap_or("").to_string(), m.clone());
+                        view! {
+                            <button class="chip addw" disabled=have on:click=move |_| ctx.saved.update(|s| {
+                                let id = format!("{}:x:{}", s.lang, s.custom.len());
+                                let meaning = crate::data::Tr { en: m2.clone(), es: m2.clone(), pt: m2.clone() };
+                                s.cards.push(kotobu_core::scheduler::Card::new(id.clone()));
+                                s.custom.push(crate::data::CardInfo { id, front: w2.clone(), reading: r2.clone(), meaning, ..Default::default() });
+                            })>{if have { t("In your cards") } else { t("+ Add to my cards") }}</button>
+                        }
+                    }
                     <button class="chip round" aria-label=t("Close") on:click=move |_| look.set(None)>{icon("close")}</button>
                 </div>
             }

@@ -16,6 +16,28 @@ pub fn rng() -> Rng {
     Rng::seeded(now_ms() as u32 ^ (js_sys::Math::random() * 4e9) as u32)
 }
 
+thread_local! {
+    /// Beta 16: when the last multiple-choice answer was picked (ms), so a lesson can tell a fast answer
+    static PICKED_AT: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// When the last multiple-choice answer was picked (js time, ms).
+pub fn picked_at() -> f64 {
+    PICKED_AT.with(|c| c.get())
+}
+
+/// Beta 16: a word's strength as five dots, the same everywhere (cards, lessons, games, Library).
+#[component]
+pub fn Dots(n: u8, #[prop(optional)] label: bool) -> impl IntoView {
+    let n = n.clamp(1, 5);
+    view! {
+        <span class="dots5" class:m={n == 5} role="img" aria-label=format!("{} · {}/5", crate::data::stage_name(n), n)>
+            {(1..=5u8).map(|k| view! { <i class:f={k <= n}></i> }).collect_view()}
+            {label.then(|| view! { <span class="dl">{crate::data::stage_name(n)}</span> })}
+        </span>
+    }
+}
+
 pub fn shuffled<T>(mut v: Vec<T>) -> Vec<T> {
     rng().shuffle(&mut v);
     v
@@ -150,6 +172,7 @@ pub fn Choice(
                 view! {
                     <button class=state class:jp=jp lang=jp.then(|| lang.clone()) disabled=move || picked.get().is_some()
                         on:click=move |_| {
+                            PICKED_AT.with(|c| c.set(js_sys::Date::now()));
                             picked.set(Some(o3.clone()))
                         }>{o.clone()}</button>
                 }

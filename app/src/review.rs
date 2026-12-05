@@ -183,7 +183,9 @@ pub fn Session(warmup: bool) -> impl IntoView {
     on_cleanup(audio::hush);
     let queue = StoredValue::new(ctx.saved.with_untracked(|s| {
         let d = if warmup { s.due(&s.lang, now_ms()) } else { s.ready(&s.lang, now_ms()) };
-        d.into_iter().take(if warmup { WARMUP_CAP } else { 100 }).collect::<Vec<usize>>()
+        // Beta 16: a light day clears more of the pile, oldest first, and brings no new words
+        let cap = if s.is_light(today()) { crate::data::LIGHT_CAP } else { WARMUP_CAP };
+        d.into_iter().take(if warmup { cap } else { 100 }).collect::<Vec<usize>>()
     }));
     move || {
         let list = match deck.get() {
@@ -191,7 +193,7 @@ pub fn Session(warmup: bool) -> impl IntoView {
             Some(Err(e)) => return failed(&e),
             None => return loading(),
         };
-        let news = if warmup {
+        let news = if warmup && !ctx.saved.with_untracked(|s| s.is_light(today())) {
             let lesson = ctx.levels.get_untracked().and_then(|lv| {
                 ctx.saved
                     .with_untracked(|s| crate::data::next_stop(&lv, &s.done))
@@ -286,7 +288,10 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool) 
     // the answered card is swept away (left when forgotten, right when remembered) before the next is dealt
     let leaving = RwSignal::new(None::<bool>);
     let next_card = move |i: usize, g: u8| {
-        ctx.saved.update(|s| s.answer(i, g, now_ms()));
+        ctx.saved.update(|s| {
+            s.answer(i, g, now_ms());
+            s.skill(1, g > 1);
+        });
         if g == 1 {
             // Beta 14: forgotten cards are not asked again today; they come first tomorrow, one level down
             again.update(|a| *a += 1);
@@ -452,7 +457,9 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool) 
         let level = info.home.split('.').next().unwrap_or("").to_string();
         let tag = {
             let level = level.clone();
-            move || view! { <span class="ctag">{is_new.then(|| view! { <span class="new">{t("New")}</span> })}<span>{level.clone()}</span></span> }
+            // Beta 16: the word's five dots, the same strength lessons, games and stories move
+            let st = crate::data::strength(card.srs.as_ref());
+            move || view! { <span class="ctag">{is_new.then(|| view! { <span class="new">{t("New")}</span> })}<span>{level.clone()}</span><crate::ui::Dots n=st label=true/></span> }
         };
         let en = info.meaning.en.clone();
         let pic = move || {

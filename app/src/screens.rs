@@ -125,6 +125,22 @@ pub fn checkpoint_due(s: &Saved, day: chrono::NaiveDate) -> bool {
         && s.done.values().filter(|d| **d != skipped_day()).count() >= 3
 }
 
+/// Beta 16: the last finished unit whose review is not passed yet: (unit key, title).
+pub fn unit_to_review(levels: &[Level], s: &Saved) -> Option<(String, String)> {
+    levels
+        .iter()
+        .filter(|l| data::card_lang(&l.units.first().and_then(|u| u.lessons.first()).map(|x| x.id.clone()).unwrap_or_default()) == s.lang)
+        .flat_map(|l| l.units.iter())
+        .filter(|u| {
+            u.lessons.iter().all(|x| s.done.get(&x.id).is_some_and(|d| *d != skipped_day())) && u.lessons.iter().any(|x| x.kind != "script")
+        })
+        .filter_map(|u| {
+            let key = u.lessons.first().and_then(|l| l.id.rsplit_once('.')).map(|x| x.0.to_string())?;
+            (!s.passed.contains_key(&format!("unit:{key}"))).then(|| (key, u.title.get(&s.ui)))
+        })
+        .next_back()
+}
+
 // ---------------- Today ----------------
 
 #[component]
@@ -152,10 +168,19 @@ pub fn Today() -> impl IntoView {
             }
         }
     });
+    // Beta 16: too many cards waiting makes today a light day (decided once a day)
+    Effect::new(move |_| {
+        let mut s = ctx.saved.get_untracked();
+        let lang = s.lang.clone();
+        if s.check_light(&lang, today(), now_ms()) {
+            ctx.saved.set(s);
+        }
+    });
     move || {
         let Some(levels) = ctx.levels.get() else { return loading() };
         let s: Saved = ctx.saved.get();
         let day = today();
+        let light = s.is_light(day);
         let stops = s.stops(day);
         let flags = [stops.warmup, stops.lesson, stops.use_it];
         let now = flags.iter().position(|d| !d);
@@ -215,9 +240,10 @@ pub fn Today() -> impl IntoView {
 
         // stop 1: Discover (due reviews, then up to 5 new useful words)
         let next = next_stop(&levels, &s.done);
-        let due = s.due(&s.lang, now_ms()).len().min(WARMUP_CAP);
+        let due = s.due(&s.lang, now_ms()).len().min(if light { data::LIGHT_CAP } else { WARMUP_CAP });
         let lesson_id = next.map(|at| levels[at.level].units[at.unit].lessons[at.lesson].id.clone());
-        let fresh = deck.get().get().and_then(|r| r.ok()).map_or(0, |d| discover_picks(&s, &d, lesson_id.as_deref()).len());
+        let fresh =
+            if light { 0 } else { deck.get().get().and_then(|r| r.ok()).map_or(0, |d| discover_picks(&s, &d, lesson_id.as_deref()).len()) };
         let ride = move |_| {
             ctx.flow.set(true);
             ctx.view.set(ride_on(ctx));
@@ -251,8 +277,26 @@ pub fn Today() -> impl IntoView {
             </div>
         };
 
-        // stop 2: the lesson
+        // stop 2: the lesson (on a light day the cards take its place, and it waits for tomorrow)
         let lesson_card = match next {
+            Some(at) if light && !stops.lesson => {
+                let l = levels[at.level].units[at.unit].lessons[at.lesson].clone();
+                let id = l.id.clone();
+                let waiting = s.due(&s.lang, now_ms()).len();
+                view! {
+                    <div class="lesson-card light-day">
+                        <div class="txt">
+                            <p class="eyebrow"><span class="dot"></span>{t("Light day")}</p>
+                            <h2 class="t">{t("{n} cards are waiting, so no new lesson today").replace("{n}", &waiting.to_string())}</h2>
+                            <p class="meta">{t("Clearing them first keeps what you know from slipping. Your streak is safe, and {x} is back tomorrow.").replace("{x}", &l.title.get(&s.ui))}</p>
+                        </div>
+                        <div class="go">
+                            <button class="btn ghost" on:click=move |_| { ctx.flow.set(false); ctx.view.set(View::Lesson(id.clone())) }>{t("Do the lesson anyway")}</button>
+                        </div>
+                    </div>
+                }
+                .into_any()
+            }
             Some(at) => {
                 let l = levels[at.level].units[at.unit].lessons[at.lesson].clone();
                 let id = l.id.clone();
@@ -284,24 +328,82 @@ pub fn Today() -> impl IntoView {
             .into_any(),
         };
 
-        // stop 3: a story made of words the learner knows, else a game
+        // stop 3, Beta 16: Use it with a reason. A story made of words you know, or the game for this week's
+        // weakest skill on words due soon; on a light day, a round on the cards that slipped.
         let story: Option<StoryRef> = stories.get().get().and_then(|r| r.ok()).and_then(|l| next_story(&l, &s));
+        let weak = s.weakest_skill(day);
         let use_row = {
             let done = stops.use_it;
-            let (title, sub, target) = match &story {
-                Some(st) => {
-                    (t("A story: {x}").replace("{x}", &st.te.get(&s.ui)), t("Made from words you know"), View::Story(st.id.clone()))
+            let game = |k: usize| {
+                let id = crate::play::game_for_skill(k);
+                let g = crate::play::GAMES.iter().find(|g| g.0 == id).copied().unwrap_or(crate::play::GAMES[5]);
+                (
+                    t("A game: {x}").replace("{x}", &crate::play::game_name(&g, &s.lang)),
+                    t("Picked for you: {x} needs the most work this week").replace("{x}", &data::skill_name(k)),
+                    View::Game(id.into()),
+                    "play",
+                )
+            };
+            let (title, sub, target, ic) = match (&story, weak) {
+                _ if light && s.missed.len() >= 4 => {
+                    (t("A catch-up round"), t("On the cards that slipped today"), View::Game("catchup".into()), "review")
                 }
-                None => (t("A quick game"), t("With the words from your last lessons"), View::Game("quiz".into())),
+                (Some(st), None | Some(1) | Some(3)) => (
+                    t("A story: {x}").replace("{x}", &st.te.get(&s.ui)),
+                    if weak == Some(3) {
+                        t("Made from words you know. Read it out loud: speaking needs the most work this week")
+                    } else {
+                        t("Made from words you know")
+                    },
+                    View::Story(st.id.clone()),
+                    "book",
+                ),
+                (_, Some(k)) => game(k),
+                (None, None) => (t("A quick game"), t("On the words due soon"), View::Game("quiz".into()), "play"),
             };
             ctx.use_it.set(Some(target.clone()));
             view! {
                 <button class="row" class:now=now == Some(2) on:click=move |_| { ctx.flow.set(!done); ctx.view.set(target.clone()) }>
-                    <span class="ic">{icon(if story.is_some() { "book" } else { "play" })}</span>
-                    <span class="tx"><b>{t("Stop 3 · Use it")}</b><span>{title}" · "{sub}</span></span>
+                    <span class="ic">{icon(ic)}</span>
+                    <span class="tx"><b>{t("Stop 3 · Use it")}" · "{title}</b><span>{sub}</span></span>
                     {if done { view! { <span class="xp ok">{icon("check")}</span> }.into_any() } else { view! { <span class="xp">{format!("+{BONUS_XP} XP")}</span> }.into_any() }}
                 </button>
             }
+        };
+
+        // Beta 16: a finished unit not yet reviewed
+        let unit_row = unit_to_review(&levels, &s).map(|(key, title)| {
+            view! {
+                <button class="row unitrev" on:click=move |_| ctx.view.set(View::Game(format!("unit:{key}")))>
+                    <span class="ic">{icon("flag")}</span>
+                    <span class="tx"><b>{t("Unit review · {x}").replace("{x}", &title)}</b><span>{t("Ten minutes of building and saying the whole unit, then its stamp on the map")}</span></span>
+                    {icon("next")}
+                </button>
+            }
+        });
+
+        // Beta 16: the four skills this week; the weakest one is the one the ride leans on
+        let skills = {
+            let w = s.skill_week(day);
+            w.iter().any(|x| x.1 > 0).then(|| {
+                view! {
+                    <div class="skills" aria-label=t("Your skills this week")>
+                        <p class="eyebrow">{t("Your skills this week")}</p>
+                        {(0..4).map(|k| {
+                            let (r, a) = w[k];
+                            // a skill with hardly any answers shows no score yet (it is what the ride leans on)
+                            let pct = if a < 3 { 0 } else { r * 100 / a };
+                            view! {
+                                <div class="sk" class:lo={weak == Some(k)}>
+                                    <span>{data::skill_name(k)}</span>
+                                    <span class="b"><i style=format!("width: {pct}%")></i></span>
+                                    <span class="n">{if a < 3 { t("few") } else { format!("{pct}%") }}</span>
+                                </div>
+                            }
+                        }).collect_view()}
+                    </div>
+                }
+            })
         };
 
         let catchup = (s.missed.len() >= 8).then(|| view! {
@@ -356,6 +458,8 @@ pub fn Today() -> impl IntoView {
                     {(now == Some(0)).then_some(warm_card)}
                     {lesson_card}
                     {use_row}
+                    {unit_row}
+                    {skills}
                     {catchup}
                     {checkpoint}
                     {later}
@@ -541,14 +645,15 @@ pub fn Learn() -> impl IntoView {
             });
             let key = format!("unit:{}", unit_key.clone());
             let all_done = done_n == total;
+            let stamped = s.passed.contains_key(&key);
             view! {
                 <div class="stops10" aria-label=t("Stops in this unit")>
                     {rows}
                     {story_row}
                     <button class="st10 extra" class:lock=!all_done disabled=!all_done on:click=move |_| ctx.view.set(View::Game(key.clone()))>
                         <span class="sd" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.300 5.800.800-4.200 4.100 1 5.800L12 16.800 6.800 19.500l1-5.800L3.600 9.600l5.800-.800z"/></svg></span>
-                        <span class="tx"><span class="nm">{t("Unit checkpoint")}</span><span class="sub">{t("A mixed round on everything from this unit")}</span></span>
-                        <span class="kind">{if all_done { t("Open") } else { t("{n} of {m} stops").replace("{n}", &done_n.to_string()).replace("{m}", &total.to_string()) }}</span>
+                        <span class="tx"><span class="nm">{t("Unit review")}</span><span class="sub">{t("Build and say the whole unit, for its stamp on the map")}</span></span>
+                        <span class="kind">{if stamped { t("Stamped") } else if all_done { t("Open") } else { t("{n} of {m} stops").replace("{n}", &done_n.to_string()).replace("{m}", &total.to_string()) }}</span>
                     </button>
                 </div>
             }
@@ -570,7 +675,7 @@ pub fn Learn() -> impl IntoView {
                     </div>
                     <div class="txt">
                         <p class="eyebrow">{eb}</p>
-                        <h2 class="t">{unit.title.get(&s.ui)}</h2>
+                        <h2 class="t">{unit.title.get(&s.ui)}{s.passed.contains_key(&format!("unit:{unit_key}")).then(|| view! { <span class="useal jp" title=t("Unit stamped")>{if s.lang == "ko" { "完" } else { "済" }}</span> })}</h2>
                         <div class="bar">
                             <div aria-hidden="true"><div style=format!("width: {}%", done_n * 100 / total.max(1))></div></div>
                             <span>{t("{n} of {m} stops").replace("{n}", &done_n.to_string()).replace("{m}", &total.to_string())}</span>

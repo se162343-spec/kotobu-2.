@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 15";
+pub const VERSION: &str = "2.0 beta 16";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -674,14 +674,12 @@ pub fn Library() -> impl IntoView {
                         {hits.is_empty().then(|| view! { <p class="note">{if mine.is_empty() { t("No cards yet") } else { t("No word found. Try a shorter spelling.") }}</p> })}
                         {hits.into_iter().map(|c| {
                             let srs = state.get(c.id.as_str()).and_then(|x| x.srs.as_ref());
-                            let tag = match srs { None => t("New"), Some(x) if x.level >= MASTERED_LEVEL => t("well known"), Some(_) => t("learning") };
-                            // the flashcard level, as 1.0 showed it: six pips and the number
-                            let lv = srs.map(|x| x.level.min(6)).unwrap_or(0);
-                            let pips = (1..=6u8).map(|i| view! { <i class:on={i <= lv}></i> }).collect_view();
+                            // Beta 16: the same five dots as everywhere else
+                            let st = crate::data::strength(srs);
                             view! {
                                 <div class="wotd"><Say text=c.front.clone()/>
                                     <div class="tx"><b class="jp" lang=lang.clone()>{c.front.clone()}</b><span class="rd">{sound_of(&s, &c.front, &c.reading, "")}</span><span>{c.meaning.get(&s.ui)}</span></div>
-                                    <span class="lvl" aria-label=t("Level {n} of 6").replace("{n}", &lv.to_string())><b>{t("Lv {n}").replace("{n}", &lv.to_string())}</b><span class="pips">{pips}</span><span class="tag">{tag}</span></span></div>
+                                    <span class="lvl"><crate::ui::Dots n=st label=true/></span></div>
                             }
                         }).collect_view()}
                     </div>
@@ -1201,11 +1199,11 @@ pub fn Notices() -> impl IntoView {
                     <p class="eyebrow"><span class="dot"></span>{t("What's new")}</p>
                     <h2 class="t">{t("Kotobu 2.0 beta")}</h2>
                     <ul>
-                        <li>{t("Kana lessons now let you write every letter, お, こ, そ, と and の included, with smoother, correct strokes.")}</li>
-                        <li>{t("New in kana practice: hear a letter and write it from memory.")}</li>
-                        <li>{t("Fewer repeated exercises, and practice comes in a fresh order each time.")}</li>
-                        <li>{t("The speed round no longer repeats the same words, and mixes in words you already know.")}</li>
-                        <li>{t("The right-answer chime stays at one gentle pitch, and right answers in a row get a cheer.")}</li>
+                        <li>{t("Lessons are shorter: meet each phrase once, then climb from recognising it to saying it. Answer fast and the app skips ahead.")}</li>
+                        <li>{t("Every word has one strength, five dots, and lessons, cards, games and stories all move it.")}</li>
+                        <li>{t("Rewind brings back a few older words just before you'd forget them.")}</li>
+                        <li>{t("Use it now picks a story or the game for the skill that needs the most work.")}</li>
+                        <li>{t("Each unit ends with a review for its stamp, and on a light day the cards come first with your streak safe.")}</li>
                     </ul>
                     <button class="btn" on:click=move |_| s.update(|v| v.seen_version = VERSION.into())>{t("Got it")}</button>
                 </div>

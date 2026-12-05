@@ -3,7 +3,7 @@
 // moving things with transform and opacity only (cheap on Android). Words, labels, the voice and the
 // end-of-round XP all come from Rust; this file only runs the game.
 let G = null; // the running game: { alive, raf, timers }
-let root = null, W = [], L = {}, OPT = {}, SPEAK = null, DONE = null, QUIT = null, run = 0;
+let root = null, W = [], L = {}, OPT = {}, SPEAK = null, DONE = null, QUIT = null, ANS = null, run = 0;
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.random() * a.length | 0];
@@ -18,6 +18,8 @@ const store = {
 const bestKey = (lang, id) => 'kotobu.best.' + lang + '.' + id;
 const speak = t => { try { SPEAK && SPEAK(t); } catch (e) {} };
 // the app's own recorded sounds (sfx.rs); a right answer always chimes at the same pitch
+// Beta 16: every answer on a word reaches the word's one memory (the app keeps the first answer per word)
+const mark = (w, ok) => { try { w && w.id && ANS && ANS(w.id, !!ok); } catch (e) {} };
 const cue = (n, s) => { try { window.__kotobuCue && window.__kotobuCue(n, s); } catch (e) {} };
 const sfx = {
   good: () => { cue('correct'); run++; },
@@ -148,11 +150,12 @@ export function stop() {
  * Start a game in `el`.
  * words: [{f: front, m: meaning, t: letters to build (kana or hangul)}]
  * opt: {id, lang, labels}
- * say(text): the Kotobu voice; done(score, stars) -> XP the round paid; quit(): back to the Play tab.
+ * say(text): the Kotobu voice; done(score, stars) -> XP the round paid; quit(): back to the Play tab;
+ * ans(id, right): Beta 16, one answer on a word, for the word's one memory.
  */
-export function start(el, words, opt, say, done, quit) {
+export function start(el, words, opt, say, done, quit, ans) {
   stop();
-  root = el; W = words; OPT = opt; L = opt.labels || {}; SPEAK = say; DONE = done; QUIT = quit; run = 0;
+  root = el; W = words; OPT = opt; L = opt.labels || {}; SPEAK = say; DONE = done; QUIT = quit; ANS = ans; run = 0;
   intro();
 }
 
@@ -223,7 +226,7 @@ function karuta() {
   }
   function rivalTakes() {
     lock = true;
-    const b = $(`.g-kcard[data-i="${target}"]`); b.classList.add('rival'); rv++; $('#rv').textContent = rv; sfx.bad();
+    const b = $(`.g-kcard[data-i="${target}"]`); b.classList.add('rival'); rv++; $('#rv').textContent = rv; sfx.bad(); mark(cards[target], false);
     $('#hint').textContent = tr('Rival took {w}', { w: cards[target].f });
     after(900, () => { b.classList.add('gone'); deal(); });
   }
@@ -232,11 +235,11 @@ function karuta() {
     const i = +b.dataset.i;
     if (i === target) {
       lock = true; cancelAnimationFrame(G.raf); b.classList.add('got'); me++;
-      $('#me').textContent = me; $('#score').textContent = me * 100; popAt(b, '+100'); sfx.good();
+      $('#me').textContent = me; $('#score').textContent = me * 100; popAt(b, '+100'); sfx.good(); mark(cards[i], true);
       $('#hint').textContent = `${cards[i].f} · ${cards[i].m}`;
       after(800, () => { b.classList.add('gone'); deal(); });
     } else {
-      hearts--; setHearts(hearts); shake(b); sfx.bad();
+      hearts--; setHearts(hearts); shake(b); sfx.bad(); mark(cards[target], false);
       if (hearts <= 0) { lock = true; finish(); }
     }
   });
@@ -281,7 +284,7 @@ function tiles() {
       t.dead = true; t.el.classList.add('hit'); setTimeout(() => t.el.remove(), 200);
       const s = $('#bt').children[got]; s.textContent = t.ch; s.classList.add('f');
       got++; score += 10; sfx.tap();
-      if (got === need.length) { score += 50; built++; speed += 6; sfx.good(); popAt($('#bt'), '+50'); speak(word.f); after(500, nextWord); }
+      if (got === need.length) { score += 50; built++; speed += 6; sfx.good(); mark(word, true); popAt($('#bt'), '+50'); speak(word.f); after(500, nextWord); }
       $('#score').textContent = score;
     } else {
       hearts--; setHearts(hearts); sfx.bad(); shake(t.el);
@@ -330,10 +333,10 @@ function sushi() {
     if (p.dead || !G) return;
     if (p.w === order) {
       p.dead = true; p.el.classList.add('eat'); setTimeout(() => p.el.remove(), 260);
-      combo++; served++; const pts = 10 * Math.min(combo, 5); score += pts; popAt(p.el, '+' + pts); sfx.good(); speak(p.w.f); speed += 7; newOrder();
+      combo++; served++; const pts = 10 * Math.min(combo, 5); score += pts; popAt(p.el, '+' + pts); sfx.good(); mark(order, true); speak(p.w.f); speed += 7; newOrder();
       $('#chef').textContent = combo > 1 ? tr('{n} in a row!', { n: combo }) : tr('Good catch');
     } else {
-      combo = 0; hearts--; setHearts(hearts); sfx.bad(); shake(p.el);
+      combo = 0; hearts--; setHearts(hearts); sfx.bad(); shake(p.el); mark(order, false);
       $('#chef').textContent = tr('That was {m}', { m: p.w.m });
       if (hearts <= 0) return finish();
     }
@@ -350,7 +353,7 @@ function sushi() {
       if (p.x > wd + 10) {
         p.dead = true; p.el.remove();
         if (p.w === order) {
-          combo = 0; hearts--; setHearts(hearts); sfx.bad(); $('#combo').textContent = '';
+          combo = 0; hearts--; setHearts(hearts); sfx.bad(); mark(order, false); $('#combo').textContent = '';
           $('#chef').textContent = tr('Missed: {m}', { m: order.m }); newOrder();
           if (hearts <= 0) return finish();
         }
@@ -388,7 +391,7 @@ function listening() {
       if (o[+b.dataset.i] === t) {
         lock = true; streak++; caught++;
         const pts = Math.round(100 * (1 + Math.min(streak, 5) * .2) * (parseFloat(dep.textContent) / 5 + .5));
-        score += pts; b.classList.add('right', 'go'); popAt(b, '+' + pts); sfx.good();
+        score += pts; b.classList.add('right', 'go'); popAt(b, '+' + pts); sfx.good(); mark(t, true);
         $('#ann').textContent = `${t.f} · ${t.m}`; $('#score').textContent = score;
         $('#combo').textContent = streak > 1 ? tr('{n} streak', { n: streak }) : '';
         after(1000, round);
@@ -396,7 +399,7 @@ function listening() {
     });
   }
   function miss(b, ri, t) {
-    lock = true; streak = 0; $('#combo').textContent = ''; hearts--; setHearts(hearts); sfx.bad();
+    lock = true; streak = 0; $('#combo').textContent = ''; hearts--; setHearts(hearts); sfx.bad(); mark(t, false);
     if (b) b.classList.add('wrong');
     const r = $$('.g-plat')[ri]; r && r.classList.add('right', 'go');
     $('#ann').textContent = (b ? tr('Wrong platform') : tr('Train left')) + ` · ${t.f}`;
@@ -427,7 +430,7 @@ function match() {
       const [a, d] = open.map(x => deck[+x.dataset.k]); busy = true;
       if (a.i === d.i) {
         after(350, () => {
-          open.forEach(x => { x.classList.remove('up'); x.classList.add('ok'); }); open = []; busy = false; sfx.good();
+          open.forEach(x => { x.classList.remove('up'); x.classList.add('ok'); }); open = []; busy = false; sfx.good(); mark(six[a.i], true);
           if (++found === 6) {
             const s = Math.round((performance.now() - t0) / 1000);
             endGame(Math.max(0, 1000 - flips * 30 - s * 5), flips <= 9 ? 3 : flips <= 13 ? 2 : 1, tr('All pairs in {f} flips and {s} seconds.', { f: flips, s }));
@@ -455,7 +458,7 @@ function quiz() {
     $('#lq').innerHTML = o.map((x, i) => `<button class="opt" data-i="${i}">${esc(x.m)}</button>`).join('');
     $$('#lq .opt').forEach(b => b.onclick = () => {
       if (lock || !G) return;
-      lock = true; total++;
+      lock = true; total++; mark(t, o[+b.dataset.i] === t);
       const ok = o[+b.dataset.i] === t, m = Math.min(4, 1 + Math.floor(streak / 3));
       if (ok) { right++; streak++; score += 10 * m; b.classList.add('right'); popAt(b, '+' + 10 * m); sfx.good(); }
       else { streak = 0; b.classList.add('wrong'); $$('#lq .opt')[o.indexOf(t)].classList.add('right'); sfx.bad(); }
