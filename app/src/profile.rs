@@ -2,7 +2,7 @@
 use std::collections::HashMap;
 
 use chrono::{Datelike, Duration, NaiveDate};
-use kotobu_core::path::{level_xp, FREEZE_COST, REVIVE_COST, TITLE_XP};
+use kotobu_core::path::{level_xp, TITLE_XP};
 use kotobu_core::scheduler::{Card, MASTERED_LEVEL};
 use leptos::prelude::*;
 use wasm_bindgen::prelude::*;
@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 16";
+pub const VERSION: &str = "2.0 beta 17";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -128,12 +128,9 @@ fn erase_all(v: Saved) {
 /// The Profile banner: the full living Today picture (back, train, front and overlays), cut to its skyline band
 /// and never drawn bigger than its own pixels. Beta 10 blew up only the back layer, so it looked empty and soft.
 fn banner_svg(city: &str, tod: &str) -> String {
-    let band = if city == "seoul" { "0 380 1170 420" } else { "0 330 1170 420" };
-    crate::sky::svg(city, tod).replacen("viewBox=\"0 0 1170 1260\"", &format!("viewBox=\"{band}\""), 1).replacen(
-        "preserveAspectRatio=\"xMidYMin slice\"",
-        "preserveAspectRatio=\"xMidYMid slice\"",
-        1,
-    )
+    let band = if city == "seoul" { "0 350 1170 420" } else { "0 330 1170 420" };
+    // xMidYMin: a wide banner trims the water at the bottom, never the tower tops
+    crate::sky::svg(city, tod).replacen("viewBox=\"0 0 1170 1260\"", &format!("viewBox=\"{band}\""), 1)
 }
 
 /// True once, right after an erase: Today says so.
@@ -228,8 +225,8 @@ pub fn Profile() -> impl IntoView {
         let first = s.done.values().chain(s.log.keys()).filter(|d| **d != skipped_day()).min().copied().unwrap_or_else(today);
         let since = format!("{} {}", t(MONTHS[first.month0() as usize]), first.year());
         view! {
-            <section class="page" aria-label=t("Profile")>
-                <Head title=t("Profile") back=View::Today/>
+            <section class="page" aria-label=t("Me")>
+                <div class="top toprow"><h1 class="t">{t("Me")}</h1><div class="end phone-only"><crate::screens::LangSwitch compact=true/></div></div>
                 <div class="hero103">
                     <div class="banner" aria-hidden="true" inner_html=banner_svg(crate::screens::city(&s.lang), crate::data::sky_of(&s))></div>
                     <div class="top">
@@ -385,60 +382,14 @@ pub fn Progress() -> impl IntoView {
     }
 }
 
-/// What a learner can spend XP on: a streak freeze, and the way back for a streak that just broke.
-fn shop_group(ctx: Ctx, s: &Saved) -> impl IntoView {
-    let day = today();
-    let st = &s.progress.streak;
-    let revive = st.revive_info(day);
-    let balance = s.progress.xp.balance();
-    let (freeze, has_freeze) = (st.freeze, st.freeze > 0);
+/// Beta 17: the free streak freeze (one a week, given on its own; no shop).
+fn freeze_row(s: &Saved) -> impl IntoView {
+    let ready = s.progress.streak.freeze > 0;
     view! {
-        <div class="group">
-            <h2>{t("Streak shop")}" · "{format!("{balance} XP")}</h2>
-            <button class="row" disabled={has_freeze || balance < FREEZE_COST} on:click=move |_| ctx.saved.update(|s| { s.progress.buy_freeze(); })>
-                <span class="ic">{icon("snow")}</span>
-                <span class="tx"><b>{t("Streak freeze")}</b><span>{if freeze > 0 { t("You have one ready. It covers one missed day by itself.") } else { t("Covers one missed day by itself.") }}</span></span>
-                <span class="xp">{format!("{FREEZE_COST} XP")}</span>
-            </button>
-            // the reviver is always on the shelf; it can be bought only in the short while after a streak breaks
-            {match revive {
-                Some(r) => view! {
-                    <button class="row" disabled={balance < REVIVE_COST} on:click=move |_| ctx.saved.update(|s| { s.progress.buy_revive(today()); })>
-                        <span class="ic">{icon("flame")}</span>
-                        <span class="tx"><b>{t("Bring back my {n}-day streak").replace("{n}", &r.count.to_string())}</b><span>{t("Only possible for a short while after it breaks.")}</span></span>
-                        <span class="xp">{format!("{REVIVE_COST} XP")}</span>
-                    </button>
-                }.into_any(),
-                None => view! {
-                    <button class="row" disabled=true>
-                        <span class="ic">{icon("flame")}</span>
-                        <span class="tx"><b>{t("Streak reviver")}</b><span>{t("Brings back a streak of 2 days or more if you buy it within 2 days of it breaking.")}</span></span>
-                        <span class="xp">{format!("{REVIVE_COST} XP")}</span>
-                    </button>
-                }.into_any(),
-            }}
+        <div class="row">
+            <span class="ic">{icon("snow")}</span>
+            <span class="tx"><b>{t("Streak freeze")}</b><span>{if ready { t("One is ready. It covers one missed day by itself, and a new one comes every Monday.") } else { t("Used this week. A new one comes on Monday.") }}</span></span>
         </div>
-    }
-}
-
-/// The streak shop on its own page: reached from Play and from Settings.
-#[component]
-pub fn Shop() -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    move || {
-        let s = ctx.saved.get();
-        let n = s.progress.streak.current(today());
-        view! {
-            <section class="page" aria-label=t("Streak shop")>
-                <Head title=t("Streak shop") back=View::Play/>
-                <div class="bigstreak">{flame(s.progress.streak.last_date == Some(today()), true)}<b class="t">{n}</b><span>{if n == 1 { t("day in a row") } else { t("days in a row") }}</span></div>
-                {shop_group(ctx, &s)}
-                <p class="note">{t("You earn XP from lessons, reviews, stories and games.")}</p>
-                <button class="row" on:click=move |_| ctx.view.set(View::Streak)>
-                    <span class="ic">{icon("flame")}</span><span class="tx"><b>{t("Streak")}</b><span>{t("Calendar and a break from the streak")}</span></span>{icon("next")}
-                </button>
-            </section>
-        }
     }
 }
 
@@ -510,7 +461,7 @@ pub fn StreakPage() -> impl IntoView {
                     <ul class="calgrid names" aria-hidden="true">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(|n| view! { <li>{t(n)}</li> }).collect_view()}</ul>
                     <ul class="calgrid">{cal}</ul>
                 </div>
-                <p class="note">{t("A day counts when you do Discover and the lesson. Your best: {n} days.").replace("{n}", &st.best.max(n).to_string())}</p>
+                <p class="note">{t("A day counts when you finish today's session, or the 3-minute reviews. Your best: {n} days.").replace("{n}", &st.best.max(n).to_string())}</p>
                 <div class="group">
                     <h2>{t("Take a break")}</h2>
                     <button class="row" role="switch" aria-checked=s.progress.vacation.to_string() on:click=move |_| ctx.saved.update(|s| {
@@ -522,7 +473,7 @@ pub fn StreakPage() -> impl IntoView {
                         <span class="toggle" aria-hidden="true"></span>
                     </button>
                 </div>
-                {shop_group(ctx, &s)}
+                {freeze_row(&s)}
             </section>
         }
     }
@@ -563,9 +514,6 @@ pub fn Rewards() -> impl IntoView {
                         }).collect_view()}
                     </div>
                 </div>
-                <button class="row" on:click=move |_| ctx.view.set(View::Shop)>
-                    <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>{icon("next")}
-                </button>
             </section>
         }
     }
@@ -816,7 +764,7 @@ pub fn Library() -> impl IntoView {
                         <li><b>{mine.len() - new - known}</b><span>{t("learning")}</span></li>
                         <li><b>{known}</b><span>{t("well known")}</span></li>
                     </ul>
-                    <p class="note">{if due > 60 { t("{n} cards are waiting. A few short reviews will clear them; Discover never gives you more than 20 at once.").replace("{n}", &due.to_string()) } else { t("Your deck is in good shape.") }}</p>
+                    <p class="note">{if due > 60 { t("{n} cards are waiting. A few short reviews will clear them; a session never gives you more than 15 at once.").replace("{n}", &due.to_string()) } else { t("Your deck is in good shape.") }}</p>
                     <div class="group">
                         <h2>{t("Tricky cards")}</h2>
                         {tricky.is_empty().then(|| view! { <p class="note">{t("None. Cards you forget three times or more show up here.")}</p> })}
@@ -973,8 +921,8 @@ pub fn Settings() -> impl IntoView {
                         ])
                     } else {
                         (t("Help"), vec![
-                            t("Every day is one ride with three stops: Discover (the cards that are due, then up to 5 new useful words), one new lesson, and a story or a game to use what you learned."),
-                            t("The streak grows when you finish Discover and the lesson. A story or a game gives bonus XP once a day."),
+                            t("Every day is one 10-minute session: Review (the cards that are due, then up to 3 new useful words), New (the next lesson) and Use (its role-play)."),
+                            t("The streak grows when you finish the session, or the 3-minute reviews on a short day. A free freeze comes every Monday. Stories and games in Practice give bonus XP once a day."),
                             t("Cards come only from lessons you finished. Rate each card honestly: Again brings it back today, Good and Easy send it further away."),
                             t("In stories, tap any word to hear it and see what it means."),
                             t("When you draw a letter, start at the dot and follow the arrow. It never has to be perfect."),
@@ -1104,14 +1052,6 @@ pub fn Settings() -> impl IntoView {
                     </div>
                 </div>
                 <div class="group">
-                    <h2>{t("More")}</h2>
-                    <div class="rows">
-                    <button class="row" on:click=move |_| ctx.view.set(View::Shop)>
-                        <span class="ic">{icon("shop")}</span><span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>{icon("next")}
-                    </button>
-                    </div>
-                </div>
-                <div class="group">
                     <h2>{t("Data")}</h2>
                     <div class="rows">
                     {row("backup", "download", t("Backup and restore"), t("Save a backup file"), false)}
@@ -1199,11 +1139,11 @@ pub fn Notices() -> impl IntoView {
                     <p class="eyebrow"><span class="dot"></span>{t("What's new")}</p>
                     <h2 class="t">{t("Kotobu 2.0 beta")}</h2>
                     <ul>
-                        <li>{t("Lessons are shorter: meet each phrase once, then climb from recognising it to saying it. Answer fast and the app skips ahead.")}</li>
-                        <li>{t("Every word has one strength, five dots, and lessons, cards, games and stories all move it.")}</li>
-                        <li>{t("Rewind brings back a few older words just before you'd forget them.")}</li>
-                        <li>{t("Use it now picks a story or the game for the skill that needs the most work.")}</li>
-                        <li>{t("Each unit ends with a review for its stamp, and on a light day the cards come first with your streak safe.")}</li>
+                        <li>{t("One button a day: a 10-minute session of Review, New and Use, one after another.")}</li>
+                        <li>{t("Short on time? 3 minutes of reviews keeps your streak, and a free streak freeze comes every week.")}</li>
+                        <li>{t("Three tabs: Today, Practice (cards, stories and games) and Me. The map opens from Today.")}</li>
+                        <li>{t("Four kinds of exercise: choose, fill the gap, build from the voice and say it.")}</li>
+                        <li>{t("Stories show how many of their words you know, and which words got stronger.")}</li>
                     </ul>
                     <button class="btn" on:click=move |_| s.update(|v| v.seen_version = VERSION.into())>{t("Got it")}</button>
                 </div>

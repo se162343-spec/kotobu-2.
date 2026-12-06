@@ -9,7 +9,7 @@ use crate::audio;
 use crate::data::{t, today, DictEntry, Story, StoryLine, StoryRef};
 use crate::icons::icon;
 use crate::screens::{LangSwitch, ProfileButton};
-use crate::ui::{failed, load, loading, Choice, Say, TopBar};
+use crate::ui::{failed, load, loading, Choice, Dots, Say, TopBar};
 use crate::{Ctx, View};
 
 pub fn pic(name: &Option<String>, class: &'static str) -> Option<impl IntoView> {
@@ -129,7 +129,8 @@ pub fn Read() -> impl IntoView {
         view! {
             <section class="read" aria-label=t("Read")>
                 <div class="top toprow">
-                    <h1 class="t">{t("Read")}</h1>
+                    <button class="chip round back" aria-label=t("Back") on:click=move |_| ctx.view.set(View::Play)>{icon("prev")}</button>
+                    <h1 class="t">{t("Stories")}</h1>
                     <div class="end">
                         <button class="chip" on:click=move |_| ctx.view.set(View::Dictionary)>{icon("search")}<span class="n">{t("Dictionary")}</span></button>
                         <span class="phone-only" style="display: contents"><LangSwitch compact=true/><ProfileButton/></span>
@@ -184,14 +185,26 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
     let active = RwSignal::new(None::<(usize, usize)>);
     let reading = RwSignal::new(0u32);
     let wrong = RwSignal::new(0u32);
-    // Beta 14: Use it ends with one or two of today's Discover words (the Hard ones first)
     let deck = crate::review::load_deck(&jl);
-    let jl_w = jl.clone();
-    let disc_words = move || -> Vec<crate::data::CardInfo> {
-        let Some(Ok(d)) = deck.get() else { return vec![] };
-        let mut disc = ctx.saved.with_untracked(|s| s.disc_today());
-        disc.sort_by_key(|(_, hard)| !hard);
-        disc.iter().filter_map(|(id, _)| d.iter().find(|c| &c.id == id).cloned()).take(2).collect()
+    // Beta 17: the deck's cards for this story's words, and how many of them you already have
+    let in_story: Arc<HashSet<String>> = Arc::new(st.words.values().map(|w| w.0.clone()).collect());
+    let story_ids = {
+        let in_story = in_story.clone();
+        move || -> Vec<String> {
+            match deck.get() {
+                Some(Ok(d)) => d.iter().filter(|c| in_story.contains(&c.front)).map(|c| c.id.clone()).collect(),
+                _ => vec![],
+            }
+        }
+    };
+    let known_pct = {
+        let ids = story_ids.clone();
+        let n = in_story.len().max(1);
+        move || {
+            let ids = ids();
+            let have = ctx.saved.with_untracked(|s| ids.iter().filter(|id| s.cards.iter().any(|c| &c.id == *id && c.srs.is_some())).count());
+            (!ids.is_empty()).then(|| (have * 100 / n).min(100))
+        }
     };
     let close = Callback::new(move |_| ctx.view.set(View::Read));
     on_cleanup(move || reading.update(|r| *r += 1));
@@ -199,7 +212,6 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
         if !right {
             wrong.update(|w| *w += 1);
         }
-        ctx.saved.update(|s| s.skill(1, right));
         audio::hush();
         reading.update(|r| *r += 1);
         active.set(None);
@@ -350,7 +362,10 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
             };
             return view! {
                 <div class="step story-step">
-                    {(i == 0).then(|| view! { <h1 class="t jp">{st.tj.clone()}</h1><p class="mn">{st.te.get(&ui)}</p> })}
+                    {(i == 0).then(|| view! {
+                        <h1 class="t jp">{st.tj.clone()}</h1><p class="mn">{st.te.get(&ui)}</p>
+                        {known_pct().map(|p| view! { <p class="know">{t("You know {n}% of the words").replace("{n}", &p.to_string())}</p> })}
+                    })}
                     {aids}
                     {pages}
                     <div class="rowbtns">
@@ -372,40 +387,15 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
             }
             .into_any();
         }
-        if let Some(w) = disc_words().get(i - n_pages - st.q.len()).cloned() {
-            let all = deck.get_untracked().and_then(|r| r.ok()).unwrap_or_default();
-            let answer = w.meaning.get(&ui);
-            let mut options: Vec<String> = crate::ui::shuffled(
-                all.iter()
-                    .filter(|c| c.id != w.id && crate::data::is_core_word(&c.id))
-                    .take(60)
-                    .map(|c| c.meaning.get(&ui))
-                    .filter(|m| *m != answer)
-                    .collect(),
-            );
-            options.truncate(2);
-            options.push(answer.clone());
-            let options = crate::ui::shuffled(options);
-            return view! {
-                <div class="step">
-                    <p class="eyebrow"><span class="dot"></span>{t("A word from today's Discover")}</p>
-                    <h2 class="t ask"><span class="jp" lang=jl_w.clone()>{w.front.clone()}</span></h2>
-                    <div class="hear"><Say text=w.front.clone()/></div>
-                    <Choice options=options answer=answer on_done=next/>
-                </div>
-            }
-            .into_any();
-        }
-        // finished: the story counts as today's "Use it" stop
+        // finished: reading a word you know in a story is a review of it (when it was nearly due)
         let id = st.id.clone();
         let before = ctx.saved.with_untracked(|s| s.progress.xp.total);
-        // Beta 16: reading a word you know in a story is a review of it (when it was nearly due)
-        let in_story: HashSet<&str> = st.words.values().map(|w| w.0.as_str()).collect();
-        let known: Vec<String> = match deck.get_untracked() {
-            Some(Ok(d)) => d.iter().filter(|c| in_story.contains(c.front.as_str())).map(|c| c.id.clone()).collect(),
-            _ => vec![],
+        let known: Vec<String> = story_ids();
+        let strength = |id: &str| {
+            ctx.saved.with_untracked(|s| s.cards.iter().find(|c| c.id == id && c.srs.is_some()).map(|c| crate::data::strength(c.srs.as_ref())))
         };
-        let met = ctx.saved.with_untracked(|s| known.iter().filter(|id| s.cards.iter().any(|c| &c.id == *id && c.srs.is_some())).count());
+        let was: Vec<Option<u8>> = known.iter().map(|id| strength(id)).collect();
+        let met = was.iter().filter(|x| x.is_some()).count();
         ctx.saved.update(|s| {
             let now = crate::data::now_ms();
             for id in known.iter().take(15) {
@@ -415,6 +405,16 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
             s.used();
         });
         let xp = ctx.saved.with_untracked(|s| s.progress.xp.total) - before;
+        // Beta 17: the words that got stronger, before and after
+        let fronts = deck.get_untracked().and_then(|r| r.ok()).unwrap_or_default();
+        let ups: Vec<(String, u8, u8)> = known
+            .iter()
+            .zip(&was)
+            .filter_map(|(id, w)| Some((id, (*w)?, strength(id)?)))
+            .filter(|(_, a, b)| b > a)
+            .filter_map(|(id, a, b)| fronts.iter().find(|c| &c.id == id).map(|c| (c.front.clone(), a, b)))
+            .take(5)
+            .collect();
         view! {
             <div class="step finish">
                 <div class="stamp" aria-hidden="true">{icon("check")}</div>
@@ -425,6 +425,14 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                     {(met > 0).then(|| view! { <li><b>{met}</b><span>{t("of your words met again in context")}</span></li> })}
                     {(!st.q.is_empty()).then(|| view! { <li><b>{format!("{}/{}", st.q.len() as u32 - wrong.get_untracked().min(st.q.len() as u32), st.q.len())}</b><span>{t("questions right")}</span></li> })}
                 </ul>
+                {(!ups.is_empty()).then(|| view! {
+                    <div class="panel">
+                        <p class="eyebrow">{t("Words that got stronger")}</p>
+                        {ups.into_iter().map(|(w, a, b)| view! {
+                            <div class="mrow"><b class="jp">{w}</b><span class="chg"><Dots n=a/>"→"<Dots n=b/></span></div>
+                        }).collect_view()}
+                    </div>
+                })}
                 <button class="btn" on:click=move |_| ctx.view.set(crate::screens::after_stop(ctx, View::Read))>{t("Continue")}{icon("arrow")}</button>
             </div>
         }
@@ -443,6 +451,16 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                         <span class="rd">{r.clone()}</span>
                         <span class="mn">{m.clone()}</span>
                         {(!form.is_empty()).then(|| view! { <span class="form jp">{form}</span> })}
+                        {
+                            // Beta 17: how strong this word is in your memory
+                            let n = match deck.get() {
+                                Some(Ok(d)) => d.iter().find(|c| c.front == w).and_then(|c| {
+                                    ctx.saved.with(|s| s.cards.iter().find(|x| x.id == c.id).map(|x| crate::data::strength(x.srs.as_ref())))
+                                }),
+                                _ => None,
+                            };
+                            n.map(|n| view! { <Dots n=n label=true/> })
+                        }
                     </div>
                     <Say text=w.clone()/>
                     {

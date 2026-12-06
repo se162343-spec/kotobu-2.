@@ -34,9 +34,11 @@ pub enum View {
     Read,
     Play,
     Lesson(String),
-    /// a review session; true for Today's Discover (due reviews, then up to 5 new useful words)
+    /// a review session; true for the Review part of today's session (due cards, then a few new useful words)
     Session(bool),
-    /// the end of today's ride: what was learned, reviewed, and what is due tomorrow
+    /// Beta 17: the 3-minute reviews for a short day (they keep the streak)
+    Quick,
+    /// the end of today's session: what was learned, refreshed, and what is due tomorrow
     DayDone,
     Story(String),
     Dictionary,
@@ -46,7 +48,6 @@ pub enum View {
     Progress,
     Streak,
     Rewards,
-    Shop,
     Library,
     Settings,
 }
@@ -54,7 +55,16 @@ pub enum View {
 impl View {
     /// Lessons, reviews, stories and games fill the screen: no tabs, no profile button.
     fn focused(&self) -> bool {
-        matches!(self, View::Lesson(_) | View::Session(_) | View::Story(_) | View::Game(_) | View::Checkpoint(_) | View::DayDone)
+        matches!(self, View::Lesson(_) | View::Session(_) | View::Quick | View::Story(_) | View::Game(_) | View::Checkpoint(_) | View::DayDone)
+    }
+
+    /// Beta 17: the tab a page belongs to (Practice holds cards, stories and games; Today holds the map).
+    fn tab(&self) -> View {
+        match self {
+            View::Review | View::Read | View::Play | View::Story(_) | View::Dictionary | View::Game(_) => View::Play,
+            View::Profile | View::Progress | View::Streak | View::Rewards | View::Library | View::Settings => View::Profile,
+            _ => View::Today,
+        }
     }
 }
 
@@ -67,19 +77,11 @@ pub struct Ctx {
     pub vw: RwSignal<f64>,
     /// the dictionary's search words, shared with the header search on PC
     pub query: RwSignal<String>,
-    /// Beta 14: on today's ride, each stop leads straight into the next (Discover, Lesson, Use it)
+    /// in today's session each part leads straight into the next (Review, New, Use)
     pub flow: RwSignal<bool>,
-    /// where today's "Use it" stop goes (a story, else a game), set by Today
-    pub use_it: RwSignal<Option<View>>,
 }
 
-const TABS: [(View, &str, &str); 5] = [
-    (View::Today, "today", "Today"),
-    (View::Learn, "learn", "Learn"),
-    (View::Review, "review", "Review"),
-    (View::Read, "read", "Read"),
-    (View::Play, "play", "Play"),
-];
+const TABS: [(View, &str, &str); 3] = [(View::Today, "today", "Today"), (View::Play, "play", "Practice"), (View::Profile, "user", "Me")];
 
 fn width() -> f64 {
     window().inner_width().ok().and_then(|v| v.as_f64()).unwrap_or(390.0)
@@ -104,7 +106,6 @@ fn App() -> impl IntoView {
         vw: RwSignal::new(width()),
         query: RwSignal::new(String::new()),
         flow: RwSignal::new(false),
-        use_it: RwSignal::new(None),
     };
     provide_context(ctx);
     provide_context(StoredValue::new(Art::load()));
@@ -196,7 +197,7 @@ fn App() -> impl IntoView {
         window().scroll_to_with_x_and_y(0.0, 0.0);
     });
     // Esc (and the phone's back key, which the shell sends as Esc) leaves a page the way its close button does
-    // COSMIC-style keys: Ctrl K searches, Alt 1-6 opens a section, 1-4 picks a lesson answer
+    // COSMIC-style keys: Ctrl K searches, Alt 1-3 opens a tab, 1-4 picks a lesson answer
     let _ = window_event_listener(leptos::ev::keydown, move |e| {
         let k = e.key();
         if (e.ctrl_key() || e.meta_key()) && k.eq_ignore_ascii_case("k") {
@@ -209,11 +210,8 @@ fn App() -> impl IntoView {
         if e.alt_key() && !ctx.view.with_untracked(View::focused) {
             let to = match k.as_str() {
                 "1" => View::Today,
-                "2" => View::Learn,
-                "3" => View::Review,
-                "4" => View::Read,
-                "5" => View::Play,
-                "6" => View::Profile,
+                "2" => View::Play,
+                "3" => View::Profile,
                 _ => return,
             };
             e.prevent_default();
@@ -244,13 +242,11 @@ fn App() -> impl IntoView {
         }
         if k == "Escape" {
             let back = match ctx.view.get_untracked() {
-                View::Lesson(_) | View::Checkpoint(_) => View::Learn,
-                View::Session(true) | View::DayDone => View::Today,
+                View::Lesson(_) | View::Checkpoint(_) if !ctx.flow.get_untracked() => View::Learn,
                 View::Session(false) => View::Review,
                 View::Story(_) | View::Dictionary => View::Read,
-                View::Game(_) => View::Play,
+                View::Game(_) | View::Review | View::Read => View::Play,
                 View::Progress | View::Streak | View::Rewards | View::Library | View::Settings => View::Profile,
-                View::Shop => View::Play,
                 _ => View::Today,
             };
             ctx.view.set(back);
@@ -272,6 +268,7 @@ fn App() -> impl IntoView {
             View::Play => view! { <play::Play/> }.into_any(),
             View::Lesson(id) => view! { <lesson::LessonPlayer id=id/> }.into_any(),
             View::Session(warmup) => view! { <review::Session warmup=warmup/> }.into_any(),
+            View::Quick => view! { <review::Session warmup=true quick=true/> }.into_any(),
             View::DayDone => view! { <screens::DayDone/> }.into_any(),
             View::Story(id) => view! { <read::Reader id=id/> }.into_any(),
             View::Dictionary => view! { <read::Dictionary/> }.into_any(),
@@ -281,7 +278,6 @@ fn App() -> impl IntoView {
             View::Progress => view! { <profile::Progress/> }.into_any(),
             View::Streak => view! { <profile::StreakPage/> }.into_any(),
             View::Rewards => view! { <profile::Rewards/> }.into_any(),
-            View::Shop => view! { <profile::Shop/> }.into_any(),
             View::Library => view! { <profile::Library/> }.into_any(),
             View::Settings => view! { <profile::Settings/> }.into_any(),
         };
@@ -295,7 +291,7 @@ fn App() -> impl IntoView {
         let go = move |v: View| move |_| ctx.view.set(v.clone());
         let current = move |v: &View| {
             let v = v.clone();
-            move || (ctx.view.get() == v).then_some("page")
+            move || (ctx.view.with(View::tab) == v).then_some("page")
         };
         view! {
             <div class="shell" class:focused=move || focused.get()>
@@ -309,7 +305,6 @@ fn App() -> impl IntoView {
                     <div class="grow"></div>
                     <div class="foot">
                         <button class="nav" on:click=go(View::Streak)>{move || icons::flame(ctx.saved.with(|s| s.progress.streak.last_date == Some(data::today())), false)}<span><strong>{move || ctx.saved.with(|s| s.progress.streak.current(data::today()))}</strong>" "{t("day streak")}</span></button>
-                        <button class="nav" aria-current=current(&View::Profile) on:click=go(View::Profile)>{icon("user")}{t("Profile")}</button>
                     </div>
                 </aside>
                 <div class="col">

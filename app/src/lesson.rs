@@ -1,9 +1,8 @@
-//! A lesson in three parts (Beta 16): Learn, Practise, Use it. It opens with the scene you will play at the end.
-//! Learn meets each phrase once, with its one-line tip, and checks it straight away. Practise is a ladder: every
-//! phrase climbs from recognising (the check in Learn) to recalling to producing (build it from the voice, or
-//! say it). A fast right answer skips the recall rung; a miss comes back three screens later one rung lower.
-//! Exercise kinds are mixed so the same kind or the same phrase rarely comes twice in a row. Rewind then
-//! brings back a few older words just before they would be forgotten, and Use it is the scene.
+//! A lesson in three parts (Beta 17): New, Practice, Use. It opens with the scene you will play at the end.
+//! New meets each phrase once, with its one-line tip. Practice is a ladder: every phrase climbs from choosing
+//! (recognise) to filling the gap (recall) to producing (build it from the voice, or say it). A fast right answer
+//! skips the recall rung; a miss comes back three screens later one rung lower. Exercise kinds are mixed so the
+//! same kind or the same phrase rarely comes twice in a row. Use is the scene.
 use std::collections::HashSet;
 use std::sync::Arc;
 
@@ -11,7 +10,7 @@ use kotobu_core::lang::japanese;
 use leptos::prelude::*;
 
 use crate::audio;
-use crate::data::{t, today, CardInfo, KanjiInfo, LessonFile, Line, Phrase, Strokes};
+use crate::data::{t, today, KanjiInfo, LessonFile, Line, Phrase, Strokes};
 use crate::draw::{strokes_of, Board};
 use crate::icons::icon;
 use crate::ui::{failed, line_html, load, loading, shuffled, sound_of, Choice, Dots, Say};
@@ -30,17 +29,14 @@ enum Step {
     Memory(String),
     /// Beta 16: the meaning (or the moment), pick the right line among near misses: a recall rung
     Pick(usize),
-    Dictation(usize),
     Gap(usize),
     /// hear it, then build it from tiles: the produce rung
     Build(usize),
     SayIt(usize),
-    /// Beta 16: a few older words (today's Hard ones first) back just before they'd be forgotten
-    Rewind,
     Scene,
 }
 
-/// A step in the lesson's plan: its part (0 Learn, 1 Practise, 2 Use it), the group it belongs to inside the
+/// A step in the lesson's plan: its part (0 New, 1 Practice, 2 Use), the group it belongs to inside the
 /// part, and whether it is a second try.
 #[derive(Clone, Debug, PartialEq)]
 struct Item {
@@ -65,25 +61,15 @@ fn fit_style(text: &str) -> String {
 }
 
 fn part_names() -> [String; 3] {
-    [t("Learn"), t("Practise"), t("Use it")]
+    [t("New"), t("Practice"), t("Use")]
 }
 
 /// The phrase a step practises, and its rung on the ladder: 1 recognise, 2 recall, 3 produce.
 fn mastery_of(step: &Step) -> Option<(usize, u8)> {
     match step {
         Step::Hear(k) => Some((*k, 1)),
-        Step::Pick(k) | Step::Dictation(k) | Step::Gap(k) => Some((*k, 2)),
+        Step::Pick(k) | Step::Gap(k) => Some((*k, 2)),
         Step::Build(k) | Step::SayIt(k) => Some((*k, 3)),
-        _ => None,
-    }
-}
-
-/// The skill a step trains (0 listening, 1 reading, 2 writing; speaking counts itself in Speak aloud).
-fn skill_of(step: &Step) -> Option<usize> {
-    match step {
-        Step::Hear(_) | Step::Dictation(_) => Some(0),
-        Step::Pick(_) | Step::Gap(_) | Step::Scene => Some(1),
-        Step::Build(_) => Some(2),
         _ => None,
     }
 }
@@ -103,7 +89,7 @@ fn lower(step: &Step, l: &crate::data::Lesson) -> Option<Step> {
         } else {
             Step::Hear(*k)
         }),
-        Step::Pick(k) | Step::Gap(k) | Step::Dictation(k) | Step::Hear(k) => Some(Step::Hear(*k)),
+        Step::Pick(k) | Step::Gap(k) | Step::Hear(k) => Some(Step::Hear(*k)),
         _ => None,
     }
 }
@@ -144,13 +130,8 @@ fn others(ps: &[Phrase], i: usize, pick: fn(&Phrase) -> &String) -> Vec<String> 
         .collect()
 }
 
-/// The letters of a line you can spell from tiles (no spaces or punctuation), when it is short enough.
-fn letters(text: &str) -> Vec<String> {
-    text.chars().filter(|c| c.is_alphanumeric()).map(String::from).collect()
-}
-
-/// The lesson's plan (Beta 16). Learn: every phrase met once, then checked once. Practise: each phrase's recall
-/// and produce rungs (put in order by `interleave` when the lesson starts), then Rewind. Use it: the scene.
+/// The lesson's plan (Beta 17). New: every phrase met once. Practice: each phrase's recognise, recall and produce
+/// rungs (put in order by `interleave` when the lesson starts). Use: the scene.
 fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
     let l = &f.lesson;
     let script = l.kind == "script";
@@ -181,7 +162,7 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
     if n == 0 {
         return v;
     }
-    // Learn: meet, check
+    // New: meet each phrase once (a script lesson also writes its letters)
     let mut drawn = HashSet::new();
     for k in 0..n {
         let g = t(if script { "Letters {n} of {m}" } else { "Phrase {n} of {m}" })
@@ -196,7 +177,6 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
                 }
             }
         }
-        push(&mut v, Step::Hear(k), 0, &g);
     }
     // the writing note: up to two of the new kanji
     if !script {
@@ -212,30 +192,26 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
             push(&mut v, Step::Draw(c), 0, &t("Writing note"));
         }
     }
-    // Practise: the ladder
-    let (rec, pro) = (t("Recall"), t("Produce"));
-    let short = |k: usize| (2..=8).contains(&letters(&l.phrases[k].text).len());
+    // Practice: the ladder, starting with choosing what each phrase means
+    let (cho, rec, pro) = (t("Choose"), t("Recall"), t("Produce"));
+    for k in 0..n {
+        push(&mut v, Step::Hear(k), 1, &cho);
+    }
     if script {
-        // letters come back from memory (Run picks which two), then the shortest line is spelled and one is said
+        // letters come back from memory (Run picks which two), then one line is said
         let mut written: Vec<&String> = drawn.iter().collect();
         written.sort();
         for c in written.into_iter().take(2) {
             push(&mut v, Step::Memory(c.clone()), 1, &rec);
         }
-        if let Some(k) = (0..n).filter(|&k| short(k)).min_by_key(|&k| letters(&l.phrases[k].text).len()) {
-            push(&mut v, Step::Dictation(k), 1, &pro);
-        }
         push(&mut v, Step::SayIt(0), 1, &pro);
     } else {
         let in_scene = scene_builds(l);
-        let (mut spelled, mut says) = (false, 0);
+        let mut says = 0;
         for k in 0..n {
             let p = &l.phrases[k];
             let recall = if p.gap.is_some() {
                 Some(Step::Gap(k))
-            } else if !spelled && short(k) {
-                spelled = true;
-                Some(Step::Dictation(k))
             } else if can_pick(l, k) {
                 Some(Step::Pick(k))
             } else {
@@ -262,7 +238,6 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
             }
         }
     }
-    push(&mut v, Step::Rewind, 1, &t("Rewind"));
     if !l.scene.beats.is_empty() || f.branch.is_some() {
         push(&mut v, Step::Scene, 2, &t("Role-play"));
     }
@@ -322,63 +297,20 @@ pub fn LessonPlayer(id: String) -> impl IntoView {
     let file = load::<LessonFile>(format!("assets/content/{lang}/lessons/{id}.{ui}.json"));
     let strokes = load::<Strokes>("assets/content/strokes.json".into());
     let kanji = load::<std::collections::HashMap<String, KanjiInfo>>("assets/content/kanji.json".into());
-    let deck = crate::review::load_deck(&lang);
     on_cleanup(audio::hush);
 
     move || {
-        let (f, st, kj, d) = match (file.get(), strokes.get(), kanji.get(), deck.get()) {
-            (Some(Ok(f)), Some(Ok(s)), Some(Ok(k)), Some(d)) => (f, s, k, d.unwrap_or_default()),
-            (Some(Err(e)), _, _, _) | (_, Some(Err(e)), _, _) | (_, _, Some(Err(e)), _) => return failed(&e),
+        let (f, st, kj) = match (file.get(), strokes.get(), kanji.get()) {
+            (Some(Ok(f)), Some(Ok(s)), Some(Ok(k))) => (f, s, k),
+            (Some(Err(e)), _, _) | (_, Some(Err(e)), _) | (_, _, Some(Err(e))) => return failed(&e),
             _ => return loading(),
         };
-        let rewind = ctx.saved.with_untracked(|s| rewind_words(s, &d, &f.cards));
-        let pool: Vec<String> = d.iter().filter(|c| crate::data::is_core_word(&c.id)).take(80).map(|c| c.meaning.get(&ui)).collect();
-        view! { <Run f=f strokes=st kanji=kj rewind=rewind pool=pool/> }.into_any()
+        view! { <Run f=f strokes=st kanji=kj/> }.into_any()
     }
 }
 
 /// A first answer this fast (ms from the screen showing) counts as already known: its recall rung is skipped.
 const FAST_MS: f64 = 4500.0;
-
-/// Rewind's words (Beta 16), at most five: today's Hard words from Discover first, then words due in the next two
-/// days (the ones about to be forgotten), then other words still being learned. None of this lesson's own.
-fn rewind_words(s: &crate::data::Saved, deck: &[CardInfo], own: &[String]) -> Vec<CardInfo> {
-    let now = crate::data::now_ms();
-    let soon = now + 2 * kotobu_core::dates::DAY;
-    let mut ids: Vec<String> = s.disc_today().into_iter().filter(|(_, hard)| *hard).map(|(id, _)| id).take(2).collect();
-    let mut due: Vec<(i64, String)> = s
-        .mine(&s.lang)
-        .into_iter()
-        .filter_map(|i| s.cards[i].srs.as_ref().and_then(|x| x.due).filter(|d| *d <= soon).map(|d| (d, s.cards[i].id.clone())))
-        .collect();
-    due.sort();
-    let learning: Vec<String> = shuffled(
-        s.mine(&s.lang)
-            .into_iter()
-            .filter(|&i| (2..=3).contains(&crate::data::strength(s.cards[i].srs.as_ref())))
-            .map(|i| s.cards[i].id.clone())
-            .collect(),
-    );
-    for id in due.into_iter().map(|x| x.1).chain(learning) {
-        if !ids.contains(&id) {
-            ids.push(id);
-        }
-    }
-    let out: Vec<CardInfo> = ids
-        .iter()
-        .filter(|id| !own.contains(id))
-        .filter_map(|id| deck.iter().find(|c| &c.id == id))
-        .filter(|c| !c.front.is_empty())
-        .take(5)
-        .cloned()
-        .collect();
-    // fewer than three is not a round worth stopping for (the first days of the course)
-    if out.len() >= 3 {
-        out
-    } else {
-        vec![]
-    }
-}
 
 /// How the lesson is going, for the header and the last page.
 #[derive(Clone, Default)]
@@ -388,8 +320,6 @@ struct Score {
     streak: u32,
     best: u32,
     skipped: u32,
-    /// Rewind: (right, asked)
-    rewind: (u32, u32),
     mastery: Vec<u8>,
     missed: HashSet<usize>,
 }
@@ -411,22 +341,20 @@ fn Run(
     f: Arc<LessonFile>,
     strokes: Arc<Strokes>,
     kanji: Arc<std::collections::HashMap<String, KanjiInfo>>,
-    rewind: Vec<CardInfo>,
-    pool: Vec<String>,
 ) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let steps = {
         let st = strokes.clone();
         let v = plan(&f, &move |c| strokes_of(&st, c).is_some());
-        // Practise in a fresh order each run: phrases shuffled, then interleaved (Rewind stays last)
+        // Practice in a fresh order each run: phrases shuffled, then interleaved
         let (mut head, rest): (Vec<Item>, Vec<Item>) = v.into_iter().partition(|x| x.part == 0);
-        let (ladder, tail): (Vec<Item>, Vec<Item>) = rest.into_iter().partition(|x| x.part == 1 && x.step != Step::Rewind);
+        let (ladder, tail): (Vec<Item>, Vec<Item>) = rest.into_iter().partition(|x| x.part == 1);
         let order: Vec<usize> = shuffled((0..f.lesson.phrases.len()).collect());
         let rank = |x: &Item| mastery_of(&x.step).and_then(|(k, _)| order.iter().position(|&o| o == k)).unwrap_or(0);
         let mut ladder = shuffled(ladder);
         ladder.sort_by_key(|x| (rank(x), mastery_of(&x.step).map_or(0, |m| m.1)));
         head.extend(interleave(ladder));
-        head.extend(tail.into_iter().filter(|x| x.step != Step::Rewind || !rewind.is_empty()));
+        head.extend(tail);
         // script lessons write from memory any two of the letters met today
         let met: Vec<String> =
             shuffled(head.iter().filter_map(|x| if let Step::Draw(c) = &x.step { Some(c.clone()) } else { None }).collect());
@@ -440,8 +368,6 @@ fn Run(
         }
         RwSignal::new(head)
     };
-    let rewind = Arc::new(rewind);
-    let pool = Arc::new(pool);
     let pos = RwSignal::new(0usize);
     let shown_at = StoredValue::new(0.0f64);
     // the phrase whose recall rung was just skipped, shown on the next screen
@@ -454,7 +380,7 @@ fn Run(
         let item = steps.with_untracked(|s| s.get(i).cloned());
         jumped.set(None);
         if let Some(item) = item {
-            let graded = !matches!(item.step, Step::Hook | Step::Meet(_) | Step::Draw(_) | Step::Memory(_) | Step::Rewind);
+            let graded = !matches!(item.step, Step::Hook | Step::Meet(_) | Step::Draw(_) | Step::Memory(_));
             if graded {
                 score.update(|sc| {
                     sc.asked += 1;
@@ -474,9 +400,6 @@ fn Run(
                         }
                     }
                 });
-                if let Some(k) = skill_of(&item.step) {
-                    ctx.saved.update(|s| s.skill(k, right));
-                }
             }
             // the ladder: a fast right first answer skips the phrase's recall rung
             if let (Step::Hear(k), true, false) = (&item.step, right, item.again) {
@@ -500,7 +423,7 @@ fn Run(
             let comes_back = graded && !right && !item.again && item.step != Step::Scene;
             if comes_back {
                 steps.update(|s| {
-                    let stop = s.iter().position(|x| x.part >= 2 || x.step == Step::Rewind).unwrap_or(s.len());
+                    let stop = s.iter().position(|x| x.part >= 2).unwrap_or(s.len());
                     let at = (i + 3).min(stop).max(i + 1).min(s.len());
                     let low = lower(&item.step, &l2).unwrap_or(item.step.clone());
                     let climb = mastery_of(&item.step).is_some_and(|m| m.1 == 3);
@@ -529,7 +452,8 @@ fn Run(
             el.scroll_into_view_with_bool(true);
         }
     });
-    let close = Callback::new(move |_| ctx.view.set(View::Learn));
+    // closing goes back where the lesson was opened: Today's session, or the map
+    let close = Callback::new(move |_| ctx.view.set(if ctx.flow.get_untracked() { View::Today } else { View::Learn }));
     let f2 = f.clone();
     let script = f.lesson.kind == "script";
     let body = move || {
@@ -658,7 +582,6 @@ fn Run(
                 }
                 .into_any()
             }
-            Step::Dictation(k) => view! { <Dictation phrases=l.phrases.clone() k=k on_done=next/> }.into_any(),
             Step::Gap(k) => {
                 let p = l.phrases[k].clone();
                 let Some(g) = p.gap.clone() else { return view! { <div class="step"></div> }.into_any() };
@@ -697,9 +620,6 @@ fn Run(
                     <SpeakAloud text=text.clone() on_done=next/>
                 }
                 .into_any()
-            }
-            Step::Rewind => {
-                view! { <Rewind words=rewind.as_ref().clone() pool=pool.as_ref().clone() score=score on_done=next/> }.into_any()
             }
             Step::Scene => view! { <SceneChat f=f.clone() on_done=next/> }.into_any(),
         };
@@ -1256,16 +1176,6 @@ fn praise() -> String {
     all[(js_sys::Math::random() * all.len() as f64) as usize % all.len()].clone()
 }
 
-fn verdict(right: bool, title: String, note: Option<String>, on_done: Callback<bool>) -> impl IntoView {
-    view! {
-        <div class=if right { "verdict right" } else { "verdict wrong" } role="status">
-            <b>{title}</b>
-            {note.map(|n| view! { <p>{n}</p> })}
-            <button class="btn" autofocus on:click=move |_| on_done.run(right)>{t("Continue")}{icon("arrow")}</button>
-        </div>
-    }
-}
-
 /// The line the tiles make, as it is said.
 fn full_text(p: &Phrase) -> String {
     if p.text.is_empty() {
@@ -1275,108 +1185,6 @@ fn full_text(p: &Phrase) -> String {
     }
 }
 
-#[component]
-fn Dictation(phrases: Vec<Phrase>, k: usize, on_done: Callback<bool>) -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    let jl = ctx.saved.with_untracked(|s| s.lang.clone());
-    let p = phrases[k].clone();
-    let need = letters(&p.text);
-    // three letters from the other phrases that are not in this one, as decoys
-    let mut decoys: Vec<String> =
-        phrases.iter().enumerate().filter(|(j, _)| *j != k).flat_map(|(_, q)| letters(&q.text)).filter(|c| !need.contains(c)).collect();
-    decoys.sort();
-    decoys.dedup();
-    let decoys: Vec<String> = shuffled(decoys).into_iter().take(3).collect();
-    let pool = StoredValue::new(shuffled(need.iter().cloned().chain(decoys).collect::<Vec<_>>()));
-    let need = StoredValue::new(need);
-    let got = RwSignal::new(Vec::<usize>::new());
-    let text = p.text.clone();
-    let m = need.with_value(Vec::len);
-    let result = Memo::new(move |_| {
-        (got.with(Vec::len) == m)
-            .then(|| got.with(|g| pool.with_value(|pl| g.iter().map(|&i| pl[i].clone()).collect::<Vec<_>>())) == need.get_value())
-    });
-    view! {
-        <h2 class="ask">{t("Spell what you hear")}</h2>
-        <p class="hint">{p.meaning.clone()}</p>
-        <div class="hear"><Say text=text.clone() big=true auto=true/><Slow text=text.clone()/></div>
-        <div class="dslots">{(0..m).map(|j| view! {
-            <span class:f=move || got.with(|g| g.len() > j)>{move || got.with(|g| g.get(j).map(|&i| pool.with_value(|pl| pl[i].clone()))).unwrap_or_default()}</span>
-        }).collect_view()}</div>
-        <div class="pool">{pool.get_value().into_iter().enumerate().map(|(i, c)| view! {
-            <button class="tilebtn jp" lang=jl.clone() disabled=move || got.with(|g| g.contains(&i)) || result.get().is_some()
-                on:click=move |_| got.update(|g| if g.len() < m { g.push(i) })>{c}</button>
-        }).collect_view()}</div>
-        {move || match result.get() {
-            None => view! { <button class="btn ghost" disabled=move || got.with(Vec::is_empty) on:click=move |_| got.update(|g| { g.pop(); })>{t("Undo")}</button> }.into_any(),
-            Some(ok) => {
-                verdict(ok, if ok { praise() } else { t("Not quite") }, (!ok).then(|| format!("{} {}", t("The answer:"), text)), on_done).into_any()
-            }
-        }}
-    }
-}
-
-/// Rewind (Beta 16): a few older words, each "what does it mean?", with the word's five dots. Every answer goes
-/// to the word's one memory: right moves a word that was nearly due on, a miss puts it first in tomorrow's
-/// Discover. At your own pace, no clock.
-#[component]
-fn Rewind(words: Vec<CardInfo>, pool: Vec<String>, score: RwSignal<Score>, on_done: Callback<bool>) -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    let (lang, ui) = ctx.saved.with_untracked(|s| (s.lang.clone(), s.ui.clone()));
-    let n = words.len();
-    let words = StoredValue::new(words);
-    let pool = StoredValue::new(pool);
-    let at = RwSignal::new(0usize);
-    let got = RwSignal::new(0u32);
-    let answer = Callback::new(move |right: bool| {
-        let id = words.with_value(|w| w.get(at.get_untracked()).map(|c| c.id.clone())).unwrap_or_default();
-        ctx.saved.update(|s| {
-            s.touch(&id, right, crate::data::now_ms());
-            s.skill(1, right);
-        });
-        if right {
-            got.update(|g| *g += 1);
-        }
-        at.update(|a| *a += 1);
-    });
-    move || {
-        let i = at.get();
-        let Some(w) = words.with_value(|ws| ws.get(i).cloned()) else {
-            let g = got.get_untracked();
-            score.update(|sc| sc.rewind = (g, n as u32));
-            return view! {
-                <h2 class="ask">{t("Rewind")}</h2>
-                {verdict(
-                    g * 2 >= n as u32,
-                    t("{a} of {b} older words remembered").replace("{a}", &g.to_string()).replace("{b}", &n.to_string()),
-                    Some(t("Remembered words move on; the others come first in tomorrow's Discover.")),
-                    on_done,
-                )}
-            }
-            .into_any();
-        };
-        let meaning = w.meaning.get(&ui);
-        let mut options: Vec<String> = pool.with_value(|p| shuffled(p.iter().filter(|m| **m != meaning).cloned().collect()));
-        options.truncate(2);
-        options.push(meaning.clone());
-        let strength =
-            ctx.saved.with_untracked(|s| crate::data::strength(s.cards.iter().find(|c| c.id == w.id).and_then(|c| c.srs.as_ref())));
-        let html = ctx.saved.with_untracked(|s| line_html(s, &w.front, &japanese::word_ruby(&w.front, &w.reading)));
-        view! {
-            <h2 class="ask">{t("Rewind · {n} of {m}").replace("{n}", &(i + 1).to_string()).replace("{m}", &n.to_string())}</h2>
-            <div class="meet">
-                <p class="big jp fit" lang=lang.clone() inner_html=html></p>
-                <div class="says"><Say text=w.front.clone() big=true/></div>
-                <Dots n=strength label=true/>
-            </div>
-            <Choice options=options answer=meaning on_done=answer/>
-        }
-        .into_any()
-    }
-}
-
-/// Beta 16: the unit review. Up to eight of the unit's phrases (the ones that slipped and the weakest first), all at
-/// the produce rung, two of them said out loud. Seven in ten right puts the unit's stamp on the map.
 #[component]
 pub fn UnitReview(key: String) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
@@ -1435,7 +1243,7 @@ pub fn UnitReview(key: String) -> impl IntoView {
             branch: None,
             cards: all.iter().map(|x| x.1.clone()).collect(),
         };
-        view! { <Run f=Arc::new(file) strokes=st kanji=kj rewind=vec![] pool=vec![]/> }.into_any()
+        view! { <Run f=Arc::new(file) strokes=st kanji=kj/> }.into_any()
     }
 }
 
@@ -1455,6 +1263,12 @@ fn UnitDone(f: Arc<LessonFile>, score: Score) -> impl IntoView {
         if pass {
             s.passed.entry(key.clone()).or_insert(today());
         }
+        // Beta 17: a unit review in today's session is the day's session
+        s.unit_on = Some(today());
+        if !s.tried.contains(&key) {
+            s.tried.push(key.clone());
+        }
+        s.check_day();
     });
     let rows = f
         .lesson
@@ -1483,11 +1297,11 @@ fn UnitDone(f: Arc<LessonFile>, score: Score) -> impl IntoView {
             </ul>
             <div class="panel"><p class="eyebrow">{t("The unit's phrases")}</p>{rows}</div>
             <p class="note center">{if pass {
-                t("The stamp is on your map. The phrases to fix come first in tomorrow's Discover.")
+                t("The stamp is on your map. The phrases to fix come first in tomorrow's reviews.")
             } else {
-                t("Seven in ten right gets the stamp. The phrases to fix come first in tomorrow's Discover; try again after.")
+                t("Seven in ten right gets the stamp. The phrases to fix come first in tomorrow's reviews; try again from the map.")
             }}</p>
-            <button class="btn" on:click=move |_| ctx.view.set(View::Learn)>{t("Back to the map")}{icon("arrow")}</button>
+            <button class="btn" on:click=move |_| { ctx.flow.set(false); ctx.view.set(View::Today) }>{t("Done")}{icon("arrow")}</button>
         </div>
     }
 }
@@ -1516,6 +1330,11 @@ fn Finish(f: Arc<LessonFile>, score: Score) -> impl IntoView {
         ctx.saved
             .with_untracked(|s| card(k).and_then(|c| s.cards.iter().find(|x| x.id == c)).map(|c| crate::data::strength(c.srs.as_ref())))
     };
+    // Beta 17: in today's session the lesson ends on the session's own summary
+    if ctx.flow.get_untracked() {
+        let lines = f.lesson.phrases.iter().enumerate().map(|(k, p)| (p.text.clone(), strength_of(k).unwrap_or(1))).collect();
+        return crate::screens::day_summary(ctx, lines).into_any();
+    }
     let after = ctx.saved.with_untracked(|s| (s.cards.len(), s.progress.xp.total, s.progress.streak.current(today())));
     let (cards, xp) = (after.0 - before.0, after.1 - before.1);
     let pct = (score.right * 100).checked_div(score.asked).unwrap_or(100);
@@ -1551,18 +1370,11 @@ fn Finish(f: Arc<LessonFile>, score: Score) -> impl IntoView {
             <ul class="gains">
                 {(cards > 0).then(|| view! { <li><b>{format!("+{cards}")}</b><span>{t("new cards for your reviews")}</span></li> })}
                 {(after.2 > before.2).then(|| view! { <li><b>{after.2}</b><span>{t("day streak")}</span></li> })}
-                {(!missed.is_empty()).then(|| view! { <li><b>{missed.len()}</b><span>{t("back tomorrow in Discover:")}" "<span class="jp">{missed.join("、")}</span></span></li> })}
+                {(!missed.is_empty()).then(|| view! { <li><b>{missed.len()}</b><span>{t("back first in tomorrow's reviews:")}" "<span class="jp">{missed.join("、")}</span></span></li> })}
                 {(score.skipped > 0).then(|| view! { <li><b>{score.skipped}</b><span>{t("steps skipped because you already knew them")}</span></li> })}
-                {(score.rewind.1 > 0).then(|| view! { <li><b>{format!("{}/{}", score.rewind.0, score.rewind.1)}</b><span>{t("older words refreshed in Rewind")}</span></li> })}
             </ul>
-            {if ctx.flow.get_untracked() {
-                view! { <button class="btn" on:click=move |_| ctx.view.set(crate::screens::ride_on(ctx))>{t("On to Use it")}{icon("arrow")}</button> }.into_any()
-            } else {
-                view! {
-                    <button class="btn" on:click=move |_| ctx.view.set(View::Today)>{t("Back to Today")}{icon("arrow")}</button>
-                    {(cards > 0).then(|| view! { <button class="btn ghost" on:click=move |_| ctx.view.set(View::Review)>{t("See your flashcards")}</button> })}
-                }.into_any()
-            }}
+            <button class="btn" on:click=move |_| ctx.view.set(View::Learn)>{t("Back to the map")}{icon("arrow")}</button>
+            {(cards > 0).then(|| view! { <button class="btn ghost" on:click=move |_| ctx.view.set(View::Review)>{t("See your flashcards")}</button> })}
         </div>
     }
     .into_any()
@@ -1593,7 +1405,7 @@ mod tests {
     }
 
     #[test]
-    fn a_lesson_runs_learn_practise_use_it_in_order() {
+    fn a_lesson_runs_new_practice_use_in_order() {
         let f = lesson("phrases", &["おはようございます", "こんにちは", "こんばんは", "おやすみなさい"]);
         let v = plan(&f, &|_| false);
         assert_eq!(v[0].step, Step::Hook);
@@ -1602,11 +1414,11 @@ mod tests {
         let mut parts: Vec<usize> = v.iter().map(|x| x.part).collect();
         parts.dedup();
         assert_eq!(parts, vec![0, 1, 2]);
-        // every phrase is met once and checked right after, nothing else in Learn
+        // New only meets each phrase once; Practice starts each phrase's ladder with one choice
+        assert!(v.iter().filter(|x| x.part == 0).all(|x| matches!(x.step, Step::Hook | Step::Meet(_))));
         for k in 0..4 {
-            let at = v.iter().position(|x| x.step == Step::Meet(k)).unwrap();
-            assert_eq!(v[at + 1].step, Step::Hear(k));
-            assert_eq!(v.iter().filter(|x| x.step == Step::Hear(k)).count(), 1, "no second listen");
+            assert_eq!(v.iter().filter(|x| x.step == Step::Meet(k)).count(), 1);
+            assert_eq!(v.iter().filter(|x| x.step == Step::Hear(k) && x.part == 1).count(), 1, "one choice per phrase");
         }
         // the ladder: each phrase has a recall rung and at most one produce rung, and something is said aloud
         for k in 0..4 {
@@ -1614,11 +1426,11 @@ mod tests {
             assert!(v.iter().filter(|x| mastery_of(&x.step) == Some((k, 3))).count() <= 1);
         }
         assert!(v.iter().any(|x| matches!(x.step, Step::SayIt(_))));
-        // Rewind closes Practise; the scene closes the lesson
-        assert_eq!(v.iter().rev().nth(1).map(|x| x.step.clone()), Some(Step::Rewind));
+        // only the four exercise kinds in Practice, and the scene closes the lesson
+        assert!(v.iter().filter(|x| x.part == 1).all(|x| matches!(x.step, Step::Hear(_) | Step::Pick(_) | Step::Gap(_) | Step::Build(_) | Step::SayIt(_))));
         assert_eq!(v.last().map(|x| x.step.clone()), Some(Step::Scene));
-        // short: a 4-phrase lesson is at most 1 + 8 + 8 + 2 screens before any skips
-        assert!(v.len() <= 19, "{} steps", v.len());
+        // short: a 4-phrase lesson is at most 1 + 4 + 12 + 1 screens before any skips
+        assert!(v.len() <= 18, "{} steps", v.len());
     }
 
     #[test]
@@ -1633,13 +1445,6 @@ mod tests {
         assert!(v.iter().any(|x| x.step == Step::Draw("お".into())));
         assert!(v.iter().any(|x| x.step == Step::Draw("こ".into())));
         assert_eq!(v.iter().filter(|x| matches!(x.step, Step::Memory(_))).count(), 2);
-    }
-
-    #[test]
-    fn dictation_picks_a_short_line_once() {
-        let f = lesson("phrases", &["おはようございます", "こんにちは", "こんばんは", "おやすみなさい"]);
-        let v = plan(&f, &|_| false);
-        assert_eq!(v.iter().filter(|x| matches!(x.step, Step::Dictation(_))).count(), 1);
     }
 
     #[test]
@@ -1746,7 +1551,7 @@ fn SpeakAloud(text: String, on_done: Callback<bool>) -> impl IntoView {
                         <button class="btn ghost" on:click=both.clone()>{t("Play both")}</button>
                         <button class="btn ghost" on:click=record>{t("Try again")}{icon("mic")}</button>
                     </div>
-                    <button class="btn" on:click=move |_| { ctx.saved.update(|s| s.skill(3, true)); on_done.run(true) }>{t("Continue")}{icon("arrow")}</button>
+                    <button class="btn" on:click=move |_| { on_done.run(true) }>{t("Continue")}{icon("arrow")}</button>
                 </div>
             }
             .into_any()
@@ -1754,7 +1559,7 @@ fn SpeakAloud(text: String, on_done: Callback<bool>) -> impl IntoView {
         3 => view! {
             <div class="speak">
                 <p class="note">{t("The microphone isn't available here, so just say it out loud and compare with the voice.")}</p>
-                <button class="btn" on:click=move |_| { ctx.saved.update(|s| s.skill(3, true)); on_done.run(true) }>{t("I said it")}{icon("arrow")}</button>
+                <button class="btn" on:click=move |_| { on_done.run(true) }>{t("I said it")}{icon("arrow")}</button>
             </div>
         }
         .into_any(),

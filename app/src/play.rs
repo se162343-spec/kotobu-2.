@@ -26,24 +26,6 @@ pub const GAMES: [(&str, &str, &str, &str); 6] = [
     ("quiz", "Lightning 60", "Lightning 60", "As many right answers as you can in 60 seconds"),
 ];
 
-/// The skill a game trains most (0 listening, 1 reading, 2 writing).
-pub fn game_skill(id: &str) -> usize {
-    match id {
-        "karuta" | "listening" => 0,
-        "tiles" => 2,
-        _ => 1,
-    }
-}
-
-/// Beta 16: the game that trains a skill.
-pub fn game_for_skill(k: usize) -> &'static str {
-    match k {
-        0 => "listening",
-        2 => "tiles",
-        _ => "sushi",
-    }
-}
-
 pub fn game_name(g: &(&str, &'static str, &'static str, &str), lang: &str) -> String {
     t(if lang == "ko" { g.2 } else { g.1 })
 }
@@ -115,41 +97,54 @@ pub fn pool_of(deck: &[CardInfo], s: &Saved, min: usize) -> Vec<CardInfo> {
     out
 }
 
+/// Practice (Beta 17): everything extra in one place, cards, stories and games, all on words you know. None of
+/// it is needed for the day; every answer moves the words' dots.
 #[component]
 pub fn Play() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
+    let lang = Memo::new(move |_| ctx.saved.with(|s| s.lang.clone()));
+    let stories = RwSignal::new(crate::read::load_stories(&lang.get_untracked()));
+    Effect::new(move |prev: Option<String>| {
+        let l = lang.get();
+        if prev.is_some_and(|p| p != l) {
+            stories.set(crate::read::load_stories(&l));
+        }
+        l
+    });
     move || {
         let s = ctx.saved.get();
         let earned = s.progress.xp.game_xp_today(today());
+        let cards = s.ready(&s.lang, crate::data::now_ms()).len();
+        let story = stories.get().get().and_then(|r| r.ok()).and_then(|l| crate::read::next_story(&l, &s));
         view! {
-            <section class="play" aria-label=t("Play")>
+            <section class="play" aria-label=t("Practice")>
                 <div class="top toprow">
-                    <h1 class="t">{t("Play")}</h1>
+                    <h1 class="t">{t("Practice")}</h1>
                     <div class="end phone-only"><LangSwitch compact=true/><ProfileButton/></div>
                 </div>
-                <p class="count">{t("Games use words you know, the ones due soon first, and every answer counts toward a word's strength. Today: {n} of {m} game XP.").replace("{n}", &earned.to_string()).replace("{m}", &GAME_CAP.to_string())}</p>
-                {
-                    // Beta 16: the game for the weakest skill this week
-                    let weak = s.weakest_skill(today());
-                    let id = weak.map_or("quiz", game_for_skill);
-                    let g = GAMES.iter().find(|g| g.0 == id).copied().unwrap_or(GAMES[5]);
-                    let why = match weak {
-                        Some(k) => t("{x} needs the most work this week").replace("{x}", &crate::data::skill_name(k)),
-                        None => t("A quick round on the words due soon"),
-                    };
+                <p class="count">{t("All extra, on words you know. Every answer moves their dots.")}</p>
+                <button class="row" on:click=move |_| ctx.view.set(View::Review)>
+                    <span class="ic">{icon("review")}</span>
+                    <span class="tx"><b>{t("Flashcards")}</b><span>{if cards == 0 { t("Nothing waiting right now") } else if cards == 1 { t("1 card ready") } else { t("{n} cards ready").replace("{n}", &cards.to_string()) }}</span></span>
+                    {icon("next")}
+                </button>
+                <h2 class="eyebrow">{t("Stories")}</h2>
+                {story.map(|st| {
+                    let id = st.id.clone();
                     view! {
-                        <button class="row picked" on:click=move |_| ctx.view.set(View::Game(id.to_string()))>
-                            <span class="ic">{icon("play")}</span>
-                            <span class="tx"><b>{t("Picked for you · {x}").replace("{x}", &game_name(&g, &s.lang))}</b><span>{why}</span></span>
+                        <button class="row" on:click=move |_| ctx.view.set(View::Story(id.clone()))>
+                            <span class="ic">{icon("read")}</span>
+                            <span class="tx"><b><span class="jp">{st.tj.clone()}</span>" · "{st.te.get(&s.ui)}</b><span>{t("Next for you · made from words you know")}</span></span>
                             {icon("next")}
                         </button>
                     }
-                }
-                <button class="row shoprow" on:click=move |_| ctx.view.set(View::Shop)>
-                    <span class="ic">{icon("shop")}</span>
-                    <span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>
-                    <span class="xp">{format!("{} XP", s.progress.xp.balance())}</span>
+                })}
+                <button class="row" on:click=move |_| ctx.view.set(View::Read)>
+                    <span class="ic">{icon("read")}</span>
+                    <span class="tx"><b>{t("All stories")}</b><span>{t("By level, with the dictionary")}</span></span>
+                    {icon("next")}
                 </button>
+                <h2 class="eyebrow">{t("Games")}" · "{t("{n} of {m} game XP today").replace("{n}", &earned.to_string()).replace("{m}", &GAME_CAP.to_string())}</h2>
                 <div class="glist">
                     {GAMES.iter().map(|g| {
                         let id = g.0;
@@ -194,7 +189,7 @@ pub fn Game(kind: String) -> impl IntoView {
             }
             let quiz = ctx.saved.with_untracked(|s| {
                 if let Some(unit) = kind.strip_prefix("unit:") {
-                    Some((all.iter().filter(|c| c.home.starts_with(&format!("{unit}."))).cloned().collect::<Vec<_>>(), View::Learn))
+                    Some((all.iter().filter(|c| c.home.starts_with(&format!("{unit}."))).cloned().collect::<Vec<_>>(), if ctx.flow.get_untracked() { View::Today } else { View::Learn }))
                 } else if kind == "catchup" {
                     Some((all.iter().filter(|c| s.missed.contains(&c.id)).cloned().collect(), View::Today))
                 } else {
@@ -337,7 +332,6 @@ fn Arcade(kind: String, words: Vec<CardInfo>) -> impl IntoView {
         .collect();
     let opt = serde_json::json!({ "id": kind, "lang": lang, "labels": game_labels(&lang) });
     let started = StoredValue::new(false);
-    let skill = game_skill(&kind);
     Effect::new(move |_| {
         let Some(el) = host.get() else { return };
         if started.get_value() {
@@ -364,7 +358,6 @@ fn Arcade(kind: String, words: Vec<CardInfo>) -> impl IntoView {
                 let now = crate::data::now_ms();
                 for (id, right) in &got {
                     s.touch(id, *right, now);
-                    s.skill(skill, *right);
                 }
                 s.games += 1;
                 s.progress.xp.add((score / 20 + stars * 2).min(15), XpReason::Game, today());
@@ -400,10 +393,7 @@ fn Rounds(words: Arc<Vec<CardInfo>>, back: View) -> impl IntoView {
         }
         // Beta 16: each answer reaches the word's one memory
         if let Some(id) = ids.get(pos.get_untracked()) {
-            ctx.saved.update(|s| {
-                s.touch(id, right, crate::data::now_ms());
-                s.skill(1, right);
-            });
+            ctx.saved.update(|s| s.touch(id, right, crate::data::now_ms()));
         }
         audio::hush();
         pos.update(|p| *p += 1);

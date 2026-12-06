@@ -174,3 +174,17 @@ for writing a letter from memory), a speed round that does not repeat (shuffled 
 and a steady right-answer chime (no climbing pitch, also in games). "More dynamic": practice exercises come in a fresh
 order inside each group, varied praise, the streak number pops and a cheer shows at 3, 5, 10, 15... in a row.
 - Dec 5 2026: Beta 16 (2.0.17) learning spine, approved by David. Lessons = Learn (meet each phrase once) → Practise ladder (recognise → recall → produce; fast answers skip a rung, misses drop one and return 3 screens later) → Rewind (5 older words) → Use it. Dropped Compare, Recap, Match, True/False, second Listen, Speed round, Tricky words. One shared word memory (five dots: New, Learning, Familiar, Strong, Mastered) fed by lessons, cards, games and stories. Light day when more than 40 cards are due (streak safe). Unit review with a stamp at 70%. Skills-this-week card on Today; Use it picks the weakest skill.
+
+## 2026-12-06 · Beta 17 (2.0.18): one lean daily session, three tabs
+David approved the lean system preview (https://claude.ai/artifact/2LEpyuweCwzgvzCi3hjGFA) and asked to build it,
+delete code no longer needed, and keep the flow dynamic and comfortable.
+- One button a day: Review (due cards weakest first, at most 15, plus at most 3 new words) → New (the next lesson:
+  meet each phrase once, then the ladder) → Use (the role-play) → one "Session done" summary. Over 40 cards due: New is skipped.
+  After a unit's lessons the session runs the unit review instead (passing stamps the map).
+- Four exercise kinds: Choose, Fill the gap, Build from the voice, Say it (kana lessons also Write). Dictation and Rewind removed.
+- Three tabs: Today, Practice (flashcards, stories, games) and Me. The map opens from the unit line on Today and has a back button.
+- Streak: the session or the 3-minute reviews (8 cards). One free freeze every week. XP shop, skills card and "picked for you" removed.
+- Stories: "You know n% of the words", strength dots in the word sheet, and "Words that got stronger" at the end.
+- Landscapes: PC picture trimmed to 1170/1100 (no empty ground), tablets keep the picture's shape centred, the Me banner
+  is taller on PC and never cuts the tower tops.
+- Kept on purpose: the core buy_freeze/buy_revive functions (core tests use them).
