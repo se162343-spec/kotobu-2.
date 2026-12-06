@@ -2,7 +2,7 @@
 //! and what the learner has done (kept in the browser's storage for now).
 use std::collections::{BTreeMap, HashMap};
 
-use chrono::{Datelike, Local, NaiveDate, Timelike};
+use chrono::{Local, NaiveDate, Timelike};
 use kotobu_core::dates::date_of;
 use kotobu_core::path::{DayEvents, Progress, Stops};
 use kotobu_core::queue::{self, DayStats};
@@ -388,15 +388,10 @@ pub struct Saved {
     pub look: u32,
     /// Beta 14's Discover: the day, and each useful word met that day (id, true when marked Hard)
     pub disc: (Option<NaiveDate>, Vec<(String, bool)>),
+    /// Beta 16: day -> right and asked for each skill (listening, reading, writing, speaking)
+    pub skills: BTreeMap<NaiveDate, [(u32, u32); 4]>,
     /// Beta 16: a light day (too many cards waiting): the cards take the lesson's place, streak safe
     pub light: Option<NaiveDate>,
-    /// Beta 17: the day the 3-minute reviews were done (they keep the streak)
-    pub quick: Option<NaiveDate>,
-    /// Beta 17: the day a unit review was done in today's session, and the units already offered there
-    pub unit_on: Option<NaiveDate>,
-    pub tried: Vec<String>,
-    /// Beta 17: the Monday of the week the free streak freeze was last given
-    pub free_freeze: Option<NaiveDate>,
 }
 
 impl Default for Saved {
@@ -441,11 +436,8 @@ impl Default for Saved {
             pending: vec![],
             look: 1,
             disc: (None, vec![]),
+            skills: BTreeMap::new(),
             light: None,
-            quick: None,
-            unit_on: None,
-            tried: vec![],
-            free_freeze: None,
         }
     }
 }
@@ -566,27 +558,11 @@ impl Saved {
         let warm = self.warm_on == Some(today) || (self.due(&self.lang, now_ms()).is_empty() && !self.has_backlog(&self.lang, today));
         // Beta 16: on a light day the cards are the lesson, so clearing them keeps the streak
         let light = self.light == Some(today) && self.warm_on == Some(today);
-        // Beta 17: the 3-minute reviews, or a unit review, count as the day's session too
-        let other = self.quick == Some(today) || self.unit_on == Some(today);
-        Stops {
-            warmup: warm || other,
-            lesson: light || other || self.done.values().any(|d| *d == today),
-            use_it: self.used_on == Some(today),
-        }
-    }
-
-    /// Beta 17: one free streak freeze each week (held one at a time, as before).
-    pub fn weekly_freeze(&mut self, day: NaiveDate) {
-        let monday = day - chrono::Duration::days(day.weekday().num_days_from_monday() as i64);
-        if self.free_freeze != Some(monday) {
-            self.free_freeze = Some(monday);
-            self.progress.streak.freeze = self.progress.streak.freeze.max(1);
-        }
+        Stops { warmup: warm, lesson: light || self.done.values().any(|d| *d == today), use_it: self.used_on == Some(today) }
     }
 
     pub fn check_day(&mut self) -> DayEvents {
         let day = today();
-        self.weekly_freeze(day);
         let stops = self.stops(day);
         self.progress.check_day(stops, day)
     }
@@ -687,6 +663,42 @@ impl Saved {
         }
     }
 
+    /// Beta 16: one more answer for a skill (0 listening, 1 reading, 2 writing, 3 speaking).
+    pub fn skill(&mut self, k: usize, right: bool) {
+        let day = today();
+        let e = self.skills.entry(day).or_default();
+        e[k.min(3)].1 += 1;
+        e[k.min(3)].0 += right as u32;
+        // two weeks is all the balance needs
+        while self.skills.len() > 14 {
+            self.skills.pop_first();
+        }
+    }
+
+    /// Each skill over the last seven days: (right, asked).
+    pub fn skill_week(&self, day: NaiveDate) -> [(u32, u32); 4] {
+        let from = day - chrono::Duration::days(6);
+        let mut out = [(0, 0); 4];
+        for (_, v) in self.skills.range(from..=day) {
+            for k in 0..4 {
+                out[k].0 += v[k].0;
+                out[k].1 += v[k].1;
+            }
+        }
+        out
+    }
+
+    /// The skill to lean on today: the weakest one with enough answers this week, else the least practised.
+    pub fn weakest_skill(&self, day: NaiveDate) -> Option<usize> {
+        let w = self.skill_week(day);
+        if w.iter().all(|x| x.1 == 0) {
+            return None;
+        }
+        // a skill hardly practised is the weakest; otherwise the lowest share right
+        let score = |k: usize| if w[k].1 < 3 { -1.0 } else { w[k].0 as f64 / w[k].1 as f64 };
+        (0..4).min_by(|&a, &b| score(a).total_cmp(&score(b)))
+    }
+
     /// Beta 16: too many cards waiting today makes it a light day (decided once, the first time today).
     pub fn check_light(&mut self, lang: &str, day: NaiveDate, now: i64) -> bool {
         if self.light != Some(day) && !self.done.values().any(|d| *d == day) && self.due(lang, now).len() > LIGHT_DAY {
@@ -708,7 +720,7 @@ impl Saved {
 
 /// Beta 16: more cards than this waiting makes a light day.
 pub const LIGHT_DAY: usize = 40;
-/// On a light day the reviews take this many cards.
+/// On a light day Discover takes this many cards.
 pub const LIGHT_CAP: usize = 40;
 
 /// Beta 16: one strength for every word, the same five dots everywhere: 1 New (met), 2 Learning,
@@ -731,6 +743,11 @@ pub fn stage_name(n: u8) -> String {
 }
 
 /// Skill names, in the order `Saved::skill` counts them.
+pub fn skill_name(k: usize) -> String {
+    t(["Listening", "Reading", "Writing", "Speaking"][k.min(3)])
+}
+
+/// A core word from the word lists ("ja:N5:12"), not a lesson phrase ("N5.1.2#0") or the learner's own word ("ja:x:3").
 pub fn is_core_word(id: &str) -> bool {
     let p: Vec<&str> = id.split(':').collect();
     p.len() == 3 && p[1] != "x"
@@ -884,26 +901,19 @@ mod tests {
     }
 
     #[test]
-    fn one_free_freeze_comes_each_week() {
+    fn the_weakest_skill_leads() {
         let mut s = Saved::default();
-        let mon = NaiveDate::from_ymd_opt(2026, 12, 7).unwrap();
-        s.weekly_freeze(mon + chrono::Duration::days(2));
-        assert_eq!(s.progress.streak.freeze, 1);
-        s.progress.streak.freeze = 0;
-        s.weekly_freeze(mon + chrono::Duration::days(6));
-        assert_eq!(s.progress.streak.freeze, 0, "only one a week");
-        s.weekly_freeze(mon + chrono::Duration::days(7));
-        assert_eq!(s.progress.streak.freeze, 1, "a new week brings a new one");
-    }
-
-    #[test]
-    fn the_quick_reviews_keep_the_streak() {
-        let mut s = Saved::default();
-        let day = today();
-        assert!(!s.stops(day).lesson);
-        s.quick = Some(day);
-        let st = s.stops(day);
-        assert!(st.warmup && st.lesson);
+        assert_eq!(s.weakest_skill(today()), None);
+        for _ in 0..5 {
+            s.skill(0, false);
+            s.skill(1, true);
+            s.skill(2, true);
+            s.skill(3, true);
+        }
+        assert_eq!(s.weakest_skill(today()), Some(0));
+        s.skill(0, true);
+        let w = s.skill_week(today());
+        assert_eq!(w[0], (1, 6));
     }
 
     #[test]

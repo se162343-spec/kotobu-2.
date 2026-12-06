@@ -1,7 +1,6 @@
 //! Review: the flashcards. Cards come only from finished lessons and return on the day the
-//! spaced-repetition engine picks. The Review part of today's session (Beta 17) is the same session: at most 15
-//! due reviews, oldest and weakest first, then up to 3 new useful words marked Easy or Hard. The 3-minute
-//! reviews take 8 due cards and nothing new.
+//! spaced-repetition engine picks. Discover (Beta 14, Today's first stop) is the same session: at most 20
+//! due reviews, oldest and weakest first, then up to 5 new useful words marked Easy or Hard.
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -17,14 +16,12 @@ use crate::screens::{LangSwitch, ProfileButton};
 use crate::ui::{failed, line_html, load, loading, sound_of, Say, SayProps, TopBar};
 use crate::{Ctx, View};
 
-pub const WARMUP_CAP: usize = 15;
-/// New useful words a day in the session's Review part.
-pub const NEW_CAP: usize = 3;
-/// The 3-minute reviews.
-const QUICK_CAP: usize = 8;
+pub const WARMUP_CAP: usize = 20;
+/// New useful words a day in Discover.
+pub const NEW_CAP: usize = 5;
 
 /// Today's new useful words for Discover: words of today's lesson first (they match its topic), then the
-/// words waiting from earlier lessons; at most 3 a day, counting the ones already met today.
+/// words waiting from earlier lessons; at most 5 a day, counting the ones already met today.
 pub fn discover_picks(s: &crate::data::Saved, deck: &[CardInfo], lesson: Option<&str>) -> Vec<CardInfo> {
     let met = s.disc_today();
     let left = NEW_CAP.saturating_sub(met.len());
@@ -121,7 +118,7 @@ pub fn Review() -> impl IntoView {
                     <h2 class="t">{t("No cards yet")}</h2>
                     <p class="meta">{t("Words from your lessons arrive here.")}</p>
                 </div>
-                <div class="go"><button class="btn" on:click=move |_| ctx.view.set(View::Today)>{t("Back to Today")}{icon("arrow")}</button></div></div>
+                <div class="go"><button class="btn" on:click=move |_| ctx.view.set(View::Learn)>{t("Go to Learn")}{icon("arrow")}</button></div></div>
             }
             .into_any()
         } else {
@@ -137,8 +134,7 @@ pub fn Review() -> impl IntoView {
         view! {
             <section class="review" aria-label=t("Review")>
                 <div class="top toprow">
-                    <button class="chip round back" aria-label=t("Back") on:click=move |_| ctx.view.set(View::Play)>{icon("prev")}</button>
-                    <h1 class="t">{t("Flashcards")}</h1>
+                    <h1 class="t">{t("Review")}</h1>
                     <div class="end phone-only"><LangSwitch compact=true/><ProfileButton/></div>
                 </div>
                 {start}
@@ -180,7 +176,7 @@ pub fn Review() -> impl IntoView {
 
 /// A review session. `warmup` is Today's Discover: at most 20 due cards, then up to 5 new useful words.
 #[component]
-pub fn Session(warmup: bool, #[prop(optional)] quick: bool) -> impl IntoView {
+pub fn Session(warmup: bool) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let lang = ctx.saved.with_untracked(|s| s.lang.clone());
     let deck = load_deck(&lang);
@@ -189,7 +185,7 @@ pub fn Session(warmup: bool, #[prop(optional)] quick: bool) -> impl IntoView {
         let d = if warmup { s.due(&s.lang, now_ms()) } else { s.ready(&s.lang, now_ms()) };
         // Beta 16: a light day clears more of the pile, oldest first, and brings no new words
         let cap = if s.is_light(today()) { crate::data::LIGHT_CAP } else { WARMUP_CAP };
-        d.into_iter().take(if quick { QUICK_CAP } else if warmup { cap } else { 100 }).collect::<Vec<usize>>()
+        d.into_iter().take(if warmup { cap } else { 100 }).collect::<Vec<usize>>()
     }));
     move || {
         let list = match deck.get() {
@@ -197,7 +193,7 @@ pub fn Session(warmup: bool, #[prop(optional)] quick: bool) -> impl IntoView {
             Some(Err(e)) => return failed(&e),
             None => return loading(),
         };
-        let news = if warmup && !quick && !ctx.saved.with_untracked(|s| s.is_light(today())) {
+        let news = if warmup && !ctx.saved.with_untracked(|s| s.is_light(today())) {
             let lesson = ctx.levels.get_untracked().and_then(|lv| {
                 ctx.saved
                     .with_untracked(|s| crate::data::next_stop(&lv, &s.done))
@@ -209,7 +205,7 @@ pub fn Session(warmup: bool, #[prop(optional)] quick: bool) -> impl IntoView {
         };
         let by_id: Deck =
             ctx.saved.with_untracked(|s| crate::profile::with_custom(&list, s)).into_iter().map(|c| (c.id.clone(), c)).collect();
-        view! { <Cards deck=Arc::new(by_id) queue=queue.get_value() news=news warmup=warmup quick=quick/> }.into_any()
+        view! { <Cards deck=Arc::new(by_id) queue=queue.get_value() news=news warmup=warmup/> }.into_any()
     }
 }
 
@@ -266,7 +262,7 @@ fn pic_for(m: &PicMap, en: &str) -> Option<String> {
 }
 
 #[component]
-fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool, quick: bool) -> impl IntoView {
+fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let first = queue.len();
     // Discover's new words: which one is up, and the ones marked Hard (they come back as flashcards at the end)
@@ -292,7 +288,10 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool, 
     // the answered card is swept away (left when forgotten, right when remembered) before the next is dealt
     let leaving = RwSignal::new(None::<bool>);
     let next_card = move |i: usize, g: u8| {
-        ctx.saved.update(|s| s.answer(i, g, now_ms()));
+        ctx.saved.update(|s| {
+            s.answer(i, g, now_ms());
+            s.skill(1, g > 1);
+        });
         if g == 1 {
             // Beta 14: forgotten cards are not asked again today; they come first tomorrow, one level down
             again.update(|a| *a += 1);
@@ -407,13 +406,10 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool, 
             if warmup || ctx.saved.with_untracked(|s| s.due(&s.lang, now_ms()).is_empty()) {
                 ctx.saved.update(|s| {
                     s.warm_on = Some(today());
-                    if quick {
-                        s.quick = Some(today());
-                    }
                     s.check_day();
                 });
             }
-            // in today's session Review leads straight into New
+            // on today's ride Discover leads straight into the lesson
             if warmup && ctx.flow.get_untracked() {
                 set_timeout(move || ctx.view.set(crate::screens::ride_on(ctx)), std::time::Duration::from_millis(0));
                 return ().into_any();
@@ -422,7 +418,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool, 
             return view! {
                 <div class="step finish">
                     <div class="stamp" aria-hidden="true">{icon("check")}</div>
-                    <h1 class="t">{if quick { t("Done for today") } else { t("Review done") }}</h1>
+                    <h1 class="t">{if warmup { t("Discover done") } else { t("Review done") }}</h1>
                     <ul class="gains">
                         <li><b>{first}</b><span>{t("cards reviewed")}</span></li>
                         {(n_new > 0).then(|| view! { <li><b>{n_new}</b><span>{t("new words met")}</span></li> })}

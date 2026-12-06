@@ -204,7 +204,9 @@ function endGame(score, stars, line) {
 }
 const short = (n, list = W) => { const s = list.filter(w => [...w.f].length <= n); return s.length >= 4 ? s : list; };
 const others = (t, n) => shuffle(W.filter(w => w !== t && w.m !== t.m && w.f !== t.f)).slice(0, n);
-const fitSize = (s, base, min) => Math.max(min, Math.min(base, Math.floor(base * 4 / Math.max(4, [...s].length))));
+// Beta 16c: words grow on big screens (same rule as the CSS media query for games)
+const bigScreen = () => innerWidth >= 720 && innerHeight >= 640 ? 1.4 : 1;
+const fitSize = (s, base, min) => Math.round(bigScreen() * Math.max(min, Math.min(base, Math.floor(base * 4 / Math.max(4, [...s].length)))));
 
 /* --- Karuta Duel: hear a word, grab its card before the rival --- */
 function karuta() {
