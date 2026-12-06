@@ -12,6 +12,12 @@ fn kana_to_romaji_hepburn_with_long_o_as_ou() {
     assert_eq!(kana_to_romaji("おはようございます"), "Ohayou gozaimasu");
     assert_eq!(kana_to_romaji("まっちゃ"), "Matcha");
     assert_eq!(kana_to_romaji("食べる"), "", "kanji cannot be read");
+    // Beta 16d: a space between words, particles read the way they are said
+    assert_eq!(kana_to_romaji("どうぞよろしくおねがいします"), "Douzo yoroshiku onegai shimasu");
+    assert_eq!(kana_to_romaji("あさです。"), "Asa desu.");
+    assert_eq!(kana_to_romaji("きょうはなんようびですか"), "Kyou wa nan'youbi desu ka");
+    assert_eq!(kana_to_romaji("みぎにまがってください"), "Migi ni magatte kudasai");
+    assert_eq!(kana_to_romaji("メニューをおねがいします"), "Menyuu o onegai shimasu");
 }
 
 #[test]

@@ -276,11 +276,19 @@ fn Pages(st: Arc<Story>) -> impl IntoView {
                 let tr = l.tr.get(&ui);
                 // how the whole line sounds, from the readings the line carries
                 let said = romaji.then(|| {
-                    let all: String =
-                        l.t.iter().map(|(shown, reading, ..)| if reading.is_empty() { shown.as_str() } else { reading.as_str() }).collect();
+                    fn read(t: &(String, String, serde_json::Value, i64, serde_json::Value, u8)) -> &str {
+                        if t.1.is_empty() { &t.0 } else { &t.1 }
+                    }
                     if jl == "ko" {
-                        korean::romanize(&all)
+                        korean::romanize(&l.t.iter().map(read).collect::<String>())
                     } else {
+                        // the story's own words: a space between them, none before punctuation
+                        let all = l.t.iter().map(read).fold(String::new(), |mut a, w| {
+                            if !a.is_empty() && w.chars().next().is_some_and(|c| !japanese::to_hira(&c.to_string()).chars().all(|h| "、。？！「」・　,.!?".contains(h))) {
+                                a.push(' ');
+                            }
+                            a + w
+                        });
                         japanese::kana_to_romaji(&all)
                     }
                 });

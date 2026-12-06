@@ -1,6 +1,7 @@
 //! Japanese helpers: kana -> romaji, furigana alignment, ruby markup.
 //! Card text may hold `<ruby>漢字<rt>かんじ</rt></ruby>` markup; nothing else is kept.
 
+use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -116,7 +117,7 @@ fn romaji_base(c: char) -> Option<&'static str> {
         'ま' => "ma", 'み' => "mi", 'む' => "mu", 'め' => "me", 'も' => "mo",
         'や' => "ya", 'ゆ' => "yu", 'よ' => "yo",
         'ら' => "ra", 'り' => "ri", 'る' => "ru", 'れ' => "re", 'ろ' => "ro",
-        'わ' => "wa", 'を' => "wo", 'ん' => "§",
+        'わ' => "wa", 'を' => "o", 'ん' => "§",
         'が' => "ga", 'ぎ' => "gi", 'ぐ' => "gu", 'げ' => "ge", 'ご' => "go",
         'ざ' => "za", 'じ' => "ji", 'ず' => "zu", 'ぜ' => "ze", 'ぞ' => "zo",
         'だ' => "da", 'ぢ' => "ji", 'づ' => "zu", 'で' => "de", 'ど' => "do",
@@ -140,18 +141,184 @@ fn punct(c: char) -> Option<&'static str> {
 
 static GOZAIMASU: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(\w)(gozaimasu|kudasai)").unwrap());
 
-/// Hepburn romaji, long o written "ou". Empty if the text has kanji.
+/// Hepburn romaji, long o written "ou", with a space between words. Empty if the text has kanji.
 pub fn kana_to_romaji(text: &str) -> String {
     // fixed greetings where は is read "wa"
-    let s: Vec<char> = to_hira(text).replace("こんにちは", "こんにちわ").replace("こんばんは", "こんばんわ").chars().collect();
+    let orig: Vec<char> = text.replace("こんにちは", "こんにちわ").replace("こんばんは", "こんばんわ").chars().collect();
+    if orig.iter().any(|c| is_kanji(*c)) {
+        return String::new();
+    }
+    let mut out = String::new();
+    let mut run: Vec<char> = Vec::new();
+    let flush = |run: &mut Vec<char>, out: &mut String, kata: bool| {
+        if run.is_empty() {
+            return;
+        }
+        if !out.is_empty() && !out.ends_with(' ') && !out.ends_with('"') {
+            out.push(' ');
+        }
+        // a katakana run is one loanword
+        out.push_str(&if kata { syllables(run) } else { words(run).join(" ") });
+        run.clear();
+    };
+    // a change between hiragana and katakana is a word break too (パン を -> pan o)
+    let mut kata = false;
+    for &o in &orig {
+        let c = to_hira(&o.to_string()).chars().next().unwrap_or(o);
+        if romaji_base(c).is_some() || small_y(c).is_some() || c == 'っ' || c == 'ー' {
+            let k = ('ァ'..='ヶ').contains(&o) || (o == 'ー' && kata);
+            if k != kata && !run.is_empty() {
+                flush(&mut run, &mut out, kata);
+            }
+            kata = k;
+            run.push(c);
+        } else {
+            flush(&mut run, &mut out, kata);
+            match punct(c) {
+                Some(p) => out.push_str(p),
+                None => out.push(c),
+            }
+        }
+    }
+    flush(&mut run, &mut out, kata);
+    let out = out.split_whitespace().collect::<Vec<_>>().join(" ");
+    let fixed = GOZAIMASU.replace_all(&out, "$1 $2");
+    let mut cs = fixed.chars();
+    match cs.next() {
+        Some(f) => f.to_uppercase().collect::<String>() + cs.as_str(),
+        None => String::new(),
+    }
+}
+
+/// Kana words (and, marked ~, verb and adjective stems) from the course: see tools/romaji/words.py.
+/// (common words, rare words, stems).
+type Lexicon = (HashSet<&'static str>, HashSet<&'static str>, HashSet<&'static str>);
+static LEXICON: LazyLock<Lexicon> = LazyLock::new(|| {
+    let (mut w, mut rare, mut st) = (HashSet::new(), HashSet::new(), HashSet::new());
+    for l in include_str!("ja_words.txt").lines() {
+        if let Some(x) = l.strip_prefix('~') {
+            st.insert(x);
+        } else if let Some(x) = l.strip_prefix('+') {
+            rare.insert(x);
+        } else {
+            w.insert(l);
+        }
+    }
+    (w, rare, st)
+});
+const PARTICLES: [&str; 20] =
+    ["は", "が", "を", "に", "で", "と", "も", "へ", "の", "か", "ね", "よ", "から", "まで", "より", "や", "けど", "ので", "のに", "って"];
+/// Endings that stay joined to a stem: tabe+mashita, ka+ite+imasu, taka+katta.
+const ENDINGS: [&str; 27] = [
+    "ます", "ました", "ません", "ませんでした", "ましょう", "たい", "たくない", "たかった", "ない", "なかった", "なくて", "て", "た", "で",
+    "だ", "います", "いました", "いません", "いる", "いた", "くない", "かった", "くて", "くなかった", "る", "う", "く",
+];
+
+/// A run of kana cut into words, each in romaji. The cut with the fewest pieces wins; words from the course
+/// beat particles, and a stem only counts with an ending after it. Kana it does not know stay joined.
+fn words(run: &[char]) -> Vec<String> {
+    let (lex, rare, stems) = &*LEXICON;
+    let n = run.len();
+    let piece = |i: usize, j: usize| run[i..j].iter().collect::<String>();
+    // never cut before a small kana or ー, or right after っ
+    let small = |j: usize| j < n && (small_y(run[j]).is_some() || "ぁぃぅぇぉー".contains(run[j]));
+    let ok_cut = |j: usize| j == n || (!small(j) && run[j - 1] != 'っ');
+    // state 0: after a word; 1: after an ending (another may follow); 2: after a stem (an ending must follow);
+    // 3: after a particle (two particles in a row are rare, so a second one costs more)
+    #[derive(Clone, Copy, PartialEq)]
+    enum K { Word, Particle, Stem, Ending, Unknown }
+    let mut best = vec![[f64::INFINITY; 4]; n + 1];
+    let mut from = vec![[(0usize, 0usize, K::Word); 4]; n + 1];
+    best[0][0] = 0.0;
+    for i in 0..n {
+        for st in 0..4 {
+            let c0 = best[i][st];
+            if c0.is_infinite() {
+                continue;
+            }
+            let mut go = |j: usize, k: K, cost: f64, ns: usize| {
+                if c0 + cost < best[j][ns] {
+                    best[j][ns] = c0 + cost;
+                    from[j][ns] = (i, st, k);
+                }
+            };
+            for j in (i + 1..=n.min(i + 10)).filter(|&j| !small(j)) {
+                let w = piece(i, j);
+                let w = w.as_str();
+                // only a stem may end on っ (it-te, mat-te)
+                if !ok_cut(j) {
+                    if st != 2 && stems.contains(w) {
+                        go(j, K::Stem, 1.1, 2);
+                    }
+                    continue;
+                }
+                if (st == 1 || st == 2) && ENDINGS.contains(&w) {
+                    go(j, K::Ending, 0.05, 1);
+                }
+                if st == 2 {
+                    continue;
+                }
+                if lex.contains(w) {
+                    go(j, K::Word, 1.0, 0);
+                } else if rare.contains(w) {
+                    go(j, K::Word, if j - i == 2 { 1.4 } else { 1.25 }, 0);
+                }
+                if PARTICLES.contains(&w) {
+                    go(j, K::Particle, if st == 3 { 1.3 } else { 1.05 }, 3);
+                }
+                if stems.contains(w) {
+                    go(j, K::Stem, if j - i == 1 { 1.3 } else { 1.1 }, 2);
+                }
+            }
+            if st != 2 {
+                if let Some(j) = (i + 1..=n).find(|&j| ok_cut(j)) {
+                    go(j, K::Unknown, 2.5 * (j - i) as f64, 0);
+                }
+            }
+        }
+    }
+    let mut st = [0, 1, 3].into_iter().min_by(|a, b| best[n][*a].total_cmp(&best[n][*b])).unwrap_or(0);
+    let mut cuts = Vec::new();
+    let mut j = n;
+    while j > 0 {
+        let (i, ps, k) = from[j][st];
+        cuts.push((i, j, k));
+        j = i;
+        st = ps;
+    }
+    cuts.reverse();
+    // endings join their stem, unknown kana join each other; each joined piece is read as a whole
+    let mut parts: Vec<(usize, usize, K)> = Vec::new();
+    for (i, j, k) in cuts {
+        match parts.last_mut() {
+            Some(last) if k == K::Ending || (k == K::Unknown && last.2 == K::Unknown) => {
+                last.1 = j;
+                if k == K::Ending {
+                    last.2 = K::Stem;
+                }
+            }
+            _ => parts.push((i, j, k)),
+        }
+    }
+    let out: Vec<String> = parts
+        .into_iter()
+        .map(|(i, j, k)| match (k, piece(i, j).as_str()) {
+            (K::Particle, "は") => "wa".to_string(),
+            (K::Particle, "へ") => "e".to_string(),
+            (K::Particle, "を") => "o".to_string(),
+            _ => syllables(&run[i..j]),
+        })
+        .collect();
+    out
+}
+
+/// Kana to Hepburn, letter by letter (no spaces added).
+fn syllables(s: &[char]) -> String {
     let mut out = String::new();
     let mut geminate = false;
     let mut i = 0;
     while i < s.len() {
         let ch = s[i];
-        if is_kanji(ch) {
-            return String::new();
-        }
         if ch == 'っ' {
             geminate = true;
             i += 1;
@@ -202,12 +369,7 @@ pub fn kana_to_romaji(text: &str) -> String {
             fixed.push(c);
         }
     }
-    let fixed = GOZAIMASU.replace_all(&fixed, "$1 $2");
-    let mut cs = fixed.chars();
-    match cs.next() {
-        Some(f) => f.to_uppercase().collect::<String>() + cs.as_str(),
-        None => String::new(),
-    }
+    fixed
 }
 
 /// 食べる + たべる -> 食(た)べる ; お願い + おねがい -> お願(ねが)い.

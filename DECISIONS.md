@@ -181,3 +181,10 @@ the game sizing and layout. Package version 2.0.19 so it replaces Beta 17 if it 
 - Games fill the window on PC (no narrow column), 760px wide on big screens with larger words, cards, plates and buttons.
 - Last Train and Lightning 60 sit in the middle of the screen instead of hugging the top.
 - The picture on each game's start screen had lost its colours (it drew black); it now uses the game card colours.
+
+## 2026-12-06 · Beta 16d (2.0.20): romaji with spaces, roomier stories on PC
+- Romaji puts a space between words everywhere (lessons, cards, stories, dictionary): "Douzo yoroshiku onegai shimasu",
+  "Asa desu.", particles は/へ/を read wa/e/o. Words come from a kana word list built from the course
+  (tools/romaji/words.py -> crates/kotobu-core/src/lang/ja_words.txt) plus verb and adjective stems with their endings;
+  stories use their own word breaks. Katakana words stay whole.
+- Stories on PC: the page card fills the screen height, bigger text and picture, the line block centred, wider word panel.

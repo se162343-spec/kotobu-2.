@@ -1448,6 +1448,16 @@ html { overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-x pan-y;
   .page.reader > .sheet .tx b { font-size: 40px; line-height: 1.2; }
   .page.reader > .sheet .tx .mn { font-size: 17px; font-weight: 600; }
   .page.reader > .sheet .chip.round { position: absolute; top: 12px; right: 12px; }
+  /* Beta 16d: the story fills its card, in bigger type, beside a wider word panel */
+  .page.reader { max-width: 1140px; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 32px; }
+}
+@media (min-width: 960px) {
+  .page.reader .spage { min-height: min(54vh, 540px); justify-content: center; gap: 20px; padding: 32px 36px; }
+  .page.reader .sline p.jp { font-size: 27px; }
+  .page.reader .sline .rm { font-size: 16px; }
+  .page.reader .sline .tr { font-size: 16px; }
+  .page.reader .spage > .sline { width: min(100%, 680px); align-self: center; }
+  .page.reader .pic.page { width: 96px; height: 96px; }
 }
 /* lists read as one group with hairlines between rows, as in COSMIC settings */
 .rows { display: flex; flex-direction: column; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
