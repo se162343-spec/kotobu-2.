@@ -14,7 +14,7 @@ use crate::review::load_deck;
 use crate::ui::{failed, load, loading, shuffled, sound_of, Choice, Say};
 use crate::{Ctx, View};
 
-pub const VERSION: &str = "2.0 beta 16d";
+pub const VERSION: &str = "2.0 beta 18";
 /// Lessons skipped on the Start screen carry this date, so they never count as study days.
 pub fn skipped_day() -> NaiveDate {
     NaiveDate::from_ymd_opt(2000, 1, 1).unwrap()
@@ -136,13 +136,6 @@ fn banner_svg(city: &str, tod: &str) -> String {
     )
 }
 
-/// True once, right after an erase: Today says so.
-pub fn just_erased() -> bool {
-    let Ok(Some(ss)) = window().session_storage() else { return false };
-    let hit = ss.get_item("kotobu.erased").ok().flatten().is_some();
-    let _ = ss.remove_item("kotobu.erased");
-    hit
-}
 
 pub fn apply_reminder(s: &Saved) {
     set_reminder(&s.reminder, &t("Your train is waiting"), &t("A few minutes today keeps your streak going."));
@@ -228,8 +221,8 @@ pub fn Profile() -> impl IntoView {
         let first = s.done.values().chain(s.log.keys()).filter(|d| **d != skipped_day()).min().copied().unwrap_or_else(today);
         let since = format!("{} {}", t(MONTHS[first.month0() as usize]), first.year());
         view! {
-            <section class="page" aria-label=t("Profile")>
-                <Head title=t("Profile") back=View::Today/>
+            <section class="page mepage" aria-label=t("Me")>
+                <div class="head"><h1 class="t">{t("Me")}</h1><button class="chip round" aria-label=t("Settings") on:click=move |_| ctx.view.set(View::Settings)>{icon("settings")}</button></div>
                 <div class="hero103">
                     <div class="banner" aria-hidden="true" inner_html=banner_svg(crate::screens::city(&s.lang), crate::data::sky_of(&s))></div>
                     <div class="top">
@@ -265,6 +258,19 @@ pub fn Profile() -> impl IntoView {
                         }).collect_view()}
                     </div>
                 })}
+                <div class="rcard mestreak">
+                    <div class="pagehead"><span><b class="t big">{streak}</b>" "<span class="lab">{t("day streak")}</span></span>
+                    <span class="faint">{if s.progress.streak.freeze > 0 { t("Free pass ready this week") } else { t("1 free pass a week") }}</span></div>
+                    {crate::home::week_strip(&s)}
+                </div>
+                <div class="megoal">
+                    <p class="eyebrow">{t("Daily goal")}</p>
+                    <div class="goal3">
+                        {[(1u32, t("Relaxed"), t("1 lesson")), (2, t("Steady"), t("2 lessons")), (3, t("Serious"), t("3 lessons"))].into_iter().map(|(n, name, sub)| view! {
+                            <button class="rcard" aria-pressed=(s.goal.clamp(1, 3) == n).to_string() on:click=move |_| ctx.saved.update(|s| s.goal = n)><b>{name}</b><span>{sub}</span></button>
+                        }).collect_view()}
+                    </div>
+                </div>
                 <div class="lvlrow">
                     <span class="jp">{tj}</span>
                     <div class="tx"><span>{te}" · "{t("Level {n}").replace("{n}", &lv.to_string())}</span><div class="prog" aria-hidden="true"><div style=format!("width: {pct}%")></div></div></div>
@@ -430,7 +436,7 @@ pub fn Shop() -> impl IntoView {
         let n = s.progress.streak.current(today());
         view! {
             <section class="page" aria-label=t("Streak shop")>
-                <Head title=t("Streak shop") back=View::Play/>
+                <Head title=t("Streak shop") back=View::Profile/>
                 <div class="bigstreak">{flame(s.progress.streak.last_date == Some(today()), true)}<b class="t">{n}</b><span>{if n == 1 { t("day in a row") } else { t("days in a row") }}</span></div>
                 {shop_group(ctx, &s)}
                 <p class="note">{t("You earn XP from lessons, reviews, stories and games.")}</p>
@@ -1117,7 +1123,7 @@ pub fn Settings() -> impl IntoView {
                     {row("backup", "download", t("Backup and restore"), t("Save a backup file"), false)}
                     {row("privacy", "shield", t("Privacy"), t("What stays on this device"), false)}
                     {row("help", "help", t("Help"), format!("Kotobu {VERSION}"), false)}
-                    <button class="row" on:click=move |_| { s.update(|v| v.started = false); ctx.view.set(View::Today) }>
+                    <button class="row" on:click=move |_| { s.update(|v| v.started = false); ctx.view.set(View::Learn) }>
                         <span class="ic">{icon("flag")}</span><span class="tx"><b>{t("Start over")}</b><span>{t("See the welcome screens again. Your progress stays.")}</span></span>{icon("next")}
                     </button>
                     {row("reset", "reset", t("Reset progress"), t("Back to zero"), true)}
@@ -1153,7 +1159,7 @@ pub fn Start() -> impl IntoView {
             v.started = true;
             v.seen_version = VERSION.into();
         });
-        ctx.view.set(View::Today);
+        ctx.view.set(View::Learn);
     };
     move || {
         let ko = s.with(|v| v.lang == "ko");

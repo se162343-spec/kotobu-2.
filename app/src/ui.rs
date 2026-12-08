@@ -22,6 +22,11 @@ thread_local! {
 }
 
 /// When the last multiple-choice answer was picked (js time, ms).
+/// Beta 18: the moment an answer was checked (for the lesson's timing).
+pub fn mark_picked() {
+    PICKED_AT.with(|c| c.set(js_sys::Date::now()));
+}
+
 pub fn picked_at() -> f64 {
     PICKED_AT.with(|c| c.get())
 }
@@ -74,7 +79,7 @@ pub fn failed(e: &str) -> AnyView {
     view! {
         <div class="step finish">
             <p class="note" role="alert">{t("This didn't load. Please try again.")}<br/><small>{e.to_string()}</small></p>
-            <button class="btn" on:click=move |_| ctx.view.set(crate::View::Today)>{t("Back to Today")}</button>
+            <button class="btn" on:click=move |_| ctx.view.set(crate::View::Learn)>{t("Back to the map")}</button>
         </div>
     }
     .into_any()

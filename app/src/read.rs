@@ -8,7 +8,6 @@ use leptos::prelude::*;
 use crate::audio;
 use crate::data::{t, today, DictEntry, Story, StoryLine, StoryRef};
 use crate::icons::icon;
-use crate::screens::{LangSwitch, ProfileButton};
 use crate::ui::{failed, load, loading, Choice, Say, TopBar};
 use crate::{Ctx, View};
 
@@ -127,12 +126,11 @@ pub fn Read() -> impl IntoView {
             }
         });
         view! {
-            <section class="read" aria-label=t("Read")>
+            <section class="read" aria-label=t("Stories")>
                 <div class="top toprow">
-                    <h1 class="t">{t("Read")}</h1>
+                    <h1 class="t">{t("Stories")}</h1>
                     <div class="end">
                         <button class="chip" on:click=move |_| ctx.view.set(View::Dictionary)>{icon("search")}<span class="n">{t("Dictionary")}</span></button>
-                        <span class="phone-only" style="display: contents"><LangSwitch compact=true/><ProfileButton/></span>
                     </div>
                     <div class="levels" role="group" aria-label=t("Level")>{chips}</div>
                 </div>

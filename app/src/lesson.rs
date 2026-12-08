@@ -271,7 +271,7 @@ fn plan(f: &LessonFile, drawable: &dyn Fn(&str) -> bool) -> Vec<Item> {
 
 /// Word tiles for a Build step: the lesson's own, else the words of a spaced line, else a short line cut into
 /// pieces of two or three letters (shortcut: such pieces are not grammar words; fine for ordering practice).
-fn tiles_for(p: &Phrase) -> Option<(Vec<String>, bool)> {
+pub(crate) fn tiles_for(p: &Phrase) -> Option<(Vec<String>, bool)> {
     if p.tiles.len() >= 2 {
         return Some((p.tiles.clone(), p.tiles_join_with_space));
     }
@@ -331,9 +331,12 @@ pub fn LessonPlayer(id: String) -> impl IntoView {
             (Some(Err(e)), _, _, _) | (_, Some(Err(e)), _, _) | (_, _, Some(Err(e)), _) => return failed(&e),
             _ => return loading(),
         };
-        let rewind = ctx.saved.with_untracked(|s| rewind_words(s, &d, &f.cards));
-        let pool: Vec<String> = d.iter().filter(|c| crate::data::is_core_word(&c.id)).take(80).map(|c| c.meaning.get(&ui)).collect();
-        view! { <Run f=f strokes=st kanji=kj rewind=rewind pool=pool/> }.into_any()
+        // Beta 18: phrase lessons are short (four phrases, six screens); script lessons keep their writing
+        if f.lesson.kind != "script" {
+            return view! { <crate::short::ShortLesson f=f/> }.into_any();
+        }
+        let _ = (&d, &ui);
+        view! { <Run f=f strokes=st kanji=kj rewind=vec![] pool=vec![]/> }.into_any()
     }
 }
 
@@ -342,6 +345,7 @@ const FAST_MS: f64 = 4500.0;
 
 /// Rewind's words (Beta 16), at most five: today's Hard words from Discover first, then words due in the next two
 /// days (the ones about to be forgotten), then other words still being learned. None of this lesson's own.
+#[allow(dead_code)]
 fn rewind_words(s: &crate::data::Saved, deck: &[CardInfo], own: &[String]) -> Vec<CardInfo> {
     let now = crate::data::now_ms();
     let soon = now + 2 * kotobu_core::dates::DAY;
@@ -402,7 +406,7 @@ fn say_slow(text: &str) {
 }
 
 #[component]
-fn Slow(text: String) -> impl IntoView {
+pub(crate) fn Slow(text: String) -> impl IntoView {
     view! { <button class="say slow" aria-label=t("Listen slowly") on:click=move |_| say_slow(&text)>"½×"</button> }
 }
 
@@ -931,6 +935,11 @@ enum Turn {
 /// The scene as a role-play: a conversation that builds up like a chat. People speak to you and you answer,
 /// picking or putting together your reply; they react, and the talk moves on to the next moment of the day.
 /// At the end you choose what to say, and each answer takes the talk somewhere else.
+/// Beta 18: the unit's Conversation is a lesson's scene on its own.
+pub fn scene_chat(f: Arc<LessonFile>, on_done: Callback<bool>) -> AnyView {
+    view! { <SceneChat f=f on_done=on_done/> }.into_any()
+}
+
 #[component]
 fn SceneChat(f: Arc<LessonFile>, on_done: Callback<bool>) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
@@ -1380,6 +1389,16 @@ fn Rewind(words: Vec<CardInfo>, pool: Vec<String>, score: RwSignal<Score>, on_do
 #[component]
 pub fn UnitReview(key: String) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
+    // the course must be there to know the unit's lessons
+    move || match ctx.levels.get() {
+        Some(_) => view! { <UnitReviewInner key=key.clone()/> }.into_any(),
+        None => loading(),
+    }
+}
+
+#[component]
+fn UnitReviewInner(key: String) -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
     let (lang, ui) = ctx.saved.with_untracked(|s| (s.lang.clone(), s.ui.clone()));
     let unit = ctx.levels.get_untracked().and_then(|lv| {
         lv.iter()
@@ -1391,11 +1410,8 @@ pub fn UnitReview(key: String) -> impl IntoView {
     let ids: Vec<String> =
         unit.map(|u| u.lessons.iter().filter(|l| l.kind != "script").map(|l| l.id.clone()).collect()).unwrap_or_default();
     let files: Vec<_> = ids.iter().map(|id| load::<LessonFile>(format!("assets/content/{lang}/lessons/{id}.{ui}.json"))).collect();
-    let strokes = load::<Strokes>("assets/content/strokes.json".into());
-    let kanji = load::<std::collections::HashMap<String, KanjiInfo>>("assets/content/kanji.json".into());
     on_cleanup(audio::hush);
     move || {
-        let (Some(Ok(st)), Some(Ok(kj))) = (strokes.get(), kanji.get()) else { return loading() };
         let mut got = vec![];
         for f in &files {
             match f.get() {
@@ -1423,6 +1439,9 @@ pub fn UnitReview(key: String) -> impl IntoView {
         }
         all.sort_by_key(|x| x.2);
         all.truncate(8);
+        if all.is_empty() {
+            return failed("this unit has no phrases to test");
+        }
         let file = LessonFile {
             lesson: crate::data::Lesson {
                 id: format!("unit:{key}"),
@@ -1435,69 +1454,13 @@ pub fn UnitReview(key: String) -> impl IntoView {
             branch: None,
             cards: all.iter().map(|x| x.1.clone()).collect(),
         };
-        view! { <Run f=Arc::new(file) strokes=st kanji=kj rewind=vec![] pool=vec![]/> }.into_any()
-    }
-}
-
-/// The end of a unit review: the stamp (or how close it was), and each phrase with its five dots.
-#[component]
-fn UnitDone(f: Arc<LessonFile>, score: Score) -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    let lang = ctx.saved.with_untracked(|s| s.lang.clone());
-    let pct = (score.right * 100).checked_div(score.asked).unwrap_or(100);
-    let pass = pct >= 70;
-    let key = f.lesson.id.clone();
-    let now = crate::data::now_ms();
-    ctx.saved.update(|s| {
-        for (k, id) in f.cards.iter().enumerate() {
-            s.touch(id, !score.missed.contains(&k), now);
-        }
-        if pass {
-            s.passed.entry(key.clone()).or_insert(today());
-        }
-    });
-    let rows = f
-        .lesson
-        .phrases
-        .iter()
-        .enumerate()
-        .map(|(k, p)| {
-            let st = ctx.saved.with_untracked(|s| crate::data::strength(s.cards.iter().find(|c| Some(&c.id) == f.cards.get(k)).and_then(|c| c.srs.as_ref())));
-            view! { <div class="mrow"><b class="jp" lang=lang.clone()>{p.text.clone()}</b>{score.missed.contains(&k).then(|| view! { <span class="lv">{t("to fix")}</span> })}<Dots n=st/></div> }
-        })
-        .collect_view();
-    let fix = score.missed.len();
-    view! {
-        <div class="step finish">
-            {if pass {
-                view! { <div class="stamp seal" aria-hidden="true"><span class="jp">{if lang == "ko" { "完" } else { "済" }}</span></div> }.into_any()
-            } else {
-                view! { <div class="stamp ring" aria-hidden="true"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="38" class="rg"/></svg></div> }.into_any()
-            }}
-            <h1 class="t">{if pass { t("Unit stamped") } else { t("Almost there") }}</h1>
-            <p class="mn center">{f.lesson.title.clone()}</p>
-            <ul class="stats">
-                <li><b>{format!("{pct}%")}</b><span>{t("first try")}</span></li>
-                <li><b>{f.lesson.phrases.len() - fix}</b><span>{t("solid")}</span></li>
-                <li><b>{fix}</b><span>{t("to fix")}</span></li>
-            </ul>
-            <div class="panel"><p class="eyebrow">{t("The unit's phrases")}</p>{rows}</div>
-            <p class="note center">{if pass {
-                t("The stamp is on your map. The phrases to fix come first in tomorrow's Discover.")
-            } else {
-                t("Seven in ten right gets the stamp. The phrases to fix come first in tomorrow's Discover; try again after.")
-            }}</p>
-            <button class="btn" on:click=move |_| ctx.view.set(View::Learn)>{t("Back to the map")}{icon("arrow")}</button>
-        </div>
+        view! { <crate::short::ShortLesson f=Arc::new(file) test=true/> }.into_any()
     }
 }
 
 /// The last page: the scene with its translations, how well you know each phrase, and what you earned.
 #[component]
 fn Finish(f: Arc<LessonFile>, score: Score) -> impl IntoView {
-    if f.lesson.kind == "review" {
-        return view! { <UnitDone f=f score=score/> }.into_any();
-    }
     let ctx = expect_context::<Ctx>();
     let id = f.lesson.id.clone();
     let lang = ctx.saved.with_untracked(|s| s.lang.clone());
@@ -1551,15 +1514,13 @@ fn Finish(f: Arc<LessonFile>, score: Score) -> impl IntoView {
             <ul class="gains">
                 {(cards > 0).then(|| view! { <li><b>{format!("+{cards}")}</b><span>{t("new cards for your reviews")}</span></li> })}
                 {(after.2 > before.2).then(|| view! { <li><b>{after.2}</b><span>{t("day streak")}</span></li> })}
-                {(!missed.is_empty()).then(|| view! { <li><b>{missed.len()}</b><span>{t("back tomorrow in Discover:")}" "<span class="jp">{missed.join("、")}</span></span></li> })}
+                {(!missed.is_empty()).then(|| view! { <li><b>{missed.len()}</b><span>{t("first in your next review:")}" "<span class="jp">{missed.join("、")}</span></span></li> })}
                 {(score.skipped > 0).then(|| view! { <li><b>{score.skipped}</b><span>{t("steps skipped because you already knew them")}</span></li> })}
                 {(score.rewind.1 > 0).then(|| view! { <li><b>{format!("{}/{}", score.rewind.0, score.rewind.1)}</b><span>{t("older words refreshed in Rewind")}</span></li> })}
             </ul>
-            {if ctx.flow.get_untracked() {
-                view! { <button class="btn" on:click=move |_| ctx.view.set(crate::screens::ride_on(ctx))>{t("On to Use it")}{icon("arrow")}</button> }.into_any()
-            } else {
+            {{
                 view! {
-                    <button class="btn" on:click=move |_| ctx.view.set(View::Today)>{t("Back to Today")}{icon("arrow")}</button>
+                    <button class="btn" on:click=move |_| ctx.view.set(View::Learn)>{t("Back to the map")}{icon("arrow")}</button>
                     {(cards > 0).then(|| view! { <button class="btn ghost" on:click=move |_| ctx.view.set(View::Review)>{t("See your flashcards")}</button> })}
                 }.into_any()
             }}
@@ -1671,7 +1632,7 @@ mod tests {
 /// pitch line is drawn over both. "Can't speak now" skips it with no loss; with no microphone it falls back to
 /// saying it out loud. The recording never leaves the device.
 #[component]
-fn SpeakAloud(text: String, on_done: Callback<bool>) -> impl IntoView {
+pub(crate) fn SpeakAloud(text: String, on_done: Callback<bool>) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let s = ctx.saved.get_untracked();
     let pitch = s.lang == "ja";

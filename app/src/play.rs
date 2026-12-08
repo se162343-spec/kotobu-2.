@@ -1,7 +1,7 @@
 //! Play: six quick games on the words the learner has met, the newest lessons first.
 use std::sync::Arc;
 
-use kotobu_core::path::{XpReason, GAME_CAP};
+use kotobu_core::path::XpReason;
 use leptos::prelude::*;
 use wasm_bindgen::prelude::*;
 
@@ -9,7 +9,6 @@ use crate::audio;
 use crate::data::{t, today, CardInfo, Saved};
 use crate::icons::icon;
 use crate::review::load_deck;
-use crate::screens::{LangSwitch, ProfileButton};
 use crate::ui::{failed, loading, shuffled, Choice, Say, TopBar};
 use crate::{Ctx, View};
 
@@ -35,14 +34,6 @@ pub fn game_skill(id: &str) -> usize {
     }
 }
 
-/// Beta 16: the game that trains a skill.
-pub fn game_for_skill(k: usize) -> &'static str {
-    match k {
-        0 => "listening",
-        2 => "tiles",
-        _ => "sushi",
-    }
-}
 
 pub fn game_name(g: &(&str, &'static str, &'static str, &str), lang: &str) -> String {
     t(if lang == "ko" { g.2 } else { g.1 })
@@ -115,59 +106,26 @@ pub fn pool_of(deck: &[CardInfo], s: &Saved, min: usize) -> Vec<CardInfo> {
     out
 }
 
-#[component]
-pub fn Play() -> impl IntoView {
+/// Beta 18: the six games as picture cards, for the Practice tab.
+pub fn game_cards(lang: &str) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    move || {
-        let s = ctx.saved.get();
-        let earned = s.progress.xp.game_xp_today(today());
-        view! {
-            <section class="play" aria-label=t("Play")>
-                <div class="top toprow">
-                    <h1 class="t">{t("Play")}</h1>
-                    <div class="end phone-only"><LangSwitch compact=true/><ProfileButton/></div>
-                </div>
-                <p class="count">{t("Games use words you know, the ones due soon first, and every answer counts toward a word's strength. Today: {n} of {m} game XP.").replace("{n}", &earned.to_string()).replace("{m}", &GAME_CAP.to_string())}</p>
-                {
-                    // Beta 16: the game for the weakest skill this week
-                    let weak = s.weakest_skill(today());
-                    let id = weak.map_or("quiz", game_for_skill);
-                    let g = GAMES.iter().find(|g| g.0 == id).copied().unwrap_or(GAMES[5]);
-                    let why = match weak {
-                        Some(k) => t("{x} needs the most work this week").replace("{x}", &crate::data::skill_name(k)),
-                        None => t("A quick round on the words due soon"),
-                    };
-                    view! {
-                        <button class="row picked" on:click=move |_| ctx.view.set(View::Game(id.to_string()))>
-                            <span class="ic">{icon("play")}</span>
-                            <span class="tx"><b>{t("Picked for you · {x}").replace("{x}", &game_name(&g, &s.lang))}</b><span>{why}</span></span>
-                            {icon("next")}
-                        </button>
-                    }
+    view! {
+        <div class="glist">
+            {GAMES.iter().map(|g| {
+                let id = g.0;
+                let best = game_best(lang, id);
+                view! {
+                    <button class="gcard" on:click=move |_| ctx.view.set(View::Game(id.to_string()))>
+                        <span class="art" aria-hidden="true" inner_html=game_art(id, lang)></span>
+                        <span class="tx">
+                            <b class="t">{game_name(g, lang)}</b>
+                            <span>{t(g.3)}</span>
+                            <span class="best">{if best > 0 { t("Best: {n}").replace("{n}", &best.to_string()) } else { t("Not played yet") }}</span>
+                        </span>
+                    </button>
                 }
-                <button class="row shoprow" on:click=move |_| ctx.view.set(View::Shop)>
-                    <span class="ic">{icon("shop")}</span>
-                    <span class="tx"><b>{t("Streak shop")}</b><span>{t("Spend XP on a streak freeze or reviver")}</span></span>
-                    <span class="xp">{format!("{} XP", s.progress.xp.balance())}</span>
-                </button>
-                <div class="glist">
-                    {GAMES.iter().map(|g| {
-                        let id = g.0;
-                        let best = game_best(&s.lang, id);
-                        view! {
-                            <button class="gcard" on:click=move |_| ctx.view.set(View::Game(id.to_string()))>
-                                <span class="art" aria-hidden="true" inner_html=game_art(id, &s.lang)></span>
-                                <span class="tx">
-                                    <b class="t">{game_name(g, &s.lang)}</b>
-                                    <span>{t(g.3)}</span>
-                                    <span class="best">{if best > 0 { t("Best: {n}").replace("{n}", &best.to_string()) } else { t("Not played yet") }}</span>
-                                </span>
-                            </button>
-                        }
-                    }).collect_view()}
-                </div>
-            </section>
-        }
+            }).collect_view()}
+        </div>
     }
 }
 
@@ -196,7 +154,7 @@ pub fn Game(kind: String) -> impl IntoView {
                 if let Some(unit) = kind.strip_prefix("unit:") {
                     Some((all.iter().filter(|c| c.home.starts_with(&format!("{unit}."))).cloned().collect::<Vec<_>>(), View::Learn))
                 } else if kind == "catchup" {
-                    Some((all.iter().filter(|c| s.missed.contains(&c.id)).cloned().collect(), View::Today))
+                    Some((all.iter().filter(|c| s.missed.contains(&c.id)).cloned().collect(), View::Learn))
                 } else {
                     None
                 }
@@ -376,7 +334,7 @@ fn Arcade(kind: String, words: Vec<CardInfo>) -> impl IntoView {
         // on today's ride, leaving the game after it counted goes on to the day's summary
         let quit = Closure::<dyn Fn()>::new(move || {
             let used = ctx.saved.with_untracked(|s| s.used_on == Some(today()));
-            ctx.view.set(if used { crate::screens::after_stop(ctx, View::Play) } else { View::Play })
+            ctx.view.set(if used { crate::screens::after_stop(ctx, View::Review) } else { View::Review })
         })
         .into_js_value();
         start_game(&el, &parse(&serde_json::Value::Array(list.clone())), &parse(&opt), &say, &done, &quit, &ans);

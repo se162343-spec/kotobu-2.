@@ -2,7 +2,7 @@
 //! and what the learner has done (kept in the browser's storage for now).
 use std::collections::{BTreeMap, HashMap};
 
-use chrono::{Local, NaiveDate, Timelike};
+use chrono::{Datelike, Local, NaiveDate, Timelike};
 use kotobu_core::dates::date_of;
 use kotobu_core::path::{DayEvents, Progress, Stops};
 use kotobu_core::queue::{self, DayStats};
@@ -276,39 +276,6 @@ pub type DictEntry = (String, String, Tr, String);
 pub type KanjiInfo = (Tr, String, String, serde_json::Value);
 pub type Strokes = HashMap<String, Vec<Vec<(f64, f64)>>>;
 
-// ---------------- map art (copied from 1.0 by tools/map-art) ----------------
-
-#[derive(Deserialize)]
-pub struct Art {
-    pub ja: Vec<(String, u32, u32, String)>,
-    pub ko: Vec<(String, u32, u32, String)>,
-    pub lm: Landmarks,
-}
-
-#[derive(Deserialize)]
-pub struct Landmarks {
-    pub ja: Vec<String>,
-    pub ko: Vec<String>,
-}
-
-impl Art {
-    pub fn load() -> Art {
-        serde_json::from_str(include_str!("../assets/map-art.json")).expect("map-art.json is made by tools/map-art")
-    }
-    pub fn pieces(&self, lang: &str) -> &[(String, u32, u32, String)] {
-        if lang == "ko" {
-            &self.ko
-        } else {
-            &self.ja
-        }
-    }
-    /// One of the six district landmarks, as a whole <svg>.
-    pub fn landmark(&self, lang: &str, n: usize) -> String {
-        let l = if lang == "ko" { &self.lm.ko } else { &self.lm.ja };
-        format!(r#"<svg viewBox="0 0 132 96" aria-hidden="true">{}</svg>"#, l[n % l.len()])
-    }
-}
-
 /// How much the whole page is zoomed for a text size (see `.app { zoom }` in app.css).
 pub fn page_zoom(text: u32) -> f64 {
     match text {
@@ -392,6 +359,10 @@ pub struct Saved {
     pub skills: BTreeMap<NaiveDate, [(u32, u32); 4]>,
     /// Beta 16: a light day (too many cards waiting): the cards take the lesson's place, streak safe
     pub light: Option<NaiveDate>,
+    /// Beta 18: the daily goal, in lessons (1 Relaxed, 2 Steady, 3 Serious)
+    pub goal: u32,
+    /// Beta 18: the Monday of the week the free streak pass was last given
+    pub free_freeze: Option<NaiveDate>,
 }
 
 impl Default for Saved {
@@ -400,7 +371,7 @@ impl Default for Saved {
             lang: "ja".into(),
             ui: "en".into(),
             palette: "sumi".into(),
-            theme: "light".into(),
+            theme: "dark".into(),
             done: BTreeMap::new(),
             progress: Progress::default(),
             used_on: None,
@@ -434,10 +405,12 @@ impl Default for Saved {
             photo: String::new(),
             custom: vec![],
             pending: vec![],
-            look: 1,
+            look: 2,
             disc: (None, vec![]),
             skills: BTreeMap::new(),
             light: None,
+            goal: 1,
+            free_freeze: None,
         }
     }
 }
@@ -457,6 +430,12 @@ impl Saved {
             self.palette = "sumi".into();
             self.theme = "light".into();
             self.look = 1;
+        }
+        // Beta 18: Ink (Sumi on the dark side) becomes the default look, once
+        if self.look < 2 {
+            self.palette = "sumi".into();
+            self.theme = "dark".into();
+            self.look = 2;
         }
     }
 
@@ -553,16 +532,34 @@ impl Saved {
         }
     }
 
+    /// Beta 18: a day counts for the streak with one lesson, conversation or unit test done, or a review
+    /// session finished. Reviews never hold a lesson back any more.
     pub fn stops(&self, today: NaiveDate) -> Stops {
-        // Discover counts as done when there is nothing to do there (useful words from today's own lessons wait for tomorrow)
-        let warm = self.warm_on == Some(today) || (self.due(&self.lang, now_ms()).is_empty() && !self.has_backlog(&self.lang, today));
-        // Beta 16: on a light day the cards are the lesson, so clearing them keeps the streak
-        let light = self.light == Some(today) && self.warm_on == Some(today);
-        Stops { warmup: warm, lesson: light || self.done.values().any(|d| *d == today), use_it: self.used_on == Some(today) }
+        let lesson = self.done.values().any(|d| *d == today)
+            || self.passed.iter().any(|(k, d)| k.starts_with("unit:") && *d == today)
+            || self.warm_on == Some(today);
+        Stops { warmup: true, lesson, use_it: self.used_on == Some(today) }
+    }
+
+    /// Beta 18: lessons, conversations and unit tests finished today in this language (for the daily goal).
+    pub fn lessons_today(&self, lang: &str, today: NaiveDate) -> u32 {
+        let stops = self.done.iter().filter(|(id, d)| **d == today && card_lang(id) == lang).count();
+        let tests = self.passed.iter().filter(|(k, d)| **d == today && k.strip_prefix("unit:").is_some_and(|u| card_lang(u) == lang)).count();
+        (stops + tests) as u32
+    }
+
+    /// Beta 18: one free streak pass each week (held one at a time, used by itself on a missed day).
+    pub fn weekly_freeze(&mut self, day: NaiveDate) {
+        let monday = day - chrono::Duration::days(day.weekday().num_days_from_monday() as i64);
+        if self.free_freeze != Some(monday) {
+            self.free_freeze = Some(monday);
+            self.progress.streak.freeze = self.progress.streak.freeze.max(1);
+        }
     }
 
     pub fn check_day(&mut self) -> DayEvents {
         let day = today();
+        self.weekly_freeze(day);
         let stops = self.stops(day);
         self.progress.check_day(stops, day)
     }
@@ -580,6 +577,7 @@ impl Saved {
                 }
             }
         }
+        self.weekly_freeze(today);
         let stops = self.stops(today);
         self.progress.check_day(stops, today);
     }
@@ -742,10 +740,6 @@ pub fn stage_name(n: u8) -> String {
     t(["New", "Learning", "Familiar", "Strong", "Mastered"][(n.clamp(1, 5) - 1) as usize])
 }
 
-/// Skill names, in the order `Saved::skill` counts them.
-pub fn skill_name(k: usize) -> String {
-    t(["Listening", "Reading", "Writing", "Speaking"][k.min(3)])
-}
 
 /// A core word from the word lists ("ja:N5:12"), not a lesson phrase ("N5.1.2#0") or the learner's own word ("ja:x:3").
 pub fn is_core_word(id: &str) -> bool {
@@ -771,10 +765,6 @@ pub fn today() -> NaiveDate {
     Local::now().date_naive()
 }
 
-/// The scenery's time of day, from the clock.
-pub fn time_of_day() -> &'static str {
-    clock_time_of_day()
-}
 
 /// The sky the learner chose, or the clock's.
 pub fn sky_of(s: &Saved) -> &'static str {

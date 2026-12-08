@@ -4,15 +4,12 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use chrono::Datelike;
-use kotobu_core::dates::DAY;
-use kotobu_core::scheduler::{self, Options, MASTERED_LEVEL};
+use kotobu_core::scheduler::{self, Options};
 use leptos::prelude::*;
 
 use crate::audio;
 use crate::data::{now_ms, t, today, CardInfo, KanjiInfo};
 use crate::icons::icon;
-use crate::screens::{LangSwitch, ProfileButton};
 use crate::ui::{failed, line_html, load, loading, sound_of, Say, SayProps, TopBar};
 use crate::{Ctx, View};
 
@@ -53,135 +50,103 @@ pub fn load_deck(lang: &str) -> RwSignal<Option<Result<Arc<Vec<CardInfo>>, Strin
     load::<Vec<CardInfo>>(format!("assets/content/{lang}/cards.json"))
 }
 
+/// Beta 18: the Practice tab. One Review button (the words due), weak words, the Library and dictionary,
+/// and the six games (they use only words you already know).
 #[component]
 pub fn Review() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    let lang = Memo::new(move |_| ctx.saved.with(|s| s.lang.clone()));
-    let cards = RwSignal::new(load_deck(&lang.get_untracked()));
-    Effect::new(move |prev: Option<String>| {
-        let l = lang.get();
-        if prev.is_some_and(|p| p != l) {
-            cards.set(load_deck(&l));
-        }
-        l
-    });
     move || {
-        let list = match cards.get().get() {
-            Some(Ok(l)) => l,
-            Some(Err(e)) => return failed(&e),
-            None => return loading(),
-        };
         let s = ctx.saved.get();
         let now = now_ms();
         let mine = s.mine(&s.lang);
         let due = s.ready(&s.lang, now).len();
-        let known = mine.iter().filter(|&&i| s.cards[i].srs.as_ref().is_some_and(|x| x.level >= MASTERED_LEVEL)).count();
-        let learning = mine.len() - known;
-        // the next seven days, today first
-        let week: Vec<usize> = (0..7)
-            .map(|d| {
-                let end = kotobu_core::dates::start_of_day(now, d + 1);
-                mine.iter()
-                    .filter(|&&i| s.cards[i].srs.as_ref().and_then(|x| x.due).is_some_and(|x| x < end && (d == 0 || x >= end - DAY)))
-                    .count()
-                    + if d == 0 { mine.iter().filter(|&&i| s.cards[i].srs.is_none()).count() } else { 0 }
-            })
-            .collect();
-        let top = *week.iter().max().unwrap_or(&1).max(&1);
-        let bars = week
-            .iter()
-            .enumerate()
-            .map(|(d, n)| {
-                let day = today() + chrono::Duration::days(d as i64);
-                let name = if d == 0 { t("Today") } else { t(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][day.weekday().num_days_from_monday() as usize]) };
-                view! { <li><span class="n">{*n}</span><span class="bar"><span style=format!("height: {}%", n * 100 / top)></span></span><span class="d">{name}</span></li> }
-            })
-            .collect_view();
-        // word of the day: the same word all day, from the words of this language
-        let words: Vec<&CardInfo> = list.iter().filter(|c| c.id.contains(':')).collect();
-        let wotd = (!words.is_empty()).then(|| words[today().num_days_from_ce() as usize % words.len()].clone());
-        let start = if due > 0 {
-            view! {
-                <div class="lesson-card review-card">
-                    <div class="txt">
-                        <p class="eyebrow"><span class="dot"></span>{t("Ready now")}</p>
-                        <h2 class="t">{if due == 1 { t("1 card is waiting") } else { t("{n} cards are waiting").replace("{n}", &due.to_string()) }}</h2>
-                        <p class="meta">{t("About {n} min").replace("{n}", &(due.min(100) / 6 + 1).to_string())}</p>
-                    </div>
-                    <div class="go"><button class="btn" on:click=move |_| ctx.view.set(View::Session(false))>{t("Start review")}{icon("arrow")}</button></div>
-                </div>
-            }
-            .into_any()
-        } else if mine.is_empty() {
-            view! {
-                <div class="lesson-card review-card"><div class="txt" style="padding-bottom: 20px">
-                    <h2 class="t">{t("No cards yet")}</h2>
-                    <p class="meta">{t("Words from your lessons arrive here.")}</p>
-                </div>
-                <div class="go"><button class="btn" on:click=move |_| ctx.view.set(View::Learn)>{t("Go to Learn")}{icon("arrow")}</button></div></div>
-            }
-            .into_any()
+        let strength = |i: usize| crate::data::strength(s.cards[i].srs.as_ref());
+        let learning = mine.iter().filter(|&&i| strength(i) <= 2).count();
+        let familiar = mine.iter().filter(|&&i| strength(i) == 3).count();
+        let strong = mine.len() - learning - familiar;
+        let weak = weak_queue(&s).len();
+        let wide = ctx.vw.get() >= 960.0;
+        let (title, sub) = if mine.is_empty() {
+            (t("No cards yet"), t("Words from your lessons arrive here."))
+        } else if due == 0 {
+            (t("All caught up"), t("The next ones come back later. Try a game or a story."))
+        } else if due == 1 {
+            (t("1 word to review"), t("Words come back just before you would forget them. One tap, nothing to set up."))
         } else {
-            view! {
-                <div class="lesson-card review-card"><div class="txt" style="padding-bottom: 20px">
-                    <p class="eyebrow"><span class="dot"></span>{t("All caught up")}</p>
-                    <h2 class="t">{t("Nothing to review right now")}</h2>
-                    <p class="meta">{t("Your cards come back on the right day. See you then.")}</p>
-                </div></div>
-            }
-            .into_any()
+            (t("{n} words to review").replace("{n}", &due.to_string()), t("Words come back just before you would forget them. One tap, nothing to set up."))
         };
-        view! {
-            <section class="review" aria-label=t("Review")>
-                <div class="top toprow">
-                    <h1 class="t">{t("Review")}</h1>
-                    <div class="end phone-only"><LangSwitch compact=true/><ProfileButton/></div>
-                </div>
-                {start}
-                <button class="row libraryrow" on:click=move |_| ctx.view.set(View::Library)>
-                    <span class="ic">{icon("book")}</span>
-                    <span class="tx"><b>{t("Library")}</b><span>{t("Your decks, kanji and your own words")}</span></span>
-                    {icon("next")}
+        let hero = view! {
+            <div class="rcard strong phero">
+                <div class="pagehead"><span class="eyebrow s">{t("Review")}</span><span class="faint">{if due == 0 { t("Done for today") } else { t("About {n} min").replace("{n}", &(due.min(100) / 6 + 1).to_string()) }}</span></div>
+                <h2 class="t">{title}</h2>
+                <p class="dim">{sub}</p>
+                {(!mine.is_empty()).then(|| view! { <p class="faint small">{t("{a} learning · {b} familiar · {c} strong").replace("{a}", &learning.to_string()).replace("{b}", &familiar.to_string()).replace("{c}", &strong.to_string())}</p> })}
+                {(due > 0).then(|| view! { <button class="btn" on:click=move |_| ctx.view.set(View::Session(false))>{t("Start review")}{icon("arrow")}</button> })}
+                {mine.is_empty().then(|| view! { <button class="btn" on:click=move |_| ctx.view.set(View::Learn)>{t("Go to Learn")}{icon("arrow")}</button> })}
+            </div>
+        };
+        let chart = if s.lang == "ko" { t("Hangul and your words") } else { t("Kana, kanji and your words") };
+        let check = crate::screens::checkpoint_due(&s, today()).then(|| {
+            let stage = (s.done.len() / 40 + 1).min(6).to_string();
+            view! {
+                <button class="row" on:click=move |_| ctx.view.set(View::Checkpoint(stage.clone()))>
+                    <span class="tile-ic">{icon("flag")}</span><span class="tx"><b>{t("Monthly checkpoint")}</b><span>{t("A real-life reading or listening task")}</span></span>{icon("next")}
                 </button>
-                <ul class="stats3">
-                    <li><b>{mine.len()}</b><span>{t("cards")}</span></li>
-                    <li><b>{learning}</b><span>{t("learning")}</span></li>
-                    <li><b>{known}</b><span>{t("well known")}</span></li>
-                </ul>
-                <div class="group">
-                    <h2>{t("Coming up")}</h2>
-                    <ul class="weekbars">{bars}</ul>
-                </div>
-                {wotd.map(|w| {
-                    let snd = sound_of(&s, &w.front, &w.reading, "");
-                    view! {
-                        <div class="group">
-                            <h2>{t("Word of the day")}</h2>
-                            <div class="wotd">
-                                <Say text=w.front.clone()/>
-                                <div class="tx">
-                                    <b class="jp" lang=s.lang.clone()>{w.front.clone()}</b>
-                                    {(!snd.is_empty()).then(|| view! { <span class="rd">{if s.lang == "ja" && w.reading != w.front { format!("{} · {snd}", w.reading) } else { snd }}</span> })}
-                                    <span>{w.meaning.get(&s.ui)}</span>
-                                </div>
-                            </div>
-                        </div>
-                    }
-                })}
+            }
+        });
+        let rows = view! {
+            <div class="rows">
+                <button class="row" disabled=weak == 0 on:click=move |_| ctx.view.set(View::Weak)>
+                    <span class="tile-ic">{icon("target")}</span><span class="tx"><b>{t("Weak words")}</b><span>{if weak == 0 { t("Nothing weak right now") } else { t("{n} words you often miss").replace("{n}", &weak.to_string()) }}</span></span>{icon("next")}
+                </button>
+                <button class="row" on:click=move |_| ctx.view.set(View::Library)>
+                    <span class="tile-ic jp">{if s.lang == "ko" { "한" } else { "あ" }}</span><span class="tx"><b>{t("Library")}</b><span>{chart}</span></span>{icon("next")}
+                </button>
+                <button class="row" on:click=move |_| ctx.view.set(View::Dictionary)>
+                    <span class="tile-ic">{icon("search")}</span><span class="tx"><b>{t("Dictionary")}</b><span>{t("Look up any word")}</span></span>{icon("next")}
+                </button>
+                {check}
+            </div>
+        };
+        let games = crate::play::game_cards(&s.lang);
+        view! {
+            <section class="practice" aria-label=t("Practice")>
+                <h1 class="t">{t("Practice")}</h1>
+                {if wide { view! { <div class="ptop">{hero}{rows}</div> }.into_any() } else { view! { {hero}{rows} }.into_any() }}
+                <div class="pagehead"><h2 class="t">{t("Games")}</h2><span class="faint">{t("Only words you already know")}</span></div>
+                {games}
             </section>
         }
         .into_any()
     }
 }
 
+/// Beta 18: weak words: missed ones first, then the weakest that have been reviewed, at most 12.
+pub fn weak_queue(s: &crate::data::Saved) -> Vec<usize> {
+    let mut v: Vec<usize> = s
+        .mine(&s.lang)
+        .into_iter()
+        .filter(|&i| {
+            let c = &s.cards[i];
+            s.missed.contains(&c.id) || c.srs.as_ref().is_some_and(|x| x.lapses > 0 && crate::data::strength(Some(x)) <= 2)
+        })
+        .collect();
+    v.sort_by_key(|&i| (!s.missed.contains(&s.cards[i].id), crate::data::strength(s.cards[i].srs.as_ref())));
+    v.truncate(12);
+    v
+}
+
 /// A review session. `warmup` is Today's Discover: at most 20 due cards, then up to 5 new useful words.
 #[component]
-pub fn Session(warmup: bool) -> impl IntoView {
+pub fn Session(warmup: bool, #[prop(optional)] weak: bool) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let lang = ctx.saved.with_untracked(|s| s.lang.clone());
     let deck = load_deck(&lang);
     on_cleanup(audio::hush);
     let queue = StoredValue::new(ctx.saved.with_untracked(|s| {
+        if weak {
+            return weak_queue(s);
+        }
         let d = if warmup { s.due(&s.lang, now_ms()) } else { s.ready(&s.lang, now_ms()) };
         // Beta 16: a light day clears more of the pile, oldest first, and brings no new words
         let cap = if s.is_light(today()) { crate::data::LIGHT_CAP } else { WARMUP_CAP };
@@ -277,7 +242,7 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool) 
     // which side faces you; once the answer is shown the card turns both ways
     let turned = RwSignal::new(false);
     let again = RwSignal::new(0u32);
-    let back = if warmup { View::Today } else { View::Review };
+    let back = if warmup { View::Learn } else { View::Review };
     let total = Signal::derive(move || queue.with(|q| q.len()) + n_new + later.with(|l| l.len()));
     let close = {
         let back = back.clone();
@@ -408,11 +373,6 @@ fn Cards(deck: Arc<Deck>, queue: Vec<usize>, news: Vec<CardInfo>, warmup: bool) 
                     s.warm_on = Some(today());
                     s.check_day();
                 });
-            }
-            // on today's ride Discover leads straight into the lesson
-            if warmup && ctx.flow.get_untracked() {
-                set_timeout(move || ctx.view.set(crate::screens::ride_on(ctx)), std::time::Duration::from_millis(0));
-                return ().into_any();
             }
             let back = back.clone();
             return view! {

@@ -188,3 +188,19 @@ the game sizing and layout. Package version 2.0.19 so it replaces Beta 17 if it 
   (tools/romaji/words.py -> crates/kotobu-core/src/lang/ja_words.txt) plus verb and adjective stems with their endings;
   stories use their own word breaks. Katakana words stay whole.
 - Stories on PC: the page card fills the screen height, bigger text and picture, the line block centred, wider word panel.
+
+## 2026-12-08 · Beta 18 (2.0.21): Kotobu Simple
+David approved the "Kotobu Simple" preview (LingoDeer-style, map as home) and asked to build it as Beta 18.
+- Four tabs: Learn (home), Practice, Stories, Me (Alt 1-4). Today, Discover, Rewind, light days and the skills card are gone.
+- Learn: the city's vector landscape (Fuji, Tokyo Tower; Namsan with N Seoul Tower, Lotte), the unit card with Tips,
+  and the illustrated map drawn at the window's width (app/src/scene.js). A unit is its 6 lessons, then a Conversation
+  (the last lesson's role-play) and the Unit test. The test can be taken any time; 7 in 10 right stamps the map,
+  counts the unit as done (test out) and opens the next one. Kana/hangul units are their lessons only.
+  Learners from earlier betas keep their place: a unit counts as behind them once a later unit was started.
+- Short lessons for phrase lessons: Meet the 4 phrases, Choose, Listen, Build, Match, Say it (or Can't speak now),
+  one Check button with a feedback bar, a missed question comes back once at the end, ~4 minutes. Kana lessons keep
+  their writing practice. The unit test uses the same screens (each phrase once, one said aloud).
+- Practice: one Review button, weak words, Library, Dictionary, the monthly checkpoint when due, and the six games.
+- Me: streak with this week's days, daily goal (1, 2 or 3 lessons), one free streak pass a week, then the old links.
+- Streak: a day counts with any lesson, conversation, unit test, or a review session that clears the due cards.
+- Ink (Sumi dark) is the default look; everyone is moved to it once (Saved.look = 2), Paper stays in Settings.

@@ -3,6 +3,14 @@ use leptos::prelude::*;
 
 fn path(name: &str) -> &'static str {
     match name {
+        "lock" => r#"<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>"#,
+        "chat" => r#"<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>"#,
+        "tips" => r#"<path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h5"/>"#,
+        "target" => r#"<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>"#,
+        "practice" => r#"<rect x="3" y="7" width="14" height="14" rx="1.5"/><path d="M7 3h13a1 1 0 0 1 1 1v13"/>"#,
+        "stories" => r#"<path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>"#,
+        "rail" => r#"<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>"#,
+        "me" => r#"<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>"#,
         "camera" => r#"<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>"#,
         "av-torii" => r#"<path d="M3 6.5c3 1.4 15 1.4 18 0M5 9.5h14M7 9.5V20M17 9.5V20M12 7.5v2"/>"#,
         "av-fuji" => r#"<path d="M2 19h20M5 19l5-11h4l5 11M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/>"#,
