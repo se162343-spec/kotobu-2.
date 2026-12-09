@@ -1,15 +1,15 @@
 # Kotobu 2.0
 
-Kotobu teaches Japanese and Korean from zero, in English, Spanish and Brazilian Portuguese. This is the 2.0 rebuild in Rust: Tauri 2 with a Leptos front end and a pure-Rust core.
+Kotobu teaches Japanese and Korean for travellers, from zero to JLPT N5 / TOPIK 1 (Level 1, Beta 19) and N4 / TOPIK 2 (Level 2, next).
 
 - `DECISIONS.md` lists every product decision with its date. Read it before changing anything.
-- `crates/kotobu-core` holds the learning engine: spaced repetition, the daily path, streak and XP.
-- `crates/kotobu-content` holds the content tool, which checks every lesson, word and story and builds one database the app reads.
-- `app/` holds the screens (Leptos, Window Seat v2). They read the course as static files that `kotobu-content web` writes into `app/assets/content` before each build.
-- `shell/` holds the Tauri 2 app shell for Windows and Android (its own workspace). GitHub builds the Windows installer and Android APK on every push (Actions → Apps → Artifacts).
-- `content/` holds everything Kotobu teaches, as plain files. See `content/README.md`.
-- `tools/` holds one-off scripts: the 1.0 content export, the map art copied from 1.0, and the recording of the 1.0 engine used by the golden test.
+- `web/` is the whole app: plain HTML, CSS and JavaScript, no build step.
+  - `js/core.js`: icons, language helpers (romaji, furigana `駅{えき}`, Korean romanisation), the content reader, FSRS memory, saved state, streak and XP, sound (Google voice online), the microphone.
+  - `js/app.js`: every screen (Learn path, unit pages, lessons, encounters, stories, Review, Boost games, Me, Settings, onboarding).
+  - `js/scene.js`: the Tokyo and Seoul landscapes. `js/art.js`: the app icon, profile pictures, game art.
+  - `content/ja-1.js` … `ko-5.js`: the course, one file per stage. The text format is described at the top of `course()` in `core.js`.
+- `shell/` is the Tauri 2 app for Windows, Android and Linux (its own Rust workspace). It only adds saving a backup file and the Android reminder.
+- `tools/check.mjs` checks the course (5 lessons per unit, encounters, stories, readings, dictionary cover) and the engine. Run `node tools/check.mjs`.
+- `tools/icon/` makes the app icons from `full-v2.svg`.
 
-Run all checks with `cargo test --workspace`.
-
-To see the app in a browser: `cargo install trunk`, `rustup target add wasm32-unknown-unknown`, then `cd app && trunk serve` and open http://localhost:8080.
+To see the app in a browser: `cd web && python3 -m http.server` and open http://localhost:8000.

@@ -3,37 +3,12 @@ on:
   push:
   pull_request:
 jobs:
-  test:
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
         with:
-          components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --check
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
-      - name: Engine in other time zones
-        run: |
-          TZ=America/Sao_Paulo cargo test -p kotobu-core
-          TZ=Asia/Tokyo cargo test -p kotobu-core
-          TZ=America/New_York cargo test -p kotobu-core
-      - name: Content
-        run: cargo run --release -p kotobu-content -- build content build/kotobu-content.db
-  app:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-          components: clippy
-      - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: trunk
-      - run: cargo clippy -p kotobu-app --target wasm32-unknown-unknown -- -D warnings
-      - name: Build the app
-        working-directory: app
-        run: trunk build --release
+          node-version: "22"
+      - name: Course content and engine
+        run: node tools/check.mjs

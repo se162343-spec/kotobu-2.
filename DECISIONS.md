@@ -204,3 +204,22 @@ David approved the "Kotobu Simple" preview (LingoDeer-style, map as home) and as
 - Me: streak with this week's days, daily goal (1, 2 or 3 lessons), one free streak pass a week, then the old links.
 - Streak: a day counts with any lesson, conversation, unit test, or a review session that clears the due cards.
 - Ink (Sumi dark) is the default look; everyone is moved to it once (Saved.look = 2), Paper stays in Settings.
+
+## 2026-12-09 · Beta 19 (2.0.22): a fresh start, "The Trip"
+David approved the "Kotobu new direction" preview as the app's final look and asked for a clean rewrite with all-new content.
+- The app is now plain web files (web/) inside the same Tauri shell: the screens are the approved preview's own code,
+  so the app matches it exactly. Leptos, the Rust core and content crates, the old content (lessons, stories, words,
+  i18n), the map art, the voice packs and the voice command are gone. Progress starts fresh (new save key kotobu.v19).
+- Course "The Trip": Level 1 = JLPT N5 / TOPIK 1, 5 stages x 8 units. A unit = 5 lessons (~4 min: warm-up, meet,
+  letters, match, listen, fill the gap, build, say it, mistakes again), a voiced encounter (wrong pick = friendly repair)
+  that stamps the map, and a story with Yui (JA) / Jiwoo (KO) with a tap dictionary and 2 questions. Each stage ends
+  with a stage review (70% to open the next stage); Level 1 ends with a mock exam (60%). Locked units: test out (80%).
+- Letters ride inside lessons: hiragana (Stage 1), katakana (Stage 2), ~100 kanji (Stages 3-5); all of Hangul in 1-2.
+- Memory: FSRS (Again/Hard/Good/Easy) on four card kinds born from lessons and stories: words, blocks (say it),
+  listening, letters. One daily mix. Games (Karuta, Sushi rush, Match, Sentence train, Daily challenge) use Familiar+ words.
+- XP: lesson 20 (replay 10), encounter 40, story 15, game 10, review 1 per card (30 a day), daily goal +10.
+  Level comes from earned XP; spending never lowers it. Shields: hold 2, 1 free per 7-day run, buy for 800 XP.
+  Restore a broken streak within 2 days for 1,500 XP, or free with 3 lessons in a day (once a month).
+- Voices: Google voice online only for Beta 19 (Magpie Aria + Jason come later). Slower voice = 0.75x playback.
+- Profile picture: own photo (cut to 256 px) or one of the Kotobu pictures.
+- Level 2 (N4 / TOPIK 2, Stages 6-10) comes in Beta 20.

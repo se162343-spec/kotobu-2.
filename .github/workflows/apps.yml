@@ -1,13 +1,8 @@
 name: Apps
-# Builds the beta for Windows (installer) and Android (APK). Download them from the run's "Artifacts".
+# Builds the beta for Windows (installer) and Android (APK) when asked (Run workflow). Download them from the run's "Artifacts".
+# Real betas are built on David's PC; this is a backup path. The screens are plain files in web/, so there is no build step for them.
 on:
-  # shortcut: builds only when asked (Run workflow); every push used to build, and each build keeps 700 MB of voices, which filled the free quota
   workflow_dispatch:
-    inputs:
-      release:
-        description: "Also put the installer and the APK on a download page (a GitHub pre-release)"
-        type: boolean
-        default: false
 
 jobs:
   # Built on Linux with cargo-xwin: GitHub's Windows machines can't hold a folder named "kotobu-2." (Windows drops the final dot).
@@ -15,33 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # the packed voice clips live on their own branch so the code's history stays small; no branch, no clips
-      - name: Voice clips
-        run: |
-          if git ls-remote --exit-code origin refs/heads/voices >/dev/null; then
-            git fetch -q --depth 1 origin voices
-            # the packs sit under shell/voices on that branch
-            git checkout FETCH_HEAD -- shell/voices
-            echo "$(find shell/voices -name '*.kv' | wc -l) voice packs"
-          else
-            echo "::warning::no voices branch yet; this build uses the online voice only"
-            # a download for David must never go out without the voices
-            if [ "${{ inputs.release }}" = "true" ]; then exit 1; fi
-          fi
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: wasm32-unknown-unknown,x86_64-pc-windows-msvc
+          targets: x86_64-pc-windows-msvc
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: ". -> target\nshell -> target"
+          workspaces: "shell -> target"
       - uses: taiki-e/install-action@v2
         with:
-          tool: trunk,tauri-cli,cargo-xwin
+          tool: tauri-cli,cargo-xwin
       - name: Windows build tools
         run: sudo apt-get update -q && sudo apt-get install -y -q nsis lld llvm
-      - name: Build the screens
-        working-directory: app
-        run: trunk build --release
       - name: Build the installer
         working-directory: shell
         run: cargo tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc
@@ -56,45 +35,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # the packed voice clips live on their own branch so the code's history stays small; no branch, no clips
-      - name: Voice clips
-        run: |
-          if git ls-remote --exit-code origin refs/heads/voices >/dev/null; then
-            git fetch -q --depth 1 origin voices
-            # the packs sit under shell/voices on that branch
-            git checkout FETCH_HEAD -- shell/voices
-            echo "$(find shell/voices -name '*.kv' | wc -l) voice packs"
-          else
-            echo "::warning::no voices branch yet; this build uses the online voice only"
-            # a download for David must never go out without the voices
-            if [ "${{ inputs.release }}" = "true" ]; then exit 1; fi
-          fi
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: wasm32-unknown-unknown,aarch64-linux-android
+          targets: aarch64-linux-android
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: ". -> target\nshell -> target"
+          workspaces: "shell -> target"
       - uses: taiki-e/install-action@v2
         with:
-          tool: trunk,tauri-cli
+          tool: tauri-cli
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-      # the runner already has the Android SDK and an NDK
       - name: Use the runner's NDK
         run: echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
-      - name: Build the screens
-        working-directory: app
-        run: trunk build --release
-      - name: Make the Android project, with Kotobu's own launcher icons
+      - name: Make the Android project, with Kotobu's own launcher icons and the microphone permission
         working-directory: shell
         run: |
           cargo tauri android init --ci
           cp -r icons/android-res/. gen/android/app/src/main/res/
-      # shortcut: beta APKs are signed with Android's standard debug key, so they install for testing.
-      # Store builds will be signed with kotobu-release-2.jks from GitHub secrets, never from the repo.
+          m=gen/android/app/src/main/AndroidManifest.xml
+          grep -q RECORD_AUDIO "$m" || sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application#' "$m"
       - name: Build the APK
         working-directory: shell
         run: cargo tauri android build --debug --apk --target aarch64
@@ -104,28 +66,3 @@ jobs:
           path: shell/gen/android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 3
-
-  # One download page for David: the Windows installer and the Android APK side by side.
-  release:
-    if: github.event_name == 'workflow_dispatch' && inputs.release
-    needs: [windows, android]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: out
-      - name: Publish the pre-release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          tag=v2.0-beta.4
-          mkdir files
-          cp out/kotobu-beta-windows/*.exe "files/Kotobu-2.0-beta.4-Windows-setup.exe"
-          cp "$(find out/kotobu-beta-android -name '*.apk' | head -1)" "files/Kotobu-2.0-beta.4-Android.apk"
-          ls -l files
-          gh release delete "$tag" -y --cleanup-tag || true
-          gh release create "$tag" files/* --prerelease --target "$GITHUB_SHA" --title "Kotobu 2.0 beta 4" \
-            --notes "Kotobu 2.0, fourth beta. It replaces any older Kotobu Beta. Windows: run the setup file. Android: open the APK on the phone and allow installing from this source. Both install next to Kotobu 1.0, which keeps working."

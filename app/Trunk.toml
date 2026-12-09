@@ -1,8 +1,0 @@
-# The course is generated from content/ before every build, so it never goes stale.
-[[hooks]]
-stage = "pre_build"
-command = "cargo"
-command_arguments = ["run", "-q", "--release", "-p", "kotobu-content", "--", "web", "../content", "assets/content", "src"]
-
-[watch]
-ignore = ["assets/content"]
