@@ -673,7 +673,7 @@ g 行{い}きたいです | want to go
 g 行{い}きましょう | let's go
 L Sorry, I'm busy
 w すみません | sorry
-w ちょっと | (softly declining)
+w ちょっと | a bit (to decline softly)
 w ようじ | something to do
 x すみません、 きょうは ちょっと…。 | Sorry, today is a bit…
 x ようじが あります。 | I have something on.
