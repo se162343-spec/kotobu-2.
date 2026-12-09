@@ -224,7 +224,7 @@ function lotte(x, base) {
 }
 function scene(city) {
   if (SCENE[city]) return SCENE[city];
-  const r = rng(city === 'ja' ? 7 : 11), MX = city === 'ja' ? 1290 : 1470, ja = city === 'ja';
+  const r = rng(city === 'ja' ? 7 : 11), MX = city === 'ja' ? 800 : 700, ja = city === 'ja';
   const lg = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${id}__U__" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
   let s = `<defs><linearGradient id="sky-${city}__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l-sky1)"/><stop offset=".55" stop-color="var(--l-sky2)"/><stop offset=".8" stop-color="var(--l-sky3)"/><stop offset="1" stop-color="var(--l-sky4)"/></linearGradient>
     <radialGradient id="glow-${city}__U__"><stop offset="0" stop-color="var(--l-tower)" stop-opacity=".55"/><stop offset="1" stop-color="var(--l-tower)" stop-opacity="0"/></radialGradient>
@@ -237,7 +237,7 @@ function scene(city) {
     <linearGradient id="hb__U__"><stop offset="0" stop-color="var(--l-head)" stop-opacity=".55"/><stop offset="1" stop-color="var(--l-head)" stop-opacity="0"/></linearGradient>
     ${lg('fj', 'var(--l-mtnTop)', 'var(--l-mtn)')}${lg('fs', 'var(--l-snowHi)', 'var(--l-snow)')}${lg('bk', 'var(--l-mtnTop)', 'var(--l-mtn)')}${lg('ns', 'var(--l-hillTop)', 'var(--l-hill)')}${lg('lt', 'var(--l-lotte)', 'var(--l-lotteHi)', 1, 0)}
     <linearGradient id="haze-${city}__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l-haze)" stop-opacity="0"/><stop offset="1" stop-color="var(--l-haze)"/></linearGradient></defs>`;
-  s += `<rect width="1600" height="600" fill="url(#sky-${city}__U__)"/><rect y="200" width="1600" height="300" fill="url(#cg__U__)"/>` + stars(r) + moon(MX, 96);
+  s += `<rect width="1600" height="600" fill="url(#sky-${city}__U__)"/><rect y="200" width="1600" height="300" fill="url(#cg__U__)"/>` + stars(r) + moon(MX, 128);
   s += clouds(r, ja ? [[260, 92, 300], [880, 70, 240], [1460, 190, 260]] : [[180, 120, 260], [760, 80, 320], [1220, 170, 220]]);
   if (ja) {
     s += fuji(r);
