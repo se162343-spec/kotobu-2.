@@ -5,20 +5,6 @@ let MAPART = {};
 export function set_art(json) { try { MAPART = JSON.parse(json); } catch (e) { MAPART = {}; } }
 const rng = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 const SCENE = {};
-function skyline(r, x0, x1, base, hMin, hMax, wMin, wMax, fill, winP, winOp) {
-  let s = '', w = '', x = x0;
-  while (x < x1) {
-    const bw = wMin + r() * (wMax - wMin), bh = hMin + r() * (hMax - hMin), top = base - bh;
-    const kind = r();
-    if (kind < .12) s += `<path d="M${x} ${base}V${top + 10}L${x + bw / 2} ${top}L${x + bw} ${top + 10}V${base}z"/>`;
-    else if (kind < .22) s += `<path d="M${x} ${base}V${top}h${bw * .7}l${bw * .3} ${bw * .3}V${base}z"/>`;
-    else s += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}"/>`;
-    if (r() < .25) s += `<rect x="${(x + bw * .4).toFixed(1)}" y="${(top - 10).toFixed(1)}" width="1.6" height="10"/>`;
-    for (let wy = top + 7; wy < base - 6; wy += 7) for (let wx = x + 4; wx < x + bw - 5; wx += 6) if (r() < winP) w += `<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="2.6" height="3.2"/>`;
-    x += bw + 1 + r() * 5;
-  }
-  return `<g fill="${fill}">${s}</g><g class="lwin" fill="var(--l-win)" opacity="${winOp}">${w}</g>`;
-}
 function roofsJa(r, y, n) {
   let s = '', x = -30;
   while (x < 1640) {
@@ -54,22 +40,6 @@ function viaduct(y) {
   for (let x = 20; x < 1600; x += 96) s += `<path d="M${x} ${y + 11}V${y + 70}h14V${y + 30}Q${x + 48} ${y + 14} ${x + 82} ${y + 30}V${y + 70}h14V${y + 11}z" fill="var(--l-via)"/>`;
   return s;
 }
-function train(y) {
-  let cars = '';
-  for (let c = 0; c < 5; c++) {
-    const x = c * 112;
-    cars += `<rect x="${x}" y="${y}" width="108" height="20" rx="${c === 4 ? 10 : 3}" fill="var(--l-train)"/>`;
-    for (let k = 0; k < 9; k++) cars += `<rect x="${x + 8 + k * 11}" y="${y + 4}" width="7" height="6" rx="1" fill="var(--l-trainWin)"/>`;
-    cars += `<rect x="${x}" y="${y + 13}" width="108" height="2.5" fill="var(--seal)"/>`;
-  }
-  cars += `<path d="M560 ${y}h10q16 0 22 20h-32z" fill="var(--l-train)"/><circle cx="586" cy="${y + 15}" r="1.8" fill="var(--l-trainWin)"/>`;
-  return `<g class="ltrain">${cars}</g>`;
-}
-function stars(r) {
-  let s = '';
-  for (let i = 0; i < 90; i++) s += `<circle cx="${(r() * 1600).toFixed(0)}" cy="${(r() * 300).toFixed(0)}" r="${(.5 + r() * 1.1).toFixed(2)}"${i % 7 === 0 ? ' class="tw"' : ''}/>`;
-  return `<g fill="var(--l-star)" opacity="var(--l-starOp)">${s}</g>`;
-}
 function tokyoTower(x, base) {
   // 333 m lattice tower: concave legs, arch between them, two decks, banded orange and white, antenna
   const H = 300, top = base - H, sil = `M${x - 60} ${base}Q${x - 24} ${base - 100} ${x - 9} ${base - 226}H${x + 9}Q${x + 24} ${base - 100} ${x + 60} ${base}H${x + 36}Q${x} ${base - 74} ${x - 36} ${base}Z`;
@@ -96,54 +66,193 @@ function pagoda(x, base) {
   }
   return s;
 }
-function namsan(x, base) {
-  // Namsan with N Seoul Tower: slim concrete shaft, stacked observation drum, red and white mast
-  const t = base - 128;
+function skyline(r, x0, x1, base, hMin, hMax, wMin, wMax, fill, winP, winOp, skip) {
+  let s = '', w = '', w2 = '', red = '', x = x0;
+  while (x < x1) {
+    const bw = wMin + r() * (wMax - wMin);
+    let bh = hMin + r() * (hMax - hMin);
+    if (skip && x + bw > skip[0] && x < skip[1]) bh = Math.min(bh, skip[2]);
+    const top = base - bh, kind = r();
+    if (kind < .12) s += `<path d="M${x.toFixed(1)} ${base}V${top + 10}L${(x + bw / 2).toFixed(1)} ${top}L${(x + bw).toFixed(1)} ${top + 10}V${base}z"/>`;
+    else if (kind < .22) s += `<path d="M${x.toFixed(1)} ${base}V${top}h${(bw * .7).toFixed(1)}l${(bw * .3).toFixed(1)} ${(bw * .3).toFixed(1)}V${base}z"/>`;
+    else if (kind < .3) s += `<path d="M${x.toFixed(1)} ${base}V${top + 6}h${(bw * .2).toFixed(1)}v-6h${(bw * .6).toFixed(1)}v6h${(bw * .2).toFixed(1)}V${base}z"/>`;
+    else s += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}"/>`;
+    if (r() < .25) s += `<rect x="${(x + bw * .4).toFixed(1)}" y="${(top - 10).toFixed(1)}" width="1.6" height="10"/>`;
+    if (bh > hMax * .78) red += `<circle class="blink" style="animation-delay:-${(r() * 3).toFixed(1)}s" cx="${(x + bw / 2).toFixed(1)}" cy="${(top - 2).toFixed(1)}" r="1.7"/>`;
+    // windows come in lit floors, not salt: a floor is lit or dark, and a few rooms are cool white
+    for (let wy = top + 7; wy < base - 6; wy += 7) {
+      const floor = r() < .55 ? winP * 2.2 : winP * .35;
+      for (let wx = x + 4; wx < x + bw - 5; wx += 6) if (r() < floor) {
+        const cell = `<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="2.6" height="3.2"/>`;
+        if (r() < .22) w2 += cell; else w += cell;
+      }
+    }
+    x += bw + 1 + r() * 5;
+  }
+  return `<g fill="${fill}">${s}</g><g class="lwin" fill="var(--l-win)" opacity="${winOp}">${w}</g><g fill="var(--l-win2)" opacity="${winOp}">${w2}</g><g fill="var(--l-red)" opacity="var(--l-redOp)">${red}</g>`;
+}
+function train(y) {
+  // a six-car commuter train: rounded roof, dark window band with lit seats, seal stripe, doors, skirt, pantographs,
+  // a long nose with a headlight that throws a beam down the line at night
+  const P = 108, L = 104, n = 6, end = (n - 1) * P + L;
+  let g = '';
+  for (let c = 0; c < n; c++) {
+    const x = c * P, last = c === n - 1;
+    const body = last ? `M${x} ${y + 3}Q${x} ${y} ${x + 3} ${y}H${x + L - 6}Q${x + L + 22} ${y + 1} ${x + L + 34} ${y + 20}H${x}z` : `M${x} ${y + 3}Q${x} ${y} ${x + 3} ${y}H${x + L - 3}Q${x + L} ${y} ${x + L} ${y + 3}V${y + 20}H${x}z`;
+    g += `<path d="${body}" fill="var(--l-train)"/>`;
+    g += `<rect x="${x}" y="${y + 16}" width="${last ? L + 30 : L}" height="4" fill="var(--l-trainSk)"/>`;
+    g += `<rect x="${x + 3}" y="${y + 5}" width="${L - 6}" height="7" rx="1.5" fill="var(--l-trainBand)"/>`;
+    for (let k = 0; k < 10; k++) if ((k * 7 + c * 3) % 11 !== 0) g += `<rect x="${x + 6 + k * 9.6}" y="${y + 6}" width="6.6" height="5" rx=".8" fill="var(--l-trainWin)"/>`;
+    for (const d of [.22, .5, .78]) g += `<path d="M${(x + L * d).toFixed(1)} ${y + 4.5}v11.5" stroke="var(--l-trainSk)" stroke-width="1.1"/>`;
+    g += `<rect x="${x}" y="${y + 13}" width="${last ? L + 22 : L}" height="2" fill="var(--seal)"/>`;
+    g += `<rect x="${x + 2}" y="${y}" width="${L - 4}" height="1" fill="var(--l-trainHi)"/>`;
+    if (c === 1 || c === 4) g += `<path d="M${x + 40} ${y}l6 -6l6 6M${x + 38} ${y - 6}h16" stroke="var(--l-trainSk)" stroke-width="1" fill="none"/>`;
+    if (!last) g += `<rect x="${x + L}" y="${y + 4}" width="${P - L}" height="13" fill="var(--l-trainSk)"/>`;
+    if (last) g += `<path d="M${x + L - 4} ${y + 2.5}Q${x + L + 16} ${y + 3.5} ${x + L + 25} ${y + 12}H${x + L - 4}z" fill="var(--l-trainBand)"/><circle cx="${x + L + 30}" cy="${y + 16}" r="1.6" fill="var(--l-head)"/>`;
+  }
+  const beam = `<path d="M${end + 30} ${y + 14}L${end + 230} ${y + 2}V${y + 26}z" fill="url(#hb__U__)" opacity="var(--l-beamOp)"/>`;
+  return `<g class="ltrain">${beam}${g}</g>`;
+}
+function stars(r) {
+  let s = '';
+  for (let i = 0; i < 140; i++) { const y = r() * 330; s += `<circle cx="${(r() * 1600).toFixed(0)}" cy="${y.toFixed(0)}" r="${(.4 + r() * (y < 160 ? 1.2 : .7)).toFixed(2)}"${i % 6 === 0 ? ` class="tw" style="animation-delay:-${(r() * 3).toFixed(1)}s"` : ''} opacity="${(1 - y / 420).toFixed(2)}"/>`; }
+  return `<g fill="var(--l-star)" opacity="var(--l-starOp)">${s}</g>`;
+}
+function moon(x, y) {
+  // a real moon: halo, a disc lit from one side, grey seas, a soft terminator
+  const R = 24;
+  return `<g opacity="var(--l-moonOp)"><circle cx="${x}" cy="${y}" r="150" fill="url(#mh__U__)"/><circle cx="${x}" cy="${y}" r="52" fill="url(#mh__U__)"/>
+    <clipPath id="mc__U__"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath>
+    <circle cx="${x}" cy="${y}" r="${R}" fill="var(--l-moon)"/>
+    <g clip-path="url(#mc__U__)" fill="var(--l-moonSea)">
+      <ellipse cx="${x - 7}" cy="${y - 8}" rx="8" ry="6" opacity=".3"/><ellipse cx="${x + 4}" cy="${y - 2}" rx="6" ry="7" opacity=".26"/><ellipse cx="${x - 2}" cy="${y + 9}" rx="9" ry="5" opacity=".22"/>
+      <ellipse cx="${x + 11}" cy="${y + 10}" rx="4" ry="3" opacity=".35"/><circle cx="${x + 6}" cy="${y + 16}" r="2" opacity=".4"/><circle cx="${x - 12}" cy="${y + 4}" r="1.6" opacity=".4"/>
+      <circle cx="${x}" cy="${y}" r="${R}" fill="url(#mt__U__)"/></g>
+    <circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="var(--l-moon)" stroke-opacity=".5" stroke-width="1"/></g>
+    <g opacity="var(--l-sunOp)"><circle cx="${x}" cy="${y + 20}" r="110" fill="url(#sh__U__)"/><circle cx="${x}" cy="${y + 20}" r="32" fill="var(--l-sun)"/></g>`;
+}
+function clouds(r, list) {
+  // long, layered evening clouds: lit on top (by the moon or the day), soft underneath
+  let s = '';
+  for (const [cx, cy, w] of list) {
+    let c = '';
+    for (let k = 0; k < 7; k++) { const dx = (k - 3) * w / 8 + (r() - .5) * 20, ry = 6 + r() * 9; c += `<ellipse cx="${(cx + dx).toFixed(0)}" cy="${(cy - ry * .4).toFixed(0)}" rx="${(w / 6 + r() * w / 8).toFixed(0)}" ry="${ry.toFixed(1)}"/>`; }
+    s += `<g class="cloud" fill="var(--l-cloud)" filter="url(#cb__U__)">${c}</g>`;
+  }
+  return `<g opacity="var(--l-cloudOp)">${s}</g>`;
+}
+function fuji(r) {
+  // Fuji: wide concave slopes, a flat notched summit, a snowcap that runs down the gullies in long fingers,
+  // ridges that catch the light, the shadow side away from the moon, a far range and a low cloud belt
+  const sil = 'M60 476Q380 456 518 156L530 151L541 154L551 149L561 153L572 149L584 152L600 156Q742 456 1060 476z';
+  let s = `<path d="M-20 452Q160 418 330 436Q420 420 520 446L800 430Q1000 412 1180 438Q1400 420 1620 440V600H-20z" fill="var(--l-mtn3)"/>`;
+  s += `<path d="${sil}" fill="url(#fj__U__)"/>`;
+  s += `<clipPath id="fc__U__"><path d="${sil}"/></clipPath><g clip-path="url(#fc__U__)">`;
+  s += `<path d="M0 0H556L551 149Q500 330 300 600H0z" fill="var(--l-mtnSh)" opacity=".7"/>`;
+  // ridges and gullies, fanning out from the summit
+  let rg = '';
+  for (let k = 0; k < 26; k++) { const a = -1 + 2 * k / 25, x0 = 536 + a * 40, x1 = 560 + a * 520; rg += `<path d="M${x0.toFixed(0)} 158Q${(x0 + (x1 - x0) * .3).toFixed(0)} ${(300 + r() * 30).toFixed(0)} ${x1.toFixed(0)} 480"/>`; }
+  s += `<g stroke="var(--l-ridge)" stroke-width="1.1" fill="none" opacity=".35">${rg}</g>`;
+  // the snowcap: an uneven band, then fingers down the gullies, longer on the ridges
+  // the snowcap's lower edge: wedges, snow tongues down the ridges (a few long ones), dark gullies cutting up between them
+  let d = 'M380 120H720V220';
+  const N = 36;
+  for (let k = 1; k <= N; k++) {
+    const x = 720 - k * 340 / N, a = Math.abs(x - 552) / 170, line = 222 + a * a * 30;
+    let y;
+    if (k % 2) { const t = r(); y = line + 10 + t * 26 + (t > .72 ? 30 + r() * 46 : 0); y -= a * 8; }
+    else y = line - 4 - r() * 12;
+    d += `L${(x + (r() - .5) * 3).toFixed(1)} ${y.toFixed(1)}`;
+  }
+  d += 'V120z';
+  s += `<path d="${d}" fill="url(#fs__U__)"/>`;
+  s += `<path d="${d}" fill="var(--l-snowSh)" clip-path="url(#fl__U__)" opacity=".85"/><clipPath id="fl__U__"><path d="M300 100H556L551 149Q520 230 470 330H300z"/></clipPath>`;
+  s += `<g stroke="var(--l-snowSh)" stroke-width="1" opacity=".55" fill="none">${[[560, 640], [572, 690], [546, 600], [530, 470], [540, 512], [585, 735]].map(([a, b]) => `<path d="M${a} 156Q${(a * 2 + b) / 3} 190 ${(a + b) / 2} 232"/>`).join('')}</g>`;
+  s += `<path d="M518 156L530 151L541 154L551 149L561 153L572 149L584 152L600 156" stroke="var(--l-snowHi)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`;
+  s += `</g>`;
+  // a thin cloud belt across the lower slopes
+  s += `<g fill="var(--l-belt)" opacity="var(--l-beltOp)"><ellipse cx="420" cy="388" rx="170" ry="7"/><ellipse cx="560" cy="380" rx="120" ry="5"/><ellipse cx="760" cy="396" rx="190" ry="8"/></g>`;
+  return s;
+}
+function seoulMountains(r) {
+  // Bukhansan's granite peaks behind the city: rock faces, ridgelines, a little snow on the tops
+  const far = 'M-20 440L60 400L130 410L200 372L280 388L360 360L430 378L520 350L600 372L690 356L780 384L880 372L980 396L1100 380L1240 400L1380 384L1500 404L1620 396V600H-20z';
+  const near = 'M-20 452L70 380L120 352L150 362L190 318L230 292L262 248L280 256L300 236L322 262L346 270L372 218L392 230L410 214L432 258L470 246L500 270L540 300L590 318L640 306L700 340L770 372L860 384L960 410L1620 430V600H-20z';
+  let s = `<path d="${far}" fill="var(--l-mtn3)"/>`;
+  s += `<path d="${near}" fill="url(#bk__U__)"/><clipPath id="bc__U__"><path d="${near}"/></clipPath><g clip-path="url(#bc__U__)">`;
+  s += `<path d="M262 248L300 236L270 330L190 440H120L230 292zM372 218L410 214L380 320L330 440H280z" fill="var(--l-mtnSh)" opacity=".75"/>`;
+  s += `<path d="M300 236L322 262L310 300M410 214L432 258L420 290M262 248L250 300L220 360M372 218L362 280L340 330M470 246L460 300M540 300L520 360" stroke="var(--l-ridge)" stroke-width="1.4" fill="none" opacity=".55"/>`;
+  s += `<path d="M262 248L280 256L300 236L322 262L310 266L298 254L284 270L270 262zM372 218L392 230L410 214L432 258L418 250L404 262L392 246L380 254z" fill="var(--l-snow)" opacity=".7"/>`;
+  s += `</g>`;
+  return s;
+}
+function namsan(r, x, base) {
+  // Namsan, wooded and round, a lit path climbing it, N Seoul Tower on top: slim shaft, observation drum, red and white mast
+  const t = base - 136;
+  let edge = `M${x - 300} ${base}`;
+  for (let k = 0; k <= 40; k++) { const u = k / 40, px = x - 300 + u * 610, py = base - Math.sin(Math.PI * Math.pow(u, .95)) * 136 - (r() * 4); edge += `L${px.toFixed(1)} ${py.toFixed(1)}`; }
+  edge += `L${x + 310} ${base}z`;
+  let lamps = '';
+  for (let k = 0; k < 9; k++) { const u = .16 + k * .042, px = x - 300 + u * 610, py = base - Math.sin(Math.PI * u) * 136 + 16 + (k % 2) * 6; lamps += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="1.3"/>`; }
   let mast = '';
-  for (let k = 0; k < 8; k++) mast += `<rect x="${x - 2 + k * .15}" y="${t - 112 - k * 8}" width="${4 - k * .3}" height="8.2" fill="${k % 2 ? 'var(--l-tower2)' : 'var(--l-mast)'}"/>`;
-  return `<path d="M${x - 280} ${base}Q${x - 150} ${base - 112} ${x - 30} ${t - 2}Q${x} ${t - 6} ${x + 30} ${t - 2}Q${x + 150} ${base - 112} ${x + 300} ${base}z" fill="var(--l-hill)"/>
-    <path d="M${x - 280} ${base}Q${x - 150} ${base - 112} ${x - 30} ${t - 2}Q${x - 90} ${base - 60} ${x - 120} ${base}z" fill="var(--l-hillSh)"/>
-    <ellipse cx="${x}" cy="${t - 92}" rx="55" ry="70" fill="url(#wg-ko__U__)" opacity="calc(var(--l-towerGlow) * 6)"/>
-    <rect x="${x - 18}" y="${t - 9}" width="36" height="10" fill="var(--l-tower2)"/><rect x="${x - 18}" y="${t - 6}" width="36" height="2.5" fill="var(--l-deckWin)"/>
-    <path d="M${x - 5} ${t - 8}L${x - 3.5} ${t - 82}H${x + 3.5}L${x + 5} ${t - 8}z" fill="var(--l-tower2)"/>
+  for (let k = 0; k < 8; k++) mast += `<rect x="${(x - 2 + k * .15).toFixed(2)}" y="${t - 112 - k * 8}" width="${(4 - k * .3).toFixed(2)}" height="8.2" fill="${k % 2 ? 'var(--l-tower2)' : 'var(--l-mast)'}"/>`;
+  return `<path d="${edge}" fill="url(#ns__U__)"/>
+    <g fill="var(--l-lantern2)" opacity="var(--l-lampOp)">${lamps}</g>
+    <ellipse cx="${x}" cy="${t - 90}" rx="80" ry="110" fill="url(#wg-ko__U__)" opacity="calc(var(--l-towerGlow) * 6)"/>
+    <rect x="${x - 20}" y="${t - 10}" width="40" height="11" fill="var(--l-tower2)"/><rect x="${x - 20}" y="${t - 7}" width="40" height="2.5" fill="var(--l-deckWin)"/>
+    <path d="M${x - 5.5} ${t - 9}L${x - 3.6} ${t - 82}H${x + 3.6}L${x + 5.5} ${t - 9}z" fill="var(--l-tower2)"/><path d="M${x + .5} ${t - 9}L${x + .5} ${t - 82}H${x + 3.6}L${x + 5.5} ${t - 9}z" fill="var(--l-towerSh)"/>
     <path d="M${x - 15} ${t - 82}h30l-3 -5h-24z" fill="var(--l-tower2)"/>
-    <rect x="${x - 12}" y="${t - 100}" width="24" height="14" rx="2" fill="var(--l-tower2)"/>
-    <rect x="${x - 12}" y="${t - 96}" width="24" height="3" fill="var(--l-deckWin)"/><rect x="${x - 12}" y="${t - 91}" width="24" height="2.5" fill="var(--l-deckWin)" opacity=".7"/>
-    <path d="M${x - 9} ${t - 100}l2 -5h14l2 5z" fill="var(--l-tower2)"/><rect x="${x - 4}" y="${t - 112}" width="8" height="7" fill="var(--l-tower2)"/>
-    ${mast}<circle cx="${x}" cy="${t - 178}" r="1.8" fill="var(--l-lantern)"/>`;
+    <rect x="${x - 13}" y="${t - 101}" width="26" height="15" rx="2" fill="var(--l-tower2)"/>
+    <rect x="${x - 13}" y="${t - 97}" width="26" height="3" fill="var(--l-deckWin)"/><rect x="${x - 13}" y="${t - 92}" width="26" height="2.5" fill="var(--l-deckWin)" opacity=".7"/>
+    <path d="M${x - 9} ${t - 101}l2 -5h14l2 5z" fill="var(--l-tower2)"/><rect x="${x - 4}" y="${t - 112}" width="8" height="7" fill="var(--l-tower2)"/>
+    ${mast}<circle class="blink" cx="${x}" cy="${t - 178}" r="2" fill="var(--l-red)"/>`;
 }
 function lotte(x, base) {
-  const sil = `M${x - 24} ${base}C${x - 21} ${base - 190} ${x - 9} ${base - 300} ${x - 3.5} ${base - 340}L${x - 1} ${base - 328}H${x + 1}L${x + 3.5} ${base - 340}C${x + 9} ${base - 300} ${x + 21} ${base - 190} ${x + 24} ${base}z`;
+  // Lotte World Tower: a smooth tapering cone, a seam down the middle, the open lattice crown at the top
+  const top = base - 350;
+  const sil = `M${x - 25} ${base}C${x - 22} ${base - 190} ${x - 10} ${base - 300} ${x - 4.5} ${top}H${x + 4.5}C${x + 10} ${base - 300} ${x + 22} ${base - 190} ${x + 25} ${base}z`;
   let w = '';
-  for (let i = 0; i < 32; i++) { const y = base - 12 - i * 10, hw = 23 * Math.pow(1 - i / 34, .8); w += `<rect x="${x - hw + 2}" y="${y}" width="${2 * hw - 4}" height="1.4" fill="var(--l-win)" opacity="calc(var(--l-winOp) * .3)"/>`; }
-  return `<path d="${sil}" fill="var(--l-lotte)"/><path d="M${x} ${base}V${base - 326}" stroke="var(--l-lotteHi)" stroke-width="1.2"/>${w}`;
+  for (let i = 0; i < 30; i++) { const y = base - 14 - i * 10, hw = 24 * Math.pow(1 - i / 36, .8); w += `<rect x="${(x - hw + 2).toFixed(1)}" y="${y}" width="${(2 * hw - 4).toFixed(1)}" height="1.3"/>`; }
+  let crown = '';
+  for (let k = 0; k < 6; k++) { const y = top + 4 + k * 7, hw = 4.5 + k * .9; crown += `<path d="M${(x - hw).toFixed(1)} ${y}L${(x + hw).toFixed(1)} ${y + 7}M${(x + hw).toFixed(1)} ${y}L${(x - hw).toFixed(1)} ${y + 7}"/>`; }
+  return `<ellipse cx="${x}" cy="${top + 10}" rx="40" ry="60" fill="url(#wg-ko__U__)" opacity="calc(var(--l-towerGlow) * 4)"/>
+    <path d="${sil}" fill="url(#lt__U__)"/><path d="M${x} ${base}V${top + 44}" stroke="var(--l-lotteHi)" stroke-width="1.2"/>
+    <g fill="var(--l-win)" opacity="calc(var(--l-winOp) * .32)">${w}</g>
+    <rect x="${x - 7}" y="${top + 2}" width="14" height="44" fill="var(--l-sky1)" opacity=".85"/>
+    <g stroke="var(--l-lotteHi)" stroke-width=".9" opacity=".9">${crown}</g><path d="M${x - 4.5} ${top}L${x - 9} ${top + 46}M${x + 4.5} ${top}L${x + 9} ${top + 46}" stroke="var(--l-lotte)" stroke-width="2"/>
+    <circle class="blink" cx="${x}" cy="${top - 2}" r="2" fill="var(--l-red)"/>`;
 }
 function scene(city) {
   if (SCENE[city]) return SCENE[city];
-  const r = rng(city === 'ja' ? 7 : 11), MX = city === 'ja' ? 1290 : 1470;
-  let s = `<defs><linearGradient id="sky-${city}__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l-sky1)"/><stop offset=".62" stop-color="var(--l-sky2)"/><stop offset="1" stop-color="var(--l-sky3)"/></linearGradient><radialGradient id="glow-${city}__U__"><stop offset="0" stop-color="var(--l-tower)" stop-opacity=".55"/><stop offset="1" stop-color="var(--l-tower)" stop-opacity="0"/></radialGradient><radialGradient id="lg-${city}__U__"><stop offset="0" stop-color="var(--l-lantern)" stop-opacity=".7"/><stop offset="1" stop-color="var(--l-lantern)" stop-opacity="0"/></radialGradient><radialGradient id="wg-${city}__U__"><stop offset="0" stop-color="var(--l-win)" stop-opacity=".6"/><stop offset="1" stop-color="var(--l-win)" stop-opacity="0"/></radialGradient><linearGradient id="haze-${city}__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l-haze)" stop-opacity="0"/><stop offset="1" stop-color="var(--l-haze)"/></linearGradient></defs>`;
-  s += `<rect width="1600" height="600" fill="url(#sky-${city}__U__)"/>` + stars(r);
-  s += `<g opacity="var(--l-moonOp)"><circle cx="${MX}" cy="96" r="60" fill="url(#wg-${city}__U__)" opacity=".35"/><circle cx="${MX}" cy="96" r="22" fill="var(--l-moon)"/></g><circle cx="${MX}" cy="120" r="34" fill="var(--l-sun)" opacity="var(--l-sunOp)"/>`;
-  if (city === 'ja') {
-    s += `<path d="M0 430Q240 410 420 440L1600 420V600H0z" fill="var(--l-mtn2)"/>`;
-    s += `<path d="M90 470Q400 450 522 154L534 150L546 153L556 148L566 152L578 148L598 154Q720 450 1030 470z" fill="var(--l-mtn)"/>`;
-    s += `<path d="M560 150L578 148L598 154Q720 450 1030 470H700Q640 330 560 150z" fill="var(--l-mtnSh)"/>`;
-    const sn = 'M522 154L534 150L546 153L556 148L566 152L578 148L598 154Q620 200 639 236L630 262L624 240L616 276L609 244L601 284L593 246L585 290L577 248L569 286L561 250L553 292L545 248L537 280L529 246L521 274L513 244L505 266L497 240L481 236Q502 200 522 154z';
-    s += `<path d="${sn}" fill="var(--l-snow)"/><clipPath id="fs__U__"><rect x="560" y="140" width="100" height="160"/></clipPath><path d="${sn}" fill="var(--l-snowSh)" clip-path="url(#fs__U__)"/>`;
-    s += `<rect y="360" width="1600" height="120" fill="url(#haze-${city}__U__)"/>`;
+  const r = rng(city === 'ja' ? 7 : 11), MX = city === 'ja' ? 1290 : 1470, ja = city === 'ja';
+  const lg = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${id}__U__" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  let s = `<defs><linearGradient id="sky-${city}__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l-sky1)"/><stop offset=".55" stop-color="var(--l-sky2)"/><stop offset=".8" stop-color="var(--l-sky3)"/><stop offset="1" stop-color="var(--l-sky4)"/></linearGradient>
+    <radialGradient id="glow-${city}__U__"><stop offset="0" stop-color="var(--l-tower)" stop-opacity=".55"/><stop offset="1" stop-color="var(--l-tower)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lg-${city}__U__"><stop offset="0" stop-color="var(--l-lantern)" stop-opacity=".7"/><stop offset="1" stop-color="var(--l-lantern)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="wg-${city}__U__"><stop offset="0" stop-color="var(--l-win)" stop-opacity=".6"/><stop offset="1" stop-color="var(--l-win)" stop-opacity="0"/></radialGradient>
+    <filter id="cb__U__" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="4"/></filter><radialGradient id="mh__U__"><stop offset="0" stop-color="var(--l-moon)" stop-opacity=".22"/><stop offset=".4" stop-color="var(--l-moon)" stop-opacity=".07"/><stop offset="1" stop-color="var(--l-moon)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mt__U__" cx=".42" cy=".42" r=".62"><stop offset=".6" stop-color="var(--l-moonSea)" stop-opacity="0"/><stop offset="1" stop-color="var(--l-moonSea)" stop-opacity=".55"/></radialGradient>
+    <radialGradient id="sh__U__"><stop offset="0" stop-color="var(--l-sun)" stop-opacity=".55"/><stop offset="1" stop-color="var(--l-sun)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cg__U__" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="var(--l-cityGlow)" stop-opacity="var(--l-cityGlowOp)"/><stop offset="1" stop-color="var(--l-cityGlow)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hb__U__"><stop offset="0" stop-color="var(--l-head)" stop-opacity=".55"/><stop offset="1" stop-color="var(--l-head)" stop-opacity="0"/></linearGradient>
+    ${lg('fj', 'var(--l-mtnTop)', 'var(--l-mtn)')}${lg('fs', 'var(--l-snowHi)', 'var(--l-snow)')}${lg('bk', 'var(--l-mtnTop)', 'var(--l-mtn)')}${lg('ns', 'var(--l-hillTop)', 'var(--l-hill)')}${lg('lt', 'var(--l-lotte)', 'var(--l-lotteHi)', 1, 0)}
+    <linearGradient id="haze-${city}__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l-haze)" stop-opacity="0"/><stop offset="1" stop-color="var(--l-haze)"/></linearGradient></defs>`;
+  s += `<rect width="1600" height="600" fill="url(#sky-${city}__U__)"/><rect y="200" width="1600" height="300" fill="url(#cg__U__)"/>` + stars(r) + moon(MX, 96);
+  s += clouds(r, ja ? [[260, 92, 300], [880, 70, 240], [1460, 190, 260]] : [[180, 120, 260], [760, 80, 320], [1220, 170, 220]]);
+  if (ja) {
+    s += fuji(r);
+    s += `<rect y="350" width="1600" height="130" fill="url(#haze-${city}__U__)"/>`;
     s += skyline(r, 0, 1600, 470, 40, 150, 26, 64, 'var(--l-far)', .1, 'calc(var(--l-winOp) * .55)');
     s += pagoda(690, 482) + tokyoTower(1060, 480);
   } else {
-    s += `<path d="M0 430L120 330L180 360L260 250L310 290L370 220L420 270L470 240L560 320L640 300L760 390L900 380L1600 420V600H0z" fill="var(--l-mtn)"/>`;
-    s += `<path d="M260 250L310 290L300 286L282 300L270 280zM370 220L420 270L400 262L388 276L376 258L360 264z" fill="var(--l-snow)" opacity=".55"/>`;
-    s += namsan(1010, 470);
-    s += `<rect y="360" width="1600" height="120" fill="url(#haze-${city}__U__)"/>`;
-    s += skyline(r, 0, 1600, 470, 40, 140, 26, 60, 'var(--l-far)', .1, 'calc(var(--l-winOp) * .55)');
-    s += lotte(1290, 482);
+    s += seoulMountains(r);
+    s += `<rect y="350" width="1600" height="130" fill="url(#haze-${city}__U__)"/>`;
+    s += skyline(r, 0, 1600, 470, 40, 140, 26, 60, 'var(--l-far)', .1, 'calc(var(--l-winOp) * .55)', [700, 1320, 60]);
+    s += namsan(r, 1010, 476) + lotte(1290, 482);
   }
   s += skyline(r, -10, 1610, 486, 20, 90, 30, 74, 'var(--l-mid)', .16, 'var(--l-winOp)');
   s += viaduct(486) + train(466);
-  s += city === 'ja' ? roofsJa(r, 516) : roofsKo(r, 516);
+  s += ja ? roofsJa(r, 516) : roofsKo(r, 516);
   SCENE[city] = `<svg class="lsvg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
   return SCENE[city];
 }

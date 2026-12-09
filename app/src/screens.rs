@@ -16,14 +16,6 @@ pub fn after_stop(_ctx: Ctx, home: View) -> View {
     home
 }
 
-pub fn city(lang: &str) -> &'static str {
-    if lang == "ko" {
-        "seoul"
-    } else {
-        "tokyo"
-    }
-}
-
 pub fn level_name(id: &str) -> String {
     match id {
         "KANA" => "Kana".into(),

@@ -16,7 +16,6 @@ mod scene;
 mod screens;
 mod sfx;
 mod short;
-mod sky;
 mod ui;
 
 use std::collections::HashMap;

@@ -2,7 +2,7 @@
 //! and what the learner has done (kept in the browser's storage for now).
 use std::collections::{BTreeMap, HashMap};
 
-use chrono::{Datelike, Local, NaiveDate, Timelike};
+use chrono::{Datelike, Local, NaiveDate};
 use kotobu_core::dates::date_of;
 use kotobu_core::path::{DayEvents, Progress, Stops};
 use kotobu_core::queue::{self, DayStats};
@@ -765,26 +765,6 @@ pub fn today() -> NaiveDate {
     Local::now().date_naive()
 }
 
-
-/// The sky the learner chose, or the clock's.
-pub fn sky_of(s: &Saved) -> &'static str {
-    match s.sky.as_str() {
-        "morning" => "morning",
-        "afternoon" => "afternoon",
-        "evening" => "evening",
-        "night" => "night",
-        _ => clock_time_of_day(),
-    }
-}
-
-fn clock_time_of_day() -> &'static str {
-    match Local::now().hour() {
-        5..=10 => "morning",
-        11..=16 => "afternoon",
-        17..=19 => "evening",
-        _ => "night",
-    }
-}
 
 // ---------------- fetching ----------------
 

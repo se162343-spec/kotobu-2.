@@ -125,15 +125,10 @@ fn erase_all(v: Saved) {
     let _ = loc.reload();
 }
 
-/// The Profile banner: the full living Today picture (back, train, front and overlays), cut to its skyline band
-/// and never drawn bigger than its own pixels. Beta 10 blew up only the back layer, so it looked empty and soft.
-fn banner_svg(city: &str, tod: &str) -> String {
-    let band = if city == "seoul" { "0 380 1170 420" } else { "0 330 1170 420" };
-    crate::sky::svg(city, tod).replacen("viewBox=\"0 0 1170 1260\"", &format!("viewBox=\"{band}\""), 1).replacen(
-        "preserveAspectRatio=\"xMidYMin slice\"",
-        "preserveAspectRatio=\"xMidYMid slice\"",
-        1,
-    )
+/// The Me banner: the same vector landscape as Learn (Beta 18), cut to the band with Fuji or Namsan and the train.
+fn banner_svg(lang: &str) -> String {
+    crate::scene::landscape(lang)
+        .replacen("viewBox=\"0 0 1600 600\"", "viewBox=\"0 150 1600 342\"", 1)
 }
 
 
@@ -224,7 +219,7 @@ pub fn Profile() -> impl IntoView {
             <section class="page mepage" aria-label=t("Me")>
                 <div class="head"><h1 class="t">{t("Me")}</h1><button class="chip round" aria-label=t("Settings") on:click=move |_| ctx.view.set(View::Settings)>{icon("settings")}</button></div>
                 <div class="hero103">
-                    <div class="banner" aria-hidden="true" inner_html=banner_svg(crate::screens::city(&s.lang), crate::data::sky_of(&s))></div>
+                    <div class="banner land" aria-hidden="true" inner_html=banner_svg(&s.lang)></div>
                     <div class="top">
                         <button class="avatar" aria-label=t("Change picture") aria-expanded=move || pick.get().to_string() on:click=move |_| pick.update(|p| *p = !*p)>
                             <span class="ring" inner_html=crate::avatars::avatar_html(&s.photo, &s.avatar)></span>
@@ -1036,10 +1031,6 @@ pub fn Settings() -> impl IntoView {
                                 </button>
                             }).collect_view()}
                         </div>
-                    </div>
-                    <div class="group">
-                        <h2>{t("Sky")}</h2>
-                        <div class="seg wrap">{seg(s, &[("auto", "Follows the clock"), ("morning", "Morning"), ("afternoon", "Afternoon"), ("evening", "Evening"), ("night", "Night")], |v| v.sky.clone(), |v, k| v.sky = k.into())}</div>
                     </div>
                 }.into_any()),
                 "reading" => sheet(t("Text and reading"), view! {
