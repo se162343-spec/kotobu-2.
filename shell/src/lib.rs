@@ -1,5 +1,5 @@
-//! The shell: a window on the app's screens (plain HTML, CSS and JS in web/), plus the two things a page
-//! can't do by itself: save a backup file and set the daily reminder.
+//! The shell: a window on the app's screens (plain HTML, CSS and JS in web/), plus what a page
+//! can't do by itself: save a backup file, set the daily reminder and speak with the device's own voice.
 use std::io::Write;
 
 use tauri::AppHandle;
@@ -50,6 +50,7 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_tts::init())
         // Beta 14: the speak-aloud part of lessons records the learner's voice (it never leaves the device)
         .on_permission_request(|_, kind| match kind {
             tauri::webview::PermissionKind::Microphone => tauri::webview::PermissionResponse::Allow,

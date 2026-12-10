@@ -2,12 +2,13 @@
    track, the city sky above it; COLOUR Sumi ink night or paper day, red seal for Japanese, jade for Korean;
    TYPE Shippori Mincho titles, Manrope UI, Zen Kaku / Gothic A1 for Japanese / Korean. */
 :root{color-scheme:dark;--pg:#0A0B0D;--bg:#111216;--s1:#1A1B20;--s2:#23252B;--line:#2C2E35;--ink:#ECE9E2;--mute:#9B9AA1;--acc:#E25A42;--acc2:#F08A74;--on:#fff;--seal:#E25A42;--ok:#3DBE8B;--bad:#E2674F}
-:root{--mp-cool:#5C8FD6;--mp-wave:rgb(255 255 255/.025);--mp-line:rgb(255 255 255/.06);--mp-dot:rgb(255 255 255/.10);--mp-ic:color-mix(in srgb,var(--acc) 42%,rgb(255 255 255/.18))}
-:root[data-theme=light]{--mp-wave:rgb(23 24 28/.025);--mp-line:rgb(23 24 28/.07);--mp-dot:rgb(23 24 28/.12);--mp-ic:color-mix(in srgb,var(--acc) 45%,rgb(23 24 28/.15))}
+body{--mp-cool:#5C8FD6;--mp-wave:rgb(255 255 255/.025);--mp-line:rgb(255 255 255/.06);--mp-dot:rgb(255 255 255/.10);--mp-ic:color-mix(in srgb,var(--acc) 42%,rgb(255 255 255/.18))}
+:root[data-theme=light] body{--mp-wave:rgb(23 24 28/.025);--mp-line:rgb(23 24 28/.07);--mp-dot:rgb(23 24 28/.12);--mp-ic:color-mix(in srgb,var(--acc) 45%,rgb(23 24 28/.15))}
 .bgmap .bob{animation:bob 7s ease-in-out infinite;transform-box:fill-box}@keyframes bob{50%{transform:translateY(-7px)}}
 .ko{--acc:#23A884;--acc2:#5FD0B0;--seal:#23A884}
 :root[data-theme=light]{color-scheme:light;--pg:#E9E6DF;--bg:#F7F6F2;--s1:#FFFFFF;--s2:#EFEDE7;--line:#DEDBD3;--ink:#17181C;--mute:#64656D}
 *{box-sizing:border-box;min-width:0}
+*{-webkit-tap-highlight-color:transparent}button,[data-a]{-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-touch-callout:none}button:focus:not(:focus-visible){outline:none}
 body{margin:0;background:var(--pg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
 .jp{font-family:"Zen Kaku Gothic New",Manrope,sans-serif}.ko .jp{font-family:"Gothic A1",Manrope,sans-serif}
 .t{font-family:"Shippori Mincho",serif}
@@ -29,7 +30,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .side .foot{margin-top:auto;font-size:13px;color:var(--mute);padding:10px 12px;display:flex;gap:8px;align-items:center}
 /* learn header */
 .hero{position:relative;height:220px;flex:none}
-.hero .lart,.hero .lart svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .lart,.hero .lart svg,.lart img.lsvg,.wl img.lsvg{position:absolute;inset:0;width:100%;height:100%}
 .hero .clip{position:absolute;inset:0;overflow:hidden;clip-path:ellipse(92% 100% at 50% 0)}
 .pc .hero{height:auto;aspect-ratio:1600/600}.pc .hero .clip{clip-path:ellipse(80% 100% at 50% 0)}
 .hbar{position:absolute;left:14px;right:14px;top:14px;display:flex;align-items:center;gap:8px;z-index:2}
@@ -54,7 +55,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .stop.lock .lbl b{color:var(--mute)}
 .abc{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;color:var(--acc);font-size:14px}
 .abc span{width:62px;height:62px;border-radius:50%;background:#FBE9DF;color:var(--acc);display:grid;place-items:center;font-size:30px;box-shadow:0 6px 16px rgb(0 0 0/.25)}
-.abc span.jp{letter-spacing:-.04em}.ko .abc span{background:#DDF3EC}
+.abc span.jp{letter-spacing:0;line-height:1}.abc span.two{font-size:22px}.abc span{display:flex;align-items:center;justify-content:center;white-space:nowrap;flex:none}.abc{width:72px;text-align:center}.ko .abc span{background:#DDF3EC}
 /* pc right rail */
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:0 22px 30px}
 .rail2{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding-top:18px}
@@ -365,3 +366,5 @@ ruby rt{font-weight:600;opacity:.75}
 .side .logo .logo-i{flex:none}
 .ktab{margin:14px 20px 0}
 .kcount{margin:10px 20px;color:var(--mute);font-weight:700;font-size:14px}
+
+.lart img.lsvg,.wl img.lsvg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}

@@ -7,8 +7,9 @@ const store = {};
 const ctx = vm.createContext({ console, window: {}, navigator: { userAgent: 'node' }, document: { addEventListener() {} }, localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: (k) => delete store[k] }, Audio: class {}, setTimeout, clearTimeout });
 const run = (code, name) => vm.runInContext(code, ctx, { filename: name });
 run(read('js/core.js') + '\nthis.COURSE = COURSE; this.lookup = lookup; this.chunks = chunks; this.roma = roma; this.plain = plain; this.FSRS = FSRS; this.ST = ST; this.bare = bare;', 'core.js');
-const html = read('index.html');
-for (const m of html.matchAll(/src="(content\/[^"]+)"/g)) run(read(m[1]), m[1]);
+// The app loads content/<lang>-<stage>.js itself (Beta 20), stage by stage, so read them in that order here.
+const files = fs.readdirSync(new URL('content/', root)).filter((f) => /^(ja|ko)-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+for (const f of files) run(read('content/' + f), 'content/' + f);
 for (const f of ['js/app.js', 'js/art.js', 'js/scene.js']) new vm.Script(read(f), { filename: f });
 const errors = [], warns = [], listWords = process.argv.includes('--words');
 const err = (m) => errors.push(m), warn = (m) => warns.push(m);

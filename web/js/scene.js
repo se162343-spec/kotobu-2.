@@ -261,3 +261,23 @@ function landscape(city) {
   return scene(city === 'ko' ? 'ko' : 'ja').replace(/__U__/g, '_' + (++UID));
 }
 
+
+// Beta 20: the landscape is drawn as one cached picture (an <img> of the SVG) instead of ~1,700 live shapes,
+// so the Learn and Me screens appear at once, above all on Android. The page's colours are copied into the picture.
+const LANDIMG = {};
+const LANDCSS = '.ltrain{animation:ltrain 34s linear infinite;animation-delay:-12s}@keyframes ltrain{from{transform:translateX(-960px)}to{transform:translateX(1660px)}}'
+  + '.tw{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{from{opacity:.25}to{opacity:1}}.blink{animation:blink 2.4s steps(1) infinite}@keyframes blink{50%{opacity:.15}}'
+  + '.cloud{animation:ldrift 90s ease-in-out infinite alternate}@keyframes ldrift{to{transform:translateX(60px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}';
+function landImg(city, viewBox = '0 0 1600 600') {
+  city = city === 'ko' ? 'ko' : 'ja';
+  const theme = document.documentElement.dataset.theme || 'dark', key = `${city}|${theme}|${viewBox}`;
+  if (!LANDIMG[key]) {
+    const svg = scene(city).replace(/__U__/g, '_1');
+    const probe = document.createElement('div'); probe.className = 'lart'; probe.style.display = 'none'; document.body.appendChild(probe);
+    const cs = getComputedStyle(probe), vars = uniq(svg.match(/--[a-zA-Z0-9-]+/g) || []).map((v) => `${v}:${cs.getPropertyValue(v).trim()}`).join(';');
+    probe.remove();
+    const out = svg.replace('viewBox="0 0 1600 600"', `viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg"`).replace('>', `><style>svg{${vars}}${LANDCSS}</style>`);
+    LANDIMG[key] = URL.createObjectURL(new Blob([out], { type: 'image/svg+xml' }));
+  }
+  return `<img class="lsvg" src="${LANDIMG[key]}" alt="" decoding="async" draggable="false">`;
+}

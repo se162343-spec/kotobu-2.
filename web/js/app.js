@@ -6,8 +6,8 @@ const VERSION = '2.0 beta 19';
 const SEAL = { ja: '言', ko: '말' }, FRIEND = { ja: 'Yui', ko: 'Jiwoo' };
 const PRAISE = ['Right!', 'Nice!', 'Exactly.', 'Well done!', 'Spot on.', 'Great!'];
 let APP = null, LG = 0;
-function logo(sz) { const k = ++LG; return `<svg class="logo-i" width="${sz}" height="${sz}" viewBox="0 0 1024 1024" aria-hidden="true"><clipPath id="sq${k}"><rect width="1024" height="1024" rx="230"/></clipPath><g clip-path="url(#sq${k})">${ICONSVG.replaceAll('__K', '_' + k)}</g></svg>`; }
-const avatarHtml = (cls = 'av') => (ST.photo ? `<img class="${cls} photo" src="${esc(ST.photo)}" alt="">` : `<span class="${cls} avs">${AVATARS[ST.avatar] || AVATARS.user}</span>`);
+function logo(sz) { if (typeof ICONSVG === 'undefined') return `<span class="logo-i" style="display:inline-block;width:${sz}px;height:${sz}px"></span>`; const k = ++LG; return `<svg class="logo-i" width="${sz}" height="${sz}" viewBox="0 0 1024 1024" aria-hidden="true"><clipPath id="sq${k}"><rect width="1024" height="1024" rx="230"/></clipPath><g clip-path="url(#sq${k})">${ICONSVG.replaceAll('__K', '_' + k)}</g></svg>`; }
+const avatarHtml = (cls = 'av') => (ST.photo ? `<img class="${cls} photo" src="${esc(ST.photo)}" alt="">` : `<span class="${cls} avs">${typeof AVATARS === 'undefined' ? '' : AVATARS[ST.avatar] || AVATARS.user}</span>`);
 // the letters a unit teaches, spread over its first four lessons
 function lessonLetters(u, l) { const L = CO().units[u].letters, per = Math.ceil(L.length / 4); return l < 4 ? L.slice(l * per, l * per + per) : []; }
 function learntLetters() { const set = new Set(); CO().units.forEach((u) => u.lessons.forEach((_, l) => { if (l < lesDone(u.i)) lessonLetters(u.i, l).forEach((x) => set.add(x.c)); })); return set; }
@@ -59,9 +59,10 @@ class App {
     if (a === 'mp') { this.mp = x; return this.draw(); }
     if (a === 'opt') { ST.opt[x] = !ST.opt[x]; save(); document.body.classList.toggle('noroma', !OPT().romaji); if (x === 'remind') setReminder(); return this.draw(); }
     if (a === 'remindAt') { const T = ['08:00', '12:00', '18:00', '20:00', '21:30']; ST.opt.remindAt = T[(T.indexOf(OPT().remindAt) + 1) % T.length]; save(); setReminder(); return this.draw(); }
+    if (a === 'voice') { stopVoice(); ST.opt.voice = x; save(); this.draw(); return say(LANG() === 'ko' ? '안녕하세요' : 'こんにちは'); }
     if (a === 'goal') { ST.goal = ST.goal % 3 + 1; save(); return this.draw(); }
     if (a === 'theme') { this.setTheme(x); return this.draw(); }
-    if (a === 'course') { this.sheet = null; this.setLang(x); this.draw(); return this.toast(x === 'ko' ? 'Switched to Korean' : 'Switched to Japanese'); }
+    if (a === 'course') { this.sheet = null; return ensureLang(x).then(() => { this.setLang(x); this.draw(); this.toast(x === 'ko' ? 'Switched to Korean' : 'Switched to Japanese'); }); }
     if (a === 'play') { b.classList.remove('go2'); void b.offsetWidth; b.classList.add('go2'); return say(b.dataset.t || s.say || '', LANG(), b.dataset.slow ? true : undefined); }
     if (a === 'next') return this.next();
     if (a === 'pick') return this.pick(+x);
@@ -86,13 +87,13 @@ class App {
     if (a === 'photo') { pickPhoto().then((u) => { if (u) { ST.photo = u; save(); this.sheet = null; this.draw(); } }); return; }
     if (a === 'backup') { saveFile(`kotobu-backup-${today()}.json`, JSON.stringify(ST)).then(() => this.toast('Backup saved')).catch(() => {}); return; }
     if (a === 'restorefile') return this.restoreFile();
-    if (a === 'erase') { localStorage.removeItem(KEY); ST = fresh(); save(); this.stack = []; this.v = { tab: 'learn', page: 'ob', arg: 0 }; this.sheet = null; this.setTheme('dark'); this.setLang('ja'); return this.draw(); }
+    if (a === 'erase') { localStorage.removeItem(KEY); ST = fresh(); save(); this.stack = []; this.v = { tab: 'learn', page: 'ob', arg: 0 }; this.sheet = null; this.setTheme('dark'); return Promise.all([ensureLang('ja'), ensureLang('ko'), ensureArt()]).then(() => { this.setLang('ja'); this.draw(); }); }
     if (a === 'redraw') { s.drew = false; return this.draw(); }
     if (a === 'sushi') return this.sushiTap(+x);
   }
   async restoreFile() {
     const f = await pickFile('.json,application/json'); if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (d.v !== 19) throw 0; localStorage.setItem(KEY, JSON.stringify(d)); load(); rollover(); this.setTheme(ST.theme); this.setLang(ST.lang); this.stack = []; this.v = { tab: 'learn', page: null, arg: null }; this.sheet = null; this.draw(); this.toast('Progress restored'); } catch (e) { this.toast('That file is not a Kotobu Beta 19 backup'); }
+    try { const d = JSON.parse(await f.text()); if (d.v !== 19) throw 0; localStorage.setItem(KEY, JSON.stringify(d)); load(); rollover(); await ensureLang(ST.lang); this.setTheme(ST.theme); this.setLang(ST.lang); this.stack = []; this.v = { tab: 'learn', page: null, arg: null }; this.sheet = null; this.draw(); this.toast('Progress restored'); } catch (e) { this.toast('That file is not a Kotobu Beta 19 backup'); }
   }
   after(i) {
     if (['enc', 'first', 'review', 'exam'].includes(i.kind)) { this.home(); this.v.tab = 'learn'; this.stage = null; this.draw(); } else this.back();
@@ -117,7 +118,7 @@ class App {
     this.el.className = 'app' + (this.pc ? ' pc' : '');
     if (this.pc) this.el.innerHTML = `${pg === 'ob' ? '' : `<aside class="side"><div class="logo">${logo(34)}Kotobu</div>${NAV.map(([k, n]) => `<button class="nav" data-a="tab:${k}" aria-current="${cur(k)}">${I(k)}${n}${badge(k)}</button>`).join('')}<button class="foot" data-a="streak">${I('flame')} ${ST.streak} day streak</button></aside>`}<div class="main">${view}</div>`;
     else this.el.innerHTML = `<div class="main">${view}</div>${full || pg === 'ob' ? '' : `<nav class="tabs">${NAV.map(([k, n]) => `<button data-a="tab:${k}" aria-current="${cur(k)}"><span class="tic">${I(k)}${badge(k)}</span>${n}</button>`).join('')}</nav>`}`;
-    this.el.querySelectorAll('[data-land]').forEach((n) => { n.innerHTML = landscape(LANG()).replace('viewBox="0 0 1600 600"', n.dataset.land === 'ban' ? 'viewBox="0 150 1600 342"' : 'viewBox="0 0 1600 600"'); });
+    this.el.querySelectorAll('[data-land]').forEach((n) => { n.innerHTML = landImg(LANG(), n.dataset.land === 'ban' ? '0 150 1600 342' : '0 0 1600 600'); });
     if (keep) { const sc = this.el.querySelector('.scroll'); if (sc) sc.scrollTop = keep; }
     if (pg === 'trace') this.pad();
     if (!pg && this.v.tab === 'learn' && this.anim) { const n = this.el.querySelector('.stop.now'), sc = this.el.querySelector('.scroll'); if (n && sc && n.getBoundingClientRect().top > sc.clientHeight * 0.75) sc.scrollTop += n.getBoundingClientRect().top - sc.clientHeight * 0.45; }
@@ -137,8 +138,8 @@ class App {
     const x = `<button class="back x" data-a="close" aria-label="Close">×</button>`;
     if (u === 'quit') return wrap('Quit', `<div class="shd"><div><b class="t">Leave now?</b><span>You'll lose this run's progress. Your streak is safe.</span></div></div><div class="sbtns"><button class="btn" data-a="close">Keep going</button><button class="btn n" data-a="quitok">Leave</button></div>`);
     if (u === 'erase') return wrap('Erase', `<div class="shd"><div><b class="t">Erase all progress?</b><span>Both courses, your streak, XP and cards go back to zero. Save a backup first if you might want them.</span></div></div><div class="sbtns"><button class="btn n" data-a="close">Keep my progress</button><button class="btn bad" data-a="erase">Erase everything</button></div>`);
-    if (u === 'course') return wrap('Course', `<div class="shd"><div><b class="t">Your courses</b><span>Each keeps its own path and progress.</span></div>${x}</div><div class="list" style="margin:0">${[['ja', 'あ', 'Japanese', '日本語'], ['ko', '가', 'Korean', '한국어']].map(([k, g, n, nn]) => { const c = ST.c[k], cu = (() => { const sv = ST.lang; ST.lang = k; const r = curUnit(); ST.lang = sv; return r; })(); return `<button class="li" data-a="course:${k}"><span class="ci jp">${g}</span><b>${n} <span class="jp" style="color:var(--mute);font-weight:500">${nn}</span><span style="display:block;font:600 13px Manrope;color:var(--mute)">Stage ${COURSE[k].units[cu].stage} · Unit ${cu + 1} · ${wordsKnown(k)} words</span></b>${LANG() === k ? `<em>${I('check')}</em>` : ''}</button>`; }).join('')}</div>`);
-    if (u === 'avatar') return wrap('Profile picture', `<div class="shd"><div><b class="t">Profile picture</b><span>Use your own photo or pick a Kotobu picture.</span></div>${x}</div><button class="btn n" data-a="photo">${I('photo')} Use my photo</button><div class="avgrid">${Object.keys(AVATARS).map((k) => `<button data-a="av:${k}" aria-pressed="${!ST.photo && ST.avatar === k}" aria-label="${k.replace('av-', '')}">${AVATARS[k]}</button>`).join('')}</div>`);
+    if (u === 'course') return wrap('Course', `<div class="shd"><div><b class="t">Your courses</b><span>Each keeps its own path and progress.</span></div>${x}</div><div class="list" style="margin:0">${[['ja', 'あ', 'Japanese', '日本語'], ['ko', '가', 'Korean', '한국어']].map(([k, g, n, nn]) => { const c = ST.c[k], ready = COURSE[k].units.length, cu = ready ? (() => { const sv = ST.lang; ST.lang = k; const r = curUnit(); ST.lang = sv; return r; })() : 0; return `<button class="li" data-a="course:${k}"><span class="ci jp">${g}</span><b>${n} <span class="jp" style="color:var(--mute);font-weight:500">${nn}</span><span style="display:block;font:600 13px Manrope;color:var(--mute)">${ready ? `Stage ${COURSE[k].units[cu].stage} · Unit ${cu + 1} · ` : ''}${wordsKnown(k)} words</span></b>${LANG() === k ? `<em>${I('check')}</em>` : ''}</button>`; }).join('')}</div>`);
+    if (u === 'avatar') return wrap('Profile picture', `<div class="shd"><div><b class="t">Profile picture</b><span>Use your own photo or pick a Kotobu picture.</span></div>${x}</div><button class="btn n" data-a="photo">${I('photo')} Use my photo</button><div class="avgrid">${Object.keys(typeof AVATARS === 'undefined' ? {} : AVATARS).map((k) => `<button data-a="av:${k}" aria-pressed="${!ST.photo && ST.avatar === k}" aria-label="${k.replace('av-', '')}">${AVATARS[k]}</button>`).join('')}</div>`);
     if (u === 'restore') { const b = ST.broken; return wrap('Restore', `<div class="shd"><span class="ri rs" style="width:52px;height:52px">${I('replay')}</span><div><b class="t">Bring back your ${b.n}-day streak</b><span>You can restore it until ${addDays(b.day, 2) === today() ? 'the end of today' : 'the day after tomorrow'}.</span></div>${x}</div><div class="sbtns"><button class="btn" data-a="restore:xp" ${spendable() < 1500 ? 'disabled' : ''}>Restore for 1,500 XP</button><button class="btn n" data-a="restore:free" ${canFreeRestore() ? '' : 'disabled'}>Free: 3 lessons today (${Math.min(3, dayRec().n)}/3)${ST.freeRestore === today().slice(0, 7) ? ' · used this month' : ''}</button></div><p class="small mute" style="margin:0">You have ${spendable().toLocaleString()} XP to spend. Spending never lowers your level.</p>`); }
     if (typeof u === 'string' && u.startsWith('cp:')) return this.cpSheet(+u.slice(3), wrap, x);
     // a unit stop
@@ -160,7 +161,7 @@ class App {
   /* ----- Learn: the path ----- */
   learn() {
     const sn = this.stage || curStage(), S = CO().stages[sn - 1], cu = curUnit();
-    const W = this.pc ? 560 : 368, gap = 168, top = 150, n = 9, us = S.units;
+    const W = this.pc ? 560 : Math.max(300, Math.min(368, innerWidth - 12)), gap = 168, top = 150, n = 9, us = S.units;
     const X = (i) => (i === 8 ? W / 2 : i % 2 ? W * 0.72 : W * 0.28), Y = (i) => top + i * gap;
     const done = (i) => (i < 8 ? unitDone(us[i].i) : !!CS().rev[sn - 1]);
     let d = `M${W / 2} 0C${W / 2} 60 ${X(0)} 60 ${X(0)} ${Y(0)}`, lit = '', litOn = sn <= curStage();
@@ -172,7 +173,7 @@ class App {
     const H = Y(8) + 140, litd = litOn ? `M${W / 2} 0C${W / 2} 60 ${X(0)} 60 ${X(0)} ${Y(0)}${lit}` : '';
     const path = `<div class="path" style="height:${H}px;width:${W}px">${this.bgmap(W, H, Y, X)}<svg class="rail" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="${d}" fill="none" stroke="var(--line)" stroke-width="9" stroke-dasharray="2 9" stroke-linecap="butt"/>
       ${litd ? `<path d="${litd}" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round"/><path d="${litd}" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-dasharray="6 8"/>` : ''}</svg>
-      <button class="abc" style="left:${W - 78}px;top:${Y(0) - 46}px" data-a="go:abc"><span class="jp">${LANG() === 'ja' ? (sn >= 3 ? '字' : sn === 2 ? 'ア' : 'あア') : '가'}</span>Letters</button>${stops}${cp}</div>`;
+      <button class="abc" style="left:${W - 76}px;top:${Y(0) - 46}px" data-a="go:abc" aria-label="Letters">${((g) => `<span class="jp ${g.length > 1 ? 'two' : ''}">${g}</span>`)(LANG() === 'ja' ? (sn >= 3 ? '字' : sn === 2 ? 'ア' : 'あア') : '가')}Letters</button>${stops}${cp}</div>`;
     const rec = dayRec(), ring = (v, m) => `<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgb(255 255 255/.25)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${Math.min(1, v / m) * 94.2} 94.2" transform="rotate(-90 18 18)"/></svg>`;
     const lit2 = ST.last === today();
     const head = `<div class="hero"><div class="clip"><div class="lart" data-land="hero"></div></div><div class="hbar"><button class="glass jp" data-a="sheet:course">${LANG() === 'ko' ? '한국어' : '日本語'} ▾</button><span class="glass r" title="Daily goal">${ring(rec.n, ST.goal)}${Math.min(rec.n, ST.goal)}/${ST.goal}</span><button class="glass ${lit2 ? 'lit' : ''}" data-a="streak">${I('flame')}${ST.streak}</button></div></div>`;
@@ -262,7 +263,7 @@ class App {
     const look = `<span class="seg"><button data-a="theme:dark" aria-pressed="${dk}">Ink</button><button data-a="theme:light" aria-pressed="${!dk}">Paper</button></span>`;
     const left = g('You', `<div class="li"><span class="ci">${I('me')}</span><b>Name</b><input id="nm" class="inp" maxlength="24" placeholder="Traveller" value="${esc(ST.name)}" aria-label="Your name"></div>` + row('photo', 'Profile picture', val('Change ›'), 'sheet:avatar'))
       + g('Learning', row('globe', 'Course', `<span class="seg"><button data-a="course:ja" aria-pressed="${LANG() === 'ja'}">日本語</button><button data-a="course:ko" aria-pressed="${LANG() === 'ko'}">한국어</button></span>`) + row('target', 'Daily goal', val(`${ST.goal} lesson${ST.goal > 1 ? 's' : ''} ›`), 'goal') + row('abc', LANG() === 'ko' ? 'Romanisation' : 'Romaji', tg('romaji')) + (LANG() === 'ja' ? row('learn', 'Furigana over kanji', tg('furi')) : ''))
-      + g('Sound', row('play', 'Voice', val('Google voice · online')) + row('slow', 'Slower voice', tg('slow')) + row('boost', 'Sound effects', tg('sfx')));
+      + g('Sound', row('play', 'Voice', `<span class="seg"><button data-a="voice:google" aria-pressed="${OPT().voice !== 'device'}">Google · online</button><button data-a="voice:device" aria-pressed="${OPT().voice === 'device'}">Device · offline</button></span>`) + row('slow', 'Slower voice', tg('slow')) + row('boost', 'Sound effects', tg('sfx')));
     const right = g('Look', row('me', 'Theme', look)) + (isAndroid() ? g('Reminder', row('bell', 'Daily reminder', tg('remind')) + (OPT().remind ? row('clock', 'Time', val(OPT().remindAt + ' ›'), 'remindAt') : '')) : '')
       + g('Your data', row('download', 'Save a backup', val('Export ›'), 'backup') + row('upload', 'Restore a backup', val('Import ›'), 'restorefile') + row('trash', 'Erase all progress', val('›'), 'sheet:erase'))
       + g('About', row('book', 'Version', val(VERSION)) + row('cards', 'Cards in memory', val(myCards().length)));
@@ -583,7 +584,7 @@ class App {
     const ready = gameWords().length >= 4, need = 'data-a="locked" data-m="Finish a few lessons first: games use the words you know"';
     const c2 = (ic, t, sub, act, arg) => `<button class="card2" ${act ? `data-a="${act}"` : need} ${arg ? `data-arg='${arg}'` : ''}><span class="sq">${I(ic)}</span><span class="tx"><b>${t}</b><span>${sub}</span></span><span style="color:var(--acc)">${I('next')}</span></button>`;
     const G = [['karuta', 'Karuta', 'go:karuta'], ['sushi', 'Sushi rush', 'go:sushi'], ['match', 'Match', 'go:match'], ['quiz', 'Quick quiz', 'go:quiz']];
-    const games = `<div class="games">${G.map(([k, n, act]) => `<button class="game" ${ready ? `data-a="${act}"` : need} ${k === 'quiz' ? `data-arg='{"mode":"quiz"}'` : ''}><img class="art" alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(GAMEART[k + '-' + LANG()] || '')}"><b>${n}</b></button>`).join('')}</div>`;
+    const games = `<div class="games">${G.map(([k, n, act]) => `<button class="game" ${ready ? `data-a="${act}"` : need} ${k === 'quiz' ? `data-arg='{"mode":"quiz"}'` : ''}><img class="art" alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent((typeof GAMEART === 'undefined' ? {} : GAMEART)[k + '-' + LANG()] || '')}"><b>${n}</b></button>`).join('')}</div>`;
     const dailyDone = ST.daily === today();
     const drills = c2('pen', LANG() === 'ko' ? 'Letter drills' : 'Character drills', LANG() === 'ko' ? 'Read and trace every Hangul letter' : 'Trace all kana, then your kanji', 'go:abc') + c2('cards', 'Vocabulary drills', 'Many ways to practise your words', ready && 'go:quiz', '{"mode":"words"}') + c2('chat', 'Block drills', 'Fill gaps and build with every pattern you know', ready && 'go:quiz', '{"mode":"blocks"}') + c2('book', 'Listening and reading', 'Questions on the stories you have opened', CO().units.some((u) => lesDone(u.i) >= 2) ? 'go:quiz' : null, '{"mode":"reading"}');
     const feat = c2('star', 'Daily challenge', dailyDone ? 'Done today · come back tomorrow for more XP' : '10 mixed questions · bonus XP once a day', ready && 'go:quiz', '{"mode":"daily"}') + c2('train', 'Sentence train', 'Put the cars in order to build real sentences', learntExamples().length >= 2 ? 'go:train' : null) + c2('plane', 'Travel phrasebook', 'Every phrase for your trip, ready to play', 'go:phrasebook');
@@ -621,11 +622,23 @@ class App {
 }
 
 /* ---------- start ---------- */
-function boot() {
+// Beta 20: only what the first screen needs loads before it draws (this course's content); the other course
+// and the pictures load right after, while the learner is already looking at the app.
+const JS = {};
+const loadJs = (list) => Promise.all(list.map((src) => JS[src] || (JS[src] = new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.async = false; e.onload = ok; e.onerror = () => { delete JS[src]; no(src); }; document.head.appendChild(e); }))));
+const STAGE_FILES = 5;
+const ensureLang = (l) => loadJs(Array.from({ length: STAGE_FILES }, (_, i) => `content/${l}-${i + 1}.js`));
+const ensureArt = () => loadJs(['js/art.js']);
+async function boot() {
   load(); rollover();
   document.documentElement.dataset.theme = ST.theme; document.body.classList.toggle('ko', ST.lang === 'ko'); document.body.classList.toggle('noroma', !OPT().romaji);
+  const other = ST.lang === 'ko' ? 'ja' : 'ko', first = [ensureLang(ST.lang)];
+  if (!ST.onboarded || innerWidth >= 900) first.push(ensureArt(), ensureLang(other));
+  await Promise.all(first);
   APP = new App($('#app'));
   if (!ST.onboarded) { APP.v.page = 'ob'; APP.v.arg = 0; }
   APP.draw();
   if (ST.broken && ST.onboarded) setTimeout(() => APP.toast(`Your ${ST.broken.n}-day streak ended. You can restore it.`), 600);
+  const rest = () => Promise.all([ensureArt(), ensureLang(other)]).then(() => { if (!APP.v.page && APP.sheet == null && ['me', 'boost'].includes(APP.v.tab)) APP.draw(); }).catch(() => {});
+  (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(rest, { timeout: 800 });
 }

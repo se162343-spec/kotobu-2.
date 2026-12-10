@@ -193,7 +193,7 @@ const strengthOf = (c) => (!c.reps ? 0 : c.s < 3 ? 1 : c.s < 10 ? 2 : c.s < 30 ?
 const KEY = 'kotobu.v19';
 const freshCourse = () => ({ les: [], enc: [], story: [], rev: [], exam: false, mins: 0, saved: [], seen: 0 });
 const fresh = () => ({ v: 19, made: Date.now(), lang: 'ja', theme: 'dark', onboarded: false, goal: 2, name: '', avatar: 'user', photo: '',
-  opt: { romaji: true, furi: true, sfx: true, slow: false, remind: false, remindAt: '20:00' },
+  opt: { romaji: true, furi: true, sfx: true, slow: false, remind: false, remindAt: '20:00', voice: 'google' },
   xp: 0, spent: 0, shields: 0, streak: 0, best: 0, last: '', broken: null, freeRestore: '', days: {}, revXp: { d: '', n: 0 }, daily: '',
   c: { ja: freshCourse(), ko: freshCourse() }, cards: {} });
 let ST = fresh();
@@ -291,20 +291,44 @@ const learntExamples = () => myCards().filter((c) => c.k === 'x').map((c) => ({ 
 /* ---------- sound: Google voices online, sound effects, the microphone ---------- */
 const AUD = new Map();
 let audioWarned = false;
+// Voices: Google voice (online, default) or the device's own voice (offline: Android TextToSpeech, Windows voices,
+// or the browser's speech). When the Google voice can't load, the device voice reads the line instead.
+const TTSLANG = { ja: 'ja-JP', ko: 'ko-KR' };
+function devSay(q, lang, slow, add) {
+  const t = TAURI(), rate = slow ? 0.75 : 1;
+  if (t) return t.invoke('plugin:tts|speak', { payload: { text: q, language: TTSLANG[lang], rate, queueMode: add ? 'add' : 'flush' } }).catch(() => { if (!audioWarned) { audioWarned = true; APP && APP.toast(`Your device has no ${lang === 'ko' ? 'Korean' : 'Japanese'} voice. Add one in your phone's text-to-speech settings.`); } });
+  const S = window.speechSynthesis; if (!S) return;
+  if (!add) S.cancel();
+  const u = new SpeechSynthesisUtterance(q); u.lang = TTSLANG[lang]; u.rate = rate;
+  const v = S.getVoices().find((x) => x.lang.replace('_', '-').startsWith(lang)); if (v) u.voice = v;
+  S.speak(u);
+}
 function say(text, lang = LANG(), slow = OPT().slow) {
   const q = plain(text).replace(/[\[\]]/g, '').trim(); if (!q) return;
   stopVoice();
+  if (OPT().voice === 'device') return devSay(q, lang, slow);
   let a = AUD.get(lang + q);
   if (!a) {
     a = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(q.slice(0, 190))}&tl=${lang}&client=tw-ob&idx=0&total=1&textlen=${q.length}`);
-    a.onerror = () => { AUD.delete(lang + q); if (!audioWarned) { audioWarned = true; APP && APP.toast('Voices need an internet connection'); } };
+    a.onerror = () => { AUD.delete(lang + q); if (SAY.cur === a) devSay(q, lang, slow); if (!audioWarned) { audioWarned = true; APP && APP.toast('Offline: using your device\'s voice'); } };
     AUD.set(lang + q, a); if (AUD.size > 80) AUD.delete(AUD.keys().next().value);
   }
-  a.playbackRate = slow ? 0.75 : 1; a.currentTime = 0; SAY.cur = a;
+  a.playbackRate = slow ? 0.75 : 1; a.currentTime = 0; a.onended = null; SAY.cur = a;
   a.play().catch(() => {});
+  return a;
+}
+// Several lines one after another (a short dialogue).
+function sayAll(lines, lang = LANG()) {
+  stopVoice(); const L = lines.map((t) => plain(t).trim()).filter(Boolean); if (!L.length) return;
+  if (OPT().voice === 'device') return L.forEach((q, i) => devSay(q, lang, OPT().slow, i > 0));
+  const run = (i) => { const a = say(L[i], lang); if (a && i + 1 < L.length) { SAY.seq = a; a.onended = () => { if (SAY.cur === a) setTimeout(() => run(i + 1), 350); }; } };
+  run(0);
 }
 const SAY = { cur: null };
-function stopVoice() { if (SAY.cur) { try { SAY.cur.pause(); } catch (e) { /* */ } } }
+function stopVoice() {
+  if (SAY.cur) { try { SAY.cur.onended = null; SAY.cur.pause(); } catch (e) { /* */ } SAY.cur = null; }
+  if (OPT().voice === 'device') { const t = TAURI(); if (t) t.invoke('plugin:tts|stop').catch(() => {}); else if (window.speechSynthesis) speechSynthesis.cancel(); }
+}
 const SFX = {};
 function sfx(name) {
   if (!OPT().sfx) return;
@@ -342,5 +366,5 @@ async function pickPhoto() {
 const isAndroid = () => /Android/i.test(navigator.userAgent);
 function setReminder() {
   const t = TAURI(); if (!t || !isAndroid()) return;
-  t.invoke('set_reminder', { time: OPT().remind ? OPT().remindAt : '', title: 'Kotobu', body: ST.streak ? `Keep your ${ST.streak}-day streak going. One lesson is about 4 minutes.` : 'One lesson is about 4 minutes. Ready?' }).catch(() => {});
+  t.invoke('set_reminder', { time: OPT().remind ? OPT().remindAt : '', title: 'Kotobu', body: ST.streak ? `Keep your ${ST.streak}-day streak going. One lesson is about 5 minutes.` : 'One lesson is about 5 minutes. Ready?' }).catch(() => {});
 }
