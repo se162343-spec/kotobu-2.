@@ -13,8 +13,19 @@ permissions:
   contents: write
 
 jobs:
+  # Makes the release (the download page) once, before both builds attach their files to it.
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create the release if it does not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${{ inputs.tag }}" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "${{ inputs.tag }}" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Kotobu ${{ inputs.tag }}" --notes "Kotobu ${{ inputs.tag }} for Windows and Android."
+
   # Built on Linux with cargo-xwin: GitHub's Windows machines can't hold a folder named "kotobu-2." (Windows drops the final dot).
   windows:
+    needs: release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +52,7 @@ jobs:
           gh release upload "${{ inputs.tag }}" "Kotobu-${{ inputs.tag }}-Windows-setup.exe" --clobber -R "$GITHUB_REPOSITORY"
 
   android:
+    needs: release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
