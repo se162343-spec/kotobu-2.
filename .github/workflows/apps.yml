@@ -1,8 +1,16 @@
 name: Apps
-# Builds the beta for Windows (installer) and Android (APK) when asked (Run workflow). Download them from the run's "Artifacts".
+# Builds the beta for Windows (installer) and Android (APK) when asked (Run workflow). They are attached to the GitHub release named in "tag".
 # Real betas are built on David's PC; this is a backup path. The screens are plain files in web/, so there is no build step for them.
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to attach the installers to (for example v2.0-beta.20)
+        required: true
+
+# Installers go to a GitHub release (a download page), which has no storage limit like build artifacts.
+permissions:
+  contents: write
 
 jobs:
   # Built on Linux with cargo-xwin: GitHub's Windows machines can't hold a folder named "kotobu-2." (Windows drops the final dot).
@@ -24,12 +32,13 @@ jobs:
       - name: Build the installer
         working-directory: shell
         run: cargo tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kotobu-beta-windows
-          path: shell/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
-          if-no-files-found: error
-          retention-days: 3
+      - name: Attach the installer to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls shell/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe | head -1)
+          cp "$f" "Kotobu-${{ inputs.tag }}-Windows-setup.exe"
+          gh release upload "${{ inputs.tag }}" "Kotobu-${{ inputs.tag }}-Windows-setup.exe" --clobber -R "$GITHUB_REPOSITORY"
 
   android:
     runs-on: ubuntu-latest
@@ -60,9 +69,10 @@ jobs:
       - name: Build the APK
         working-directory: shell
         run: cargo tauri android build --debug --apk --target aarch64
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kotobu-beta-android
-          path: shell/gen/android/app/build/outputs/apk/**/*.apk
-          if-no-files-found: error
-          retention-days: 3
+      - name: Attach the APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(find shell/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          cp "$f" "Kotobu-${{ inputs.tag }}-Android.apk"
+          gh release upload "${{ inputs.tag }}" "Kotobu-${{ inputs.tag }}-Android.apk" --clobber -R "$GITHUB_REPOSITORY"
