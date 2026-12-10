@@ -1,6 +1,6 @@
 # Kotobu 2.0
 
-Kotobu teaches Japanese and Korean for travellers, from zero to JLPT N5 / TOPIK 1 (Level 1, Beta 19) and N4 / TOPIK 2 (Level 2, next).
+Kotobu teaches Japanese and Korean for travellers, from zero to JLPT N5 / TOPIK 1 (Level 1) and N4 / TOPIK 2 (Level 2, Beta 21).
 
 - `DECISIONS.md` lists every product decision with its date. Read it before changing anything.
 - `web/` is the whole app: plain HTML, CSS and JavaScript, no build step.

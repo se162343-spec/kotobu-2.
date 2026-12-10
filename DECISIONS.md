@@ -223,3 +223,22 @@ David approved the "Kotobu new direction" preview as the app's final look and as
 - Voices: Google voice online only for Beta 19 (Magpie Aria + Jason come later). Slower voice = 0.75x playback.
 - Profile picture: own photo (cut to 256 px) or one of the Kotobu pictures.
 - Level 2 (N4 / TOPIK 2, Stages 6-10) comes in Beta 20.
+
+## 2026-12-10 · Beta 20 (2.0.23): fixes, faster start, device voice, richer lessons
+David asked for: the Letters badge overlapping its kana, elements staying red after switching to Korean, the blue tap
+flash, a faster start on Android, more varied ~5 minute lessons, and (added Dec 9) the device's own voice as an
+offline option. Level 2 (N4 / TOPIK 2) moves to Beta 21, written on the new lesson format (David's pick).
+- Letters badge: あア sits on one line inside the circle at its own size; the map is never wider than the phone.
+- Korean colour: the map decorations took their colour from a page-level setting made before Korean applied; they now
+  follow the course (jade in Korean). The red in the Seoul skyline (tower lights, lanterns) is scenery and stays.
+- No blue flash when tapping, no text selection on buttons, taps react without the browser's delay.
+- Faster start: the skyline is one cached picture instead of ~1,700 live shapes (page size 1,910 → 228 elements);
+  only the current course loads before the first screen, the other course and the pictures right after.
+- Voice: Settings › Voice = Google · online (default) or Device · offline (Android TextToSpeech / Windows voices, through
+  tauri-plugin-tts). When the Google voice can't load, the device voice reads the line automatically.
+- Lessons (~16–20 screens, about 5 minutes): warm-up (read or listen) → letters → each new word met on its own card and
+  checked at once (listen, recall, or read, rotating) → pairing (every other lesson by sound) → the block and its
+  sentences → listening + fill the gap → building blocks: English → target, target → English, dictation from audio
+  (every other lesson) → comprehension: pick the right reply to a line from the unit's encounter (wrong picks show
+  why) and, from Lesson 2, a listened two-line dialogue from the unit's story → say it → mistakes again (alternating
+  recall and listening). Groups shuffle inside, a "n in a row" streak shows from 3 right answers.

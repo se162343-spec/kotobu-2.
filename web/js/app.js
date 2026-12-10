@@ -2,7 +2,7 @@
 'use strict';
 const NAV = [['learn', 'Learn'], ['review', 'Review'], ['boost', 'Boost'], ['me', 'Me']];
 const FULL = ['lesson', 'enc', 'flash', 'quiz', 'speak', 'match', 'trace', 'finish', 'streakup', 'ob', 'read', 'karuta', 'sushi', 'train'];
-const VERSION = '2.0 beta 19';
+const VERSION = '2.0 beta 20';
 const SEAL = { ja: '言', ko: '말' }, FRIEND = { ja: 'Yui', ko: 'Jiwoo' };
 const PRAISE = ['Right!', 'Nice!', 'Exactly.', 'Well done!', 'Spot on.', 'Great!'];
 let APP = null, LG = 0;
@@ -64,9 +64,10 @@ class App {
     if (a === 'theme') { this.setTheme(x); return this.draw(); }
     if (a === 'course') { this.sheet = null; return ensureLang(x).then(() => { this.setLang(x); this.draw(); this.toast(x === 'ko' ? 'Switched to Korean' : 'Switched to Japanese'); }); }
     if (a === 'play') { b.classList.remove('go2'); void b.offsetWidth; b.classList.add('go2'); return say(b.dataset.t || s.say || '', LANG(), b.dataset.slow ? true : undefined); }
+    if (a === 'playall') { const st = this.cur(); if (st && st.lines) sayAll(st.lines.map((z) => z.s)); return; }
     if (a === 'next') return this.next();
     if (a === 'pick') return this.pick(+x);
-    if (a === 'tile') { s.built = s.built || []; if (s.done || s.built.includes(+x)) return; s.built.push(+x); if (s.built.length === s.need) { const ok = s.built.map((ti) => plain(s.tiles[ti][0])).join(' ') === s.parts.map(plain).join(' '); this.mark(ok); s.done = true; if (ok) say(s.target); } return this.draw(); }
+    if (a === 'tile') { s.built = s.built || []; if (s.done || s.built.includes(+x)) return; s.built.push(+x); if (s.built.length === s.need) { const norm = (t) => plain(t).toLowerCase(), ok = s.built.map((ti) => norm(s.tiles[ti][0])).join(' ') === s.parts.map(norm).join(' '); const st = this.cur(); this.mark(ok, st && st.z ? { s: st.z.s, e: st.z.e, kind: 'x' } : null); s.done = true; say(s.target); } return this.draw(); }
     if (a === 'untile') { if (s.done) return; s.built.splice(+x, 1); return this.draw(); }
     if (a === 'clear') { if (s.done) return; s.built = []; return this.draw(); }
     if (a === 'rec') return this.rec();
@@ -283,15 +284,15 @@ class App {
     if (!k) return `<div class="welcome"><div class="wl lart" data-land="hero"></div><div class="wtx"><span class="big2">${logo(76)}</span><h1 class="t">Kotobu</h1><p>Learn the Japanese or Korean you need for your trip, one small step a day.</p><button class="btn" data-a="ob:start">Get started</button><button class="btn n" data-a="ob:have">Restore my progress from a backup</button></div></div>`;
     const opt = (act, big, t, sub, on) => `<button class="obo ${on ? 'on' : ''}" data-a="${act}"><span class="jp">${big}</span><span class="tx"><b>${t}</b><span>${sub}</span></span></button>`;
     if (k === 1) return `${top(1)}<div class="lb"><p class="q">What do you want to learn?</p>${opt('ob:lang:ja', 'あ', 'Japanese', 'For Tokyo, Kyoto, Osaka…', LANG() === 'ja')}${opt('ob:lang:ko', '가', 'Korean', 'For Seoul, Busan, Jeju…', LANG() === 'ko')}<p class="mute" style="margin:0;font-size:14px">You can add the other one later. Each keeps its own path.</p></div>`;
-    if (k === 2) return `${top(2)}<div class="lb"><p class="q">How much a day?</p><p style="margin:0;color:var(--mute)">A lesson takes about 4 minutes. You can change this later.</p>${[[1, 'Easy', '1 lesson · 4 min'], [2, 'Steady', '2 lessons · 8 min'], [3, 'Serious', '3 lessons · 12 min']].map(([n, t, sub]) => opt('ob:goal:' + n, n, t, sub, ST.goal === n)).join('')}</div>`;
+    if (k === 2) return `${top(2)}<div class="lb"><p class="q">How much a day?</p><p style="margin:0;color:var(--mute)">A lesson takes about 5 minutes. You can change this later.</p>${[[1, 'Easy', '1 lesson · 5 min'], [2, 'Steady', '2 lessons · 10 min'], [3, 'Serious', '3 lessons · 15 min']].map(([n, t, sub]) => opt('ob:goal:' + n, n, t, sub, ST.goal === n)).join('')}</div>`;
     if (k === 3) return `${top(3)}<div class="lb"><p class="q">How much ${LANG() === 'ko' ? 'Korean' : 'Japanese'} do you know?</p>${opt('ob:lvl:0', '0', 'I\'m new', 'Start at the first stop: ' + esc(CO().units[0].title), false)}${opt('ob:lvl:1', '1', 'I know a few words', 'Start at the beginning, test out of any stop later', false)}${opt('ob:lvl:2', '2', 'I know the basics', 'Take a short test on the path to skip ahead', false)}</div>`;
-    return `${top(4)}<div class="lb fin"><div class="stamp jp">${SEAL[LANG()]}</div><h3 class="t">Your trip starts at ${esc(CO().units[0].title)}</h3><p>Lesson 1 is "${esc(CO().units[0].lessons[0].t)}". About four minutes.</p></div><div class="lfoot"><button class="btn" data-a="ob:done">Go to my path</button></div>`;
+    return `${top(4)}<div class="lb fin"><div class="stamp jp">${SEAL[LANG()]}</div><h3 class="t">Your trip starts at ${esc(CO().units[0].title)}</h3><p>Lesson 1 is "${esc(CO().units[0].lessons[0].t)}". About five minutes.</p></div><div class="lfoot"><button class="btn" data-a="ob:done">Go to my path</button></div>`;
   }
 
   /* ----- runs: lessons, encounters, stories, reviews, quizzes and games ----- */
   prep() {
     const p = this.v.page, a = this.v.arg, s = this.s;
-    if (p === 'lesson') s.plan = this.planLesson(a[0], a[1]);
+    if (p === 'lesson') { s.plan = this.planLesson(a[0], a[1]); this.prepStep(s.plan[0]); }
     if (p === 'enc') { s.turn = 0; s.log = []; s.order = []; setTimeout(() => say(CO().units[a].enc.turns[0].them.s), 400); }
     if (p === 'read' || p === 'speak') { const U = CO().units[a]; s.lines = U.story.lines; s.qs = U.story.qs.map((q) => { const o = shuffle([q.a, ...q.wrong]); return { q: q.q, opts: o, ri: o.indexOf(q.a) }; }); s.phase = 'read'; }
     if (p === 'flash') { const extra = a && a !== 'flash' ? a : ''; const d = extra === 'weak' ? myCards().filter((c) => c.reps).sort((x, y) => x.s - y.s).slice(0, 12) : dueCards().slice(0, 30); s.deck = d.length ? d : []; s.extra = extra; if (s.deck[0] && s.deck[0].k === 'x') setTimeout(() => say(s.deck[0].x.s), 300); }
@@ -302,24 +303,49 @@ class App {
     if (p === 'train') { s.sents = shuffle(learntExamples().filter((z) => chunks(z.s).length >= 2)).slice(0, 5); this.buildPrep(s.sents[0]); }
     if (p === 'trace') s.k = decodeURIComponent(a);
   }
-  // A lesson: warm-up, meet, letters, match, listen, fill the gap, build, say it, then the mistakes again.
+  // Beta 20 lesson (~5 minutes): warm-up → letters → each new word met and checked at once (three kinds of check)
+  // → pairing → the sentences → listening and fill the gap → building blocks (English → target, target → English,
+  // dictation) → comprehension (pick the right reply, a short listened dialogue) → say it → the mistakes again.
+  // Each group keeps its exercises but shuffles their order, so no two lessons feel the same.
   planLesson(u, l) {
     const U = CO().units[u], x = U.lessons[l], items = itemsOf(x), lets = lessonLetters(u, l), steps = [];
     const prevItems = CO().units.slice(0, u + 1).flatMap((uu) => uu.lessons.slice(0, uu.i === u ? l : 5).flatMap(itemsOf)).filter((z) => z.kind === 'w' || chunks(z.s).length <= 3);
     const pool = CO().units.slice(0, Math.max(u + 2, 3)).flatMap((uu) => uu.lessons.flatMap(itemsOf));
-    if (prevItems.length) { const recent = prevItems.slice(-30), w = recent[Math.floor(rnd() * recent.length)]; steps.push({ k: 'pick', kick: 'Warm-up · from last time', q: 'What does this mean?', show: w, ...this.opts(w.e, pool.filter((z) => z.kind === w.kind).map((z) => z.e)), item: w }); }
-    steps.push({ k: 'meet', x });
+    const wPool = pool.filter((z) => z.kind === 'w'), sPool = pool.map((z) => z.s).filter((z) => chunks(z).length > 1);
+    const meanQ = (w, kick) => ({ k: 'pick', kick, q: 'What does this mean?', show: w, ...this.opts(w.e, pool.filter((z) => z.kind === w.kind).map((z) => z.e)), item: w });
+    const recallQ = (w, kick) => ({ k: 'pick', kick, q: `Which one means "${w.e}"?`, jp: true, ...this.opts(w.s, pool.filter((z) => z.kind === w.kind).map((z) => z.s)), item: w });
+    const hearQ = (w, kick) => ({ k: 'pick', kick, q: 'What did you hear?', play: w.s, auto: true, ...this.opts(w.e, pool.filter((z) => z.kind === w.kind).map((z) => z.e)), item: w });
+    // warm-up from earlier lessons: read it or hear it
+    if (prevItems.length) { const recent = prevItems.slice(-30), w = recent[Math.floor(rnd() * recent.length)]; steps.push(rnd() < 0.5 ? meanQ(w, 'Warm-up · from last time') : hearQ(w, 'Warm-up · listen')); }
     if (lets.length) { steps.push({ k: 'letters', lets }); const t = lets[Math.floor(rnd() * lets.length)], all = U.letters.concat(CO().units[Math.max(0, u - 1)].letters); const rr = (z) => z.r || letterRoma(z.c); steps.push({ k: 'pick', kick: 'Letters', q: 'Which sound is this?', big: t.c, play: t.c, ...this.opts(rr(t), all.map(rr)), item: { s: t.c, e: rr(t) } }); }
-    const ws = items.filter((z) => z.kind === 'w'), ex = x.ex;
+    const ws = items.filter((z) => z.kind === 'w'), ex = x.ex, checks = [hearQ, recallQ, meanQ];
+    ws.forEach((w, i) => { steps.push({ k: 'meetw', w, auto: true, play: w.s, n: i + 1, of: ws.length }); steps.push(checks[(i + l) % 3](w, 'Quick check')); });
     const mItems = uniq(ws.concat(ex.slice(0, Math.max(1, 4 - ws.length))).concat(prevItems.slice(-2))).slice(0, 4);
-    if (mItems.length >= 3) steps.push({ k: 'match', items: mItems, R: shuffle(mItems.map((_, i) => i)) });
-    ws.forEach((w, i) => { if (i < 2) steps.push({ k: 'pick', kick: 'New word', q: `Which one means "${w.e}"?`, jp: true, ...this.opts(w.s, pool.filter((z) => z.kind === 'w').map((z) => z.s)), item: w }); });
+    if (mItems.length >= 3) steps.push({ k: 'match', items: mItems, R: shuffle(mItems.map((_, i) => i)), sound: (u + l) % 2 === 1 });
+    steps.push({ k: 'meet', x });
     const e0 = ex[0], e1 = ex[1] || ex[0];
-    if (e0) steps.push({ k: 'pick', kick: 'Listen', q: 'Which one did you hear?', play: e0.s, jp: true, ...this.opts(e0.s, pool.map((z) => z.s).filter((z) => chunks(z).length > 1)), item: e0 });
-    if (e1) { const g = this.gapOf(e1, ws, pool); if (g) steps.push(g); }
-    if (ex.length) steps.push({ k: 'build', z: ex[ex.length > 1 ? 1 : 0], pool });
-    if (e0) steps.push({ k: 'say', z: ex[ex.length - 1] });
+    const A = [], B = [], C = [];
+    if (e0) A.push({ k: 'pick', kick: 'Listen', q: 'Which one did you hear?', play: e0.s, auto: true, jp: true, ...this.opts(e0.s, sPool), item: e0 });
+    if (e1) { const g = this.gapOf(e1, ws, pool); if (g) A.push(g); }
+    if (e0 && this.enTiles(e0, pool)) B.push({ k: 'buildE', z: e0, pool }); else if (e0) B.push(meanQ({ ...e0, kind: 'x' }, 'Read it'));
+    if (e1) B.push({ k: 'build', z: e1, pool });
+    const short = ex.filter((z) => chunks(z.s).length >= 2 && chunks(z.s).length <= 4);
+    if (short.length && l % 2 === 0) B.push({ k: 'dict', z: short[short.length - 1], auto: true, play: short[short.length - 1].s });
+    const T = (U.enc ? U.enc.turns : []).filter((t) => t.opts.length >= 2 && t.opts.some((o) => o.ok));
+    if (T.length) { const t = T[l % T.length], o = shuffle(t.opts); C.push({ k: 'reply', them: t.them, o, opts: o.map((z) => z.s), ri: o.findIndex((z) => z.ok), item: { s: o.find((z) => z.ok).s, e: o.find((z) => z.ok).e, kind: 'x' }, auto: true, play: t.them.s, who: U.enc.who }); }
+    const SL = U.story ? U.story.lines : [];
+    if (l >= 1 && SL.length >= 3) { const i = (l * 2) % (SL.length - 1), pair = [SL[i], SL[i + 1]], ask = pair[Math.floor(rnd() * 2)], others = SL.filter((z) => z !== ask).map((z) => z.e).concat(pool.filter((z) => z.kind === 'x').map((z) => z.e));
+      C.push({ k: 'dialog', lines: pair, ask, q: ask.who === 'You' ? 'What do you say?' : `What does ${ask.who} say?`, ...this.opts(ask.e, others), item: null }); }
+    steps.push(...shuffle(A), ...B.slice(0, 1), ...shuffle(B.slice(1)), ...shuffle(C));
+    if (ex.length) steps.push({ k: 'say', z: ex[ex.length - 1] });
     return steps;
+  }
+  // English word tiles for building a translation (null when the English is too long or has notes in brackets).
+  enTiles(z, pool) {
+    if (/[()\/]/.test(z.e)) return null;
+    const words = z.e.replace(/[.!?,;:"]/g, '').split(/\s+/).filter(Boolean); if (words.length < 2 || words.length > 9) return null;
+    const lw = words.map((w) => w.toLowerCase()), dis = uniq(pool.flatMap((q) => q.e.replace(/[.!?,;:"()\/]/g, '').split(/\s+/)).filter((w) => w.length > 2 && !lw.includes(w.toLowerCase())));
+    return { words, dis: pickN(dis, 2) };
   }
   opts(right, from, n = 3) { const o = shuffle(uniq([right, ...pickN(uniq(from).filter((z) => z !== right && z), n - 1)])); return { opts: o, ri: o.indexOf(right) }; }
   gapOf(z, ws, pool) {
@@ -328,15 +354,24 @@ class App {
     const ans = bareR(ch[hi]), dis = uniq(pool.flatMap((q) => chunks(q.s).map(bareR))).filter((c) => c && plain(c) !== plain(ans) && plain(c).length > 1);
     return { k: 'gap', z, hi, ans, ...this.opts(ans, dis) };
   }
-  buildPrep(z) {
-    const s = this.s, parts = chunks(z.s).map(bareR), pool = CO().units.flatMap((u) => u.lessons.flatMap((x) => x.ex));
+  buildPrep(z, en) {
+    const s = this.s;
+    if (en) { const t = this.enTiles(z, CO().units.flatMap((u) => u.lessons.flatMap(itemsOf))) || { words: z.e.split(/\s+/), dis: [] }; const tiles = shuffle([...t.words.map((w, i) => [w, i]), ...t.dis.map((w) => [w, -1])]); Object.assign(s, { tiles, parts: t.words, need: t.words.length, built: [], done: false, target: z.s, en: true }); return; }
+    s.en = false;
+    const parts = chunks(z.s).map(bareR), pool = CO().units.flatMap((u) => u.lessons.flatMap((x) => x.ex));
     const extra = shuffle(pool).map((q) => bareR(chunks(q.s)[0])).find((c) => !parts.includes(c)) || '…';
     const tiles = shuffle([...parts.map((t, i) => [t, i]), [extra, -1]]); s.tiles = tiles; s.parts = parts; s.order = tiles.map((t) => t[1]); s.need = parts.length; s.built = []; s.done = false; s.target = z.s;
   }
-  mark(ok, item) { const s = this.s; s.tries++; if (ok) s.right++; else { s.miss++; if (item) s.xs.push(item); } sfx(ok ? 'correct' : 'wrong'); }
+  prepStep(st) {
+    const s = this.s; if (!st) return;
+    if (st.k === 'build' || st.k === 'dict') this.buildPrep(st.z); if (st.k === 'buildE') this.buildPrep(st.z, true); if (st.k === 'match') s.m = { gone: [] };
+    if (st.k === 'dialog') setTimeout(() => sayAll(st.lines.map((z) => z.s)), 300);
+    else if (st.auto && st.play) setTimeout(() => say(st.play), 300);
+  }
+  mark(ok, item) { const s = this.s; s.tries++; if (ok) { s.right++; s.combo = (s.combo || 0) + 1; s.best = Math.max(s.best || 0, s.combo); } else { s.miss++; s.combo = 0; if (item && !s.xs.some((z) => z.s === item.s)) s.xs.push(item); } sfx(ok ? 'correct' : 'wrong'); }
   pick(i) {
     const s = this.s, st = this.cur(); if (s.pick != null || !st) return;
-    s.pick = i; const ok = i === st.ri; this.mark(ok, st.item); if (st.play && ok && this.v.page === 'lesson' && st.kick !== 'Listen') say(st.play);
+    s.pick = i; const ok = i === st.ri; this.mark(ok, st.item); if (this.v.page === 'lesson') { if (st.k === 'reply') say(st.opts[st.ri]); else if (st.play && ok && !st.auto) say(st.play); }
     if (this.v.page === 'quiz' && st.listen && ok) say(st.opts[st.ri]);
     this.draw();
   }
@@ -347,13 +382,15 @@ class App {
       Object.assign(s, { pick: null, built: [], done: false, heard: false, nomic: false, tiles: null });
       if (s.step < s.plan.length - 1) {
         s.step++; const st = s.plan[s.step];
-        if (st.k === 'build') this.buildPrep(st.z); if (st.k === 'match') s.m = { gone: [] };
-        if (st.play && st.kick === 'Listen') setTimeout(() => say(st.play), 250);
+        this.prepStep(st);
         this.anim = 'step'; return this.draw();
       }
       if (s.xs.length) { // the mistakes-again round
         const it = s.xs.shift(), pool = CO().units.flatMap((u) => u.lessons.flatMap(itemsOf)).filter((z) => (z.kind === 'x') === (chunks(it.s).length > 1));
-        s.again = { k: 'pick', kick: 'Mistakes come back · one more time', q: `Which one means "${it.e}"?`, jp: true, ...this.opts(it.s, pool.map((z) => z.s)), item: null };
+        s.agN = (s.agN || 0) + 1;
+        s.again = s.agN % 2 ? { k: 'pick', kick: 'Mistakes come back · one more time', q: `Which one means "${it.e}"?`, jp: true, ...this.opts(it.s, pool.map((z) => z.s)), item: null }
+          : { k: 'pick', kick: 'Mistakes come back · listen', q: 'What did you hear?', play: it.s, auto: true, ...this.opts(it.e, pool.map((z) => z.e)), item: null };
+        this.prepStep(s.again);
         s.step = Math.max(s.step + 1, s.plan.length); this.anim = 'step'; return this.draw();
       }
       return this.complete();
@@ -429,17 +466,21 @@ class App {
   readingQuiz() { const done = CO().units.filter((u) => lesDone(u.i) >= 2); this.s.title = 'Listening and reading'; this.s.mode = 'reading'; const out = []; shuffle(done).slice(0, 4).forEach((u) => u.story.qs.forEach((q) => { const o = shuffle([q.a, ...q.wrong]); out.push({ k: 'pick', q: q.q, sub: u.story.title, ...{ opts: o, ri: o.indexOf(q.a) } }); })); return out.slice(0, 8); }
 
   run(p, a) {
-    const s = this.s, tops = (n, at = s.step) => `<div class="lt"><button class="back" data-a="quit" aria-label="Close">×</button><div class="prog"><i style="width:${Math.min(100, (at / n) * 100)}%"></i></div>${s.miss && p === 'lesson' ? `<span class="miss">${I('replay')}${s.xs.length}</span>` : ''}</div>`;
+    const s = this.s, tops = (n, at = s.step) => `<div class="lt"><button class="back" data-a="quit" aria-label="Close">×</button><div class="prog"><i style="width:${Math.min(100, (at / n) * 100)}%"></i></div>${p === 'lesson' && s.combo >= 3 ? `<span class="combo">${I('flame')}${s.combo}</span>` : ''}${s.miss && p === 'lesson' ? `<span class="miss">${I('replay')}${s.xs.length}</span>` : ''}</div>`;
     const wrap = (n, body, foot, at) => `${tops(n, at)}<div class="lb">${body}</div><div class="lfoot">${foot}</div>`;
     const cont = (lbl = 'Continue', dis) => `<button class="btn" data-a="next" ${dis ? 'disabled' : ''}>${lbl}</button>`;
-    const verdict = (ok, right) => `<div class="verd ${ok ? 'r' : 'w'}">${ok ? PRAISE[(s.right + s.step) % PRAISE.length] : 'Answer: <span class="jp">' + ruby(right) + '</span>'}</div>`;
+    const verdict = (ok, right, more = '') => `<div class="verd ${ok ? 'r' : 'w'}">${ok ? (s.combo >= 3 ? `${I('flame')} ${s.combo} in a row!` : PRAISE[(s.right + s.step) % PRAISE.length]) : 'Answer: <span class="jp">' + ruby(right) + '</span>'}${more ? `<small>${more}</small>` : ''}</div>`;
     const play = (t, big) => `<button class="play ${big ? 'big3' : ''}" data-a="play" data-t="${esc(plain(t))}" aria-label="Play">${I('play')}</button>`;
     const choose = (st) => `<div class="ch ${st.jp ? 'jp' : ''}">${st.opts.map((o, i) => `<button data-a="pick:${i}" class="${s.pick == null ? '' : i === st.ri ? 'r' : i === s.pick ? 'w' : ''}">${st.jp ? ruby(o) : esc(o)}</button>`).join('')}</div>`;
     const showItem = (z) => `<div class="nw">${play(z.s)}<div class="tx"><div class="big jp">${ruby(z.s)}</div><div class="rom">${esc(roma(z.s))}</div></div></div>`;
     const pickScreen = (st, N, last) => wrap(N, `${st.kick ? `<p class="kick">${st.kick}</p>` : ''}<p class="q">${esc(st.q)}</p>${st.sub ? `<p class="mute" style="margin:-6px 0 0">${ruby(st.sub)}</p>` : ''}${st.big ? `<div class="nw" style="justify-content:center">${play(st.play)}<div class="big jp" style="font-size:56px">${esc(st.big)}</div></div>` : ''}${st.show ? showItem(st.show) : ''}${st.play && !st.big && !st.show ? play(st.play, true) : ''}${choose(st)}`, (s.pick != null ? verdict(s.pick === st.ri, st.opts[st.ri]) : '') + cont(last ? 'Finish' : 'Continue', s.pick == null));
-    const buildScreen = (z, N, kick, last) => { const b = s.built || [], full = b.length >= s.need, ok = full && b.map((ti) => plain(s.tiles[ti][0])).join(' ') === s.parts.map(plain).join(' ');
-      return wrap(N, `<p class="kick">${kick}</p><p class="q">Build: "${esc(z.e)}"</p><div class="slot jp">${b.map((ti, q) => `<button class="tile" data-a="untile:${q}">${ruby(s.tiles[ti][0])}</button>`).join('')}</div><div class="tiles jp">${s.tiles.map((t, i) => `<button class="tile ${b.includes(i) ? 'used' : ''}" data-a="tile:${i}">${ruby(t[0])}</button>`).join('')}</div>${b.length && !full ? '<button data-a="clear" class="linkb">Clear</button>' : ''}`, (full ? verdict(ok, z.s) : '') + cont(last ? 'Finish' : 'Continue', !full)); };
-    const matchBoard = (items, R, m) => { const cls = (side, i) => (m.gone.includes(i) ? 'gone' : m[side] === i ? 'sel' : m.bad && m.bad[side === 'L' ? 0 : 1] === i ? 'bad' : ''); return `<div class="mgrid"><div>${items.map((z, i) => `<button class="mt jp ${cls('L', i)}" data-a="m:L:${i}">${ruby(z.s)}</button>`).join('')}</div><div>${R.map((i) => `<button class="mt ${cls('R', i)}" data-a="m:R:${i}">${esc(items[i].e)}</button>`).join('')}</div></div>`; };
+    const buildScreen = (z, N, kick, last, mode = 'ja') => { const b = s.built || [], full = b.length >= s.need, norm = (t) => plain(t).toLowerCase(), ok = full && b.map((ti) => norm(s.tiles[ti][0])).join(' ') === s.parts.map(norm).join(' '), jc = mode === 'en' ? '' : 'jp';
+      const prompt = mode === 'en' ? `<p class="q">Build it in English</p><div class="nw">${play(z.s)}<div class="tx"><div class="big jp" style="font-size:22px">${ruby(z.s)}</div><div class="rom">${esc(roma(z.s))}</div></div></div>`
+        : mode === 'dict' ? `<p class="q">Tap what you hear</p><div class="dictp">${play(z.s, true)}<button class="play slow" data-a="play" data-t="${esc(plain(z.s))}" data-slow="1" aria-label="Play slowly">${I('slow')}</button></div>`
+        : `<p class="q">Build: "${esc(z.e)}"</p>`;
+      const right = mode === 'en' ? z.e : z.s, more = mode === 'dict' && full ? esc(z.e) : mode === 'en' && full && !ok ? '' : '';
+      return wrap(N, `<p class="kick">${kick}</p>${prompt}<div class="slot ${jc}">${b.map((ti, q) => `<button class="tile" data-a="untile:${q}">${ruby(s.tiles[ti][0])}</button>`).join('')}</div><div class="tiles ${jc}">${s.tiles.map((t, i) => `<button class="tile ${b.includes(i) ? 'used' : ''}" data-a="tile:${i}">${ruby(t[0])}</button>`).join('')}</div>${b.length && !full ? '<button data-a="clear" class="linkb">Clear</button>' : ''}`, (full ? verdict(ok, right, more) : '') + cont(last ? 'Finish' : 'Continue', !full)); };
+    const matchBoard = (items, R, m, sound) => { const cls = (side, i) => (m.gone.includes(i) ? 'gone' : m[side] === i ? 'sel' : m.bad && m.bad[side === 'L' ? 0 : 1] === i ? 'bad' : ''); return `<div class="mgrid"><div>${items.map((z, i) => `<button class="mt jp ${sound && !m.gone.includes(i) ? 'snd' : ''} ${cls('L', i)}" data-a="m:L:${i}" aria-label="Sound ${i + 1}">${sound && !m.gone.includes(i) ? `${I('play')}<span>${i + 1}</span>` : ruby(z.s)}</button>`).join('')}</div><div>${R.map((i) => `<button class="mt ${cls('R', i)}" data-a="m:R:${i}">${esc(items[i].e)}</button>`).join('')}</div></div>`; };
 
     if (p === 'lesson') {
       const [u, l] = a, U = CO().units[u], x = U.lessons[l], N = s.plan.length + 1, st = s.plan[s.step] || s.again, last = s.step >= s.plan.length - 1 && !s.xs.length;
@@ -447,14 +488,23 @@ class App {
       if (st.k === 'meet') {
         const card = x.block ? `<div class="box">${this.blk(x.block.p)}<p style="margin:10px 0 0;color:var(--mute);font-size:14px">${esc(x.block.e)} · the red part stays the same, any word fits the blue slot.</p></div>` : '';
         const words = x.words.map((w) => `<div class="nw">${play(w.w)}<div class="tx"><div class="big jp">${ruby(w.w)}</div><div class="rom">${esc(roma(w.w))}</div><div class="mute" style="font-size:14px">${esc(w.e)}</div></div></div>`).join('');
-        return wrap(N, `<p class="kick">${x.block ? 'New block' : 'New words'}</p><p class="q">${esc(x.t)}</p>${card}${words}${x.tips[0] ? `<p class="tip">${I('bulb')}<span>${esc(x.tips[0])}</span></p>` : ''}<p class="kick" style="margin-top:6px">In a sentence</p>${x.ex.slice(0, 2).map((z) => this.line(z)).join('')}`, cont('Got it'));
+        return wrap(N, `<p class="kick">${x.block ? 'New block' : 'In a sentence'}</p><p class="q">${esc(x.t)}</p>${card}${x.words.length ? '' : words}${x.ex.slice(0, 2).map((z) => this.line(z)).join('')}${x.tips[0] ? `<p class="tip">${I('bulb')}<span>${esc(x.tips[0])}</span></p>` : ''}`, cont('Got it'));
       }
       if (st.k === 'letters') return wrap(N, `<p class="kick">New letters</p><p class="q">${LANG() === 'ko' ? 'Hangul' : /[㐀-鿿]/.test(st.lets[0].c) ? 'Kanji' : /[ァ-ヶ]/.test(st.lets[0].c) ? 'Katakana' : 'Hiragana'}</p><div class="lets jp">${st.lets.map((z) => `<button data-a="play" data-t="${esc(z.c)}"><b>${esc(z.c)}</b><small>${esc(z.r || letterRoma(z.c))}${z.m ? ' · ' + esc(z.m) : ''}</small></button>`).join('')}</div><p class="mute" style="margin:0;font-size:14px">Tap a letter to hear it. Trace them any time in Letters.</p>`, cont('Got it'));
+      if (st.k === 'meetw') { const w = st.w; return wrap(N, `<p class="kick">New word · ${st.n} of ${st.of}</p><div class="meetw"><button class="play big3" data-a="play" data-t="${esc(plain(w.s))}" aria-label="Play">${I('play')}</button><div class="big jp">${ruby(w.s)}</div><div class="rom">${esc(roma(w.s))}</div><b>${esc(w.e)}</b><button class="linkb" data-a="play" data-t="${esc(plain(w.s))}" data-slow="1">${I('slow')} Slower</button></div>`, cont('Got it')); }
+      if (st.k === 'reply') { const o = st.o, picked = s.pick != null;
+        return wrap(N, `<p class="kick">Comprehension · reply</p><p class="q">What's the best reply?</p><div class="chat2"><div class="bub them jp"><button class="play sm" data-a="play" data-t="${esc(plain(st.them.s))}" aria-label="Play">${I('play')}</button>${ruby(st.them.s)}${picked ? `<small>${esc(st.them.e)}</small>` : ''}</div></div>${choose({ ...st, jp: true })}`,
+          (picked ? verdict(s.pick === st.ri, st.opts[st.ri], s.pick === st.ri ? esc(o[st.ri].e) : esc(o[s.pick].why || o[st.ri].e)) : '') + cont(last ? 'Finish' : 'Continue', !picked)); }
+      if (st.k === 'dialog') { const picked = s.pick != null;
+        return wrap(N, `<p class="kick">Comprehension · listen and read</p><p class="q">${esc(st.q)}</p><div class="chat2">${st.lines.map((z) => `<div class="bub ${z.who === 'You' ? 'me' : 'them'} jp"><span class="who2">${esc(z.who)}</span>${ruby(z.s)}${picked ? `<small>${esc(z.e)}</small>` : ''}</div>`).join('')}<button class="linkb" data-a="playall" style="align-self:center">${I('play')} Play the dialogue</button></div>${choose(st)}`,
+          (picked ? verdict(s.pick === st.ri, st.opts[st.ri]) : '') + cont(last ? 'Finish' : 'Continue', !picked)); }
+      if (st.k === 'buildE') { if (!s.tiles) this.buildPrep(st.z, true); return buildScreen(st.z, N, 'Building blocks · translate', last, 'en'); }
+      if (st.k === 'dict') { if (!s.tiles) this.buildPrep(st.z); return buildScreen(st.z, N, 'Listening · dictation', last, 'dict'); }
       if (st.k === 'pick') return pickScreen(st, N, last);
-      if (st.k === 'match') { const m = s.m || (s.m = { gone: [] }), done = m.gone.length === st.items.length; return wrap(N, `<p class="kick">Match</p><p class="q">Tap the pairs</p>${matchBoard(st.items, st.R, m)}`, (done ? '<div class="verd r">All pairs found!</div>' : '') + cont('Continue', !done)); }
+      if (st.k === 'match') { const m = s.m || (s.m = { gone: [] }), done = m.gone.length === st.items.length; return wrap(N, `<p class="kick">${st.sound ? 'Pairing · listen' : 'Pairing'}</p><p class="q">${st.sound ? 'Tap a sound, then its meaning' : 'Tap the pairs'}</p>${matchBoard(st.items, st.R, m, st.sound)}`, (done ? '<div class="verd r">All pairs found!</div>' : '') + cont('Continue', !done)); }
       if (st.k === 'gap') { const ch = chunks(st.z.s), sent = ch.map((c, i) => (i === st.hi ? `<span class="gapb">${s.pick != null ? ruby(st.opts[s.pick]) : '&nbsp;'}</span>${esc(c.slice(bareR(c).length))}` : ruby(c))).join(' ');
         return wrap(N, `<p class="kick">Fill the gap</p><p class="q">"${esc(st.z.e)}"</p><div class="box gapline jp">${sent}</div>${choose({ ...st, jp: true })}`, (s.pick != null ? verdict(s.pick === st.ri, st.z.s) : '') + cont(last ? 'Finish' : 'Continue', s.pick == null)); }
-      if (st.k === 'build') { if (!s.tiles) this.buildPrep(st.z); return buildScreen(st.z, N, 'Your turn', last); }
+      if (st.k === 'build') { if (!s.tiles) this.buildPrep(st.z); return buildScreen(st.z, N, 'Building blocks', last); }
       if (st.k === 'say') return this.sayScreen(wrap, N, st.z, last, cont);
     }
     if (p === 'quiz') {
